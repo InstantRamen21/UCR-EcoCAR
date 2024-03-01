@@ -1,3 +1,14 @@
 1. Open terminal on VSCode or any IDE
 2. Enter " git clone https://github.com/GokulNookula/EcoCAR-CI-CD.git "
-3. git checkout ""
+
+Config 
+------
+3. Enter " git config --global user.email <email id associated with github>
+4. Enter " git config --global user.name <user name associated with github>"
+
+Testing if Command Line Works
+5. git commit -m "testing if command line works"
+6. git push 
+
+7. git checkout develop
+ --

@@ -1,6 +1,7 @@
 name: MATLAB Build
 
 on:
+  # Trigger only on PRs targeting main or develop
   pull_request:
     branches:
       - main
@@ -9,18 +10,20 @@ on:
 
 jobs:
   run-tests:
+    # Job to run the Simulink tests
     name: Run Simulink Tests
     runs-on: ubuntu-latest
     
     steps:
+      # Checkout the repo with Git clone
       - name: Checkout repository
         uses: actions/checkout@v3
-      
+      # Install MATLAB + Simulink 2023b
       - name: Setup MATLAB
         uses: matlab-actions/setup-matlab@v2
         with:
           release: latest
-      
+      # Run the "test" task from the buildfile
       - name: Run Tests
         uses: matlab-actions/run-build@v2
         with:

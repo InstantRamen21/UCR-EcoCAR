@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - develop
+      - pi_tuning
 jobs:
   run-tests:
     # Job to run the Simulink tests

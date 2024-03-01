@@ -24,4 +24,4 @@ jobs:
       - name: Run Tests
         uses: matlab-actions/run-build@v1
         with:
-          tasks: test
+          tasks: tests

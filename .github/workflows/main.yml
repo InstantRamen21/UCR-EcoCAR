@@ -19,7 +19,7 @@ jobs:
       - name: Setup MATLAB
         uses: matlab-actions/setup-matlab@v1
         with:
-          release: R2023a
+          release: R2023b
       # Run the "test" task from the buildfile
       - name: Run Tests
         uses: matlab-actions/run-build@v1

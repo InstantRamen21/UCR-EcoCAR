@@ -1,3 +1,3 @@
-# How to Create your Own "buildfile.md" to automate tests.#
+# How to Create your Own "buildfile.md" to automate tests.
 
-# This is a space where you can find the understanding on how to create your own "buildfile.md" for creating automatic tests for the software you are building. #
+1. We create a main function that creates a plan using the [buildplan](https://www.mathworks.com/help/matlab/ref/buildplan.html)

@@ -1,7 +1,7 @@
 1. Open terminal on VSCode or any IDE
-2. Enter " git clone https://github.com/GokulNookula/EcoCAR-CI-CD.git "
+2. Enter : "git clone https://github.com/GokulNookula/EcoCAR-CI-CD.git"
 
-Config 
+Configuration of your github account with your VSCode
 ------
 3. Enter " git config --global user.email <email id associated with github>
 4. Enter " git config --global user.name <user name associated with github>"

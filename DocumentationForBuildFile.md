@@ -49,3 +49,31 @@ end
 ```
 # Function: testTask
 
+1. This function is used to run unit tests using the [runtests](https://www.mathworks.com/help/matlab/ref/matlab.buildtool.tasks.testtask-class.html) function.
+2. It sets options to include subfolders (IncludeSubfolders=true) and specifies terse output detail (OutputDetail="terse").
+3. It asserts that all tests passed successfully (assertSuccess(results)).
+
+Code:
+```.m
+function testTask(~)
+% Run unit tests
+results = runtests(IncludeSubfolders=true,OutputDetail="terse");
+assertSuccess(results);
+end
+```
+
+# Function: archiveTask
+
+1. This function creates a ZIP file containing all files in the current directory.
+2. It generates a filename for the ZIP file based on the current date and time.
+3. It creates the ZIP file using the zip function.
+
+Code:
+```.m
+function archiveTask(~)
+% Create ZIP file
+zipFileName = "source_" + ...
+    string(datetime("now",Format="yyyyMMdd'T'HHmmss"));
+zip(zipFileName,"*")
+end
+```

@@ -22,6 +22,9 @@ Testing if Command Line Works
 Main -> Contains Deliverable Software (ready for release, validation, etc.)
 Develop -> An additional integration branch to combine code from all contributors
             • Should always contain working code!
+Feature -> Everytime you start working on a new feature, make a feature branch to prevent conflicts with develop branch(which only has working software)
+        -> When feature development is finished, make a pull request to develop branch and all tests will run to ensure working code.
 
+* Always start from working software!
 
-
+![alt text](https://github.com/GokulNookula/EcoCAR-CI-CD/blob/documentation/workflow.png)

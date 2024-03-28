@@ -1,13 +1,17 @@
-# Version Control Information
+# Version Control Schematic
+
+This guide explains how to implement version control for new features in development.
 
 #Version x.y.z (Name of the Release)
-
-## Version 2.1.3 Lateral Control Bug Update!!
 
 ### Versioning Scheme Explanation:
 - **x:** The number of times the `develop` branch has been merged into the `main` branch.
 - **y:** The number of times `multiple tiny` features have been pushed into the `develop` branch.
 - **z:** The number of `pushes` made into a `specific feature branch`.
+
+Example:
+
+- ## Version 2.1.3 Lateral Control Bug Update!!
 
 ### Version Number Explanation:
 - **2:** Indicates the number of times the `develop` branch has been merged into the `main` branch. This number increases with each major release.

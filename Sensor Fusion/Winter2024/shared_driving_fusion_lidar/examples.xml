@@ -1,0 +1,209 @@
+<?xml version="1.0"?>
+<demos>
+  <demoitem>
+    <source>GenerateCodeForATrackFuserWithHeterogeneousSourceTracksExample</source>
+    <type>live</type>
+    <extension>mlx</extension>
+    <metadata>ex14762375</metadata>
+    <product>matlab</product>
+    <product>fusion</product>
+    <product>driving</product>
+    <product>matlabcoder</product>
+    <file component="shared_driving_fusion_lidar" timestamp="1590705563">helperRadarLidarFusionCGPanelDisplay.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1590705563">helperTrackFusionCodegenDisplay.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1590705563">heterogeneousInputsFuser.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1590705563">lidarRadarData.mat</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1590705563">helperRadarLidarFusionFcn.m</file>
+  </demoitem>
+  <demoitem>
+    <source>DetectClassifyAndTrackOrientedBoundingBoxInLidarExample</source>
+    <type>live</type>
+    <extension>mlx</extension>
+    <metadata>ex18841851</metadata>
+    <thumbnail>html/DetectClassifyAndTrackOrientedBoundingBoxInLidarExample_01.jpeg</thumbnail>
+    <sandboxPublished/>
+    <product>matlab</product>
+    <product>fusion</product>
+    <product>lidar</product>
+    <product>driving</product>
+    <product>nnet</product>
+    <file component="shared_driving_fusion_lidar" timestamp="1623122314">helperLidarObjectDetectionDisplay.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1589864143">helperResizeLayer.p</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1589864143">helperReweightLayer.p</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1589864143">helperSigmoidLayer.p</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">helperConstturnCuboid.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">helperConstvelCuboid.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">helperCtmeasCuboid.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">helperCvmeasCuboid.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">helperLidarModel.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1623122314">helperLidarObjecDetector.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1592242598">helperMultiClassInitIMMFilter.m</file>
+  </demoitem>
+  <demoitem>
+    <source>TrackVehiclesUsingLidarDataInSimulinkExample</source>
+    <type>M-file</type>
+    <extension>m</extension>
+    <metadata>ex30669446</metadata>
+    <thumbnail>html/TrackVehiclesUsingLidarDataInSimulinkExample_01.png</thumbnail>
+    <sandboxPublished/>
+    <product>matlab</product>
+    <product>fusion</product>
+    <product>lidar</product>
+    <product>simulink</product>
+    <file component="shared_driving_fusion_lidar" timestamp="1653408602">DetectionBusSnapshot.PNG</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1653408602">DetectionsSnapshot.PNG</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1592267640">HelperBBDetector.png</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1592267640">HelperBoundingBoxDetector.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">HelperBoundingBoxDetectorBlock.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1589558808">HelperImageDataReader.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1589558808">HelperLidarDataReader.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591666410">HelperLidarExampleDisplay.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1592269535">HelperLidarExampleDisplayBlock.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1653408602">TrackBusSnapshot.PNG</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1653408602">TracksSnapshot.PNG</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">helperCalcDetectability.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">helperConstturnCuboid.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">helperConstvelCuboid.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1601908057">helperCreateDetectorBus.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">helperCtmeasCuboid.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">helperCvmeasCuboid.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1592267640">helperInitIMMFilter.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">helperInverseLidarModel.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">helperLidarModel.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1589558808">immLaneChange.gif</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1589558808">immPrediction.gif</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1592269189">simulinkLidarTracking.gif</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1608572028">TrackVehiclesSimulinkExample.slx</file>
+  </demoitem>
+  <demoitem>
+    <source>GenerateScenarioFromRecordedGPSAndLiDARDataExample</source>
+    <type>live</type>
+    <extension>mlx</extension>
+    <metadata>ex48905452</metadata>
+    <thumbnail>html/GenerateScenarioFromRecordedGPSAndLiDARDataExample_02.png</thumbnail>
+    <sandboxPublished/>
+    <product>matlab</product>
+    <product>driving</product>
+    <product>lidar</product>
+    <product>fusion</product>
+    <file component="shared_driving_fusion_lidar" timestamp="1624628121">helperComputeSpeed.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1623799306">helperGetRoadHistoryAttributes.p</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1624628121">helperParseTracks.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1624628121">helperPointCloudToTracks.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1625247061">helperTimestampIndex.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">helperConstturnCuboid.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">helperConstvelCuboid.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">helperCtmeasCuboid.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">helperCvmeasCuboid.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">helperLidarModel.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1592242598">helperMultiClassInitIMMFilter.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1626092866">helperComputeNonEgoData.m</file>
+  </demoitem>
+  <demoitem>
+    <source>TrackLevelFusionOfRadarAndLidarDataInSimulinkExample</source>
+    <type>model</type>
+    <extension>m</extension>
+    <file>html/TrackLevelFusionOfRadarAndLidarDataInSimulinkExample.html</file>
+    <metadata>ex62713554</metadata>
+    <thumbnail>data/ScenarioAndSensorSimulation.PNG</thumbnail>
+    <product>matlab</product>
+    <product>fusion</product>
+    <product>lidar</product>
+    <product>driving</product>
+    <product>simulink</product>
+    <file component="shared_driving_fusion_lidar" timestamp="1607319845">FuserSourceConfig.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1610603311">GOSPAMetric.PNG</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1607319845">HelperBoundingBoxDetection.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1615458795">HelperBoundingBoxDetectorBlk.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1615458795">HelperGroundTruthReader.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1615458795">HelperSourceConfigReader.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1608710612">InitConfiguration.mat</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1609764842">LidarTrackingWithJPDATracker.PNG</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1608026993">PerformanceAnalysisWithGOSPAMetric.PNG</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1609764842">RadarAndLidarTrackFusion.PNG</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1609764842">RadarTrackingWithGM-PHD.PNG</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1609757819">SensorConfigurations.mat</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1607789082">central2radar.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1607319845">groundTruth.mat</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1607319845">helperCalculateDetectability.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1607319845">helperInitIMMUKFFilter.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1608710612">helperInitRectangularFilterMultiModel.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1607319845">helperLidarDistance.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1607319845">helperRadarDistance.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1607319845">helperRadarLidarFusionFunction.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1607319845">helperctcuboid.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1607319845">radar2central.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1607319845">radarSensorResolution.mat</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1607319845">sourceConfig.mat</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1652190721">syncTrack.m</file>
+    <file component="shared_driving_fusion_lidar" open="open" timestamp="1631034443">TrackLevelFusionOfRadarAndLidarDataInSimulink.slx</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1610016421">RadarAndLidarTrackFusionScenario.mat</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1610603311">ScenarioAndSensorSimulation.PNG</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1608710612">helperSensorConfigCell2struct.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1589549358">RadarLidarTrackFusionScenario.gif</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1609757819">radarTrackingSnapshot.png</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1609757819">lidarTrackingSnapshot.png</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1609757819">trackFusionSnapshot.png</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1610145130">RadarLidarTrackFusion.gif</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1609764842">RadarAndLidarTrackFusionExample_Legends.png</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1610603311">RadarLidarSensors.mat</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1610603311">helperLidarRadarTrackFusionDisplayBlock.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1609314553">helperDetectionPartitionFcn.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1610603311">helperPanelDisplayBlock.m</file>
+  </demoitem>
+  <demoitem>
+    <source>TrackVehiclesUsingLidarExample</source>
+    <type>M-file</type>
+    <extension>m</extension>
+    <metadata>ex81018047</metadata>
+    <sandboxPublished/>
+    <product>matlab</product>
+    <product>fusion</product>
+    <product>lidar</product>
+    <product>matlabcoder</product>
+    <product>driving</product>
+    <file component="shared_driving_fusion_lidar" timestamp="1592267640">HelperBBDetector.png</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1592267640">HelperBoundingBoxDetector.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591666410">HelperLidarExampleDisplay.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1589553904">LidarModel.gif</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1589553904">TrackVehiclesUsingLidarExamplePipeline.PNG</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">helperCalcDetectability.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">helperConstturnCuboid.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">helperConstvelCuboid.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">helperCtmeasCuboid.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">helperCvmeasCuboid.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1592267640">helperInitIMMFilter.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">helperInverseLidarModel.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1591665445">helperLidarModel.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1592267640">imm.gif</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1589558808">immLaneChange.gif</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1589558808">immPrediction.gif</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1592267640">jpda.gif</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1592267640">mexLidarTracker.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1592267640">trackMaintenance.gif</file>
+  </demoitem>
+  <demoitem>
+    <source>RadarAndLidarTrackFusionExample</source>
+    <type>M-file</type>
+    <extension>m</extension>
+    <metadata>ex82572394</metadata>
+    <thumbnail>data/RadarLidarTrackFusion.gif</thumbnail>
+    <product>matlab</product>
+    <product>driving</product>
+    <product>fusion</product>
+    <product>lidar</product>
+    <file component="shared_driving_fusion_lidar" timestamp="1592267640">HelperBoundingBoxDetector.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1610145130">LidarClusteringFault.gif</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1610145130">LongRangeTargetFusion.gif</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1610145130">RadarLidarTrackFusion.gif</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1589549358">RadarLidarTrackFusionScenario.gif</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1589549358">RadarLidarTrackFusionWorkflow.png</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1589549358">ctrectstate.PNG</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1609989929">helperCreateRadarLidarScenario.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1610145130">helperLidarRadarTrackFusionDisplay.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1610145130">helperLidarTrackingAlgorithm.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1609990460">helperPanelDisplay.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1590705563">helperRadarLidarFusionFcn.m</file>
+    <file component="shared_driving_fusion_lidar" timestamp="1651762444">helperRadarTrackingAlgorithm.m</file>
+  </demoitem>
+</demos>

@@ -34,7 +34,9 @@ The simulation script contains various initial and set speeds, which are used as
 
 ![Screenshot (156)](https://github.com/MikeStas21/EcoCAR-CAV/assets/88609025/24d559dc-a581-4f6f-a254-7ef45705fb84)
 
+### Simulation Results/Plots
 
+![Screenshot (158)](https://github.com/MikeStas21/EcoCAR-CAV/assets/88609025/5128d1a6-24d8-4358-8d6e-bbceb54a8d16)
 
 ## RTMaps
 

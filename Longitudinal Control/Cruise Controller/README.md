@@ -6,7 +6,7 @@ The cruise controller allows the driver to select a speed for the vehicle to mai
 
 - [Introduction](#introduction)
 - [Tuning](#tuning)
-- [RTMaps](#RTMaps)
+- [Control Logic](#ControlLogic)
 - [Usage](#usage)
 - [Contributing](#contributing)
 - [License](#license)

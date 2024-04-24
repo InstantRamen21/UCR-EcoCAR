@@ -66,16 +66,5 @@ Although we had a working cruise controller, we also needed to design the logic 
 ![cruiseControllerRTMapsDesign drawio](https://github.com/MikeStas21/EcoCAR-CAV/assets/88609025/a6e0dca5-93c8-49fa-9926-a086d70090a9)
 
 
-### Example:
-
-1. Step 1: Install dependency 1 using `npm install dependency1`.
-2. Step 2: Clone the repository using `git clone https://github.com/username/project.git`.
-3. Step 3: Navigate to the project directory using `cd project`.
-4. Step 4: Install project dependencies using `npm install`.
-5. Step 5: ...
-
-## Usage
-
-Explain how to use the project. Provide examples or code snippets to demonstrate its usage.
 
 

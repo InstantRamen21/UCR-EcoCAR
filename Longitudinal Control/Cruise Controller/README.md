@@ -28,7 +28,9 @@ The vehicle model uses a simple bicycle model of the vehicle dynamics.
 
 ## RTMaps
 
-Provide step-by-step instructions on how to install the project. Include any prerequisites or dependencies that need to be installed beforehand.
+### Design 
+![cruiseControllerRTMapsDesign drawio](https://github.com/MikeStas21/EcoCAR-CAV/assets/88609025/a6e0dca5-93c8-49fa-9926-a086d70090a9)
+
 
 ### Example:
 

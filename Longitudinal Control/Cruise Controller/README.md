@@ -45,7 +45,23 @@ The simulation results show appropriate behavior of our vehicle given the initia
 ### Control Logic Design 
 Although we had a working cruise controller, we also needed to design the logic around activation and user override. 
 
-#### Activation/Override Requirements
+#### Controller States
+- Standby: If the longitudinal switch is ON, V2V switch is on, and the driver pressed ACC Enable button, the system will enter the standby state ready to be activated.
+- Activated: If the system is in Standby state, the vehicle speed is over 20 mph, and the driver pressed SET-, the cruise control system will activate.
+- Inactive: If any of the requirements to enter standby are not met, the system will be in the inactive state.
+
+#### Driver Input 
+- SET-: If cruise control speed has not been set and the system is on standby, SET- sets the cruise control speed to the current vehicle speed.
+- RES+: while cruise control is active, RES+ will increase the set cruise control speed by increments of 1 mph or 5 mph based on user input. If the cancel button is used to disable cruise control, the RES+ button can be used to reactivate cruise control to the previous set speed.
+- ACC Enable: To set the cruise control system on standby once all the requirements are met.
+- Cancel ACC: To disable the cruise control system.
+
+
+#### Override Logic 
+- Brake: if the brake pedal input is above 5%, all CAV features will be exited and will not resume until the driver re-engages the features manually.
+- Accelerator: if the accelerator pedal demands a higher torque than the cruise control system, the accelerator pedal torque will be sent to the propulsion control. When the accelerator pedal is released, cruise control will resume with the previously set speed.
+
+
 
 ![cruiseControllerRTMapsDesign drawio](https://github.com/MikeStas21/EcoCAR-CAV/assets/88609025/a6e0dca5-93c8-49fa-9926-a086d70090a9)
 

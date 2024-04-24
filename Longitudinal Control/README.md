@@ -1,4 +1,4 @@
-# Cruise
+# Cruise Controller 
 
 Brief description or introduction of the project.
 

@@ -35,7 +35,7 @@ The simulation script contains various initial and set speeds, which are used as
 ![Screenshot (156)](https://github.com/MikeStas21/EcoCAR-CAV/assets/88609025/24d559dc-a581-4f6f-a254-7ef45705fb84)
 
 ### Simulation Results/Plots
-
+The simulation results show appropriate behavior of our vehicle given the initial and set speeds.
 ![Screenshot (158)](https://github.com/MikeStas21/EcoCAR-CAV/assets/88609025/ccee8d1a-ec0e-4905-a074-b673162c5cfa)
 
 

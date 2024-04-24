@@ -24,7 +24,8 @@ The vehicle model uses a simple bicycle model of the vehicle dynamics.
 - The mass is not the same as electrified (need measurements from SDI) 
 - The drag coefficient is approximated from average drag values (not released yet)
 
-### Simulink Controller 
+### Simulink Controller Model
+The Simulink model of the controller contains model parameters for the initial speed of the vehicle and the set speed of the controller. These parameters are set inside a Matlab script, which is why the blocks that use the parameters are showing red in the diagram. When the simulation script is run these parameters hold values and the model runs as intended.
 ![Screenshot (157)](https://github.com/MikeStas21/EcoCAR-CAV/assets/88609025/9412bc99-c282-43cc-b5cc-eac68844d14b)
 
 

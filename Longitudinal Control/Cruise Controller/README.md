@@ -22,7 +22,11 @@ This Simulink model follows a plant/controller architecture to simulate PID crui
 
 The vehicle model uses a simple bicycle model of the vehicle dynamics. 
 - The mass is not the same as electrified (need measurements from SDI) 
-- The drag coefficient is approximated from average drag values (not released yet) 
+- The drag coefficient is approximated from average drag values (not released yet)
+
+### Simulink Controller 
+![Screenshot (157)](https://github.com/MikeStas21/EcoCAR-CAV/assets/88609025/9412bc99-c282-43cc-b5cc-eac68844d14b)
+
 
 
 

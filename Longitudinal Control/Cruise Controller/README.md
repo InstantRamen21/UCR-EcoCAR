@@ -17,6 +17,13 @@ The cruise controller is a PID-based controller, which was tuned/designed via mo
 
 ## Tuning
 
+This Simulink model follows a plant/controller architecture to simulate PID cruise control on the Cadillac Lyriq
+
+
+The vehicle model uses a simple bicycle model of the vehicle dynamics. 
+- The mass is not the same as electrified (need measurements from SDI) 
+- The drag coefficient is approximated from average drag values (not released yet) 
+
 
 
 ## RTMaps

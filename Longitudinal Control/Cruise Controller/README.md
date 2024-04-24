@@ -28,7 +28,8 @@ The vehicle model uses a simple bicycle model of the vehicle dynamics.
 
 ## RTMaps
 
-### Design 
+### Control Logic Design 
+Although we had a working cruise controller, we also needed to design the logic around activation and user override. 
 ![cruiseControllerRTMapsDesign drawio](https://github.com/MikeStas21/EcoCAR-CAV/assets/88609025/a6e0dca5-93c8-49fa-9926-a086d70090a9)
 
 

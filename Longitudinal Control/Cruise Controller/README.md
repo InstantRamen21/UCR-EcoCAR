@@ -1,29 +1,25 @@
 # Cruise Controller 
 
-The 
+The cruise controller allows the driver to select a speed for the vehicle to maintain without throttle or braking input from the driver.
 
 ## Table of Contents
 
 - [Introduction](#introduction)
-- [Features](#features)
-- [Installation](#installation)
+- [Tuning](#tuning)
+- [RTMaps](#RTMaps)
 - [Usage](#usage)
 - [Contributing](#contributing)
 - [License](#license)
 
 ## Introduction
 
-Provide a more detailed overview of the project, its purpose, and its goals. Explain why the project exists and what problems it aims to solve.
+The cruise controller is a PID-based controller, which was tuned/designed via model-based design in Simulink/Matlab and implemented in RTMaps. 
 
-## Features
+## Tuning
 
-List and describe the main features of the project. Highlight what makes the project useful or unique.
 
-- Feature 1: Description of feature 1.
-- Feature 2: Description of feature 2.
-- ...
 
-## Installation
+## RTMaps
 
 Provide step-by-step instructions on how to install the project. Include any prerequisites or dependencies that need to be installed beforehand.
 

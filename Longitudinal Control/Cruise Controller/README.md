@@ -61,7 +61,8 @@ Although we had a working cruise controller, we also needed to design the logic 
 
 
 
-![cruiseControllerRTMapsDesign drawio](https://github.com/MikeStas21/EcoCAR-CAV/assets/88609025/a6e0dca5-93c8-49fa-9926-a086d70090a9)
+![cruiseControllerRTMapsDesign drawio (1)](https://github.com/MikeStas21/EcoCAR-CAV/assets/88609025/f5ad1f2b-4674-4ed8-b5b1-2f090dfa6f9f)
+
 
 
 

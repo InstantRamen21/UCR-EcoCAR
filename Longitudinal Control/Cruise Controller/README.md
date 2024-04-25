@@ -6,7 +6,7 @@ The cruise controller allows the driver to select a speed for the vehicle to mai
 
 - [Introduction](#introduction)
 - [Tuning](#tuning)
-- [RTMaps](#RTMaps)
+- [Implementation](#Implementation)
 
 
 ## Introduction
@@ -38,7 +38,7 @@ The simulation results show appropriate behavior of our vehicle given the initia
 
 
 
-## RTMaps
+## Implementation 
 
 ### Control Logic Design 
 Although we had a working cruise controller, we also needed to design the logic around activation and user override. 

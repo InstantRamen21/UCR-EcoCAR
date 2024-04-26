@@ -60,8 +60,7 @@ Although we had a working cruise controller, we also needed to design the logic 
 - Accelerator: if the accelerator pedal demands a higher torque than the cruise control system, the accelerator pedal torque will be sent to the propulsion control. When the accelerator pedal is released, cruise control will resume with the previously set speed.
 
 
-![cruiseControllerRTMapsDesign drawio (2) drawio (2)](https://github.com/MikeStas21/EcoCAR-CAV/assets/88609025/25581e65-6411-470a-8f19-37947e70f4f2)
-
+![cruiseControllerRTMapsDesign drawio (2) drawio (2) drawio (1)](https://github.com/MikeStas21/EcoCAR-CAV/assets/88609025/c8060059-75bc-49e4-a2c7-4f3137c175cf)
 
 
 ### RTMaps Development

@@ -11,7 +11,7 @@ The cruise controller allows the driver to select a speed for the vehicle to mai
 
 ## Introduction
 
-The cruise controller is a PID-based controller, which was tuned via model-based design in Simulink/Matlab. The implementation of the controller and its state/override logic in RTMaps using Python bridge components that we programmed. 
+The cruise controller is a PID-based controller, which was tuned via model-based design in Simulink/Matlab. The implementation of the controller and its state/override logic was made in RTMaps using custom Python bridge components that we programmed. 
 
 ## Tuning
 

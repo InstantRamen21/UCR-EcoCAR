@@ -1,0 +1,10 @@
+^C:\USERS\MOHAD\DESKTOP\SENSOR FUSION\SENSOR_FUSION.U\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" "-SC:/Users/mohad/Desktop/Sensor Fusion/Sensor_Fusion.u" "-BC:/Users/mohad/Desktop/Sensor Fusion/Sensor_Fusion.u/build" --check-stamp-file "C:/Users/mohad/Desktop/Sensor Fusion/Sensor_Fusion.u/build/CMakeFiles/generate.stamp"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

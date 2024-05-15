@@ -1,0 +1,15 @@
+﻿  Building Custom Rule C:/Users/mohad/Desktop/Sensor Fusion/Sensor_Fusion.u/CMakeLists.txt
+  maps_Vehicle_Tracking.cpp
+     Creating library C:/Users/mohad/Desktop/Sensor Fusion/Sensor_Fusion.u/build/Debug/Sensor_Fusion.lib and object C:/Users/mohad/Desktop/Sensor Fusion/Sensor_Fusion.u/build/Debug/Sensor_Fusion.exp
+  Sensor_Fusion.vcxproj -> C:\Users\mohad\Desktop\Sensor Fusion\Sensor_Fusion.u\build\Debug\Sensor_Fusion.pck
+  Signing RTMaps Package [Sensor_Fusion]
+  RTMaps Package Sign 4.10.4
+  Checking SDK license key : succeeded
+  Checking Platform : succeeded
+  Importing metadata from .pckinfo file : succeeded
+  Signing package : succeeded
+  -----------------
+                   
+  PACKAGE FILE PATH C:/Users/mohad/Desktop/Sensor Fusion/Sensor_Fusion.u/build/Debug/Sensor_Fusion.pck
+                   
+  -----------------

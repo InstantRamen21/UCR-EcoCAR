@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RTMapsDiagram version="4.8.0" EngineVersion="4.11" xmlns="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram.xsd">
+  <RequiredPackages>
+    <File Version="5.2.0"><![CDATA[C:/Program Files/Intempora/RTMaps 4/packages/rtmaps_canfd_processing.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_canfd_processing.pck]]></Relative></File>
+  </RequiredPackages>
+  <EngineProperties>
+    <Property LongName="Engine.startTimespeed" Type="1">1000</Property>
+    <Property LongName="Engine.startTime" Type="1">0</Property>
+    <Property LongName="Engine.session" Type="3"><![CDATA[unspecified]]></Property>
+    <Property LongName="Engine.recordingAtStart" Type="0">true</Property>
+    <Property LongName="Engine.recording" Type="0">true</Property>
+    <Property LongName="Engine.sequentialStart" Type="0">false</Property>
+    <Property LongName="Engine.shutdownTimeout" Type="1">10000000</Property>
+    <Property LongName="Engine.autoDetectStartTime" Type="0">true</Property>
+    <Property LongName="Engine.coreFunctionsToSaveInDiag" Type="4"><![CDATA[0|-1]]></Property>
+    <Property LongName="Engine.useUTCTimeReference" Type="0">false</Property>
+    <Property LongName="Engine.fastForwardThreshold" Type="1">2000</Property>
+    <Property LongName="Engine.fastRewindThreshold" Type="1">-2000</Property>
+    <Property LongName="Engine.priorityClass" Type="4"><![CDATA[3|0|Shared Time|Preemptive|Auto]]></Property>
+    <Property LongName="Engine.posixTimerThread" Type="4"><![CDATA[3|0|Auto|Timer Interval|Real Time Clock]]></Property>
+    <Property LongName="Engine.posixRealTimeClockIrqFrequency" Type="4"><![CDATA[4|0|1024|2048|4096|8192]]></Property>
+    <Property LongName="Engine.posixPreemptiveSchedulingPolicy" Type="4"><![CDATA[2|0|FIFO|Round Robin]]></Property>
+    <Property LongName="Engine.windowsUsePerformanceCounter" Type="0">true</Property>
+  </EngineProperties>
+  <ClocksManagement>
+    <Property LongName="ClocksManagement.activeClock" Type="4"><![CDATA[1|0|RTMaps_standard_clock]]></Property>
+  </ClocksManagement>
+  <Component InstanceName="CANFDMux_1" Model="CANFDMux" Version="2.0.0" x="1384" y="112" z="0">
+    <Input LongName="CANFDMux_1.oCANFD0" Name="oCANFD0">
+      <Property LongName="CANFDMux_1.oCANFD0.readerType" Type="1">0</Property>
+      <Property LongName="CANFDMux_1.oCANFD0.subsampling" Type="1">1</Property>
+    </Input>
+    <Input LongName="CANFDMux_1.oCANFD1" Name="oCANFD1">
+      <Property LongName="CANFDMux_1.oCANFD1.readerType" Type="1">0</Property>
+      <Property LongName="CANFDMux_1.oCANFD1.subsampling" Type="1">1</Property>
+    </Input>
+    <Output LongName="CANFDMux_1.oCANFD" Name="oCANFD">
+      <Property LongName="CANFDMux_1.oCANFD.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDMux_1.oCANFD.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDMux_1.oCANFD.periodic" Type="0">false</Property>
+    </Output>
+    <Property LongName="CANFDMux_1.output_as_uniframe" Type="0">false</Property>
+    <Property LongName="CANFDMux_1.pNumberOfInputs" Type="1">2</Property>
+    <Property LongName="CANFDMux_1.pOutputCANFDFrameVectorSize" Type="1">16</Property>
+    <Property LongName="CANFDMux_1.threaded" Type="0">false</Property>
+    <Property LongName="CANFDMux_1.priority" Type="1">128</Property>
+    <Property LongName="CANFDMux_1.autoStart" Type="0">true</Property>
+  </Component>
+  <RTBoardView ID="JavaStudio1.0">
+    <CommentBox x="29" y="481" z="-1" w="333" h="200" align="2" bgcolor="d2d2d2" fgcolor="0">Retrieve Anti-Replay Counters&#13;
+</CommentBox>
+    <CommentBox x="28" y="20" z="-1" w="333" h="447" align="2" bgcolor="d2d2d2" fgcolor="0">Socket CANs Inputs&#13;
+</CommentBox>
+    <CommentBox x="829" y="24" z="-1" w="451" h="368" align="2" bgcolor="d2d2d2" fgcolor="0">Longitudinal Control&#13;
+</CommentBox>
+    <CommentBox x="1305" y="24" z="-1" w="526" h="678" align="2" bgcolor="d2d2d2" fgcolor="0">Socket CANs Outputs&#13;
+</CommentBox>
+    <CommentBox x="833" y="418" z="-1" w="451" h="292" align="2" bgcolor="d2d2d2" fgcolor="0">Longitudinal Control&#13;
+</CommentBox>
+    <CommentBox x="388" y="24" z="-1" w="413" h="520" align="2" bgcolor="d2d2d2" fgcolor="0">Sensor Fusion</CommentBox>
+    <CommentBox x="30" y="698" z="-1" w="333" h="200" align="2" bgcolor="d2d2d2" fgcolor="0">CV2X</CommentBox>
+    <ConnectionShape InstanceName="CANDecoder_6.input" color="0"/>
+    <ConnectionShape InstanceName="CANFDDecoder_2.input" color="0"/>
+    <ConnectionShape InstanceName="CANFrameViewer_1.input" color="0"/>
+    <ConnectionShape InstanceName="Condition_3.speed" color="0"/>
+    <ConnectionShape InstanceName="Condition_3.speed_limit" color="0"/>
+    <ConnectionShape InstanceName="ControllerComponent_1.Error" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_1.input_1" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_1.input_2" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_1.input_3" color="0"/>
+    <ConnectionShape InstanceName="DecoderActivAdpCrsCntrl.input" color="0"/>
+    <ConnectionShape InstanceName="DecoderForResPosAndSetNeg.input" color="0"/>
+    <ConnectionShape InstanceName="EncoderAccReqOutput.CAV_CC_AccReq" color="0"/>
+    <ConnectionShape InstanceName="errorComponent.setSpeed" color="0"/>
+    <ConnectionShape InstanceName="errorComponent.speed" color="0"/>
+    <ConnectionShape InstanceName="FilterController.controllerForce" color="0"/>
+    <ConnectionShape InstanceName="FilterController.state" color="0"/>
+    <ConnectionShape InstanceName="Gauge_1.input" color="0"/>
+    <ConnectionShape InstanceName="Gauge_6.input" color="0"/>
+    <ConnectionShape InstanceName="ImageViewer_1.input" color="0"/>
+    <ConnectionShape InstanceName="ImageViewer_1_2.input" color="0"/>
+    <ConnectionShape InstanceName="ImageViewer_1_3.input" color="0"/>
+    <ConnectionShape InstanceName="ImageViewer_1_4.input" color="0"/>
+    <ConnectionShape InstanceName="Led_7.input0" color="0"/>
+    <ConnectionShape InstanceName="Led_7_4.input0" color="0"/>
+    <ConnectionShape InstanceName="Map_bird_view.input" color="0"/>
+    <ConnectionShape InstanceName="NMEA_GPGGA_frame_decoder_6.iStream8" color="0"/>
+    <ConnectionShape InstanceName="NMEA_GPRMC_frame_decoder_15.iStream8" color="0"/>
+    <ConnectionShape InstanceName="Oscilloscope_5.inputA" color="0"/>
+    <ConnectionShape InstanceName="Oscilloscope_5.inputB" color="0"/>
+    <ConnectionShape InstanceName="setSpeedControllerComponent.speed" color="0"/>
+    <ConnectionShape InstanceName="setSpeedControllerComponent.state" color="0"/>
+    <ConnectionShape InstanceName="stateControllerComponent.cruiseSpeedIncAndDec" color="0"/>
+    <ConnectionShape InstanceName="stateControllerComponent.enable" color="0"/>
+    <ConnectionShape InstanceName="stateControllerComponent.speed" color="0"/>
+    <ConnectionShape InstanceName="stateControllerComponent.stateIn" color="0"/>
+  </RTBoardView>
+</RTMapsDiagram>

@@ -1,0 +1,557 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RTMapsDiagram version="4.8.0" EngineVersion="4.11" xmlns="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram.xsd">
+  <RequiredPackages>
+    <File Version="4.0.1"><![CDATA[C:/Program Files/Intempora/RTMaps 4/packages/rtmaps_blf/rtmaps_blf.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_blf/rtmaps_blf.pck]]></Relative></File>
+    <File Version="5.2.0"><![CDATA[C:/Program Files/Intempora/RTMaps 4/packages/rtmaps_canfd_processing.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_canfd_processing.pck]]></Relative></File>
+    <File Version="4.5.0"><![CDATA[C:/Program Files/Intempora/RTMaps 4/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]></Relative></File>
+  </RequiredPackages>
+  <RequiredMacroPackages>
+    <File><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-sf/Sensor Fusion New/rtmaps_sensorfusion_preprocessing_ucr.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../rtmaps_sensorfusion_preprocessing_ucr.rtmc]]></Relative></File>
+  </RequiredMacroPackages>
+  <EngineProperties>
+    <Property LongName="Engine.startTimespeed" Type="1">1000</Property>
+    <Property LongName="Engine.startTime" Type="1">1698930708000000</Property>
+    <Property LongName="Engine.session" Type="3"><![CDATA[unspecified]]></Property>
+    <Property LongName="Engine.recordingAtStart" Type="0">true</Property>
+    <Property LongName="Engine.recording" Type="0">true</Property>
+    <Property LongName="Engine.sequentialStart" Type="0">false</Property>
+    <Property LongName="Engine.shutdownTimeout" Type="1">10000000</Property>
+    <Property LongName="Engine.autoDetectStartTime" Type="0">true</Property>
+    <Property LongName="Engine.coreFunctionsToSaveInDiag" Type="4"><![CDATA[0|-1]]></Property>
+    <Property LongName="Engine.useUTCTimeReference" Type="0">false</Property>
+    <Property LongName="Engine.fastForwardThreshold" Type="1">2000</Property>
+    <Property LongName="Engine.fastRewindThreshold" Type="1">-2000</Property>
+    <Property LongName="Engine.priorityClass" Type="4"><![CDATA[3|0|Shared Time|Preemptive|Auto]]></Property>
+    <Property LongName="Engine.posixTimerThread" Type="4"><![CDATA[3|0|Auto|Timer Interval|Real Time Clock]]></Property>
+    <Property LongName="Engine.posixRealTimeClockIrqFrequency" Type="4"><![CDATA[4|0|1024|2048|4096|8192]]></Property>
+    <Property LongName="Engine.posixPreemptiveSchedulingPolicy" Type="4"><![CDATA[2|0|FIFO|Round Robin]]></Property>
+    <Property LongName="Engine.windowsUsePerformanceCounter" Type="0">true</Property>
+  </EngineProperties>
+  <ClocksManagement>
+    <Property LongName="ClocksManagement.activeClock" Type="4"><![CDATA[1|0|RTMaps_standard_clock]]></Property>
+  </ClocksManagement>
+  <MacroComponent InstanceName="FCODP_FVPO_1" Model="FCODP_FVPO" x="256" y="640" z="0">
+    <PropertyOverload LongName="autoStart" Type="0">true</PropertyOverload>
+  </MacroComponent>
+  <MacroComponent InstanceName="FCODP_FVVO_1" Model="FCODP_FVVO" x="256" y="544" z="0">
+    <PropertyOverload LongName="autoStart" Type="0">true</PropertyOverload>
+    <InputPropertyOverload LongName="CAN8.readerType" Type="1">0</InputPropertyOverload>
+    <InputPropertyOverload LongName="CAN8.subsampling" Type="1">1</InputPropertyOverload>
+  </MacroComponent>
+  <MacroComponent InstanceName="LRRODP_VO_1" Model="LRRODP_VO" x="1256" y="576" z="0">
+    <PropertyOverload LongName="autoStart" Type="0">true</PropertyOverload>
+  </MacroComponent>
+  <MacroComponent InstanceName="SRRLFODP_VO_1" Model="SRRLFODP_VO" x="640" y="560" z="0">
+    <PropertyOverload LongName="autoStart" Type="0">true</PropertyOverload>
+  </MacroComponent>
+  <MacroComponent InstanceName="SRRLRCODP_VO_1" Model="SRRLRCODP_VO" x="642" y="652" z="0">
+    <PropertyOverload LongName="autoStart" Type="0">true</PropertyOverload>
+  </MacroComponent>
+  <MacroComponent InstanceName="SRRRFODP_VO_1" Model="SRRRFODP_VO" x="642" y="756" z="0">
+    <PropertyOverload LongName="autoStart" Type="0">true</PropertyOverload>
+  </MacroComponent>
+  <MacroComponent InstanceName="SRRRRODP_VO_1" Model="SRRRRODP_VO" x="642" y="860" z="0">
+    <PropertyOverload LongName="autoStart" Type="0">true</PropertyOverload>
+  </MacroComponent>
+  <MacroComponent InstanceName="SRRSLRODP_VO_1" Model="SRRSLRODP_VO" x="642" y="956" z="0">
+    <PropertyOverload LongName="autoStart" Type="0">true</PropertyOverload>
+  </MacroComponent>
+  <MacroComponent InstanceName="SRRSRRODP_VO_1" Model="SRRSRRODP_VO" x="642" y="1060" z="0">
+    <PropertyOverload LongName="autoStart" Type="0">true</PropertyOverload>
+  </MacroComponent>
+  <Component InstanceName="BLFFileReader_1" Model="BLFFileReader" Version="2.2.3" x="128" y="144" z="0">
+    <Output LongName="BLFFileReader_1.CanFdMessage64Rx_1" Name="CanFdMessage64Rx_1">
+      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_1.subsampling" Type="1">1</Property>
+      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_1.fifosize" Type="1">10000</Property>
+      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_1.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="BLFFileReader_1.CanFdMessage64Rx_2" Name="CanFdMessage64Rx_2">
+      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_2.subsampling" Type="1">1</Property>
+      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_2.fifosize" Type="1">10000</Property>
+      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_2.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="BLFFileReader_1.CanFdMessage64Rx_3" Name="CanFdMessage64Rx_3">
+      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_3.subsampling" Type="1">1</Property>
+      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_3.fifosize" Type="1">10000</Property>
+      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_3.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="BLFFileReader_1.CanFdMessage64Rx_4" Name="CanFdMessage64Rx_4">
+      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_4.subsampling" Type="1">1</Property>
+      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_4.fifosize" Type="1">10000</Property>
+      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_4.periodic" Type="0">false</Property>
+    </Output>
+    <Property LongName="BLFFileReader_1.logs" Type="0">false</Property>
+    <Property LongName="BLFFileReader_1.samplesSearch" Type="1">10000</Property>
+    <Property LongName="BLFFileReader_1.fileName" Type="3" SubType="80"><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-sf/BVE/UCR_20231102_131300_supercruise.blf]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../BVE/UCR_20231102_131300_supercruise.blf]]></Relative></Property>
+    <Property LongName="BLFFileReader_1.offset" Type="1">-1</Property>
+    <ReadOnlyProperty LongName="BLFFileReader_1.nb_channels" Type="1">4</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="BLFFileReader_1.first_data_timestamp" Type="1" SubType="1">1698930709000000</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="BLFFileReader_1.last_data_timestamp" Type="1" SubType="1">1698931395999000</ReadOnlyProperty>
+    <Property LongName="BLFFileReader_1.replay_mode" Type="4"><![CDATA[3|0|BLF file timestamps|Immediate|Periodic]]></Property>
+    <ReadOnlyProperty LongName="BLFFileReader_1.startTimestampUTC" Type="1" SubType="1">1698930709000000</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="BLFFileReader_1.endTimestampUTC" Type="1" SubType="1">1698931395999000</ReadOnlyProperty>
+    <Property LongName="BLFFileReader_1.threaded" Type="0">true</Property>
+    <Property LongName="BLFFileReader_1.priority" Type="1">128</Property>
+    <Property LongName="BLFFileReader_1.autoStart" Type="0">true</Property>
+  </Component>
+  <Component InstanceName="CANFDDecoder_1" Model="CANFDDecoder" Version="3.1.0" x="416" y="56" z="0">
+    <Input LongName="CANFDDecoder_1.input" Name="input">
+      <Property LongName="CANFDDecoder_1.input.readerType" Type="1">0</Property>
+      <Property LongName="CANFDDecoder_1.input.subsampling" Type="1">1</Property>
+    </Input>
+    <Output LongName="CANFDDecoder_1.SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk1PoI2LgPsAuth" Name="SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk1PoI2LgPsAuth">
+      <Property LongName="CANFDDecoder_1.SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk1PoI2LgPsAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_1.SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk1PoI2LgPsAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_1.SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk1PoI2LgPsAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_1.SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk1PoI2LPsAuth" Name="SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk1PoI2LPsAuth">
+      <Property LongName="CANFDDecoder_1.SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk1PoI2LPsAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_1.SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk1PoI2LPsAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_1.SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk1PoI2LPsAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_1.SRRLFODP_BrstGrp_Prtctd_First_Fr_SRRLFODPB1P_VOTk1PoILgPsAuth" Name="SRRLFODP_BrstGrp_Prtctd_First_Fr_SRRLFODPB1P_VOTk1PoILgPsAuth">
+      <Property LongName="CANFDDecoder_1.SRRLFODP_BrstGrp_Prtctd_First_Fr_SRRLFODPB1P_VOTk1PoILgPsAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_1.SRRLFODP_BrstGrp_Prtctd_First_Fr_SRRLFODPB1P_VOTk1PoILgPsAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_1.SRRLFODP_BrstGrp_Prtctd_First_Fr_SRRLFODPB1P_VOTk1PoILgPsAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_1.SRRLFODP_BrstGrp_Prtctd_First_Fr_SRRLFODPB1P_VOTk1PoILPsAuth" Name="SRRLFODP_BrstGrp_Prtctd_First_Fr_SRRLFODPB1P_VOTk1PoILPsAuth">
+      <Property LongName="CANFDDecoder_1.SRRLFODP_BrstGrp_Prtctd_First_Fr_SRRLFODPB1P_VOTk1PoILPsAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_1.SRRLFODP_BrstGrp_Prtctd_First_Fr_SRRLFODPB1P_VOTk1PoILPsAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_1.SRRLFODP_BrstGrp_Prtctd_First_Fr_SRRLFODPB1P_VOTk1PoILPsAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk1PoI2LgPsAuth" Name="SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk1PoI2LgPsAuth">
+      <Property LongName="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk1PoI2LgPsAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk1PoI2LgPsAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk1PoI2LgPsAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk1PoI2LPsAuth" Name="SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk1PoI2LPsAuth">
+      <Property LongName="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk1PoI2LPsAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk1PoI2LPsAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk1PoI2LPsAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_First_F_SRRSRRODPB1P_VOTk1PoILgPsAuth" Name="SRRSRRODP_BrstGrp_Prtctd_First_F_SRRSRRODPB1P_VOTk1PoILgPsAuth">
+      <Property LongName="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_First_F_SRRSRRODPB1P_VOTk1PoILgPsAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_First_F_SRRSRRODPB1P_VOTk1PoILgPsAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_First_F_SRRSRRODPB1P_VOTk1PoILgPsAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_First_F_SRRSRRODPB1P_VOTk1PoILPsAuth" Name="SRRSRRODP_BrstGrp_Prtctd_First_F_SRRSRRODPB1P_VOTk1PoILPsAuth">
+      <Property LongName="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_First_F_SRRSRRODPB1P_VOTk1PoILPsAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_First_F_SRRSRRODPB1P_VOTk1PoILPsAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_First_F_SRRSRRODPB1P_VOTk1PoILPsAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-sf/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
+    <Property LongName="CANFDDecoder_1.show_available" Type="0">false</Property>
+    <Property LongName="CANFDDecoder_1.selection" Type="3"><![CDATA[(SRRSRR+\w+VOTk1PoILPsAuth)|(SRRSRR+\w+VOTk1PoILgPsAuth)|(SRRSRR+\w+VOTk1PoI2LPsAuth)|(SRRSRR+\w+VOTk1PoI2LgPsAuth)|(SRRLF+\w+VOTk1PoILPsAuth)|(SRRLF+\w+VOTk1PoILgPsAuth)|(SRRLF+\w+VOTk1PoI2LPsAuth)|(SRRLF+\w+VOTk1PoI2LgPsAuth)]]></Property>
+    <Property LongName="CANFDDecoder_1.maxNbOfOutputs" Type="1">30</Property>
+    <Property LongName="CANFDDecoder_1.create_val_outputs" Type="0">true</Property>
+    <Property LongName="CANFDDecoder_1.output_scalars_only" Type="0">true</Property>
+    <Property LongName="CANFDDecoder_1.verbose" Type="0">false</Property>
+    <Property LongName="CANFDDecoder_1.threaded" Type="0">false</Property>
+    <Property LongName="CANFDDecoder_1.priority" Type="1">128</Property>
+    <Property LongName="CANFDDecoder_1.autoStart" Type="0">true</Property>
+  </Component>
+  <Component InstanceName="CANFDDecoder_2" Model="CANFDDecoder" Version="3.1.0" x="1792" y="32" z="0">
+    <Input LongName="CANFDDecoder_2.input" Name="input">
+      <Property LongName="CANFDDecoder_2.input.readerType" Type="1">0</Property>
+      <Property LongName="CANFDDecoder_2.input.subsampling" Type="1">1</Property>
+    </Input>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecutive_FCODPB11P_FVVOTk1PoI4LgPsAuth" Name="FCODP_BrstGrp_Prtctd_Consecutive_FCODPB11P_FVVOTk1PoI4LgPsAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecutive_FCODPB11P_FVVOTk1PoI4LgPsAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecutive_FCODPB11P_FVVOTk1PoI4LgPsAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecutive_FCODPB11P_FVVOTk1PoI4LgPsAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecutive_FCODPB11P_FVVOTk1PoI4LPsAuth" Name="FCODP_BrstGrp_Prtctd_Consecutive_FCODPB11P_FVVOTk1PoI4LPsAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecutive_FCODPB11P_FVVOTk1PoI4LPsAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecutive_FCODPB11P_FVVOTk1PoI4LPsAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecutive_FCODPB11P_FVVOTk1PoI4LPsAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecutive_FCODPB11P_FVVOTk1PoI4PsVisAuth" Name="FCODP_BrstGrp_Prtctd_Consecutive_FCODPB11P_FVVOTk1PoI4PsVisAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecutive_FCODPB11P_FVVOTk1PoI4PsVisAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecutive_FCODPB11P_FVVOTk1PoI4PsVisAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecutive_FCODPB11P_FVVOTk1PoI4PsVisAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecutive_FCODPB11P_FVVOTk1PoI4PsVisAuth_val" Name="FCODP_BrstGrp_Prtctd_Consecutive_FCODPB11P_FVVOTk1PoI4PsVisAuth_val">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecutive_FCODPB11P_FVVOTk1PoI4PsVisAuth_val.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecutive_FCODPB11P_FVVOTk1PoI4PsVisAuth_val.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecutive_FCODPB11P_FVVOTk1PoI4PsVisAuth_val.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI2LgPsAuth" Name="FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI2LgPsAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI2LgPsAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI2LgPsAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI2LgPsAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI1PsVisAuth" Name="FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI1PsVisAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI1PsVisAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI1PsVisAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI1PsVisAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI1PsVisAuth_val" Name="FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI1PsVisAuth_val">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI1PsVisAuth_val.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI1PsVisAuth_val.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI1PsVisAuth_val.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI2LPsAuth" Name="FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI2LPsAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI2LPsAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI2LPsAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI2LPsAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI3LgPsAuth" Name="FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI3LgPsAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI3LgPsAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI3LgPsAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI3LgPsAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI2PsVisAuth" Name="FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI2PsVisAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI2PsVisAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI2PsVisAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI2PsVisAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI2PsVisAuth_val" Name="FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI2PsVisAuth_val">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI2PsVisAuth_val.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI2PsVisAuth_val.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI2PsVisAuth_val.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI3LPsAuth" Name="FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI3LPsAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI3LPsAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI3LPsAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI3LPsAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI3PsVisAuth" Name="FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI3PsVisAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI3PsVisAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI3PsVisAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI3PsVisAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI3PsVisAuth_val" Name="FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI3PsVisAuth_val">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI3PsVisAuth_val.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI3PsVisAuth_val.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti12_FCODPB10P_FVVOTk1PoI3PsVisAuth_val.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1CICOPotAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1CICOPotAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1CICOPotAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1CICOPotAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1CICOPotAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1BrkLgtStsAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1BrkLgtStsAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1BrkLgtStsAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1BrkLgtStsAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1BrkLgtStsAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1BrkLgtStsAuth_val" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1BrkLgtStsAuth_val">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1BrkLgtStsAuth_val.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1BrkLgtStsAuth_val.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1BrkLgtStsAuth_val.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1DynPrpAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1DynPrpAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1DynPrpAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1DynPrpAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1DynPrpAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1DynPrpAuth_val" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1DynPrpAuth_val">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1DynPrpAuth_val.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1DynPrpAuth_val.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1DynPrpAuth_val.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1CnfdStsAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1CnfdStsAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1CnfdStsAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1CnfdStsAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1CnfdStsAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1CnfdStsAuth_val" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1CnfdStsAuth_val">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1CnfdStsAuth_val.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1CnfdStsAuth_val.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1CnfdStsAuth_val.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1HdgAngAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1HdgAngAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1HdgAngAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1HdgAngAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1HdgAngAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1DynPrpStsAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1DynPrpStsAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1DynPrpStsAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1DynPrpStsAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1DynPrpStsAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1DynPrpStsAuth_val" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1DynPrpStsAuth_val">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1DynPrpStsAuth_val.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1DynPrpStsAuth_val.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1DynPrpStsAuth_val.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1HdgAngCAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1HdgAngCAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1HdgAngCAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1HdgAngCAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1HdgAngCAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1IDAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1IDAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1IDAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1IDAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1IDAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILAAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILAAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILAAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILAAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILAAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1MStsAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1MStsAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1MStsAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1MStsAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1MStsAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1MStsAuth_val" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1MStsAuth_val">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1MStsAuth_val.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1MStsAuth_val.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1MStsAuth_val.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1LnAsmtAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1LnAsmtAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1LnAsmtAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1LnAsmtAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1LnAsmtAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1LnAsmtAuth_val" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1LnAsmtAuth_val">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1LnAsmtAuth_val.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1LnAsmtAuth_val.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1LnAsmtAuth_val.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgAAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgAAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgAAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgAAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgAAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgPsAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgPsAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgPsAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgPsAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgPsAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgPsCAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgPsCAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgPsCAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgPsCAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgPsCAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgVAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgVAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgVAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgVAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgVAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgVCAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgVCAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgVCAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgVCAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILgVCAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILPsAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILPsAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILPsAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILPsAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILPsAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILPsCAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILPsCAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILPsCAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILPsCAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILPsCAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILVAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILVAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILVAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILVAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILVAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILVCAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILVCAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILVCAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILVCAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoILVCAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoIWAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoIWAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoIWAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoIWAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1PoIWAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TypCnfdAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TypCnfdAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TypCnfdAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TypCnfdAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TypCnfdAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TypCnfdAuth_val" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TypCnfdAuth_val">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TypCnfdAuth_val.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TypCnfdAuth_val.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TypCnfdAuth_val.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TypAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TypAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TypAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TypAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TypAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TypAuth_val" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TypAuth_val">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TypAuth_val.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TypAuth_val.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TypAuth_val.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TSLgtStsAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TSLgtStsAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TSLgtStsAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TSLgtStsAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TSLgtStsAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TSLgtStsAuth_val" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TSLgtStsAuth_val">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TSLgtStsAuth_val.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TSLgtStsAuth_val.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1TSLgtStsAuth_val.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1VehLnCrsTmAuth" Name="FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1VehLnCrsTmAuth">
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1VehLnCrsTmAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1VehLnCrsTmAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1VehLnCrsTmAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-sf/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
+    <Property LongName="CANFDDecoder_2.show_available" Type="0">false</Property>
+    <Property LongName="CANFDDecoder_2.selection" Type="3"><![CDATA[FVVOTk1+(?:BrkLgtStsAuth|CICOPotAuth|CnfdStsAuth|DynPrpAuth|DynPrpStsAuth|HdgAngAuth|HdgAngCAuth|IDAuth|LnAsmtAuth|MStsAuth|PoI[1-4]LPsAuth|PoI[1-4]LgPsAuth|PoI[1-4]PsVisAuth|PoILAAuth|PoILPsAuth|PoILPsCAuth|PoILVAuth|PoILVCAuth|PoILgAAuth|PoILgPsAuth|PoILgPsCAuth|PoILgVAuth|PoILgVCAuth|PoIWAuth|TSLgtStsAuth|TypAuth|TypCnfdAuth|VehLnCrsTmAuth)]]></Property>
+    <Property LongName="CANFDDecoder_2.maxNbOfOutputs" Type="1">48</Property>
+    <Property LongName="CANFDDecoder_2.create_val_outputs" Type="0">true</Property>
+    <Property LongName="CANFDDecoder_2.output_scalars_only" Type="0">true</Property>
+    <Property LongName="CANFDDecoder_2.verbose" Type="0">false</Property>
+    <Property LongName="CANFDDecoder_2.threaded" Type="0">false</Property>
+    <Property LongName="CANFDDecoder_2.priority" Type="1">128</Property>
+    <Property LongName="CANFDDecoder_2.autoStart" Type="0">true</Property>
+  </Component>
+  <Component InstanceName="DataViewer_1" Model="DataViewer" Version="2.1.0" x="1176" y="344" z="0">
+    <Input LongName="DataViewer_1.input_0" Name="input_0">
+      <Property LongName="DataViewer_1.input_0.readerType" Type="1">4</Property>
+      <Property LongName="DataViewer_1.input_0.subsampling" Type="1">1</Property>
+    </Input>
+    <Input LongName="DataViewer_1.input_1" Name="input_1">
+      <Property LongName="DataViewer_1.input_1.readerType" Type="1">4</Property>
+      <Property LongName="DataViewer_1.input_1.subsampling" Type="1">1</Property>
+    </Input>
+    <Property LongName="DataViewer_1.begin_guard" Type="0" SubType="128">true</Property>
+    <ReadOnlyProperty LongName="DataViewer_1.widget_begin_config" Type="3" SubType="256"><![CDATA[General Configuration]]></ReadOnlyProperty>
+    <Property LongName="DataViewer_1.autoDirty" Type="0">true</Property>
+    <Property LongName="DataViewer_1.run" Type="0">true</Property>
+    <Property LongName="DataViewer_1.alwaysOnTop" Type="4"><![CDATA[4|0|Only at run time|Only at design time|No|Both at run time and design time]]></Property>
+    <Property LongName="DataViewer_1.moveable" Type="0">true</Property>
+    <Property LongName="DataViewer_1.hidden" Type="0">false</Property>
+    <Property LongName="DataViewer_1.title" Type="3"><![CDATA[]]></Property>
+    <Property LongName="DataViewer_1.x" Type="1">1146</Property>
+    <Property LongName="DataViewer_1.y" Type="1">35</Property>
+    <Property LongName="DataViewer_1.width" Type="1">530</Property>
+    <Property LongName="DataViewer_1.height" Type="1">420</Property>
+    <Property LongName="DataViewer_1.end_guard" Type="0" SubType="128">true</Property>
+    <ReadOnlyProperty LongName="DataViewer_1.widget_end_config" Type="0" SubType="512">false</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="DataViewer_1.specific_begin_config" Type="3" SubType="256"><![CDATA[Specific Configuration]]></ReadOnlyProperty>
+    <Property LongName="DataViewer_1.nbInputs" Type="1">2</Property>
+    <Property LongName="DataViewer_1.compactMode" Type="0">false</Property>
+    <Property LongName="DataViewer_1.showInfo" Type="0">true</Property>
+    <Property LongName="DataViewer_1.showData" Type="0">true</Property>
+    <Property LongName="DataViewer_1.showPrettyTimestamp" Type="0">true</Property>
+    <Property LongName="DataViewer_1.float32Format" Type="3"><![CDATA[%9g]]></Property>
+    <Property LongName="DataViewer_1.float64Format" Type="3"><![CDATA[%9g]]></Property>
+    <Property LongName="DataViewer_1.integer8Format" Type="3"><![CDATA[%d]]></Property>
+    <Property LongName="DataViewer_1.integer16Format" Type="3"><![CDATA[%d]]></Property>
+    <Property LongName="DataViewer_1.integer32Format" Type="3"><![CDATA[%I32d]]></Property>
+    <Property LongName="DataViewer_1.integer64Format" Type="3"><![CDATA[%I64d]]></Property>
+    <Property LongName="DataViewer_1.unsignedInteger8Format" Type="3"><![CDATA[%u]]></Property>
+    <Property LongName="DataViewer_1.unsignedInteger16Format" Type="3"><![CDATA[%u]]></Property>
+    <Property LongName="DataViewer_1.unsignedInteger32Format" Type="3"><![CDATA[%I32u]]></Property>
+    <Property LongName="DataViewer_1.unsignedInteger64Format" Type="3"><![CDATA[%I64u]]></Property>
+    <Property LongName="DataViewer_1.hexDisplay" Type="0">false</Property>
+    <Property LongName="DataViewer_1.internalState" Type="3" SubType="128"><![CDATA[238;282]]></Property>
+    <Property LongName="DataViewer_1.expandedState" Type="3" SubType="128"><![CDATA[0|;0|]]></Property>
+    <ReadOnlyProperty LongName="DataViewer_1.specific_end_config" Type="0" SubType="512">true</ReadOnlyProperty>
+    <Property LongName="DataViewer_1.threaded" Type="0">true</Property>
+    <Property LongName="DataViewer_1.priority" Type="1">128</Property>
+    <Property LongName="DataViewer_1.autoStart" Type="0">true</Property>
+  </Component>
+  <Component InstanceName="PythonBridge_1" Model="PythonBridge" Version="4.5.0" x="1176" y="128" z="0">
+    <Input LongName="PythonBridge_1.x1" Name="x1">
+      <Property LongName="PythonBridge_1.x1.readerType" Type="1">0</Property>
+      <Property LongName="PythonBridge_1.x1.subsampling" Type="1">1</Property>
+    </Input>
+    <Input LongName="PythonBridge_1.y1" Name="y1">
+      <Property LongName="PythonBridge_1.y1.readerType" Type="1">4</Property>
+      <Property LongName="PythonBridge_1.y1.subsampling" Type="1">1</Property>
+    </Input>
+    <Input LongName="PythonBridge_1.x2" Name="x2">
+      <Property LongName="PythonBridge_1.x2.readerType" Type="1">4</Property>
+      <Property LongName="PythonBridge_1.x2.subsampling" Type="1">1</Property>
+    </Input>
+    <Input LongName="PythonBridge_1.y2" Name="y2">
+      <Property LongName="PythonBridge_1.y2.readerType" Type="1">4</Property>
+      <Property LongName="PythonBridge_1.y2.subsampling" Type="1">1</Property>
+    </Input>
+    <Input LongName="PythonBridge_1.x3" Name="x3">
+      <Property LongName="PythonBridge_1.x3.readerType" Type="1">4</Property>
+      <Property LongName="PythonBridge_1.x3.subsampling" Type="1">1</Property>
+    </Input>
+    <Input LongName="PythonBridge_1.y3" Name="y3">
+      <Property LongName="PythonBridge_1.y3.readerType" Type="1">4</Property>
+      <Property LongName="PythonBridge_1.y3.subsampling" Type="1">1</Property>
+    </Input>
+    <Input LongName="PythonBridge_1.x4" Name="x4">
+      <Property LongName="PythonBridge_1.x4.readerType" Type="1">4</Property>
+      <Property LongName="PythonBridge_1.x4.subsampling" Type="1">1</Property>
+    </Input>
+    <Input LongName="PythonBridge_1.y4" Name="y4">
+      <Property LongName="PythonBridge_1.y4.readerType" Type="1">4</Property>
+      <Property LongName="PythonBridge_1.y4.subsampling" Type="1">1</Property>
+    </Input>
+    <Property LongName="PythonBridge_1.guard_begin" Type="0" SubType="128">true</Property>
+    <Property LongName="PythonBridge_1.internalInputs" Type="3" SubType="128"><![CDATA[x1;11==#y1;11==#x2;11==#y2;11==#x3;11==#y3;11==#x4;11==#y4;11==]]></Property>
+    <Property LongName="PythonBridge_1.internalOutputs" Type="3" SubType="128"><![CDATA[]]></Property>
+    <Property LongName="PythonBridge_1.internalProperties" Type="3" SubType="128"><![CDATA[pairs||8||4]]></Property>
+    <ReadOnlyProperty LongName="PythonBridge_1.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
+    <Property LongName="PythonBridge_1.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
+    <Property LongName="PythonBridge_1.capturePythonPrint" Type="0">true</Property>
+    <Property LongName="PythonBridge_1.useTCPOnly" Type="0">false</Property>
+    <ReadOnlyProperty LongName="PythonBridge_1.pythonPID" Type="1">22080</ReadOnlyProperty>
+    <Property LongName="PythonBridge_1.FileSHMSize" Type="1">15000000</Property>
+    <Property LongName="PythonBridge_1.useNuitka" Type="0">false</Property>
+    <Property LongName="PythonBridge_1.loadingTimeout" Type="1">8000000</Property>
+    <ReadOnlyProperty LongName="PythonBridge_1.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="PythonBridge_1.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
+    <Property LongName="PythonBridge_1.className" Type="3"><![CDATA[rtmaps_python]]></Property>
+    <Property LongName="PythonBridge_1.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
+    <Property LongName="PythonBridge_1.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-sf/Sensor Fusion New/Python_Scripts/2Dplot.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Python_Scripts/2Dplot.py]]></Relative></Property>
+    <Property LongName="PythonBridge_1.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
+    <Property LongName="PythonBridge_1.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
+    <ReadOnlyProperty LongName="PythonBridge_1.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="PythonBridge_1.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
+    <Property LongName="PythonBridge_1.pairs" Type="1">4</Property>
+    <Property LongName="PythonBridge_1.guard_end" Type="0" SubType="128">true</Property>
+    <ReadOnlyProperty LongName="PythonBridge_1.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
+    <Property LongName="PythonBridge_1.threaded" Type="0">true</Property>
+    <Property LongName="PythonBridge_1.priority" Type="1">128</Property>
+    <Property LongName="PythonBridge_1.autoStart" Type="0">true</Property>
+  </Component>
+  <Connection Output="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk1PoI2LPsAuth" Input="PythonBridge_1.x1"/>
+  <Connection Output="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk1PoI2LgPsAuth" Input="PythonBridge_1.y1"/>
+  <Connection Output="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_First_F_SRRSRRODPB1P_VOTk1PoILPsAuth" Input="PythonBridge_1.x2"/>
+  <Connection Output="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_First_F_SRRSRRODPB1P_VOTk1PoILgPsAuth" Input="PythonBridge_1.y2"/>
+  <Connection Output="BLFFileReader_1.CanFdMessage64Rx_3" Input="FCODP_FVVO_1.CAN8"/>
+  <RTBoardView ID="JavaStudio1.0">
+    <CommentBox x="124" y="525" z="-1" w="349" h="459" align="2" bgcolor="d2d2d2" fgcolor="0">FCODP&#13;
+</CommentBox>
+    <CommentBox x="507" y="525" z="-1" w="542" h="679" align="2" bgcolor="d2d2d2" fgcolor="0">SRR</CommentBox>
+    <CommentBox x="1092" y="531" z="-1" w="542" h="679" align="2" bgcolor="d2d2d2" fgcolor="0">LRR</CommentBox>
+    <CommentBox x="2747" y="303" z="-1" w="542" h="679" align="2" bgcolor="d2d2d2" fgcolor="0">placehoder&#13;
+</CommentBox>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1.CAN2" color="0"/>
+    <ConnectionShape InstanceName="CANDecoder_6.input" color="0"/>
+    <ConnectionShape InstanceName="CANFrameViewer_1.input" color="0"/>
+    <ConnectionShape InstanceName="Condition_3.speed" color="0"/>
+    <ConnectionShape InstanceName="Condition_3.speed_limit" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_1.input_1" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_1.input_2" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_1.input_3" color="0"/>
+    <ConnectionShape InstanceName="FCM_Track3_1.GM_CAN8" color="0"/>
+    <ConnectionShape InstanceName="FCODP_FVVO_1.CAN8" color="0"/>
+    <ConnectionShape InstanceName="Gauge_1.input" color="0"/>
+    <ConnectionShape InstanceName="Gauge_6.input" color="0"/>
+    <ConnectionShape InstanceName="ImageViewer_1.input" color="0"/>
+    <ConnectionShape InstanceName="ImageViewer_1_2.input" color="0"/>
+    <ConnectionShape InstanceName="ImageViewer_1_3.input" color="0"/>
+    <ConnectionShape InstanceName="ImageViewer_1_4.input" color="0"/>
+    <ConnectionShape InstanceName="Led_7.input0" color="0"/>
+    <ConnectionShape InstanceName="Led_7_4.input0" color="0"/>
+    <ConnectionShape InstanceName="Map_bird_view.input" color="0"/>
+    <ConnectionShape InstanceName="NMEA_GPGGA_frame_decoder_6.iStream8" color="0"/>
+    <ConnectionShape InstanceName="NMEA_GPRMC_frame_decoder_15.iStream8" color="0"/>
+    <ConnectionShape InstanceName="Oscilloscope_5.inputA" color="0"/>
+    <ConnectionShape InstanceName="Oscilloscope_5.inputB" color="0"/>
+    <ConnectionShape InstanceName="PythonBridge_1.x1" color="0"/>
+    <ConnectionShape InstanceName="PythonBridge_1.x2" color="0"/>
+    <ConnectionShape InstanceName="PythonBridge_1.y1" color="0"/>
+    <ConnectionShape InstanceName="PythonBridge_1.y2" color="0"/>
+  </RTBoardView>
+</RTMapsDiagram>

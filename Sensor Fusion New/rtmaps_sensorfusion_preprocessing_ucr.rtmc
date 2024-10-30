@@ -39,7 +39,7 @@
       <Property LongName="bypass_1.threaded" Type="0">true</Property>
       <Property LongName="bypass_1.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="DataViewer_1" Model="DataViewer" Version="2.1.0" x="800" y="40" z="0">
+    <Component InstanceName="DataViewer_1" Model="DataViewer" Version="2.1.0" x="880" y="392" z="0">
       <Input Name="input_0" LongName="DataViewer_1.input_0">
         <Property LongName="DataViewer_1.input_0.readerType" Type="1">4</Property>
         <Property LongName="DataViewer_1.input_0.subsampling" Type="1">1</Property>
@@ -56,8 +56,8 @@
       <Property LongName="DataViewer_1.moveable" Type="0">true</Property>
       <Property LongName="DataViewer_1.hidden" Type="0">false</Property>
       <Property LongName="DataViewer_1.title" Type="3"><![CDATA[]]></Property>
-      <Property LongName="DataViewer_1.x" Type="1">0</Property>
-      <Property LongName="DataViewer_1.y" Type="1">0</Property>
+      <Property LongName="DataViewer_1.x" Type="1">627</Property>
+      <Property LongName="DataViewer_1.y" Type="1">11</Property>
       <Property LongName="DataViewer_1.width" Type="1">530</Property>
       <Property LongName="DataViewer_1.height" Type="1">420</Property>
       <Property LongName="DataViewer_1.end_guard" Type="0" SubType="128">true</Property>
@@ -330,7 +330,7 @@
         <Property LongName="Tk1.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1VehLnCrsTmAuth.periodic" Type="0">false</Property>
         <Property LongName="Tk1.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1VehLnCrsTmAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="Tk1.database" Type="3" SubType="80"><![CDATA[C:\Users\xuanp\OneDrive - email.ucr.edu\Study\Cecert\ECOCAR\github\EcoCAR-CAV-sf\DBC\GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="Tk1.database" Type="3" SubType="80"><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-sf/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="Tk1.show_available" Type="0">false</Property>
       <Property LongName="Tk1.selection" Type="3"><![CDATA[FVVOTk1+(?:BrkLgtStsAuth|CICOPotAuth|CnfdStsAuth|DynPrpAuth|DynPrpStsAuth|HdgAngAuth|HdgAngCAuth|IDAuth|LnAsmtAuth|MStsAuth|PoI[1-4]LPsAuth|PoI[1-4]LgPsAuth|PoI[1-4]PsVisAuth|PoILAAuth|PoILPsAuth|PoILPsCAuth|PoILVAuth|PoILVCAuth|PoILgAAuth|PoILgPsAuth|PoILgPsCAuth|PoILgVAuth|PoILgVCAuth|PoIWAuth|TSLgtStsAuth|TypAuth|TypCnfdAuth|VehLnCrsTmAuth)]]></Property>
       <Property LongName="Tk1.maxNbOfOutputs" Type="1">48</Property>
@@ -585,7 +585,7 @@
         <Property LongName="Tk2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk2VehLnCrsTmAuth.periodic" Type="0">false</Property>
         <Property LongName="Tk2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk2VehLnCrsTmAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="Tk2.database" Type="3" SubType="80"><![CDATA[C:\Users\xuanp\OneDrive - email.ucr.edu\Study\Cecert\ECOCAR\github\EcoCAR-CAV-sf\DBC\GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="Tk2.database" Type="3" SubType="80"><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-sf/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="Tk2.show_available" Type="0">false</Property>
       <Property LongName="Tk2.selection" Type="3"><![CDATA[FVVOTk2+(?:BrkLgtStsAuth|CICOPotAuth|CnfdStsAuth|DynPrpAuth|DynPrpStsAuth|HdgAngAuth|HdgAngCAuth|IDAuth|LnAsmtAuth|MStsAuth|PoI[1-4]LPsAuth|PoI[1-4]LgPsAuth|PoI[1-4]PsVisAuth|PoILAAuth|PoILPsAuth|PoILPsCAuth|PoILVAuth|PoILVCAuth|PoILgAAuth|PoILgPsAuth|PoILgPsCAuth|PoILgVAuth|PoILgVCAuth|PoIWAuth|TSLgtStsAuth|TypAuth|TypCnfdAuth|VehLnCrsTmAuth)]]></Property>
       <Property LongName="Tk2.maxNbOfOutputs" Type="1">48</Property>
@@ -595,10 +595,14 @@
       <Property LongName="Tk2.threaded" Type="0">false</Property>
       <Property LongName="Tk2.priority" Type="1">128</Property>
     </Component>
+    <Connection Output="Tk1.FCODP_BrstGrp_Prtctd_Consecutive_FCODPB11P_FVVOTk1PoI4PsVisAuth" Input="DataViewer_1.input_0"/>
+    <Connection Output="Tk1.FCODP_BrstGrp_Prtctd_Consecutive_FCODPB11P_FVVOTk1PoI4PsVisAuth_val" Input="DataViewer_1.input_1"/>
     <Connection Output="bypass_1.output_1" Input="Tk1.input"/>
     <Connection Output="bypass_1.output_1" Input="Tk2.input"/>
     <Input Name="CAN8" Target="bypass_1.input_1"/>
     <RTBoardView ID="JavaStudio1.0">
+      <ConnectionShape InstanceName="DataViewer_1.input_0" color="0"/>
+      <ConnectionShape InstanceName="DataViewer_1.input_1" color="0"/>
       <ConnectionShape InstanceName="Tk1.input" color="0"/>
       <ConnectionShape InstanceName="Tk2.input" color="0"/>
       <InputBox InstanceName="CAN8" x="24" y="72" z="-1" reversed="false">

@@ -3,7 +3,6 @@
   <RequiredPackages>
     <File Version="4.0.1"><![CDATA[C:/Program Files/Intempora/RTMaps 4/packages/rtmaps_blf/rtmaps_blf.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_blf/rtmaps_blf.pck]]></Relative></File>
     <File Version="5.2.0"><![CDATA[C:/Program Files/Intempora/RTMaps 4/packages/rtmaps_canfd_processing.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_canfd_processing.pck]]></Relative></File>
-    <File Version="4.5.0"><![CDATA[C:/Program Files/Intempora/RTMaps 4/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]></Relative></File>
   </RequiredPackages>
   <RequiredMacroPackages>
     <File><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-sf/Sensor Fusion New/rtmaps_sensorfusion_preprocessing_ucr.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../rtmaps_sensorfusion_preprocessing_ucr.rtmc]]></Relative></File>
@@ -30,10 +29,10 @@
   <ClocksManagement>
     <Property LongName="ClocksManagement.activeClock" Type="4"><![CDATA[1|0|RTMaps_standard_clock]]></Property>
   </ClocksManagement>
-  <MacroComponent InstanceName="FCODP_FVPO_1" Model="FCODP_FVPO" x="256" y="640" z="0">
+  <MacroComponent InstanceName="FCODP_FVPO_1" Model="FCODP_FVPO" x="256" y="680" z="0">
     <PropertyOverload LongName="autoStart" Type="0">true</PropertyOverload>
   </MacroComponent>
-  <MacroComponent InstanceName="FCODP_FVVO_1" Model="FCODP_FVVO" x="256" y="544" z="0">
+  <MacroComponent InstanceName="FCODP_FVVO_1" Model="FCODP_FVVO" x="256" y="560" z="0">
     <PropertyOverload LongName="autoStart" Type="0">true</PropertyOverload>
     <InputPropertyOverload LongName="CAN8.readerType" Type="1">0</InputPropertyOverload>
     <InputPropertyOverload LongName="CAN8.subsampling" Type="1">1</InputPropertyOverload>
@@ -139,7 +138,7 @@
       <Property LongName="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_First_F_SRRSRRODPB1P_VOTk1PoILPsAuth.fifosize" Type="1">16</Property>
       <Property LongName="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_First_F_SRRSRRODPB1P_VOTk1PoILPsAuth.periodic" Type="0">false</Property>
     </Output>
-    <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:\Users\xuanp\OneDrive - email.ucr.edu\Study\Cecert\ECOCAR\github\EcoCAR-CAV-sf\DBC\GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
+    <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-sf/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
     <Property LongName="CANFDDecoder_1.show_available" Type="0">false</Property>
     <Property LongName="CANFDDecoder_1.selection" Type="3"><![CDATA[(SRRSRR+\w+VOTk1PoILPsAuth)|(SRRSRR+\w+VOTk1PoILgPsAuth)|(SRRSRR+\w+VOTk1PoI2LPsAuth)|(SRRSRR+\w+VOTk1PoI2LgPsAuth)|(SRRLF+\w+VOTk1PoILPsAuth)|(SRRLF+\w+VOTk1PoILgPsAuth)|(SRRLF+\w+VOTk1PoI2LPsAuth)|(SRRLF+\w+VOTk1PoI2LgPsAuth)]]></Property>
     <Property LongName="CANFDDecoder_1.maxNbOfOutputs" Type="1">30</Property>
@@ -395,7 +394,7 @@
       <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1VehLnCrsTmAuth.fifosize" Type="1">16</Property>
       <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1VehLnCrsTmAuth.periodic" Type="0">false</Property>
     </Output>
-    <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:\Users\xuanp\OneDrive - email.ucr.edu\Study\Cecert\ECOCAR\github\EcoCAR-CAV-sf\DBC\GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
+    <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-sf/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
     <Property LongName="CANFDDecoder_2.show_available" Type="0">false</Property>
     <Property LongName="CANFDDecoder_2.selection" Type="3"><![CDATA[FVVOTk1+(?:BrkLgtStsAuth|CICOPotAuth|CnfdStsAuth|DynPrpAuth|DynPrpStsAuth|HdgAngAuth|HdgAngCAuth|IDAuth|LnAsmtAuth|MStsAuth|PoI[1-4]LPsAuth|PoI[1-4]LgPsAuth|PoI[1-4]PsVisAuth|PoILAAuth|PoILPsAuth|PoILPsCAuth|PoILVAuth|PoILVCAuth|PoILgAAuth|PoILgPsAuth|PoILgPsCAuth|PoILgVAuth|PoILgVCAuth|PoIWAuth|TSLgtStsAuth|TypAuth|TypCnfdAuth|VehLnCrsTmAuth)]]></Property>
     <Property LongName="CANFDDecoder_2.maxNbOfOutputs" Type="1">48</Property>
@@ -453,71 +452,6 @@
     <Property LongName="DataViewer_1.priority" Type="1">128</Property>
     <Property LongName="DataViewer_1.autoStart" Type="0">true</Property>
   </Component>
-  <Component InstanceName="PythonBridge_1" Model="PythonBridge" Version="4.5.0" x="1176" y="128" z="0">
-    <Input LongName="PythonBridge_1.x1" Name="x1">
-      <Property LongName="PythonBridge_1.x1.readerType" Type="1">0</Property>
-      <Property LongName="PythonBridge_1.x1.subsampling" Type="1">1</Property>
-    </Input>
-    <Input LongName="PythonBridge_1.y1" Name="y1">
-      <Property LongName="PythonBridge_1.y1.readerType" Type="1">4</Property>
-      <Property LongName="PythonBridge_1.y1.subsampling" Type="1">1</Property>
-    </Input>
-    <Input LongName="PythonBridge_1.x2" Name="x2">
-      <Property LongName="PythonBridge_1.x2.readerType" Type="1">4</Property>
-      <Property LongName="PythonBridge_1.x2.subsampling" Type="1">1</Property>
-    </Input>
-    <Input LongName="PythonBridge_1.y2" Name="y2">
-      <Property LongName="PythonBridge_1.y2.readerType" Type="1">4</Property>
-      <Property LongName="PythonBridge_1.y2.subsampling" Type="1">1</Property>
-    </Input>
-    <Input LongName="PythonBridge_1.x3" Name="x3">
-      <Property LongName="PythonBridge_1.x3.readerType" Type="1">4</Property>
-      <Property LongName="PythonBridge_1.x3.subsampling" Type="1">1</Property>
-    </Input>
-    <Input LongName="PythonBridge_1.y3" Name="y3">
-      <Property LongName="PythonBridge_1.y3.readerType" Type="1">4</Property>
-      <Property LongName="PythonBridge_1.y3.subsampling" Type="1">1</Property>
-    </Input>
-    <Input LongName="PythonBridge_1.x4" Name="x4">
-      <Property LongName="PythonBridge_1.x4.readerType" Type="1">4</Property>
-      <Property LongName="PythonBridge_1.x4.subsampling" Type="1">1</Property>
-    </Input>
-    <Input LongName="PythonBridge_1.y4" Name="y4">
-      <Property LongName="PythonBridge_1.y4.readerType" Type="1">4</Property>
-      <Property LongName="PythonBridge_1.y4.subsampling" Type="1">1</Property>
-    </Input>
-    <Property LongName="PythonBridge_1.guard_begin" Type="0" SubType="128">true</Property>
-    <Property LongName="PythonBridge_1.internalInputs" Type="3" SubType="128"><![CDATA[x1;11==#y1;11==#x2;11==#y2;11==#x3;11==#y3;11==#x4;11==#y4;11==]]></Property>
-    <Property LongName="PythonBridge_1.internalOutputs" Type="3" SubType="128"><![CDATA[]]></Property>
-    <Property LongName="PythonBridge_1.internalProperties" Type="3" SubType="128"><![CDATA[pairs||8||4]]></Property>
-    <ReadOnlyProperty LongName="PythonBridge_1.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
-    <Property LongName="PythonBridge_1.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
-    <Property LongName="PythonBridge_1.capturePythonPrint" Type="0">true</Property>
-    <Property LongName="PythonBridge_1.useTCPOnly" Type="0">false</Property>
-    <ReadOnlyProperty LongName="PythonBridge_1.pythonPID" Type="1">36492</ReadOnlyProperty>
-    <Property LongName="PythonBridge_1.FileSHMSize" Type="1">15000000</Property>
-    <Property LongName="PythonBridge_1.useNuitka" Type="0">false</Property>
-    <Property LongName="PythonBridge_1.loadingTimeout" Type="1">8000000</Property>
-    <ReadOnlyProperty LongName="PythonBridge_1.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
-    <ReadOnlyProperty LongName="PythonBridge_1.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
-    <Property LongName="PythonBridge_1.className" Type="3"><![CDATA[rtmaps_python]]></Property>
-    <Property LongName="PythonBridge_1.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-    <Property LongName="PythonBridge_1.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\xuanp\OneDrive - email.ucr.edu\Study\Cecert\ECOCAR\github\EcoCAR-CAV-sf\Sensor Fusion New\Python_Scripts\2Dplot.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Python_Scripts/2Dplot.py]]></Relative></Property>
-    <Property LongName="PythonBridge_1.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
-    <Property LongName="PythonBridge_1.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
-    <ReadOnlyProperty LongName="PythonBridge_1.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
-    <ReadOnlyProperty LongName="PythonBridge_1.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
-    <Property LongName="PythonBridge_1.pairs" Type="1">4</Property>
-    <Property LongName="PythonBridge_1.guard_end" Type="0" SubType="128">true</Property>
-    <ReadOnlyProperty LongName="PythonBridge_1.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
-    <Property LongName="PythonBridge_1.threaded" Type="0">true</Property>
-    <Property LongName="PythonBridge_1.priority" Type="1">128</Property>
-    <Property LongName="PythonBridge_1.autoStart" Type="0">true</Property>
-  </Component>
-  <Connection Output="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk1PoI2LPsAuth" Input="PythonBridge_1.x1"/>
-  <Connection Output="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk1PoI2LgPsAuth" Input="PythonBridge_1.y1"/>
-  <Connection Output="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_First_F_SRRSRRODPB1P_VOTk1PoILPsAuth" Input="PythonBridge_1.x2"/>
-  <Connection Output="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_First_F_SRRSRRODPB1P_VOTk1PoILgPsAuth" Input="PythonBridge_1.y2"/>
   <Connection Output="BLFFileReader_1.CanFdMessage64Rx_3" Input="FCODP_FVVO_1.CAN8"/>
   <RTBoardView ID="JavaStudio1.0">
     <CommentBox x="124" y="525" z="-1" w="349" h="459" align="2" bgcolor="d2d2d2" fgcolor="0">FCODP&#13;
@@ -531,6 +465,7 @@
     <ConnectionShape InstanceName="CANFrameViewer_1.input" color="0"/>
     <ConnectionShape InstanceName="Condition_3.speed" color="0"/>
     <ConnectionShape InstanceName="Condition_3.speed_limit" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_1.input_1" color="0"/>
     <ConnectionShape InstanceName="DataViewer_1.input_2" color="0"/>
     <ConnectionShape InstanceName="DataViewer_1.input_3" color="0"/>
     <ConnectionShape InstanceName="FCM_Track3_1.GM_CAN8" color="0"/>
@@ -548,9 +483,5 @@
     <ConnectionShape InstanceName="NMEA_GPRMC_frame_decoder_15.iStream8" color="0"/>
     <ConnectionShape InstanceName="Oscilloscope_5.inputA" color="0"/>
     <ConnectionShape InstanceName="Oscilloscope_5.inputB" color="0"/>
-    <ConnectionShape InstanceName="PythonBridge_1.x1" color="0"/>
-    <ConnectionShape InstanceName="PythonBridge_1.x2" color="0"/>
-    <ConnectionShape InstanceName="PythonBridge_1.y1" color="0"/>
-    <ConnectionShape InstanceName="PythonBridge_1.y2" color="0"/>
   </RTBoardView>
 </RTMapsDiagram>

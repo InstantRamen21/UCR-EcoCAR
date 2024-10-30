@@ -76,7 +76,7 @@ cmake_minimum_required(VERSION 2.8.12)
 #             Name of the package's target in the CMakeLists.txt file
 #
 
-set(PCK Sensor_Fusion)
+set(PCK test_pkg)
 project("${PCK}.u")
 
 ## IMPORTANT: Set the same C++ standard for the whole project ######################################

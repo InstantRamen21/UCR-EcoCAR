@@ -14,8 +14,7 @@ def group_signals(input_file, output_folder, pattern):
     # SRRLFODP, SRRLRCODP, SRRRFODP, SRRRRODP, SRRSLRODP, SRRSRRODP
     # Left Front, Left Rear / Center,  Right Front, Right Rear, Side Left Rear, Side Right Rear
     # LRRODP
-    signal_pattern = r'BA_\s+"SignalLongName"\s+SG_\s+\d+\s+(' + \
-        pattern+r'\w+)\s+"([^"]+)"'
+    signal_pattern = rf'BA_\s+"SignalLongName"\s+SG_\s+\d+\s+({pattern}\w+)\s+"([^"]+)"'
     selected_signals = re.findall(signal_pattern, content)
 
     # Group signals
@@ -71,14 +70,13 @@ def find_groups(input_file, output_folder, pattern):
         content = f.read()
 
     # Step 1: Find all signal short names starting with the given pattern
-    signal_pattern = r'BA_\s+"SignalLongName"\s+SG_\s+\d+\s+(' + \
-        pattern + r'\w+)'
+    signal_pattern = rf'BA_\s+"SignalLongName"\s+SG_\s+\d+\s+({pattern}\w+)'
     matches = re.findall(signal_pattern, content)
 
     results = set()  # Use a set instead of a list to ensure uniqueness
     for short_name in matches:
         # Step 2: Extract the part from the pattern start to before 'PB+number+P'
-        pb_pattern = r'(' + pattern + r'[^P]+)(?=PB\d+P)'
+        pb_pattern = rf'({pattern}[^P]+)(?=PB\d+P)'
         match = re.search(pb_pattern, short_name)
         if match:
             before_pb = match.group(1)

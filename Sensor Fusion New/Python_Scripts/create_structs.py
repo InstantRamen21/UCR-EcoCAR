@@ -26,7 +26,7 @@ from tkinter import filedialog
 def get_enums(input_file):
     with open(input_file, 'r') as f:
         content = f.read()
-    signals = group_signals(input_file, "FC")
+    signals = generate_struct(input_file, "FC")
     for [name, _, _, _] in signals:
         pattern = rf'VAL_TABLE_\s+\w+Tk1[^\d]?{
             name}\s+((?:\d+\s+"[^"]+"\s*)+);'

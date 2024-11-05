@@ -12,10 +12,10 @@ class rtmaps_python(BaseComponent):
         self.force_reading_policy(rtmaps.reading_policy.SAMPLING)
 
     def Dynamic(self):
-        self.add_property("nbInputs", 2)
         self.add_property("names", "")
-        for i in range(self.properties["nbInputs"].data):
-            self.add_input("in" + str(i), rtmaps.types.ANY)
+        self.names = self.properties["names"].data.split(';')
+        for name in self.names:
+            self.add_input(name, rtmaps.types.ANY)
 
 # Here we could write self.add_output("out", rtmaps.types.INTEGER64, 5)
 # and not use alloc_output_buffer after
@@ -23,13 +23,13 @@ class rtmaps_python(BaseComponent):
 
     # Birth() will be called once at diagram execution startup
     def Birth(self):
-        self.names = self.properties["names"].data.split(';')
         self.first_time = True  # variable to test if the allocation has already been done
 
     # Core() is called every time you have a new input
     def Core(self):
         try:
-            out = {self.names[i] if i < len(self.names) else str(i): self.inputs[i].ioelt.data if self.has_data(i) else 0 for i in range(self.input_count)}
+            out = {self.names[i]: self.inputs[i].ioelt.data
+                   for i in range(self.input_count) if self.has_data(i)}
 
             out_pickled = pickle.dumps(out)
             if self.first_time:

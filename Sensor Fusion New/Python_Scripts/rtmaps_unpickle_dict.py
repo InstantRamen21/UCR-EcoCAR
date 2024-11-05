@@ -21,11 +21,10 @@ class rtmaps_python(BaseComponent):
     # Core() is called every time you have a new input
     def Core(self):
         try:
-            bytes = self.inputs["in"].ioelt.data
-            dict = pickle.loads(bytes)
-            for i, key in enumerate(dict):
-                pass
-            print(dict)
+            if (self.has_data(0)):
+                bytes = self.inputs["in"].ioelt.data
+                dict = pickle.loads(bytes)
+                print(dict)
 
         # The script won't run until we have a data in all the Keys of our dictionary
         except KeyError:

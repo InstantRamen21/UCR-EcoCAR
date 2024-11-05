@@ -21,7 +21,7 @@ class rtmaps_python(BaseComponent):
     # Core() is called every time you have a new input
     def Core(self):
         try:
-            if (self.has_data(0)):
+            if (self.has_data("in")):
                 bytes = self.inputs["in"].ioelt.data
                 dict = pickle.loads(bytes)
                 print(dict)

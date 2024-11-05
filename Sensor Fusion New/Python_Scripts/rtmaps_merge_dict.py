@@ -34,7 +34,8 @@ class rtmaps_python(BaseComponent):
 
             out_pickled = pickle.dumps(out)
             if self.first_time:
-                self.outputs["out"].alloc_output_buffer(4096 * self.properties["nbInputs"].data)
+                self.outputs["out"].alloc_output_buffer(
+                    4096 * self.properties["nbInputs"].data)
                 self.first_time = False
 
             self.outputs["out"].write(out_pickled)

@@ -16,8 +16,6 @@ class rtmaps_python(BaseComponent):
         for (name, type) in MyCStyleStructType._fields_:
             self.add_input(name, map[type])
 
-# Here we could write self.add_output("out", rtmaps.types.INTEGER64, 5)
-# and not use alloc_output_buffer after
         self.add_output("out", rtmaps.types.CUSTOM_STRUCT,
                         sizeof(MyCStyleStructType))
 
@@ -29,7 +27,7 @@ class rtmaps_python(BaseComponent):
     def Core(self):
         try:
             fields = [self.inputs[i].ioelt.data
-                   for i in range(len(MyCStyleStructType._fields_)) if self.has_data(i)]
+                      for i in range(len(MyCStyleStructType._fields_)) if self.has_data(i)]
 
             self.outputs["out"].write(bytes(MyCStyleStructType(*fields)))
 

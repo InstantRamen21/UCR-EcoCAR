@@ -4,6 +4,9 @@ import re
 import os
 import tkinter as tk
 from tkinter import filedialog
+import cantools
+import cantools.database
+import textwrap
 
 # c++ example
 # struct MyCStyleStructType
@@ -22,121 +25,80 @@ from tkinter import filedialog
 # visibility = '0 "Unknown" 1 "Visible" 2 "Projected"'
 # confidence_status = '0 "Highly Speculative" 1 "Speculative" 2 "Confident" 3 "Highly Confident"'
 # visibility_status = '0 "Unknown" 1 "Off" 2 "On" 3 "Flashing"'
-
-def get_enums(input_file):
-    with open(input_file, 'r') as f:
-        content = f.read()
-    signals = generate_struct(input_file, "FC")
-    for [name, _, _, _] in signals:
-        pattern = rf'VAL_TABLE_\s+\w+Tk1[^\d]?{
-            name}\s+((?:\d+\s+"[^"]+"\s*)+);'
-        print(pattern)
-        enums = re.findall(pattern, content)
-        enums_set = set(enums)
-        for enum in enums_set:
-            print(enum)
+group1 = "FCODP"
+group2 = "FVVO"
+numtracks = 10
 
 
-def generate_struct(input_file, pattern, output_folder=""):
-    with open(input_file, 'r') as f:
-        content = f.read()
-
-    # FCODPB
-    # SRRLFODP, SRRLRCODP, SRRRFODP, SRRRRODP, SRRSLRODP, SRRSRRODP
-    # Left Front, Left Rear / Center,  Right Front, Right Rear, Side Left Rear, Side Right Rear
-    # LRRODP
-    # signal_pattern = r'BA_\s+"SignalLongName"\s+SG_\s+\d+\s+(' + \
-    #     pattern+r'\w+)\s+"([^"]+)"'
-    signal_pattern = r'SG_ FCODPB[\d]+P_FVVOTk1([^\d].*?) : \d+\|\d+@\d+[+-] \((\d+?(?:\.?\d+)?),(-?\d+)\) \[.*?\] "(.*?)"'
-    selected_signals = re.findall(signal_pattern, content)
-
-    sorted_signals = selected_signals.copy()
-
-    sorted_signals.sort(key=lambda signal: signal[0])
-    #
-    struct = ["struct FCOD_FVVO {"]
-    for [name, factor, offset, unit] in selected_signals:
-        name_formatted = name.replace('Auth', '')
-        unit_formatted = unit.replace(
-            '/', 'p').replace('^', '_').replace('(', '').replace(')', '').replace('%', 'pct')
-        struct.append(f"\t{"double" if not factor.isdecimal() or not offset.isdecimal(
-        ) else "int64_t"} {name_formatted}{"_" if unit else ""}{unit_formatted};")
-
-    struct.append("};")
-    print('\n'.join(struct))
-    print(sorted_signals)
-    print(selected_signals)
-    return selected_signals
-
-    # Group signals
-    groups = {}
-
-    for short_name, long_name in selected_signals:
-        signal_name = short_name.split(
-            '_', 1)[1] if '_' in short_name else short_name
-        # Extract only the part after the colon
-        long_name = long_name.split(
-            ':', 1)[1].strip() if ':' in long_name else long_name
-        number_match = re.search(r'(\d+)', signal_name)
-        if number_match:
-            group_name = signal_name[:number_match.start()]
-            if group_name not in groups:
-                groups[group_name] = []
-            groups[group_name].append((signal_name, long_name))
-        else:
-            if 'NoNumber' not in groups:
-                groups['NoNumber'] = []
-            groups['NoNumber'].append((signal_name, long_name))
-
-    # Create a new Excel workbook
-    wb = openpyxl.Workbook()
-    wb.remove(wb.active)  # Remove the default sheet
-
-    # Save grouped signals to separate sheets
-    for group, signals in groups.items():
-        sheet = wb.create_sheet(title=group)
-        sheet.append(['Short Name', 'Long Name'])  # Write header
-        for signal, long_name in sorted(signals):
-            sheet.append([signal, long_name])
-
-    # Try to save the workbook
-    output_file = pattern+'.xlsx'
-    try:
-        wb.save(os.path.join(output_folder,  output_file))
-        print(
-            f"File saved successfully to {os.path.join(output_folder, output_file)}")
-    except PermissionError:
-        # If permission error, try saving to desktop
-        desktop = os.path.join(os.path.expanduser('~'), 'Desktop')
-        try:
-            wb.save(os.path.join(desktop, output_file))
-            print(
-                f"File saved successfully to {os.path.join(desktop, output_file)}")
-        except Exception as e:
-            print(f"Error saving file: {e}")
+def signal_is_float(signal: cantools.database.Signal):
+    return not signal.scale.is_integer() or not signal.offset.is_integer()
 
 
-def find_groups(input_file, output_folder, pattern):
-    with open(input_file, 'r') as f:
-        content = f.read()
+def generate_struct():
 
-    # Step 1: Find all signal short names starting with the given pattern
-    signal_pattern = rf'BA_\s+"SignalLongName"\s+SG_\s+\d+\s+({pattern}\w+)'
-    matches = re.findall(signal_pattern, content)
+    # print(db.get_message_by_name("FCODP_BrstGrp_Prtctd_Consecuti04").get_signal_by_name("FCODPB2P_FVLBTk2ClrAuth"))
+    fields = [f'\t("{signal.name.split("Tk1")[1]}", {"c_double" if signal_is_float(
+        signal) else "c_int64"})' for (_, signal) in tracks[0]]
 
-    results = set()  # Use a set instead of a list to ensure uniqueness
-    for short_name in matches:
-        # Step 2: Extract the part from the pattern start to before 'PB+number+P'
-        pb_pattern = rf'({pattern}[^P]+)(?=PB\d+P)'
-        match = re.search(pb_pattern, short_name)
-        if match:
-            before_pb = match.group(1)
-            results.add(before_pb)  # Use add() instead of append()
-    for result in results:
-        generate_struct(input_file, output_folder, result)
+    struct = f'''
+from ctypes import *
+import rtmaps.types
 
 
-# Usage
+map = {{c_int64: rtmaps.types.INTEGER64, c_double: rtmaps.types.FLOAT64}}
+
+
+class MyCStyleStructType(Structure):
+    _pack_ = 1  # align memory
+    _fields_ = [
+{',\n'.join(fields)}]
+
+    def __repr__(self):
+        field_values = ', '.join(f"{{field[0]}}={{getattr(
+            self, field[0])}}" for field in self._fields_)
+        return f"{{self.__class__.__name__}}({{field_values}})"'''
+
+    print(textwrap.dedent(struct))
+
+
+def generate_script():
+
+    script = []
+
+    script.append("BLFFileReader BLFFileReader_1")
+    
+    script.append("BLFFileReader_1.fileName = <<C:\\Users\\marco\\projects\\cantools\\blf\\UCR_20231116_093733_acc.blf>>") # FIXME:
+    script.append("data_vectorizer data_vectorizer_1")
+    script.append(f"data_vectorizer_1.p_nb_inputs = {numtracks}")
+
+    # set sampling rate?
+    for (i, track) in enumerate(tracks, start=1):
+        script.append(f"CANFDDecoder CANFDDecoder_{i}")
+        script.append(rf"CANFDDecoder_{i}.selection = <<FVVOTk{i}\D>>")
+        script.append(f"CANFDDecoder_{i}.database = <<{input_file}>>")
+        script.append(f"BLFFileReader_1.CanFdMessageRx_3 -> CANFDDecoder_{i}.input")
+        script.append(f"CANFDDecoder_{i}.maxNbOfOutputs = 35")
+        script.append(f"CANFDDecoder_{i}.create_val_outputs = false")
+
+        script.append(f"PythonBridge PythonBridge_{i}")
+        script.append(f"PythonBridge_{i}.pythonFilename = <<C:\\Users\\marco\\projects\\EcoCAR-CAV\\Sensor Fusion New\\Python_Scripts\\rtmaps_pack_struct.py>>") # FIXME:
+
+        for (message, signal) in track:
+            script.append(f"CANFDDecoder_{i}.{message.name}_{signal.name} -> PythonBridge_{i}.{signal.name.split(f"Tk{i}")[1]}")
+
+        script.append(f"PythonBridge_{i}.out -> data_vectorizer_1.i_data_{i}")
+
+
+    script.append(f"PythonBridge PythonBridge_{numtracks + 1}")
+
+    script.append(f"PythonBridge_{numtracks + 1}.pythonFilename = <<C:\\Users\\marco\\projects\\EcoCAR-CAV\\Sensor Fusion New\\Python_Scripts\\rtmaps_unpack_struct.py>>") # FIXME:
+    script.append(f"data_vectorizer_1.o_data -> PythonBridge_{numtracks + 1}.in")
+
+    with open(os.getcwd() + "/out/" + group1 + group2 + ".txt", "w") as f:
+        print('\n'.join(script), file=f)
+
+
+
 tk.Tk().withdraw()
 input_file = filedialog.askopenfilename(
     filetypes=[("CAN DB file", "*.dbc"), ("All files", "*.*")], title="Select a DBC file to open")
@@ -146,7 +108,19 @@ if not input_file:
     print("file not selected. Exiting...")
     sys.exit(0)
 
+db = cantools.database.load_file(input_file)
+
+signals = [(message, signal) for message in db.messages if group1 in message.name
+            for signal in message.signals if group2 in signal.name]
+tracks = [[(message, signal) for (message, signal) in signals if re.match(rf".*Tk{i+1}\D.*", signal.name)]
+            for i in range(numtracks)]
+
+for (message, signal) in tracks[0]:
+    print(signal.choices)
+
+# generate_struct()
+# generate_script()
 # get_enums(input_file)
-generate_struct(input_file, 'FC')
+# generate_struct(input_file, 'FC')
 # find_groups(input_file, output_folder, 'SRR')
 # find_groups(input_file, output_folder, 'FC')

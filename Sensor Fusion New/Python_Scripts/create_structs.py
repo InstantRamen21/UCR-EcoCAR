@@ -33,6 +33,9 @@ numtracks = 10
 def signal_is_float(signal: cantools.database.Signal):
     return not signal.scale.is_integer() or not signal.offset.is_integer()
 
+def generate_enum():
+    for (_, signal) in ((message, signal) for (message, signal) in tracks[0] if signal.choices):
+        print(signal.name, signal.choices)
 
 def generate_struct():
 
@@ -57,8 +60,8 @@ class MyCStyleStructType(Structure):
         field_values = ', '.join(f"{{field[0]}}={{getattr(
             self, field[0])}}" for field in self._fields_)
         return f"{{self.__class__.__name__}}({{field_values}})"'''
-
-    print(textwrap.dedent(struct))
+    with open(os.getcwd() + "/out/" + group1 + group2 + ".py", "w") as f:
+        print(textwrap.dedent(struct), file=f)
 
 
 def generate_script():
@@ -72,6 +75,7 @@ def generate_script():
     script.append(f"data_vectorizer_1.p_nb_inputs = {numtracks}")
 
     # set sampling rate?
+    # misc tracks?
     for (i, track) in enumerate(tracks, start=1):
         script.append(f"CANFDDecoder CANFDDecoder_{i}")
         script.append(rf"CANFDDecoder_{i}.selection = <<FVVOTk{i}\D>>")
@@ -114,10 +118,9 @@ signals = [(message, signal) for message in db.messages if group1 in message.nam
             for signal in message.signals if group2 in signal.name]
 tracks = [[(message, signal) for (message, signal) in signals if re.match(rf".*Tk{i+1}\D.*", signal.name)]
             for i in range(numtracks)]
+misc = [(message, signal) for (message, signal) in signals if not "Tk" in signal.name]
 
-for (message, signal) in tracks[0]:
-    print(signal.choices)
-
+generate_enum()
 # generate_struct()
 # generate_script()
 # get_enums(input_file)

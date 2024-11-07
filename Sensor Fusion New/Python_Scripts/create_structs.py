@@ -33,44 +33,37 @@ numtracks = 10
 def signal_is_float(signal: cantools.database.Signal):
     return not signal.scale.is_integer() or not signal.offset.is_integer()
 
+
 def generate_enum():
     for (_, signal) in ((message, signal) for (message, signal) in tracks[0] if signal.choices):
         print(signal.name, signal.choices)
 
+
 def generate_struct():
 
     # print(db.get_message_by_name("FCODP_BrstGrp_Prtctd_Consecuti04").get_signal_by_name("FCODPB2P_FVLBTk2ClrAuth"))
-    fields = [f'\t("{signal.name.split("Tk1")[1]}", {"c_double" if signal_is_float(
-        signal) else "c_int64"})' for (_, signal) in tracks[0]]
+    fields = [f'("{signal.name.split("Tk1")[1]}", {"ctypes.c_double" if signal_is_float(
+        signal) else "ctypes.c_int64"})' for (_, signal) in tracks[0]]
 
     struct = f'''
-from ctypes import *
-import rtmaps.types
+        class {group1}_{group2}(StructureWithEnums):
+            _pack_ = 1  # align memory
+            _fields_ = [{',\n\t'.join(fields)}]'''
 
-
-map = {{c_int64: rtmaps.types.INTEGER64, c_double: rtmaps.types.FLOAT64}}
-
-
-class MyCStyleStructType(Structure):
-    _pack_ = 1  # align memory
-    _fields_ = [
-{',\n'.join(fields)}]
-
-    def __repr__(self):
-        field_values = ', '.join(f"{{field[0]}}={{getattr(
-            self, field[0])}}" for field in self._fields_)
-        return f"{{self.__class__.__name__}}({{field_values}})"'''
     with open(os.getcwd() + "/out/" + group1 + group2 + ".py", "w") as f:
         print(textwrap.dedent(struct), file=f)
 
 
-def generate_script():
-
+def generate_script(blf_file):
+    nuitka = False
     script = []
 
+    script.append("register <<C:/Program Files/Intempora/RTMaps 4/packages/rtmaps_blf/rtmaps_blf.pck>>")
+    script.append("register <<C:/Program Files/Intempora/RTMaps 4/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck>>")
+    script.append("register <<C:/Program Files/Intempora/RTMaps 4/packages/rtmaps_canfd_processing.pck>>")
     script.append("BLFFileReader BLFFileReader_1")
-    
-    script.append("BLFFileReader_1.fileName = <<C:\\Users\\marco\\projects\\cantools\\blf\\UCR_20231116_093733_acc.blf>>") # FIXME:
+
+    script.append(f"BLFFileReader_1.fileName = <<{blf_file}>>")
     script.append("data_vectorizer data_vectorizer_1")
     script.append(f"data_vectorizer_1.p_nb_inputs = {numtracks}")
 
@@ -85,27 +78,35 @@ def generate_script():
         script.append(f"CANFDDecoder_{i}.create_val_outputs = false")
 
         script.append(f"PythonBridge PythonBridge_{i}")
-        script.append(f"PythonBridge_{i}.pythonFilename = <<C:\\Users\\marco\\projects\\EcoCAR-CAV\\Sensor Fusion New\\Python_Scripts\\rtmaps_pack_struct.py>>") # FIXME:
+
+        if nuitka:
+            script.append(f"PythonBridge_{i}.useNuitka = true")
+            script.append(f"PythonBridge_{i}.pythonExecutable = <<{os.getcwd()}\\python_entry_point.exe>>")
+        else:
+            script.append(f"PythonBridge_{i}.pythonFilename = <<{os.getcwd()}\\rtmaps_pack_struct.py>>")
+
+        script.append(f"PythonBridge_{i}.structName = <<{group1}_{group2}>>")
 
         for (message, signal) in track:
             script.append(f"CANFDDecoder_{i}.{message.name}_{signal.name} -> PythonBridge_{i}.{signal.name.split(f"Tk{i}")[1]}")
 
         script.append(f"PythonBridge_{i}.out -> data_vectorizer_1.i_data_{i}")
 
-
     script.append(f"PythonBridge PythonBridge_{numtracks + 1}")
 
-    script.append(f"PythonBridge_{numtracks + 1}.pythonFilename = <<C:\\Users\\marco\\projects\\EcoCAR-CAV\\Sensor Fusion New\\Python_Scripts\\rtmaps_unpack_struct.py>>") # FIXME:
+    script.append(f"PythonBridge_{numtracks + 1}.pythonFilename = <<{os.getcwd()}\\rtmaps_unpack_struct.py>>")
+    script.append(f"PythonBridge_{numtracks + 1}.structName = <<{group1}_{group2}>>")
     script.append(f"data_vectorizer_1.o_data -> PythonBridge_{numtracks + 1}.in")
 
     with open(os.getcwd() + "/out/" + group1 + group2 + ".txt", "w") as f:
         print('\n'.join(script), file=f)
 
 
-
 tk.Tk().withdraw()
 input_file = filedialog.askopenfilename(
     filetypes=[("CAN DB file", "*.dbc"), ("All files", "*.*")], title="Select a DBC file to open")
+blf_file = filedialog.askopenfilename(
+    filetypes=[("Binary Logger Format file", "*.blf"), ("All files", "*.*")], title="Select a BLF file to open")
 # output_folder = filedialog.askdirectory(title="Select a Folder")
 
 if not input_file:
@@ -115,14 +116,15 @@ if not input_file:
 db = cantools.database.load_file(input_file)
 
 signals = [(message, signal) for message in db.messages if group1 in message.name
-            for signal in message.signals if group2 in signal.name]
+           for signal in message.signals if group2 in signal.name]
 tracks = [[(message, signal) for (message, signal) in signals if re.match(rf".*Tk{i+1}\D.*", signal.name)]
-            for i in range(numtracks)]
-misc = [(message, signal) for (message, signal) in signals if not "Tk" in signal.name]
+          for i in range(numtracks)]
+misc = [(message, signal)
+        for (message, signal) in signals if not "Tk" in signal.name]
 
-generate_enum()
+# generate_enum()
 # generate_struct()
-# generate_script()
+generate_script(blf_file)
 # get_enums(input_file)
 # generate_struct(input_file, 'FC')
 # find_groups(input_file, output_folder, 'SRR')

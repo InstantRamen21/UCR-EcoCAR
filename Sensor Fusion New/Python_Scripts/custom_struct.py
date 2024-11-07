@@ -1,51 +1,72 @@
-import ctypes
-import rtmaps.types
+from ctypes import *
 import enum
+from StructureWithEnums import *
 
-# https://gist.github.com/christoph2/9c390e5c094796903097
 
-
-class StructureWithEnums(ctypes.Structure):
-    """Add missing enum feature to ctypes Structures.
-    """
-    _map = {}
-
-    def __getattribute__(self, name):
-        _map = ctypes.Structure.__getattribute__(self, '_map')
-        value = ctypes.Structure.__getattribute__(self, name)
-        if name in _map:
-            EnumClass = _map[name]
-            if isinstance(value, ctypes.Array):
-                return [EnumClass(x) for x in value]
-            else:
-                return EnumClass(value)
-        else:
-            return value
-
-    def __str__(self):
-        result = []
-        result.append("struct {0} {{".format(self.__class__.__name__))
-        for field in self._fields_:
-            attr, attrType = field
-            if attr in self._map:
-                attrType = self._map[attr]
-            value = getattr(self, attr)
-            result.append("    {0} [{1}] = {2!r};".format(
-                attr, attrType.__name__, value))
-        result.append("};")
-        return '\n'.join(result)
-
-    __repr__ = __str__
+class PoIPsVisAuth(enum.IntEnum):
+    Unknown = 0,
+    Visible = 1,
+    Projected = 2
 
 
 class BrkLgtStsAuth(enum.IntEnum):
     UNKNOWN = 0,
     OFF = 1,
     ON = 2,
-    FLASHING = 3,
+    FLASHING = 3
 
 
-map = {ctypes.c_int64: rtmaps.types.INTEGER64, ctypes.c_double: rtmaps.types.FLOAT64}
+class CnfdStsAuth(enum.IntEnum):
+    Highly_Speculative = 0,
+    Speculative = 1,
+    Confident = 2,
+    Highly_Confident = 3
+
+
+class DynPrpAuth(enum.IntEnum):
+    Has_Never_Moved = 0,
+    Has_Moved_But_Currently_Stopped = 1,
+    Moving_In_Same_Direction_As_Host = 2,
+    Moving_In_Opposite_Direction_As_Host = 3,
+    Crossing_From_Left_To_Right = 4,
+    Crossing_From_Right_To_Left = 5,
+    Unknown = 6
+
+
+class DynPrpStsAuth(enum.IntEnum):
+    Stopped = 0,
+    Not_Stopped = 1
+
+
+class LnAsmtAuth(enum.IntEnum):
+    UNKNOWN = 0,
+    HOST_LANE = 1,
+    RIGHT_LANE = 2,
+    LEFT_LANE = 3,
+    SECOND_RIGHT_LANE = 4,
+    SECOND_LEFT_LANE = 5
+
+
+class MStsAuth(enum.IntEnum):
+    No_Object = 0,
+    New_Object = 1,
+    Latent_Track_Not_Detected_this_Cycle = 2,
+    Measured_this_Cycle = 3
+
+
+class TSLgtStsAuth(enum.IntEnum):
+    UNKNOWN = 0,
+    OFF = 1,
+    LEFT = 2,
+    RIGHT = 3,
+    BOTH = 4
+
+
+class TypAuth(enum.IntEnum):
+    Unknown = 0,
+    Motorcycle = 1,
+    Vehicle = 2,
+    Truck = 3
 
 
 class FCODP_FVVO(StructureWithEnums):
@@ -86,5 +107,17 @@ class FCODP_FVVO(StructureWithEnums):
         ("TypAuth", ctypes.c_int64),
         ("TypCnfdAuth", ctypes.c_int64),
         ("VehLnCrsTmAuth", ctypes.c_double)]
-
-    _map = {"BrkLgtStsAuth": BrkLgtStsAuth}
+    _map = {
+        "PoI4PsVisAuth": PoIPsVisAuth,
+        "PoI1PsVisAuth": PoIPsVisAuth,
+        "PoI2PsVisAuth": PoIPsVisAuth,
+        "PoI3PsVisAuth": PoIPsVisAuth,
+        "BrkLgtStsAuth": BrkLgtStsAuth,
+        "CnfdStsAuth": CnfdStsAuth,
+        "TypCnfdAuth": CnfdStsAuth,
+        "DynPrpAuth": DynPrpAuth,
+        "DynPrpStsAuth": DynPrpStsAuth,
+        "LnAsmtAuth": LnAsmtAuth,
+        "MStsAuth": MStsAuth,
+        "TSLgtStsAuth": TSLgtStsAuth,
+        "TypAuth": TypAuth}

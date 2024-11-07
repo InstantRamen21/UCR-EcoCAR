@@ -4,6 +4,8 @@ from rtmaps.base_component import BaseComponent  # base class
 import ctypes
 import custom_struct
 
+map = {ctypes.c_int64: rtmaps.types.INTEGER64,
+       ctypes.c_double: rtmaps.types.FLOAT64}
 
 # Python class that will be called from RTMaps.
 
@@ -19,7 +21,7 @@ class rtmaps_python(BaseComponent):
         if hasattr(custom_struct, self.properties["structName"].data):
             self.struct = getattr(custom_struct, self.properties["structName"].data)
             for (name, type) in self.struct._fields_:
-                self.add_input(name, custom_struct.map[type])
+                self.add_input(name, map[type])
 
             self.add_output("out", rtmaps.types.CUSTOM_STRUCT,
                             ctypes.sizeof(self.struct))

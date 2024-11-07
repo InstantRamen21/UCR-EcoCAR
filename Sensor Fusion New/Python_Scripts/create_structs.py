@@ -34,9 +34,20 @@ def signal_is_float(signal: cantools.database.Signal):
     return not signal.scale.is_integer() or not signal.offset.is_integer()
 
 
-def generate_enum():
+def generate_enums():
+    enums: list[cantools.database.signal.Choices] = []
+    names: list[str] = []
+    signal_names: list[list[str]] = []
     for (_, signal) in ((message, signal) for (message, signal) in tracks[0] if signal.choices):
-        print(signal.name, signal.choices)
+        enum_name = "".join(filter(lambda x: x.isalpha(),
+                            signal.name.split('Tk1')[1]))
+        if signal.choices not in enums:
+            enums.append(signal.choices)
+            names.append(enum_name)
+            signal_names.append([])
+        signal_names[enums.index(signal.choices)].append(signal.name)
+
+    return list(zip(names, enums, signal_names))
 
 
 def generate_struct():
@@ -45,13 +56,31 @@ def generate_struct():
     fields = [f'("{signal.name.split("Tk1")[1]}", {"ctypes.c_double" if signal_is_float(
         signal) else "ctypes.c_int64"})' for (_, signal) in tracks[0]]
 
-    struct = f'''
-        class {group1}_{group2}(StructureWithEnums):
-            _pack_ = 1  # align memory
-            _fields_ = [{',\n\t'.join(fields)}]'''
+    enums = generate_enums()
+
+    enum_structs = [textwrap.dedent(f'''class {name}(enum.IntEnum):
+\t{",\n\t".join(f'{str(v).replace(" ", "_").replace("2nd", "SECOND")} = {k}' for (k, v) in enum.items())}''') for (name, enum, _) in enums]
+
+    enum_map = ",\n\t\t".join(f'"{signal_name.split("Tk1")[1]}": {struct_name}' for (struct_name, _, signal_names) in enums
+                            for signal_name in signal_names)
+
+    struct = f'''from ctypes import *
+import enum
+from StructureWithEnums import *
+
+
+{"\n\n\n".join(enum_structs)}
+
+
+class {group1}_{group2}(StructureWithEnums):
+    _pack_ = 1  # align memory
+    _fields_ = [
+        {',\n\t\t'.join(fields)}]
+    _map = {{
+        {enum_map}}}'''.replace('\t', '    ')
 
     with open(os.getcwd() + "/out/" + group1 + group2 + ".py", "w") as f:
-        print(textwrap.dedent(struct), file=f)
+        print(struct, file=f)
 
 
 def generate_script(blf_file):
@@ -105,8 +134,8 @@ def generate_script(blf_file):
 tk.Tk().withdraw()
 input_file = filedialog.askopenfilename(
     filetypes=[("CAN DB file", "*.dbc"), ("All files", "*.*")], title="Select a DBC file to open")
-blf_file = filedialog.askopenfilename(
-    filetypes=[("Binary Logger Format file", "*.blf"), ("All files", "*.*")], title="Select a BLF file to open")
+# blf_file = filedialog.askopenfilename(
+# filetypes=[("Binary Logger Format file", "*.blf"), ("All files", "*.*")], title="Select a BLF file to open")
 # output_folder = filedialog.askdirectory(title="Select a Folder")
 
 if not input_file:
@@ -122,9 +151,9 @@ tracks = [[(message, signal) for (message, signal) in signals if re.match(rf".*T
 misc = [(message, signal)
         for (message, signal) in signals if not "Tk" in signal.name]
 
-# generate_enum()
-# generate_struct()
-generate_script(blf_file)
+# generate_enums()
+generate_struct()
+# generate_script(blf_file)
 # get_enums(input_file)
 # generate_struct(input_file, 'FC')
 # find_groups(input_file, output_folder, 'SRR')

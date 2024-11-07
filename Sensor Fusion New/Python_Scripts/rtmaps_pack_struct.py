@@ -1,7 +1,8 @@
 import rtmaps.types
 import rtmaps.reading_policy
 from rtmaps.base_component import BaseComponent  # base class
-from custom_struct import *
+import ctypes
+import custom_struct
 
 
 # Python class that will be called from RTMaps.
@@ -13,11 +14,15 @@ class rtmaps_python(BaseComponent):
         self.force_reading_policy(rtmaps.reading_policy.SAMPLING)
 
     def Dynamic(self):
-        for (name, type) in MyCStyleStructType._fields_:
-            self.add_input(name, map[type])
+        self.add_property("structName", "")
 
-        self.add_output("out", rtmaps.types.CUSTOM_STRUCT,
-                        sizeof(MyCStyleStructType))
+        if hasattr(custom_struct, self.properties["structName"].data):
+            self.struct = getattr(custom_struct, self.properties["structName"].data)
+            for (name, type) in self.struct._fields_:
+                self.add_input(name, custom_struct.map[type])
+
+            self.add_output("out", rtmaps.types.CUSTOM_STRUCT,
+                            ctypes.sizeof(self.struct))
 
     # Birth() will be called once at diagram execution startup
     def Birth(self):
@@ -27,9 +32,9 @@ class rtmaps_python(BaseComponent):
     def Core(self):
         try:
             fields = [self.inputs[i].ioelt.data
-                      for i in range(len(MyCStyleStructType._fields_)) if self.has_data(i)]
+                      for i in range(len(self.struct._fields_)) if self.has_data(i)]
 
-            self.outputs["out"].write(bytes(MyCStyleStructType(*fields)))
+            self.outputs["out"].write(bytes(self.struct(*fields)))
 
         # The script won't run until we have a data in all the Keys of our dictionary
         except KeyError:

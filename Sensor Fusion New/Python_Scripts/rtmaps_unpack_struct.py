@@ -1,6 +1,7 @@
 import rtmaps.types
 from rtmaps.base_component import BaseComponent  # base class
-from custom_struct import *
+import custom_struct
+import ctypes
 
 # Python class that will be called from RTMaps.
 
@@ -11,6 +12,10 @@ class rtmaps_python(BaseComponent):
 
     def Dynamic(self):
         self.add_input("in", rtmaps.types.CUSTOM_STRUCT)
+        self.add_property("structName", "")
+        if hasattr(custom_struct, self.properties["structName"].data):
+            self.struct = getattr(
+                custom_struct, self.properties["structName"].data)
 
     # Birth() will be called once at diagram execution startup
     def Birth(self):
@@ -21,8 +26,8 @@ class rtmaps_python(BaseComponent):
         try:
             if (self.has_data("in")):
                 bytes = self.inputs["in"].ioelt.data
-                data = [MyCStyleStructType.from_buffer(bytes[i:i + sizeof(MyCStyleStructType)])
-                        for i in range(0, len(bytes), sizeof(MyCStyleStructType))]
+                data = [self.struct.from_buffer(bytes[i:i + ctypes.sizeof(self.struct)])
+                        for i in range(0, len(bytes), ctypes.sizeof(self.struct))]
                 print(data)
 
         # The script won't run until we have a data in all the Keys of our dictionary

@@ -21,7 +21,7 @@ class rtmaps_python(BaseComponent):
         if hasattr(custom_struct, self.properties["structName"].data):
             self.struct = getattr(custom_struct, self.properties["structName"].data)
             for (name, type) in self.struct._fields_:
-                self.add_input(name, map[type])
+                self.add_input(name, map.get(type, rtmaps.types.CUSTOM_STRUCT))
 
             self.add_output("out", rtmaps.types.CUSTOM_STRUCT,
                             ctypes.sizeof(self.struct))
@@ -33,9 +33,11 @@ class rtmaps_python(BaseComponent):
     # Core() is called every time you have a new input
     def Core(self):
         try:
-            fields = [self.inputs[i].ioelt.data
-                      for i in range(len(self.struct._fields_)) if self.has_data(i)]
-
+            fields = [type(self.inputs[i].ioelt.data) 
+                      if not isinstance(self.inputs[i].ioelt.data, memoryview) 
+                      else type.from_buffer(self.inputs[i].ioelt.data)
+                      for (i, (_, type)) in enumerate(self.struct._fields_) if self.has_data(i)]
+            
             self.outputs["out"].write(bytes(self.struct(*fields)))
 
         # The script won't run until we have a data in all the Keys of our dictionary

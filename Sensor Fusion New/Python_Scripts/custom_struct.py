@@ -3,27 +3,27 @@ import enum
 from StructureWithEnums import *
 
 
-class PoIPsVisAuth(enum.IntEnum):
+class PoIPosVisibility(enum.IntEnum):
     Unknown = 0,
     Visible = 1,
     Projected = 2
 
 
-class BrkLgtStsAuth(enum.IntEnum):
+class BreakLightStatus(enum.IntEnum):
     UNKNOWN = 0,
     OFF = 1,
     ON = 2,
     FLASHING = 3
 
 
-class CnfdStsAuth(enum.IntEnum):
+class CANFDStatus(enum.IntEnum):
     Highly_Speculative = 0,
     Speculative = 1,
     Confident = 2,
     Highly_Confident = 3
 
 
-class DynPrpAuth(enum.IntEnum):
+class DynamicProperty(enum.IntEnum):
     Has_Never_Moved = 0,
     Has_Moved_But_Currently_Stopped = 1,
     Moving_In_Same_Direction_As_Host = 2,
@@ -33,12 +33,12 @@ class DynPrpAuth(enum.IntEnum):
     Unknown = 6
 
 
-class DynPrpStsAuth(enum.IntEnum):
+class DynamicPropertyStatus(enum.IntEnum):
     Stopped = 0,
     Not_Stopped = 1
 
 
-class LnAsmtAuth(enum.IntEnum):
+class LaneAssignment(enum.IntEnum):
     UNKNOWN = 0,
     HOST_LANE = 1,
     RIGHT_LANE = 2,
@@ -47,14 +47,14 @@ class LnAsmtAuth(enum.IntEnum):
     SECOND_LEFT_LANE = 5
 
 
-class MStsAuth(enum.IntEnum):
+class MeasurementStatus(enum.IntEnum):
     No_Object = 0,
     New_Object = 1,
     Latent_Track_Not_Detected_this_Cycle = 2,
     Measured_this_Cycle = 3
 
 
-class TSLgtStsAuth(enum.IntEnum):
+class TurnSignalLightStatus(enum.IntEnum):
     UNKNOWN = 0,
     OFF = 1,
     LEFT = 2,
@@ -62,14 +62,14 @@ class TSLgtStsAuth(enum.IntEnum):
     BOTH = 4
 
 
-class TypAuth(enum.IntEnum):
+class VehicleType(enum.IntEnum):
     Unknown = 0,
     Motorcycle = 1,
     Vehicle = 2,
     Truck = 3
 
 
-class FCODP_FVVO(StructureWithEnums):
+class FCODP_FVVO_Track(StructureWithEnums):
     _pack_ = 1  # align memory
     _fields_ = [
         ("PoI4LgPsAuth", ctypes.c_double),
@@ -108,16 +108,68 @@ class FCODP_FVVO(StructureWithEnums):
         ("TypCnfdAuth", ctypes.c_int64),
         ("VehLnCrsTmAuth", ctypes.c_double)]
     _map = {
-        "PoI4PsVisAuth": PoIPsVisAuth,
-        "PoI1PsVisAuth": PoIPsVisAuth,
-        "PoI2PsVisAuth": PoIPsVisAuth,
-        "PoI3PsVisAuth": PoIPsVisAuth,
-        "BrkLgtStsAuth": BrkLgtStsAuth,
-        "CnfdStsAuth": CnfdStsAuth,
-        "TypCnfdAuth": CnfdStsAuth,
-        "DynPrpAuth": DynPrpAuth,
-        "DynPrpStsAuth": DynPrpStsAuth,
-        "LnAsmtAuth": LnAsmtAuth,
-        "MStsAuth": MStsAuth,
-        "TSLgtStsAuth": TSLgtStsAuth,
-        "TypAuth": TypAuth}
+        "PoI4PsVisAuth": PoIPosVisibility,
+        "PoI1PsVisAuth": PoIPosVisibility,
+        "PoI2PsVisAuth": PoIPosVisibility,
+        "PoI3PsVisAuth": PoIPosVisibility,
+        "BrkLgtStsAuth": BreakLightStatus,
+        "CnfdStsAuth": CANFDStatus,
+        "TypCnfdAuth": CANFDStatus,
+        "DynPrpAuth": DynamicProperty,
+        "DynPrpStsAuth": DynamicPropertyStatus,
+        "LnAsmtAuth": LaneAssignment,
+        "MStsAuth": MeasurementStatus,
+        "TSLgtStsAuth": TurnSignalLightStatus,
+        "TypAuth": VehicleType}
+
+    PoI4LgPsAuth:    ctypes.c_double
+    PoI4LPsAuth:     ctypes.c_double
+    PoI4PsVisAuth:   PoIPosVisibility
+    PoI1PsVisAuth:   PoIPosVisibility
+    PoI2LgPsAuth:    ctypes.c_double
+    PoI2LPsAuth:     ctypes.c_double
+    PoI2PsVisAuth:   PoIPosVisibility
+    PoI3LgPsAuth:    ctypes.c_double
+    PoI3LPsAuth:     ctypes.c_double
+    PoI3PsVisAuth:   PoIPosVisibility
+    BrkLgtStsAuth:   BreakLightStatus
+    CICOPotAuth:     ctypes.c_int64
+    CnfdStsAuth:     CANFDStatus
+    DynPrpAuth:      DynamicProperty
+    DynPrpStsAuth:   DynamicPropertyStatus
+    HdgAngAuth:      ctypes.c_double
+    HdgAngCAuth:     ctypes.c_double
+    IDAuth:          ctypes.c_int64
+    LnAsmtAuth:      LaneAssignment
+    MStsAuth:        MeasurementStatus
+    PoILAAuth:       ctypes.c_double
+    PoILgAAuth:      ctypes.c_double
+    PoILgPsAuth:     ctypes.c_double
+    PoILgPsCAuth:    ctypes.c_double
+    PoILgVAuth:      ctypes.c_double
+    PoILgVCAuth:     ctypes.c_double
+    PoILPsAuth:      ctypes.c_double
+    PoILPsCAuth:     ctypes.c_double
+    PoILVAuth:       ctypes.c_double
+    PoILVCAuth:      ctypes.c_double
+    PoIWAuth:        ctypes.c_double
+    TSLgtStsAuth:    TurnSignalLightStatus
+    TypAuth:         VehicleType
+    TypCnfdAuth:     CANFDStatus
+    VehLnCrsTmAuth:  ctypes.c_double
+
+
+class FCODP_FVVO(StructureWithEnums):
+    numtracks = 10
+    _fields_ = [
+        ("Tracks", FCODP_FVVO_Track*numtracks)
+    ]
+    Tracks: list[FCODP_FVVO_Track]
+
+print(FCODP_FVVO.numtracks)
+
+# FC FVVO 10 tracks
+# SRR FVVO * 6
+# LRR FVVO
+# FC LB 11 boundaries 2 shared values
+# SRR Road edge

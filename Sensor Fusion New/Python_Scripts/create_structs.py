@@ -34,20 +34,20 @@ VO_groups = [
 ]
 
 
+enums: list[cantools.database.signal.Choices] = []
+enum_names: list[str] = []
 def generate_enums(tracks: list[list[tuple[cantools.database.Message | cantools.database.Any, cantools.database.Signal | cantools.database.Any]]]):
-    enums: list[cantools.database.signal.Choices] = []
-    names: list[str] = []
-    signal_names: list[list[str]] = []
+    signal_names: dict[str, str] = {}
     for (_, signal) in ((message, signal) for (message, signal) in tracks[0] if signal.choices):
-        enum_name = "".join(filter(lambda x: x.isalpha(),
-                            signal.name.split("Tk1")[1])).replace("Auth", "")
         if signal.choices not in enums:
+            enum_name = "".join(filter(lambda x: x.isalpha(),
+                                signal.name.split("Tk1")[1])).replace("Auth", "")
             enums.append(signal.choices)
-            names.append(enum_name)
-            signal_names.append([])
-        signal_names[enums.index(signal.choices)].append(signal.name.split("Tk1")[1])
+            enum_names.append(enum_name)
 
-    return list(zip(names, enums, signal_names))
+        signal_names[signal.name.split("Tk1")[1]] = enum_names[enums.index(signal.choices)]
+
+    return signal_names
 
 
 def generate_struct(tracks: list[list[tuple[cantools.database.Message | cantools.database.Any, cantools.database.Signal | cantools.database.Any]]], group):
@@ -61,25 +61,13 @@ def generate_struct(tracks: list[list[tuple[cantools.database.Message | cantools
     fields = [(signal.name.split("Tk1")[1], signal_to_type(signal)) for (_, signal) in tracks[0]]
     fields_str = ',\n\t\t'.join(f'("{name}", {type})' for (name, type) in fields)
 
-    enums = generate_enums(tracks)
+    enum_map = generate_enums(tracks)
 
-    enum_structs = [textwrap.dedent(f'''class {name}(enum.IntEnum):
-\t{",\n\t".join(f'{str(v).upper().replace(" ", "_").replace("2ND", "SECOND")} = {k}' for (k, v) in enum.items())}''') for (name, enum, _) in enums]
-
-    enum_map = {signal_name: struct_name for (struct_name, _, signal_names) in enums
-                            for signal_name in signal_names}
     struct_map = ",\n\t\t".join(f'"{k}": {v}' for (k, v) in enum_map.items())
     
     type_hints = "\n\t".join(f"{name}: {enum_map.get(name, type)}" for (name, type) in fields)
 
-    struct = f'''from ctypes import *
-import enum
-from StructureWithEnums import *
-
-
-{"\n\n\n".join(enum_structs)}
-
-
+    struct = f'''
 class {group1}_{group2}(StructureWithEnums):
     _pack_ = 1  # align memory
     _fields_ = [
@@ -87,10 +75,25 @@ class {group1}_{group2}(StructureWithEnums):
     _map = {{
         {struct_map}}}
     {type_hints}
-'''.replace('\t', '    ')
+'''
+    
+    return struct
 
-    with open(os.getcwd() + "/out/" + group1 + group2 + ".py", "w") as f:
-        print(struct, file=f)
+def generate_struct_file(structs):
+    file = f'''from ctypes import *
+import enum
+from StructureWithEnums import *
+
+
+{"\n\n".join(f'''class {name}(enum.IntEnum):
+\t{",\n\t".join(f'{str(v).upper().replace(" ", "_").replace("2ND", "SECOND")} = {k}' for (k, v) in enum.items())}''' for (enum, name) in zip(enums, enum_names))}
+
+
+{"\n\n".join(structs)}
+'''
+    
+    with open(os.getcwd() + "/out/custom_structs.py", "w") as f:
+        print(file.replace('\t', '    '), file=f)
 
 
 def generate_script(group):
@@ -161,6 +164,7 @@ if not input_file:
     sys.exit(0)
 
 db = cantools.database.load_file(input_file)
+structs = []
 
 for group in VO_groups:
     (group1,group2,numtracks) = group
@@ -173,5 +177,7 @@ for group in VO_groups:
             for (message, signal) in signals if not "Tk" in signal.name]
 
     # generate_enums(tracks)
-    generate_struct(tracks, group)
+    structs.append(generate_struct(tracks, group))
     generate_script(group)
+
+generate_struct_file(structs)

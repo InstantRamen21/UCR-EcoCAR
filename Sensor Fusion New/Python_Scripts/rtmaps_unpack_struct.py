@@ -1,6 +1,6 @@
 import rtmaps.types
 from rtmaps.base_component import BaseComponent  # base class
-import custom_struct
+import custom_structs
 import ctypes
 
 # Python class that will be called from RTMaps.
@@ -13,9 +13,9 @@ class rtmaps_python(BaseComponent):
     def Dynamic(self):
         self.add_input("in", rtmaps.types.CUSTOM_STRUCT)
         self.add_property("structName", "")
-        if hasattr(custom_struct, self.properties["structName"].data):
+        if hasattr(custom_structs, self.properties["structName"].data):
             self.struct = getattr(
-                custom_struct, self.properties["structName"].data)
+                custom_structs, self.properties["structName"].data)
 
     # Birth() will be called once at diagram execution startup
     def Birth(self):

@@ -2,7 +2,7 @@ import rtmaps.types
 import rtmaps.reading_policy
 from rtmaps.base_component import BaseComponent  # base class
 import ctypes
-import custom_struct
+import custom_structs
 
 map = {ctypes.c_int64: rtmaps.types.INTEGER64,
        ctypes.c_double: rtmaps.types.FLOAT64}
@@ -18,8 +18,8 @@ class rtmaps_python(BaseComponent):
     def Dynamic(self):
         self.add_property("structName", "")
 
-        if hasattr(custom_struct, self.properties["structName"].data):
-            self.struct = getattr(custom_struct, self.properties["structName"].data)
+        if hasattr(custom_structs, self.properties["structName"].data):
+            self.struct = getattr(custom_structs, self.properties["structName"].data)
             for (name, type) in self.struct._fields_:
                 self.add_input(name, map.get(type, rtmaps.types.CUSTOM_STRUCT))
 

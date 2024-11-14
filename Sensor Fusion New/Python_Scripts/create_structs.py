@@ -22,7 +22,7 @@ import textwrap
 #
 #     _pack_ = 1 # align memory
 
-VO_groups = [
+groups: list[tuple[str,str,int]] = [
     ("FCODP", "FVVO", 10),
     ("LRRODP", "VO", 10),
     ("SRRLFODP", "VO", 10),
@@ -31,72 +31,106 @@ VO_groups = [
     ("SRRRRODP", "VO", 10),
     ("SRRSLRODP", "VO", 10),
     ("SRRSRRODP", "VO", 10),
+    ("FCODP", "FVLB", 11)
 ]
 
 
 enums: list[cantools.database.signal.Choices] = []
 enum_names: list[str] = []
-def generate_enums(tracks: list[list[tuple[cantools.database.Message | cantools.database.Any, cantools.database.Signal | cantools.database.Any]]]):
+
+
+def generate_enums(signals: list[tuple[cantools.database.Message | cantools.database.Any, cantools.database.Signal | cantools.database.Any]]):
     signal_names: dict[str, str] = {}
-    for (_, signal) in ((message, signal) for (message, signal) in tracks[0] if signal.choices):
+    for (_, signal) in ((message, signal) for (message, signal) in signals if signal.choices):
         if signal.choices not in enums:
             enum_name = "".join(filter(lambda x: x.isalpha(),
-                                signal.name.split("Tk1")[1])).replace("Auth", "")
+                                signal.name.split(group2)[-1].split("Tk1")[-1].replace("Auth", "")))
             enums.append(signal.choices)
-            enum_names.append(enum_name)
+            enum_names.append(enum_name if enum_name not in enum_names else f"{group2}_{enum_name}")
 
-        signal_names[signal.name.split("Tk1")[1]] = enum_names[enums.index(signal.choices)]
+        signal_names[signal.name.split(
+            group2)[-1].split("Tk1")[-1]] = enum_names[enums.index(signal.choices)]
 
     return signal_names
 
 
-def generate_struct(tracks: list[list[tuple[cantools.database.Message | cantools.database.Any, cantools.database.Signal | cantools.database.Any]]], group):
-    (group1, group2, _) = group
+def generate_struct(shared_signals: list[tuple[cantools.database.Message | cantools.database.Any, cantools.database.Signal | cantools.database.Any]],
+                    signals: list[tuple[cantools.database.Message | cantools.database.Any, cantools.database.Signal | cantools.database.Any]],
+                    group: tuple[str, str, int]):
+    (_, group2, numtracks) = group
+
     def signal_is_float(signal: cantools.database.Signal) -> bool:
         return not signal.scale.is_integer() or not signal.offset.is_integer()
 
     def signal_to_type(signal: cantools.database.Signal) -> str:
         return "ctypes.c_double" if signal_is_float(signal) else "ctypes.c_int64"
 
-    fields = [(signal.name.split("Tk1")[1], signal_to_type(signal)) for (_, signal) in tracks[0]]
-    fields_str = ',\n\t\t'.join(f'("{name}", {type})' for (name, type) in fields)
+    fields = [(signal.name.split("Tk1")[-1], signal_to_type(signal))
+              for (_, signal) in signals]
+    fields_str = ',\n\t\t'.join(
+        f'("{name}", {type})' for (name, type) in fields)
+    shared_fields = [(signal.name.split(group2)[-1], signal_to_type(signal))
+                     for (_, signal) in shared_signals]
+    
+    shared_fields_str = ',\n\t\t'.join(
+        f'("{name}", {type})' for (name, type) in shared_fields)
 
-    enum_map = generate_enums(tracks)
+    enum_map = generate_enums(signals)
+    shared_enum_map = generate_enums(shared_signals)
 
     struct_map = ",\n\t\t".join(f'"{k}": {v}' for (k, v) in enum_map.items())
-    
-    type_hints = "\n\t".join(f"{name}: {enum_map.get(name, type)}" for (name, type) in fields)
+    shared_struct_map = ",\n\t\t".join(
+        f'"{k}": {v}' for (k, v) in shared_enum_map.items())
 
-    struct = f'''
-class {group1}_{group2}(StructureWithEnums):
+    type_hints = "\n\t".join(
+        f"{name}: {enum_map.get(name, type)}" for (name, type) in fields)
+    shared_type_hints = "\n\t".join(
+        f"{name}: {shared_enum_map.get(name, type)}" for (name, type) in shared_fields)
+
+    struct = f'''class {group2}_Track(StructureWithEnums):
     _pack_ = 1  # align memory
     _fields_ = [
         {fields_str}]
     _map = {{
         {struct_map}}}
     {type_hints}
+
+class {group2}(StructureWithEnums):
+    numtracks = {numtracks}
+    _pack_ = 1  # align memory
+    _fields_ = [
+        ("Tracks", {group2}_Track*{numtracks}),
+        {shared_fields_str}]
+    _map = {{
+        {shared_struct_map}}}
+    Tracks: list[{group2}_Track]
+    {shared_type_hints}
 '''
-    
+
     return struct
 
-def generate_struct_file(structs):
+
+def generate_struct_file(structs: dict[str: str]):
     file = f'''from ctypes import *
 import enum
 from StructureWithEnums import *
 
 
 {"\n\n".join(f'''class {name}(enum.IntEnum):
-\t{",\n\t".join(f'{str(v).upper().replace(" ", "_").replace("2ND", "SECOND")} = {k}' for (k, v) in enum.items())}''' for (enum, name) in zip(enums, enum_names))}
+\t{",\n\t".join(f'{str(v).upper().replace(" ", "_").replace("2ND", "SECOND").replace("/", "_OR_")} = {k}' for (k, v) in enum.items())}''' for (enum, name) in zip(enums, enum_names))}
 
 
-{"\n\n".join(structs)}
+{"\n\n".join(struct for (_, struct) in structs.items())}
 '''
-    
+
     with open(os.getcwd() + "/out/custom_structs.py", "w") as f:
         print(file.replace('\t', '    '), file=f)
 
 
-def generate_script(group):
+def generate_script(
+        shared_signals: list[tuple[cantools.database.Message | cantools.database.Any, cantools.database.Signal | cantools.database.Any]],
+        tracks_signals: list[list[tuple[cantools.database.Message | cantools.database.Any, cantools.database.Signal | cantools.database.Any]]],
+        group):
     (group1, group2, numtracks) = group
 
     nuitka = False
@@ -104,49 +138,70 @@ def generate_script(group):
     script = []
     macrocomponent_prefix = f"@{group1}_{group2}::" if macrocomponent else ""
 
-    script.append("register <<C:/Program Files/Intempora/RTMaps 4/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck>>")
-    script.append("register <<C:/Program Files/Intempora/RTMaps 4/packages/rtmaps_canfd_processing.pck>>")
+    script.append(
+        "register <<C:/Program Files/Intempora/RTMaps 4/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck>>")
+    script.append(
+        "register <<C:/Program Files/Intempora/RTMaps 4/packages/rtmaps_canfd_processing.pck>>")
 
     script.append(f"data_vectorizer {macrocomponent_prefix}data_vectorizer_1")
-    script.append(f"{macrocomponent_prefix}data_vectorizer_1.p_nb_inputs = {numtracks}")
+    script.append(
+        f"{macrocomponent_prefix}data_vectorizer_1.p_nb_inputs = {numtracks}")
     script.append(f"bypass {macrocomponent_prefix}bypass_1")
-    script.append(f"{macrocomponent_prefix}CANFD.output -> {macrocomponent_prefix}bypass_1.input_1")
+    script.append(
+        f"{macrocomponent_prefix}CANFD.output -> {macrocomponent_prefix}bypass_1.input_1")
 
     # set sampling rate?
-    for (i, track) in enumerate(tracks, start=1):
+    for (i, signals) in enumerate(tracks_signals, start=1):
         script.append(f"CANFDDecoder {macrocomponent_prefix}CANFDDecoder_{i}")
-        script.append(rf"{macrocomponent_prefix}CANFDDecoder_{i}.selection = <<FVVOTk{i}\D>>")
-        script.append(f"{macrocomponent_prefix}CANFDDecoder_{i}.database = <<{input_file}>>")
-        script.append(f"{macrocomponent_prefix}bypass_1.output_1 -> {macrocomponent_prefix}CANFDDecoder_{i}.input")
-        script.append(f"{macrocomponent_prefix}CANFDDecoder_{i}.maxNbOfOutputs = 35")
-        script.append(f"{macrocomponent_prefix}CANFDDecoder_{i}.create_val_outputs = false")
+        script.append(
+            rf"{macrocomponent_prefix}CANFDDecoder_{i}.selection = <<FVVOTk{i}\D>>")
+        script.append(
+            f"{macrocomponent_prefix}CANFDDecoder_{i}.database = <<{input_file}>>")
+        script.append(
+            f"{macrocomponent_prefix}bypass_1.output_1 -> {macrocomponent_prefix}CANFDDecoder_{i}.input")
+        script.append(
+            f"{macrocomponent_prefix}CANFDDecoder_{i}.maxNbOfOutputs = 35")
+        script.append(
+            f"{macrocomponent_prefix}CANFDDecoder_{i}.create_val_outputs = false")
 
         script.append(f"PythonBridge {macrocomponent_prefix}PythonBridge_{i}")
 
         if nuitka:
-            script.append(f"{macrocomponent_prefix}PythonBridge_{i}.useNuitka = true")
-            script.append(f"{macrocomponent_prefix}PythonBridge_{i}.pythonExecutable = <<{os.getcwd()}\\build\\rtmaps_pack_struct\\rtmaps_pack_struct.exe>>")
+            script.append(
+                f"{macrocomponent_prefix}PythonBridge_{i}.useNuitka = true")
+            script.append(
+                f"{macrocomponent_prefix}PythonBridge_{i}.pythonExecutable = <<{os.getcwd()}\\build\\rtmaps_pack_struct\\rtmaps_pack_struct.exe>>")
         else:
-            script.append(f"{macrocomponent_prefix}PythonBridge_{i}.pythonFilename = <<{os.getcwd()}\\rtmaps_pack_struct.py>>")
+            script.append(
+                f"{macrocomponent_prefix}PythonBridge_{i}.pythonFilename = <<{os.getcwd()}\\rtmaps_pack_struct.py>>")
 
-        script.append(f"{macrocomponent_prefix}PythonBridge_{i}.structName = <<{group1}_{group2}_Track>>")
+        script.append(
+            f"{macrocomponent_prefix}PythonBridge_{i}.structName = <<{group1}_{group2}_Track>>")
+        for (message, signal) in signals:
+            script.append(
+                f"{macrocomponent_prefix}CANFDDecoder_{i}.{message.name}_{signal.name} -> {macrocomponent_prefix}PythonBridge_{i}.{signal.name.split(group2)[-1].split(f"Tk{i}")[-1]}")
 
-        for (message, signal) in track:
-            script.append(f"{macrocomponent_prefix}CANFDDecoder_{i}.{message.name}_{signal.name} -> {macrocomponent_prefix}PythonBridge_{i}.{signal.name.split(f"Tk{i}")[1]}")
+        script.append(
+            f"{macrocomponent_prefix}PythonBridge_{i}.out -> {macrocomponent_prefix}data_vectorizer_1.i_data_{i}")
 
-        script.append(f"{macrocomponent_prefix}PythonBridge_{i}.out -> {macrocomponent_prefix}data_vectorizer_1.i_data_{i}")
-
-    script.append(f"PythonBridge {macrocomponent_prefix}PythonBridge_{numtracks + 1}")
+    script.append(
+        f"PythonBridge {macrocomponent_prefix}PythonBridge_{numtracks + 1}")
 
     if nuitka:
-        script.append(f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.useNuitka = true")
-        script.append(f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.pythonExecutable = <<{os.getcwd()}\\build\\rtmaps_pack_struct\\rtmaps_pack_struct.exe>>")
+        script.append(
+            f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.useNuitka = true")
+        script.append(
+            f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.pythonExecutable = <<{os.getcwd()}\\build\\rtmaps_pack_struct\\rtmaps_pack_struct.exe>>")
     else:
-        script.append(f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.pythonFilename = <<{os.getcwd()}\\rtmaps_pack_struct.py>>")
-    script.append(f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.structName = <<{group1}_{group2}>>")
-    script.append(f"{macrocomponent_prefix}data_vectorizer_1.o_data -> {macrocomponent_prefix}PythonBridge_{numtracks + 1}.Tracks")
+        script.append(
+            f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.pythonFilename = <<{os.getcwd()}\\rtmaps_pack_struct.py>>")
+    script.append(
+        f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.structName = <<{group1}_{group2}>>")
+    script.append(
+        f"{macrocomponent_prefix}data_vectorizer_1.o_data -> {macrocomponent_prefix}PythonBridge_{numtracks + 1}.Tracks")
 
-    script.append(f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.out -> {macrocomponent_prefix}data.input")
+    script.append(
+        f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.out -> {macrocomponent_prefix}data.input")
 
     with open(os.getcwd() + "\\out\\" + group1 + group2 + ".txt", "w") as f:
         print('\n'.join(script), file=f)
@@ -164,20 +219,20 @@ if not input_file:
     sys.exit(0)
 
 db = cantools.database.load_file(input_file)
-structs = []
+structs: dict[str: str] = {}
 
-for group in VO_groups:
-    (group1,group2,numtracks) = group
+for group in groups:
+    (group1, group2, numtracks) = group
 
     signals = [(message, signal) for message in db.messages if group1 in message.name
-            for signal in message.signals if group2 in signal.name]
-    tracks = [[(message, signal) for (message, signal) in signals if re.match(rf".*Tk{i+1}\D.*", signal.name)]
-            for i in range(numtracks)]
-    misc = [(message, signal)
-            for (message, signal) in signals if not "Tk" in signal.name]
+               for signal in message.signals if group2 in signal.name]
+    tracks_signals = [[(message, signal) for (message, signal) in signals if re.match(rf".*Tk{i+1}\D.*", signal.name)]
+              for i in range(numtracks)]
+    shared_signals = [(message, signal)
+                      for (message, signal) in signals if not "Tk" in signal.name]
+    generate_script(shared_signals, tracks_signals, group)
 
-    # generate_enums(tracks)
-    structs.append(generate_struct(tracks, group))
-    generate_script(group)
+    if group2 not in structs:
+        structs[group2] = generate_struct(shared_signals, tracks_signals[0], group)
 
 generate_struct_file(structs)

@@ -214,6 +214,7 @@ def generate_script(
         f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.structName = <<{group2}>>")
     script.append(
         f"{macrocomponent_prefix}data_vectorizer_1.o_data -> {macrocomponent_prefix}PythonBridge_{numtracks + 1}.Tracks")
+    
     if shared_signals:
         script.append(
             f"CANFDDecoder {macrocomponent_prefix}CANFDDecoder_{numtracks + 1}")
@@ -228,10 +229,9 @@ def generate_script(
         script.append(
             f"{macrocomponent_prefix}CANFDDecoder_{numtracks + 1}.database = <<{input_file}>>")
 
-        for signal in shared_signals:
-            for (message, signal) in signals:
-                script.append(
-                    f"{macrocomponent_prefix}CANFDDecoder_{numtracks + 1}.{message.name}_{signal.name} -> {macrocomponent_prefix}PythonBridge_{numtracks + 1}.{signal.name.split(group2)[-1]}")
+        for (message, signal) in shared_signals:
+            script.append(
+                f"{macrocomponent_prefix}CANFDDecoder_{numtracks + 1}.{message.name}_{signal.name} -> {macrocomponent_prefix}PythonBridge_{numtracks + 1}.{signal.name.split(group2)[-1]}")
 
     script.append(
         f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.out -> {macrocomponent_prefix}data.input")

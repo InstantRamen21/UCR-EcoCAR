@@ -236,7 +236,7 @@ def generate_script(
     script.append(
         f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.out -> {macrocomponent_prefix}data.input")
 
-    with open(os.getcwd() + "\\out\\" + group1 + group2 + ".txt", "w") as f:
+    with open(f"{os.getcwd()}\\out\\{group1}_{group2}.txt", "w") as f:
         print('\n'.join(script), file=f)
 
 

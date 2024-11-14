@@ -194,7 +194,7 @@ def generate_script(
             f"{macrocomponent_prefix}PythonBridge_{i}.structName = <<{group2}_Track>>")
         for (message, signal) in signals:
             script.append(
-                f"{macrocomponent_prefix}CANFDDecoder_{i}.{message.name}_{signal.name} -> {macrocomponent_prefix}PythonBridge_{i}.{signal.name.split(group2)[-1].split(f"Tk{tracks[i-1]}")[-1].replace("Lgthdth", "PoILgth").replace("Pol", "PoI")}")
+                f"{macrocomponent_prefix}CANFDDecoder_{i}.{message.name}_{signal.name} -> {macrocomponent_prefix}PythonBridge_{i}.{signal.name.split(group2)[-1].split(f"Tk{tracks[i-1]}")[-1].replace("Lgthdth", "PoILgth").replace("Pol", "PoI").replace("DynPrpStAuth", "DynPrpStsAuth")}")
 
         script.append(
             f"{macrocomponent_prefix}PythonBridge_{i}.out -> {macrocomponent_prefix}data_vectorizer_1.i_data_{i}")

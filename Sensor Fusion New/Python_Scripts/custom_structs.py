@@ -108,6 +108,14 @@ class DtnAqTmStmInv(enum.IntEnum):
     FALSE = 0,
     TRUE = 1
 
+class REO_Typ(enum.IntEnum):
+    UNKNOWN = 0,
+    BARRIERS = 1,
+    GUARD_RAILS = 2,
+    BRIDGE_ABUTMENTS = 3,
+    EDGE_OF_ROAD = 4,
+    OPEN_AREA = 5
+
 
 class FVVO_Track(StructureWithEnums):
     _pack_ = 1  # align memory
@@ -322,5 +330,43 @@ class FVLB(StructureWithEnums):
     Tracks: list[FVLB_Track]
     DtnAqTmStmAuth: ctypes.c_int64
     DtnAqTmStmAuth_Inv: DtnAqTmStmInv
+
+
+class REO_Track(StructureWithEnums):
+    _pack_ = 1  # align memory
+    _fields_ = [
+        ("CnfdStsAuth", ctypes.c_int64),
+        ("CrvAuth", ctypes.c_double),
+        ("CrvDrvtAuth", ctypes.c_double),
+        ("HdgAuth", ctypes.c_double),
+        ("OfstAuth", ctypes.c_double),
+        ("PsEndAuth", ctypes.c_double),
+        ("PsStrtAuth", ctypes.c_double),
+        ("TypAuth", ctypes.c_int64),
+        ("TypCnfdAuth", ctypes.c_int64)]
+    _map = {
+        "CnfdStsAuth": CnfdSts,
+        "TypAuth": REO_Typ,
+        "TypCnfdAuth": CnfdSts}
+    CnfdStsAuth: CnfdSts
+    CrvAuth: ctypes.c_double
+    CrvDrvtAuth: ctypes.c_double
+    HdgAuth: ctypes.c_double
+    OfstAuth: ctypes.c_double
+    PsEndAuth: ctypes.c_double
+    PsStrtAuth: ctypes.c_double
+    TypAuth: REO_Typ
+    TypCnfdAuth: CnfdSts
+
+class REO(StructureWithEnums):
+    numtracks = 2
+    _pack_ = 1  # align memory
+    _fields_ = [
+        ("Tracks", REO_Track*2),
+        ]
+    _map = {
+        }
+    Tracks: list[REO_Track]
+    
 
 

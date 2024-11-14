@@ -38,8 +38,8 @@ class rtmaps_python(BaseComponent):
                       if not isinstance(self.inputs[i].ioelt.data, memoryview)
                       else type.from_buffer(self.inputs[i].ioelt.data)
                       for (i, (_, type)) in enumerate(self.struct._fields_) if self.has_data(i)]
-
-            self.outputs["out"].write(bytes(self.struct(*fields)))
+            if len(fields) == len(self.struct._fields_):
+                self.outputs["out"].write(bytes(self.struct(*fields)))
 
         # The script won't run until we have a data in all the Keys of our dictionary
         except KeyError:

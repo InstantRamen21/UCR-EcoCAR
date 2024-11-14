@@ -194,7 +194,7 @@ def generate_script(
             f"{macrocomponent_prefix}PythonBridge_{i}.structName = <<{group2}_Track>>")
         for (message, signal) in signals:
             script.append(
-                f"{macrocomponent_prefix}CANFDDecoder_{i}.{message.name}_{signal.name} -> {macrocomponent_prefix}PythonBridge_{i}.{signal.name.split(group2)[-1].split(f"Tk{tracks[i-1]}")[-1]}")
+                f"{macrocomponent_prefix}CANFDDecoder_{i}.{message.name}_{signal.name} -> {macrocomponent_prefix}PythonBridge_{i}.{signal.name.split(group2)[-1].split(f"Tk{tracks[i-1]}")[-1].replace("Lgthdth", "PoILgth").replace("Pol", "PoI")}")
 
         script.append(
             f"{macrocomponent_prefix}PythonBridge_{i}.out -> {macrocomponent_prefix}data_vectorizer_1.i_data_{i}")
@@ -258,7 +258,7 @@ for group in groups:
     (group1, group2, tracks) = group
 
     signals = [(message, signal) for message in db.messages if group1 in message.name
-               for signal in message.signals if group2 in signal.name]
+               for signal in message.signals if group1 in signal.name and group2 in signal.name]
     tracks_signals = [[(message, signal) for (message, signal) in signals if re.match(rf".*Tk{track}\D.*", signal.name)]
                       for track in tracks]
 

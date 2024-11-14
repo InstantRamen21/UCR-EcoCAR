@@ -1,10 +1,12 @@
 import rtmaps.types
 from rtmaps.base_component import BaseComponent  # base class
-from custom_structs import FCODP_FVVO, LRRODP_VO, SRRLFODP_VO, SRRLRCODP_VO, SRRRFODP_VO, SRRRRODP_VO, SRRSLRODP_VO, SRRSRRODP_VO
+from custom_structs import FVVO, VO
+from typing import Type
+import ctypes
 
 # Python class that will be called from RTMaps.
-inputs = [
-    FCODP_FVVO, LRRODP_VO, SRRLFODP_VO, SRRLRCODP_VO, SRRRFODP_VO, SRRRRODP_VO, SRRSLRODP_VO, SRRSRRODP_VO
+inputs: list[tuple[str, Type[ctypes.Structure]]] = [
+    ("FCODP_FVVO", FVVO), ("LRRODP_VO", VO)
 ]
 
 class rtmaps_python(BaseComponent):
@@ -12,8 +14,8 @@ class rtmaps_python(BaseComponent):
         BaseComponent.__init__(self)  # call base class constructor
 
     def Dynamic(self):
-        for input in inputs:
-            self.add_input(input.__name__, rtmaps.types.CUSTOM_STRUCT)
+        for (name, _) in inputs:
+            self.add_input(name, rtmaps.types.CUSTOM_STRUCT)
 
     # Birth() will be called once at diagram execution startup
     def Birth(self):
@@ -22,13 +24,14 @@ class rtmaps_python(BaseComponent):
     # Core() is called every time you have a new input
     def Core(self):
         try:
-            data = [None]*len(inputs)
-            for (i, input) in enumerate(inputs):
-                if (self.has_data(input.__name__)):
-                    bytes = self.inputs[input.__name__].ioelt.data
-                    data[i] = input.from_buffer(bytes)
-                    for track in data.Tracks:
-                        print(track)
+            data: dict[str, ctypes.Structure] = {}
+            for (i, (_, type)) in enumerate(inputs):
+                if (self.has_data(i)):
+                    bytes = self.inputs[i].ioelt.data
+                    data[i] = type.from_buffer(bytes)
+                    for (k,v) in data.items():
+                        for track in v.Tracks:
+                            print(track)
 
         # The script won't run until we have a data in all the Keys of our dictionary
         except KeyError:

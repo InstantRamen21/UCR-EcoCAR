@@ -23,23 +23,24 @@ from typing import Iterable
 #
 #     _pack_ = 1 # align memory
 
+# range [start, finish)
 groups: list[tuple[str, str, Iterable[int] | Iterable[str]]] = [
-    ("FCODP", "FVVO", range(1, 10)),
-    ("LRRODP", "VO", range(1, 10)),
-    ("SRRLFODP", "VO", range(1, 10)),
-    ("SRRLRCODP", "VO", range(1, 10)),
-    ("SRRRFODP", "VO", range(1, 10)),
-    ("SRRRRODP", "VO", range(1, 10)),
-    ("SRRSLRODP", "VO", range(1, 10)),
-    ("SRRSRRODP", "VO", range(1, 10)),
-    ("FCODP", "FVLB", range(1, 11)),
+    ("FCODP", "FVVO", range(1, 11)),
+    ("LRRODP", "VO", range(1, 11)),
+    ("SRRLFODP", "VO", range(1, 11)),
+    ("SRRLRCODP", "VO", range(1, 11)),
+    ("SRRRFODP", "VO", range(1, 11)),
+    ("SRRRRODP", "VO", range(1, 11)),
+    ("SRRSLRODP", "VO", range(1, 11)),
+    ("SRRSRRODP", "VO", range(1, 11)),
+    ("FCODP", "FVLB", range(1, 12)),
     ("LRRODP", "REO", ["Lt", "Rt"]),
-    ("SRRLFODP", "REO", range(1, 3)),
-    ("SRRLRCODP", "REO", range(1, 3)),
-    ("SRRRFODP", "REO", range(1, 3)),
-    ("SRRRRODP", "REO", range(1, 3)),
-    ("SRRSLRODP", "REO", range(1, 3)),
-    ("SRRSRRODP", "REO", range(1, 3)),
+    ("SRRLFODP", "REO", range(1, 4)),
+    ("SRRLRCODP", "REO", range(1, 4)),
+    ("SRRRFODP", "REO", range(1, 4)),
+    ("SRRRRODP", "REO", range(1, 4)),
+    ("SRRSLRODP", "REO", range(1, 4)),
+    ("SRRSRRODP", "REO", range(1, 4)),
 ]
 
 
@@ -51,7 +52,7 @@ def generate_enums(signals: list[tuple[cantools.database.Message | cantools.data
                    group: tuple[str, str, Iterable[int] | Iterable[str]]):
     (_, group2, tracks) = group
     signal_names: dict[str, str] = {}
-    
+
     for (_, signal) in ((message, signal) for (message, signal) in signals if signal.choices):
         if signal.choices not in enums:
             enum_name = "".join(filter(lambda x: x.isalpha(),
@@ -168,15 +169,15 @@ def generate_script(
     for (i, signals) in enumerate(tracks_signals, start=1):
         script.append(f"CANFDDecoder {macrocomponent_prefix}CANFDDecoder_{i}")
         script.append(
-            rf"{macrocomponent_prefix}CANFDDecoder_{i}.selection = <<FVVOTk{i}\D>>")
-        script.append(
-            f"{macrocomponent_prefix}CANFDDecoder_{i}.database = <<{input_file}>>")
+            rf"{macrocomponent_prefix}CANFDDecoder_{i}.selection = <<{group1}.*_{group2}Tk{tracks[i-1]}\D>>")
         script.append(
             f"{macrocomponent_prefix}bypass_1.output_1 -> {macrocomponent_prefix}CANFDDecoder_{i}.input")
         script.append(
-            f"{macrocomponent_prefix}CANFDDecoder_{i}.maxNbOfOutputs = 35")
+            f"{macrocomponent_prefix}CANFDDecoder_{i}.maxNbOfOutputs = {len(signals)}")
         script.append(
             f"{macrocomponent_prefix}CANFDDecoder_{i}.create_val_outputs = false")
+        script.append(
+            f"{macrocomponent_prefix}CANFDDecoder_{i}.database = <<{input_file}>>")
 
         script.append(f"PythonBridge {macrocomponent_prefix}PythonBridge_{i}")
 
@@ -213,6 +214,24 @@ def generate_script(
         f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.structName = <<{group2}>>")
     script.append(
         f"{macrocomponent_prefix}data_vectorizer_1.o_data -> {macrocomponent_prefix}PythonBridge_{numtracks + 1}.Tracks")
+    if shared_signals:
+        script.append(
+            f"CANFDDecoder {macrocomponent_prefix}CANFDDecoder_{numtracks + 1}")
+        script.append(
+            f"{macrocomponent_prefix}bypass_1.output_1 -> {macrocomponent_prefix}CANFDDecoder_{numtracks + 1}.input")
+        script.append(
+            f"{macrocomponent_prefix}CANFDDecoder_{numtracks + 1}.create_val_outputs = false")
+        script.append(
+            rf"{macrocomponent_prefix}CANFDDecoder_{numtracks + 1}.selection = <<{group1}.*_{group2}[^Tk]>>")
+        script.append(
+            f"{macrocomponent_prefix}CANFDDecoder_{numtracks + 1}.maxNbOfOutputs = {len(shared_signals)}")
+        script.append(
+            f"{macrocomponent_prefix}CANFDDecoder_{numtracks + 1}.database = <<{input_file}>>")
+
+        for signal in shared_signals:
+            for (message, signal) in signals:
+                script.append(
+                    f"{macrocomponent_prefix}CANFDDecoder_{numtracks + 1}.{message.name}_{signal.name} -> {macrocomponent_prefix}PythonBridge_{numtracks + 1}.{signal.name.split(group2)[-1]}")
 
     script.append(
         f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.out -> {macrocomponent_prefix}data.input")

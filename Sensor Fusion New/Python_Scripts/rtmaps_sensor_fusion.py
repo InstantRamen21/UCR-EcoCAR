@@ -6,8 +6,17 @@ import ctypes
 
 # Python class that will be called from RTMaps.
 inputs: list[tuple[str, Type[ctypes.Structure]]] = [
-    ("FCODP_FVVO", FVVO), ("LRRODP_VO", VO)
+    ("FCODP_FVVO", FVVO), 
+    ("LRRODP_VO", VO),
+    ("SRRLFODP_VO", VO),
+    ("SRRLRCODP_VO", VO),
+    ("SRRRFODP_VO", VO),
+    ("SRRRRODP_VO", VO),
+    ("SRRSLRODP_VO", VO),
+    ("SRRSRRODP_VO", VO),
 ]
+
+
 
 class rtmaps_python(BaseComponent):
     def __init__(self):

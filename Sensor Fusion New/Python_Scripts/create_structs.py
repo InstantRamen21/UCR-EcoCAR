@@ -190,7 +190,7 @@ def generate_script(
                 f"{macrocomponent_prefix}PythonBridge_{i}.pythonFilename = <<{os.getcwd()}\\rtmaps_pack_struct.py>>")
 
         script.append(
-            f"{macrocomponent_prefix}PythonBridge_{i}.structName = <<{group1}_{group2}_Track>>")
+            f"{macrocomponent_prefix}PythonBridge_{i}.structName = <<{group2}_Track>>")
         for (message, signal) in signals:
             script.append(
                 f"{macrocomponent_prefix}CANFDDecoder_{i}.{message.name}_{signal.name} -> {macrocomponent_prefix}PythonBridge_{i}.{signal.name.split(group2)[-1].split(f"Tk{tracks[i-1]}")[-1]}")
@@ -210,7 +210,7 @@ def generate_script(
         script.append(
             f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.pythonFilename = <<{os.getcwd()}\\rtmaps_pack_struct.py>>")
     script.append(
-        f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.structName = <<{group1}_{group2}>>")
+        f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.structName = <<{group2}>>")
     script.append(
         f"{macrocomponent_prefix}data_vectorizer_1.o_data -> {macrocomponent_prefix}PythonBridge_{numtracks + 1}.Tracks")
 

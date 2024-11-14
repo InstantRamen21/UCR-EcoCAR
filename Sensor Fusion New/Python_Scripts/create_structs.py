@@ -7,6 +7,7 @@ from tkinter import filedialog
 import cantools
 import cantools.database
 import textwrap
+from typing import Iterable
 
 # c++ example
 # struct MyCStyleStructType
@@ -22,16 +23,23 @@ import textwrap
 #
 #     _pack_ = 1 # align memory
 
-groups: list[tuple[str,str,int]] = [
-    ("FCODP", "FVVO", 10),
-    ("LRRODP", "VO", 10),
-    ("SRRLFODP", "VO", 10),
-    ("SRRLRCODP", "VO", 10),
-    ("SRRRFODP", "VO", 10),
-    ("SRRRRODP", "VO", 10),
-    ("SRRSLRODP", "VO", 10),
-    ("SRRSRRODP", "VO", 10),
-    ("FCODP", "FVLB", 11)
+groups: list[tuple[str, str, Iterable[int] | Iterable[str]]] = [
+    ("FCODP", "FVVO", range(1, 10)),
+    ("LRRODP", "VO", range(1, 10)),
+    ("SRRLFODP", "VO", range(1, 10)),
+    ("SRRLRCODP", "VO", range(1, 10)),
+    ("SRRRFODP", "VO", range(1, 10)),
+    ("SRRRRODP", "VO", range(1, 10)),
+    ("SRRSLRODP", "VO", range(1, 10)),
+    ("SRRSRRODP", "VO", range(1, 10)),
+    ("FCODP", "FVLB", range(1, 11)),
+    ("LRRODP", "REO", ["Lt", "Rt"]),
+    ("SRRLFODP", "REO", range(1, 3)),
+    ("SRRLRCODP", "REO", range(1, 3)),
+    ("SRRRFODP", "REO", range(1, 3)),
+    ("SRRRRODP", "REO", range(1, 3)),
+    ("SRRSLRODP", "REO", range(1, 3)),
+    ("SRRSRRODP", "REO", range(1, 3)),
 ]
 
 
@@ -39,25 +47,30 @@ enums: list[cantools.database.signal.Choices] = []
 enum_names: list[str] = []
 
 
-def generate_enums(signals: list[tuple[cantools.database.Message | cantools.database.Any, cantools.database.Signal | cantools.database.Any]]):
+def generate_enums(signals: list[tuple[cantools.database.Message | cantools.database.Any, cantools.database.Signal | cantools.database.Any]],
+                   group: tuple[str, str, Iterable[int] | Iterable[str]]):
+    (_, group2, tracks) = group
     signal_names: dict[str, str] = {}
+    
     for (_, signal) in ((message, signal) for (message, signal) in signals if signal.choices):
         if signal.choices not in enums:
             enum_name = "".join(filter(lambda x: x.isalpha(),
-                                signal.name.split(group2)[-1].split("Tk1")[-1].replace("Auth", "")))
+                                signal.name.split(group2)[-1].split(f"Tk{tracks[0]}")[-1].replace("Auth", "")))
             enums.append(signal.choices)
-            enum_names.append(enum_name if enum_name not in enum_names else f"{group2}_{enum_name}")
+            enum_names.append(
+                enum_name if enum_name not in enum_names else f"{group2}_{enum_name}")
 
         signal_names[signal.name.split(
-            group2)[-1].split("Tk1")[-1]] = enum_names[enums.index(signal.choices)]
+            group2)[-1].split(f"Tk{tracks[0]}")[-1]] = enum_names[enums.index(signal.choices)]
 
     return signal_names
 
 
 def generate_struct(shared_signals: list[tuple[cantools.database.Message | cantools.database.Any, cantools.database.Signal | cantools.database.Any]],
                     signals: list[tuple[cantools.database.Message | cantools.database.Any, cantools.database.Signal | cantools.database.Any]],
-                    group: tuple[str, str, int]):
-    (_, group2, numtracks) = group
+                    group: tuple[str, str, Iterable[int] | Iterable[str]]):
+    (_, group2, tracks) = group
+    numtracks = len(tracks)
 
     def signal_is_float(signal: cantools.database.Signal) -> bool:
         return not signal.scale.is_integer() or not signal.offset.is_integer()
@@ -65,18 +78,18 @@ def generate_struct(shared_signals: list[tuple[cantools.database.Message | canto
     def signal_to_type(signal: cantools.database.Signal) -> str:
         return "ctypes.c_double" if signal_is_float(signal) else "ctypes.c_int64"
 
-    fields = [(signal.name.split("Tk1")[-1], signal_to_type(signal))
+    fields = [(signal.name.split(f"Tk{tracks[0]}")[-1], signal_to_type(signal))
               for (_, signal) in signals]
     fields_str = ',\n\t\t'.join(
         f'("{name}", {type})' for (name, type) in fields)
     shared_fields = [(signal.name.split(group2)[-1], signal_to_type(signal))
                      for (_, signal) in shared_signals]
-    
+
     shared_fields_str = ',\n\t\t'.join(
         f'("{name}", {type})' for (name, type) in shared_fields)
 
-    enum_map = generate_enums(signals)
-    shared_enum_map = generate_enums(shared_signals)
+    enum_map = generate_enums(signals, group)
+    shared_enum_map = generate_enums(shared_signals, group)
 
     struct_map = ",\n\t\t".join(f'"{k}": {v}' for (k, v) in enum_map.items())
     shared_struct_map = ",\n\t\t".join(
@@ -130,9 +143,10 @@ from StructureWithEnums import *
 def generate_script(
         shared_signals: list[tuple[cantools.database.Message | cantools.database.Any, cantools.database.Signal | cantools.database.Any]],
         tracks_signals: list[list[tuple[cantools.database.Message | cantools.database.Any, cantools.database.Signal | cantools.database.Any]]],
-        group):
-    (group1, group2, numtracks) = group
+        group: tuple[str, str, Iterable[int] | Iterable[str]]):
+    (group1, group2, tracks) = group
 
+    numtracks = len(tracks)
     nuitka = False
     macrocomponent = True
     script = []
@@ -179,7 +193,7 @@ def generate_script(
             f"{macrocomponent_prefix}PythonBridge_{i}.structName = <<{group1}_{group2}_Track>>")
         for (message, signal) in signals:
             script.append(
-                f"{macrocomponent_prefix}CANFDDecoder_{i}.{message.name}_{signal.name} -> {macrocomponent_prefix}PythonBridge_{i}.{signal.name.split(group2)[-1].split(f"Tk{i}")[-1]}")
+                f"{macrocomponent_prefix}CANFDDecoder_{i}.{message.name}_{signal.name} -> {macrocomponent_prefix}PythonBridge_{i}.{signal.name.split(group2)[-1].split(f"Tk{tracks[i-1]}")[-1]}")
 
         script.append(
             f"{macrocomponent_prefix}PythonBridge_{i}.out -> {macrocomponent_prefix}data_vectorizer_1.i_data_{i}")
@@ -222,17 +236,19 @@ db = cantools.database.load_file(input_file)
 structs: dict[str: str] = {}
 
 for group in groups:
-    (group1, group2, numtracks) = group
+    (group1, group2, tracks) = group
 
     signals = [(message, signal) for message in db.messages if group1 in message.name
                for signal in message.signals if group2 in signal.name]
-    tracks_signals = [[(message, signal) for (message, signal) in signals if re.match(rf".*Tk{i+1}\D.*", signal.name)]
-              for i in range(numtracks)]
+    tracks_signals = [[(message, signal) for (message, signal) in signals if re.match(rf".*Tk{track}\D.*", signal.name)]
+                      for track in tracks]
+
     shared_signals = [(message, signal)
                       for (message, signal) in signals if not "Tk" in signal.name]
     generate_script(shared_signals, tracks_signals, group)
 
     if group2 not in structs:
-        structs[group2] = generate_struct(shared_signals, tracks_signals[0], group)
+        structs[group2] = generate_struct(
+            shared_signals, tracks_signals[0], group)
 
 generate_struct_file(structs)

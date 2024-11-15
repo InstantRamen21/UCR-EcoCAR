@@ -1,18 +1,24 @@
 import asyncio
 import importlib.util
 import os
+import fileinput
 
 components = ["rtmaps_pack_struct", "rtmaps_unpack_struct"]
 outputdir = "build"
 
 async def compile(component):
-    my_env = os.environ.copy()  
-    my_env["RTMAPS_PACKAGE_NAME"] = component
+    os.makedirs(f"{outputdir}/{component}", exist_ok=True)
+    entry_point = f"{outputdir}/{component}/python_entry_point.py"
+    if not os.path.exists(entry_point):
+        with open(entry_point, "w") as outfile:
+            for line in fileinput.input("python_entry_point.py"):
+                updated_line = line.replace("nuitka_user_import", component)
+                outfile.write(updated_line)
+
     proc = await asyncio.create_subprocess_shell(
-        f"python -m nuitka --onefile python_entry_point.py --output-dir={outputdir}/{component} --output-filename={component} --jobs=13",
+        f"python -m nuitka --onefile {entry_point} --output-dir={outputdir}/{component} --output-filename={component} --jobs=13",
         stdout=asyncio.subprocess.PIPE,
-        stderr=asyncio.subprocess.PIPE,
-        env = my_env)
+        stderr=asyncio.subprocess.PIPE)
 
     print(f'compiling {component}')
     while True:

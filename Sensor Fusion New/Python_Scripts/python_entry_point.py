@@ -1,5 +1,3 @@
-import importlib
-import os
 import sys
 import time
 import traceback
@@ -16,9 +14,9 @@ def exit_on_error(print_stack):
 
 # Check if we are in nuitka mode
 try:
-    module = importlib.import_module(os.environ["RTMAPS_PACKAGE_NAME"])
-    globals().update({name: getattr(module, name) for name in dir(module) if not name.startswith("_")})
-    context.using_nuitka = 'rtmaps_python' in dir(module)
+    import nuitka_user_import
+    from nuitka_user_import import *
+    context.using_nuitka = 'rtmaps_python' in dir(nuitka_user_import)
 except ImportError:
     print("Error, failed to import nuitka modules")
     print(traceback.format_exc())
@@ -57,7 +55,7 @@ if checkNumpyInstallation():
             if context.using_nuitka:
                 print('Nuitka user module detected, loading embedded component')
                 # Load embedded user module
-                load_embedded_user_module(rtmaps_python) # type: ignore
+                load_embedded_user_module(rtmaps_python)
                 
             dispatcher.run_until_exit(context.broker)
                 

@@ -102,7 +102,7 @@
         <Property LongName="CANFDDecoder_1.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVLBTk1WdthAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_1.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVLBTk1WdthAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_1.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_1.selection" Type="3"><![CDATA[FCODP.*_FVLBTk1\D]]></Property>
       <Property LongName="CANFDDecoder_1.maxNbOfOutputs" Type="1">15</Property>
@@ -192,7 +192,7 @@
         <Property LongName="CANFDDecoder_10.FCODP_BrstGrp_Prtctd_Consecuti07_FCODPB5P_FVLBTk10WdthAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_10.FCODP_BrstGrp_Prtctd_Consecuti07_FCODPB5P_FVLBTk10WdthAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_10.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_10.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_10.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_10.selection" Type="3"><![CDATA[FCODP.*_FVLBTk10\D]]></Property>
       <Property LongName="CANFDDecoder_10.maxNbOfOutputs" Type="1">15</Property>
@@ -282,7 +282,7 @@
         <Property LongName="CANFDDecoder_11.FCODP_BrstGrp_Prtctd_Consecuti06_FCODPB4P_FVLBTk11WdthAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_11.FCODP_BrstGrp_Prtctd_Consecuti06_FCODPB4P_FVLBTk11WdthAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_11.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_11.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_11.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_11.selection" Type="3"><![CDATA[FCODP.*_FVLBTk11\D]]></Property>
       <Property LongName="CANFDDecoder_11.maxNbOfOutputs" Type="1">15</Property>
@@ -307,7 +307,7 @@
         <Property LongName="CANFDDecoder_12.FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVLBDtnAqTmStmAuth_Inv.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_12.FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVLBDtnAqTmStmAuth_Inv.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_12.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_12.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_12.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_12.selection" Type="3"><![CDATA[FCODP.*_FVLB[^Tk]]]></Property>
       <Property LongName="CANFDDecoder_12.maxNbOfOutputs" Type="1">2</Property>
@@ -397,7 +397,7 @@
         <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVLBTk2WdthAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVLBTk2WdthAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_2.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_2.selection" Type="3"><![CDATA[FCODP.*_FVLBTk2\D]]></Property>
       <Property LongName="CANFDDecoder_2.maxNbOfOutputs" Type="1">15</Property>
@@ -487,7 +487,7 @@
         <Property LongName="CANFDDecoder_3.FCODP_BrstGrp_Prtctd_Consecuti05_FCODPB3P_FVLBTk3WdthAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_3.FCODP_BrstGrp_Prtctd_Consecuti05_FCODPB3P_FVLBTk3WdthAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_3.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_3.selection" Type="3"><![CDATA[FCODP.*_FVLBTk3\D]]></Property>
       <Property LongName="CANFDDecoder_3.maxNbOfOutputs" Type="1">15</Property>
@@ -577,7 +577,7 @@
         <Property LongName="CANFDDecoder_4.FCODP_BrstGrp_Prtctd_Consecuti06_FCODPB4P_FVLBTk4WdthAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_4.FCODP_BrstGrp_Prtctd_Consecuti06_FCODPB4P_FVLBTk4WdthAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_4.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_4.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_4.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_4.selection" Type="3"><![CDATA[FCODP.*_FVLBTk4\D]]></Property>
       <Property LongName="CANFDDecoder_4.maxNbOfOutputs" Type="1">15</Property>
@@ -667,7 +667,7 @@
         <Property LongName="CANFDDecoder_5.FCODP_BrstGrp_Prtctd_Consecuti07_FCODPB5P_FVLBTk5WdthAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_5.FCODP_BrstGrp_Prtctd_Consecuti07_FCODPB5P_FVLBTk5WdthAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_5.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_5.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_5.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_5.selection" Type="3"><![CDATA[FCODP.*_FVLBTk5\D]]></Property>
       <Property LongName="CANFDDecoder_5.maxNbOfOutputs" Type="1">15</Property>
@@ -757,7 +757,7 @@
         <Property LongName="CANFDDecoder_6.FCODP_BrstGrp_Prtctd_Consecuti08_FCODPB6P_FVLBTk6WdthAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_6.FCODP_BrstGrp_Prtctd_Consecuti08_FCODPB6P_FVLBTk6WdthAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_6.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_6.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_6.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_6.selection" Type="3"><![CDATA[FCODP.*_FVLBTk6\D]]></Property>
       <Property LongName="CANFDDecoder_6.maxNbOfOutputs" Type="1">15</Property>
@@ -847,7 +847,7 @@
         <Property LongName="CANFDDecoder_7.FCODP_BrstGrp_Prtctd_Consecuti09_FCODPB7P_FVLBTk7WdthAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_7.FCODP_BrstGrp_Prtctd_Consecuti09_FCODPB7P_FVLBTk7WdthAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_7.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_7.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_7.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_7.selection" Type="3"><![CDATA[FCODP.*_FVLBTk7\D]]></Property>
       <Property LongName="CANFDDecoder_7.maxNbOfOutputs" Type="1">15</Property>
@@ -937,7 +937,7 @@
         <Property LongName="CANFDDecoder_8.FCODP_BrstGrp_Prtctd_Consecuti10_FCODPB8P_FVLBTk8WdthAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_8.FCODP_BrstGrp_Prtctd_Consecuti10_FCODPB8P_FVLBTk8WdthAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_8.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_8.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_8.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_8.selection" Type="3"><![CDATA[FCODP.*_FVLBTk8\D]]></Property>
       <Property LongName="CANFDDecoder_8.maxNbOfOutputs" Type="1">15</Property>
@@ -1027,7 +1027,7 @@
         <Property LongName="CANFDDecoder_9.FCODP_BrstGrp_Prtctd_Consecuti09_FCODPB7P_FVLBTk9WdthAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_9.FCODP_BrstGrp_Prtctd_Consecuti09_FCODPB7P_FVLBTk9WdthAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_9.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_9.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_9.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_9.selection" Type="3"><![CDATA[FCODP.*_FVLBTk9\D]]></Property>
       <Property LongName="CANFDDecoder_9.maxNbOfOutputs" Type="1">15</Property>
@@ -2763,7 +2763,7 @@
         <Property LongName="CANFDDecoder_1.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1VehLnCrsTmAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_1.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk1VehLnCrsTmAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_1.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_1.selection" Type="3"><![CDATA[FCODP.*_FVVOTk1\D]]></Property>
       <Property LongName="CANFDDecoder_1.maxNbOfOutputs" Type="1">35</Property>
@@ -2953,7 +2953,7 @@
         <Property LongName="CANFDDecoder_10.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk10VehLnCrsTmAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_10.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk10VehLnCrsTmAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_10.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_10.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_10.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_10.selection" Type="3"><![CDATA[FCODP.*_FVVOTk10\D]]></Property>
       <Property LongName="CANFDDecoder_10.maxNbOfOutputs" Type="1">35</Property>
@@ -3143,7 +3143,7 @@
         <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk2VehLnCrsTmAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk2VehLnCrsTmAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_2.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_2.selection" Type="3"><![CDATA[FCODP.*_FVVOTk2\D]]></Property>
       <Property LongName="CANFDDecoder_2.maxNbOfOutputs" Type="1">35</Property>
@@ -3333,7 +3333,7 @@
         <Property LongName="CANFDDecoder_3.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk3VehLnCrsTmAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_3.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk3VehLnCrsTmAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_3.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_3.selection" Type="3"><![CDATA[FCODP.*_FVVOTk3\D]]></Property>
       <Property LongName="CANFDDecoder_3.maxNbOfOutputs" Type="1">35</Property>
@@ -3523,7 +3523,7 @@
         <Property LongName="CANFDDecoder_4.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk4VehLnCrsTmAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_4.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk4VehLnCrsTmAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_4.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_4.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_4.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_4.selection" Type="3"><![CDATA[FCODP.*_FVVOTk4\D]]></Property>
       <Property LongName="CANFDDecoder_4.maxNbOfOutputs" Type="1">35</Property>
@@ -3713,7 +3713,7 @@
         <Property LongName="CANFDDecoder_5.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk5VehLnCrsTmAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_5.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk5VehLnCrsTmAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_5.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_5.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_5.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_5.selection" Type="3"><![CDATA[FCODP.*_FVVOTk5\D]]></Property>
       <Property LongName="CANFDDecoder_5.maxNbOfOutputs" Type="1">35</Property>
@@ -3903,7 +3903,7 @@
         <Property LongName="CANFDDecoder_6.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk6VehLnCrsTmAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_6.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk6VehLnCrsTmAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_6.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_6.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_6.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_6.selection" Type="3"><![CDATA[FCODP.*_FVVOTk6\D]]></Property>
       <Property LongName="CANFDDecoder_6.maxNbOfOutputs" Type="1">35</Property>
@@ -4093,7 +4093,7 @@
         <Property LongName="CANFDDecoder_7.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk7VehLnCrsTmAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_7.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk7VehLnCrsTmAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_7.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_7.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_7.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_7.selection" Type="3"><![CDATA[FCODP.*_FVVOTk7\D]]></Property>
       <Property LongName="CANFDDecoder_7.maxNbOfOutputs" Type="1">35</Property>
@@ -4283,7 +4283,7 @@
         <Property LongName="CANFDDecoder_8.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk8VehLnCrsTmAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_8.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk8VehLnCrsTmAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_8.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_8.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_8.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_8.selection" Type="3"><![CDATA[FCODP.*_FVVOTk8\D]]></Property>
       <Property LongName="CANFDDecoder_8.maxNbOfOutputs" Type="1">35</Property>
@@ -4473,7 +4473,7 @@
         <Property LongName="CANFDDecoder_9.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk9VehLnCrsTmAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_9.FCODP_BrstGrp_Prtctd_First_Frame_FCODPB1P_FVVOTk9VehLnCrsTmAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_9.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_9.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_9.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_9.selection" Type="3"><![CDATA[FCODP.*_FVVOTk9\D]]></Property>
       <Property LongName="CANFDDecoder_9.maxNbOfOutputs" Type="1">35</Property>
@@ -7133,7 +7133,7 @@
         <Property LongName="CANFDDecoder_1.LRRODP_BrstGrp_Prtctd_Last_Frame_LRRODPB6P_REOTkLtTypCnfdAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_1.LRRODP_BrstGrp_Prtctd_Last_Frame_LRRODPB6P_REOTkLtTypCnfdAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_1.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_1.selection" Type="3"><![CDATA[LRRODP.*_REOTkLt\D]]></Property>
       <Property LongName="CANFDDecoder_1.maxNbOfOutputs" Type="1">9</Property>
@@ -7193,7 +7193,7 @@
         <Property LongName="CANFDDecoder_2.LRRODP_BrstGrp_Prtctd_Last_Frame_LRRODPB6P_REOTkRtTypCnfdAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_2.LRRODP_BrstGrp_Prtctd_Last_Frame_LRRODPB6P_REOTkRtTypCnfdAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_2.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_2.selection" Type="3"><![CDATA[LRRODP.*_REOTkRt\D]]></Property>
       <Property LongName="CANFDDecoder_2.maxNbOfOutputs" Type="1">9</Property>
@@ -7580,7 +7580,7 @@
         <Property LongName="CANFDDecoder_1.LRRODP_BrstGrp_Prtctd_First_Fram_LRRODPB1P_VOTk1TypCnfdAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_1.LRRODP_BrstGrp_Prtctd_First_Fram_LRRODPB1P_VOTk1TypCnfdAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_1.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_1.selection" Type="3"><![CDATA[LRRODP.*_VOTk1\D]]></Property>
       <Property LongName="CANFDDecoder_1.maxNbOfOutputs" Type="1">20</Property>
@@ -7695,7 +7695,7 @@
         <Property LongName="CANFDDecoder_10.LRRODP_BrstGrp_Prtctd_Consecut03_LRRODPB5P_VOTk10PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_10.LRRODP_BrstGrp_Prtctd_Consecut03_LRRODPB5P_VOTk10PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_10.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_10.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_10.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_10.selection" Type="3"><![CDATA[LRRODP.*_VOTk10\D]]></Property>
       <Property LongName="CANFDDecoder_10.maxNbOfOutputs" Type="1">20</Property>
@@ -7810,7 +7810,7 @@
         <Property LongName="CANFDDecoder_2.LRRODP_BrstGrp_Prtctd_First_Fram_LRRODPB1P_VOTk2TypCnfdAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_2.LRRODP_BrstGrp_Prtctd_First_Fram_LRRODPB1P_VOTk2TypCnfdAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_2.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_2.selection" Type="3"><![CDATA[LRRODP.*_VOTk2\D]]></Property>
       <Property LongName="CANFDDecoder_2.maxNbOfOutputs" Type="1">20</Property>
@@ -7925,7 +7925,7 @@
         <Property LongName="CANFDDecoder_3.LRRODP_BrstGrp_Prtctd_Consecut03_LRRODPB5P_VOTk3PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_3.LRRODP_BrstGrp_Prtctd_Consecut03_LRRODPB5P_VOTk3PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_3.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_3.selection" Type="3"><![CDATA[LRRODP.*_VOTk3\D]]></Property>
       <Property LongName="CANFDDecoder_3.maxNbOfOutputs" Type="1">20</Property>
@@ -8040,7 +8040,7 @@
         <Property LongName="CANFDDecoder_4.LRRODP_BrstGrp_Prtctd_Consecut03_LRRODPB5P_VOTk4PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_4.LRRODP_BrstGrp_Prtctd_Consecut03_LRRODPB5P_VOTk4PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_4.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_4.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_4.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_4.selection" Type="3"><![CDATA[LRRODP.*_VOTk4\D]]></Property>
       <Property LongName="CANFDDecoder_4.maxNbOfOutputs" Type="1">20</Property>
@@ -8155,7 +8155,7 @@
         <Property LongName="CANFDDecoder_5.LRRODP_BrstGrp_Prtctd_Consecut03_LRRODPB5P_VOTk5Pol2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_5.LRRODP_BrstGrp_Prtctd_Consecut03_LRRODPB5P_VOTk5Pol2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_5.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_5.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_5.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_5.selection" Type="3"><![CDATA[LRRODP.*_VOTk5\D]]></Property>
       <Property LongName="CANFDDecoder_5.maxNbOfOutputs" Type="1">20</Property>
@@ -8270,7 +8270,7 @@
         <Property LongName="CANFDDecoder_6.LRRODP_BrstGrp_Prtctd_Consecut03_LRRODPB5P_VOTk6PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_6.LRRODP_BrstGrp_Prtctd_Consecut03_LRRODPB5P_VOTk6PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_6.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_6.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_6.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_6.selection" Type="3"><![CDATA[LRRODP.*_VOTk6\D]]></Property>
       <Property LongName="CANFDDecoder_6.maxNbOfOutputs" Type="1">20</Property>
@@ -8385,7 +8385,7 @@
         <Property LongName="CANFDDecoder_7.LRRODP_BrstGrp_Prtctd_Consecut03_LRRODPB5P_VOTk7PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_7.LRRODP_BrstGrp_Prtctd_Consecut03_LRRODPB5P_VOTk7PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_7.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_7.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_7.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_7.selection" Type="3"><![CDATA[LRRODP.*_VOTk7\D]]></Property>
       <Property LongName="CANFDDecoder_7.maxNbOfOutputs" Type="1">20</Property>
@@ -8500,7 +8500,7 @@
         <Property LongName="CANFDDecoder_8.LRRODP_BrstGrp_Prtctd_Consecut03_LRRODPB5P_VOTk8PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_8.LRRODP_BrstGrp_Prtctd_Consecut03_LRRODPB5P_VOTk8PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_8.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_8.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_8.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_8.selection" Type="3"><![CDATA[LRRODP.*_VOTk8\D]]></Property>
       <Property LongName="CANFDDecoder_8.maxNbOfOutputs" Type="1">20</Property>
@@ -8615,7 +8615,7 @@
         <Property LongName="CANFDDecoder_9.LRRODP_BrstGrp_Prtctd_Consecut03_LRRODPB5P_VOTk9PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_9.LRRODP_BrstGrp_Prtctd_Consecut03_LRRODPB5P_VOTk9PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_9.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_9.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_9.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_9.selection" Type="3"><![CDATA[LRRODP.*_VOTk9\D]]></Property>
       <Property LongName="CANFDDecoder_9.maxNbOfOutputs" Type="1">20</Property>
@@ -10375,7 +10375,7 @@
         <Property LongName="CANFDDecoder_1.SRRLFODP_BrstGrp_Prtctd_Last_Fra_SRRLFODPB6P_REOTk1TypAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_1.SRRLFODP_BrstGrp_Prtctd_Last_Fra_SRRLFODPB6P_REOTk1TypAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_1.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_1.selection" Type="3"><![CDATA[SRRLFODP.*_REOTk1\D]]></Property>
       <Property LongName="CANFDDecoder_1.maxNbOfOutputs" Type="1">9</Property>
@@ -10435,7 +10435,7 @@
         <Property LongName="CANFDDecoder_2.SRRLFODP_BrstGrp_Prtctd_Last_Fra_SRRLFODPB6P_REOTk2TypAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_2.SRRLFODP_BrstGrp_Prtctd_Last_Fra_SRRLFODPB6P_REOTk2TypAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_2.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_2.selection" Type="3"><![CDATA[SRRLFODP.*_REOTk2\D]]></Property>
       <Property LongName="CANFDDecoder_2.maxNbOfOutputs" Type="1">9</Property>
@@ -10495,7 +10495,7 @@
         <Property LongName="CANFDDecoder_3.SRRLFODP_BrstGrp_Prtctd_Last_Fra_SRRLFODPB6P_REOTk3TypAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_3.SRRLFODP_BrstGrp_Prtctd_Last_Fra_SRRLFODPB6P_REOTk3TypAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_3.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_3.selection" Type="3"><![CDATA[SRRLFODP.*_REOTk3\D]]></Property>
       <Property LongName="CANFDDecoder_3.maxNbOfOutputs" Type="1">9</Property>
@@ -10978,7 +10978,7 @@
         <Property LongName="CANFDDecoder_1.SRRLFODP_BrstGrp_Prtctd_First_Fr_SRRLFODPB1P_VOTk1TypCnfdAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_1.SRRLFODP_BrstGrp_Prtctd_First_Fr_SRRLFODPB1P_VOTk1TypCnfdAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_1.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_1.selection" Type="3"><![CDATA[SRRLFODP.*_VOTk1\D]]></Property>
       <Property LongName="CANFDDecoder_1.maxNbOfOutputs" Type="1">20</Property>
@@ -11093,7 +11093,7 @@
         <Property LongName="CANFDDecoder_10.SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk10PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_10.SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk10PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_10.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_10.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_10.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_10.selection" Type="3"><![CDATA[SRRLFODP.*_VOTk10\D]]></Property>
       <Property LongName="CANFDDecoder_10.maxNbOfOutputs" Type="1">20</Property>
@@ -11208,7 +11208,7 @@
         <Property LongName="CANFDDecoder_2.SRRLFODP_BrstGrp_Prtctd_First_Fr_SRRLFODPB1P_VOTk2PoILgthAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_2.SRRLFODP_BrstGrp_Prtctd_First_Fr_SRRLFODPB1P_VOTk2PoILgthAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_2.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_2.selection" Type="3"><![CDATA[SRRLFODP.*_VOTk2\D]]></Property>
       <Property LongName="CANFDDecoder_2.maxNbOfOutputs" Type="1">20</Property>
@@ -11323,7 +11323,7 @@
         <Property LongName="CANFDDecoder_3.SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk3PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_3.SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk3PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_3.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_3.selection" Type="3"><![CDATA[SRRLFODP.*_VOTk3\D]]></Property>
       <Property LongName="CANFDDecoder_3.maxNbOfOutputs" Type="1">20</Property>
@@ -11438,7 +11438,7 @@
         <Property LongName="CANFDDecoder_4.SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk4PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_4.SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk4PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_4.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_4.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_4.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_4.selection" Type="3"><![CDATA[SRRLFODP.*_VOTk4\D]]></Property>
       <Property LongName="CANFDDecoder_4.maxNbOfOutputs" Type="1">20</Property>
@@ -11553,7 +11553,7 @@
         <Property LongName="CANFDDecoder_5.SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk5Pol2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_5.SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk5Pol2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_5.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_5.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_5.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_5.selection" Type="3"><![CDATA[SRRLFODP.*_VOTk5\D]]></Property>
       <Property LongName="CANFDDecoder_5.maxNbOfOutputs" Type="1">20</Property>
@@ -11668,7 +11668,7 @@
         <Property LongName="CANFDDecoder_6.SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk6PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_6.SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk6PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_6.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_6.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_6.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_6.selection" Type="3"><![CDATA[SRRLFODP.*_VOTk6\D]]></Property>
       <Property LongName="CANFDDecoder_6.maxNbOfOutputs" Type="1">20</Property>
@@ -11783,7 +11783,7 @@
         <Property LongName="CANFDDecoder_7.SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk7PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_7.SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk7PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_7.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_7.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_7.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_7.selection" Type="3"><![CDATA[SRRLFODP.*_VOTk7\D]]></Property>
       <Property LongName="CANFDDecoder_7.maxNbOfOutputs" Type="1">20</Property>
@@ -11898,7 +11898,7 @@
         <Property LongName="CANFDDecoder_8.SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk8PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_8.SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk8PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_8.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_8.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_8.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_8.selection" Type="3"><![CDATA[SRRLFODP.*_VOTk8\D]]></Property>
       <Property LongName="CANFDDecoder_8.maxNbOfOutputs" Type="1">20</Property>
@@ -12013,7 +12013,7 @@
         <Property LongName="CANFDDecoder_9.SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk9PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_9.SRRLFODP_BrstGrp_Prtctd_Consec03_SRRLFODPB5P_VOTk9PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_9.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_9.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_9.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_9.selection" Type="3"><![CDATA[SRRLFODP.*_VOTk9\D]]></Property>
       <Property LongName="CANFDDecoder_9.maxNbOfOutputs" Type="1">20</Property>
@@ -13773,7 +13773,7 @@
         <Property LongName="CANFDDecoder_1.SRRLRCODP_BrstGrp_Prtctd_Last_Fr_SRRLRCODPB6P_REOTk1TypAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_1.SRRLRCODP_BrstGrp_Prtctd_Last_Fr_SRRLRCODPB6P_REOTk1TypAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_1.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_1.selection" Type="3"><![CDATA[SRRLRCODP.*_REOTk1\D]]></Property>
       <Property LongName="CANFDDecoder_1.maxNbOfOutputs" Type="1">9</Property>
@@ -13833,7 +13833,7 @@
         <Property LongName="CANFDDecoder_2.SRRLRCODP_BrstGrp_Prtctd_Last_Fr_SRRLRCODPB6P_REOTk2TypAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_2.SRRLRCODP_BrstGrp_Prtctd_Last_Fr_SRRLRCODPB6P_REOTk2TypAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_2.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_2.selection" Type="3"><![CDATA[SRRLRCODP.*_REOTk2\D]]></Property>
       <Property LongName="CANFDDecoder_2.maxNbOfOutputs" Type="1">9</Property>
@@ -13893,7 +13893,7 @@
         <Property LongName="CANFDDecoder_3.SRRLRCODP_BrstGrp_Prtctd_Last_Fr_SRRLRCODPB6P_REOTk3TypAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_3.SRRLRCODP_BrstGrp_Prtctd_Last_Fr_SRRLRCODPB6P_REOTk3TypAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_3.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_3.selection" Type="3"><![CDATA[SRRLRCODP.*_REOTk3\D]]></Property>
       <Property LongName="CANFDDecoder_3.maxNbOfOutputs" Type="1">9</Property>
@@ -14376,7 +14376,7 @@
         <Property LongName="CANFDDecoder_1.SRRLRCODP_BrstGrp_Prtctd_First_F_SRRLRCODPB1P_VOTk1TypCnfdAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_1.SRRLRCODP_BrstGrp_Prtctd_First_F_SRRLRCODPB1P_VOTk1TypCnfdAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_1.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_1.selection" Type="3"><![CDATA[SRRLRCODP.*_VOTk1\D]]></Property>
       <Property LongName="CANFDDecoder_1.maxNbOfOutputs" Type="1">20</Property>
@@ -14491,7 +14491,7 @@
         <Property LongName="CANFDDecoder_10.SRRLRCODP_BrstGrp_Prtctd_Conse03_SRRLRCODPB5P_VOTk10PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_10.SRRLRCODP_BrstGrp_Prtctd_Conse03_SRRLRCODPB5P_VOTk10PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_10.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_10.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_10.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_10.selection" Type="3"><![CDATA[SRRLRCODP.*_VOTk10\D]]></Property>
       <Property LongName="CANFDDecoder_10.maxNbOfOutputs" Type="1">20</Property>
@@ -14606,7 +14606,7 @@
         <Property LongName="CANFDDecoder_2.SRRLRCODP_BrstGrp_Prtctd_First_F_SRRLRCODPB1P_VOTk2PoILgthAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_2.SRRLRCODP_BrstGrp_Prtctd_First_F_SRRLRCODPB1P_VOTk2PoILgthAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_2.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_2.selection" Type="3"><![CDATA[SRRLRCODP.*_VOTk2\D]]></Property>
       <Property LongName="CANFDDecoder_2.maxNbOfOutputs" Type="1">20</Property>
@@ -14721,7 +14721,7 @@
         <Property LongName="CANFDDecoder_3.SRRLRCODP_BrstGrp_Prtctd_Conse03_SRRLRCODPB5P_VOTk3PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_3.SRRLRCODP_BrstGrp_Prtctd_Conse03_SRRLRCODPB5P_VOTk3PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_3.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_3.selection" Type="3"><![CDATA[SRRLRCODP.*_VOTk3\D]]></Property>
       <Property LongName="CANFDDecoder_3.maxNbOfOutputs" Type="1">20</Property>
@@ -14836,7 +14836,7 @@
         <Property LongName="CANFDDecoder_4.SRRLRCODP_BrstGrp_Prtctd_Conse03_SRRLRCODPB5P_VOTk4PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_4.SRRLRCODP_BrstGrp_Prtctd_Conse03_SRRLRCODPB5P_VOTk4PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_4.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_4.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_4.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_4.selection" Type="3"><![CDATA[SRRLRCODP.*_VOTk4\D]]></Property>
       <Property LongName="CANFDDecoder_4.maxNbOfOutputs" Type="1">20</Property>
@@ -14951,7 +14951,7 @@
         <Property LongName="CANFDDecoder_5.SRRLRCODP_BrstGrp_Prtctd_Conse03_SRRLRCODPB5P_VOTk5Pol2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_5.SRRLRCODP_BrstGrp_Prtctd_Conse03_SRRLRCODPB5P_VOTk5Pol2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_5.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_5.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_5.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_5.selection" Type="3"><![CDATA[SRRLRCODP.*_VOTk5\D]]></Property>
       <Property LongName="CANFDDecoder_5.maxNbOfOutputs" Type="1">20</Property>
@@ -15066,7 +15066,7 @@
         <Property LongName="CANFDDecoder_6.SRRLRCODP_BrstGrp_Prtctd_Conse03_SRRLRCODPB5P_VOTk6PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_6.SRRLRCODP_BrstGrp_Prtctd_Conse03_SRRLRCODPB5P_VOTk6PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_6.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_6.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_6.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_6.selection" Type="3"><![CDATA[SRRLRCODP.*_VOTk6\D]]></Property>
       <Property LongName="CANFDDecoder_6.maxNbOfOutputs" Type="1">20</Property>
@@ -15181,7 +15181,7 @@
         <Property LongName="CANFDDecoder_7.SRRLRCODP_BrstGrp_Prtctd_Conse03_SRRLRCODPB5P_VOTk7PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_7.SRRLRCODP_BrstGrp_Prtctd_Conse03_SRRLRCODPB5P_VOTk7PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_7.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_7.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_7.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_7.selection" Type="3"><![CDATA[SRRLRCODP.*_VOTk7\D]]></Property>
       <Property LongName="CANFDDecoder_7.maxNbOfOutputs" Type="1">20</Property>
@@ -15296,7 +15296,7 @@
         <Property LongName="CANFDDecoder_8.SRRLRCODP_BrstGrp_Prtctd_Conse03_SRRLRCODPB5P_VOTk8PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_8.SRRLRCODP_BrstGrp_Prtctd_Conse03_SRRLRCODPB5P_VOTk8PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_8.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_8.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_8.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_8.selection" Type="3"><![CDATA[SRRLRCODP.*_VOTk8\D]]></Property>
       <Property LongName="CANFDDecoder_8.maxNbOfOutputs" Type="1">20</Property>
@@ -15411,7 +15411,7 @@
         <Property LongName="CANFDDecoder_9.SRRLRCODP_BrstGrp_Prtctd_Conse03_SRRLRCODPB5P_VOTk9PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_9.SRRLRCODP_BrstGrp_Prtctd_Conse03_SRRLRCODPB5P_VOTk9PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_9.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_9.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_9.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_9.selection" Type="3"><![CDATA[SRRLRCODP.*_VOTk9\D]]></Property>
       <Property LongName="CANFDDecoder_9.maxNbOfOutputs" Type="1">20</Property>
@@ -17171,7 +17171,7 @@
         <Property LongName="CANFDDecoder_1.SRRRFODP_BrstGrp_Prtctd_Last_Fra_SRRRFODPB6P_REOTk1TypAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_1.SRRRFODP_BrstGrp_Prtctd_Last_Fra_SRRRFODPB6P_REOTk1TypAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_1.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_1.selection" Type="3"><![CDATA[SRRRFODP.*_REOTk1\D]]></Property>
       <Property LongName="CANFDDecoder_1.maxNbOfOutputs" Type="1">9</Property>
@@ -17231,7 +17231,7 @@
         <Property LongName="CANFDDecoder_2.SRRRFODP_BrstGrp_Prtctd_Last_Fra_SRRRFODPB6P_REOTk2TypAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_2.SRRRFODP_BrstGrp_Prtctd_Last_Fra_SRRRFODPB6P_REOTk2TypAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_2.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_2.selection" Type="3"><![CDATA[SRRRFODP.*_REOTk2\D]]></Property>
       <Property LongName="CANFDDecoder_2.maxNbOfOutputs" Type="1">9</Property>
@@ -17291,7 +17291,7 @@
         <Property LongName="CANFDDecoder_3.SRRRFODP_BrstGrp_Prtctd_Last_Fra_SRRRFODPB6P_REOTk3TypAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_3.SRRRFODP_BrstGrp_Prtctd_Last_Fra_SRRRFODPB6P_REOTk3TypAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_3.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_3.selection" Type="3"><![CDATA[SRRRFODP.*_REOTk3\D]]></Property>
       <Property LongName="CANFDDecoder_3.maxNbOfOutputs" Type="1">9</Property>
@@ -17774,7 +17774,7 @@
         <Property LongName="CANFDDecoder_1.SRRRFODP_BrstGrp_Prtctd_First_Fr_SRRRFODPB1P_VOTk1TypCnfdAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_1.SRRRFODP_BrstGrp_Prtctd_First_Fr_SRRRFODPB1P_VOTk1TypCnfdAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_1.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_1.selection" Type="3"><![CDATA[SRRRFODP.*_VOTk1\D]]></Property>
       <Property LongName="CANFDDecoder_1.maxNbOfOutputs" Type="1">20</Property>
@@ -17889,7 +17889,7 @@
         <Property LongName="CANFDDecoder_10.SRRRFODP_BrstGrp_Prtctd_Consec03_SRRRFODPB5P_VOTk10PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_10.SRRRFODP_BrstGrp_Prtctd_Consec03_SRRRFODPB5P_VOTk10PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_10.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_10.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_10.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_10.selection" Type="3"><![CDATA[SRRRFODP.*_VOTk10\D]]></Property>
       <Property LongName="CANFDDecoder_10.maxNbOfOutputs" Type="1">20</Property>
@@ -18004,7 +18004,7 @@
         <Property LongName="CANFDDecoder_2.SRRRFODP_BrstGrp_Prtctd_First_Fr_SRRRFODPB1P_VOTk2PoILgthAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_2.SRRRFODP_BrstGrp_Prtctd_First_Fr_SRRRFODPB1P_VOTk2PoILgthAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_2.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_2.selection" Type="3"><![CDATA[SRRRFODP.*_VOTk2\D]]></Property>
       <Property LongName="CANFDDecoder_2.maxNbOfOutputs" Type="1">20</Property>
@@ -18119,7 +18119,7 @@
         <Property LongName="CANFDDecoder_3.SRRRFODP_BrstGrp_Prtctd_Consec03_SRRRFODPB5P_VOTk3PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_3.SRRRFODP_BrstGrp_Prtctd_Consec03_SRRRFODPB5P_VOTk3PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_3.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_3.selection" Type="3"><![CDATA[SRRRFODP.*_VOTk3\D]]></Property>
       <Property LongName="CANFDDecoder_3.maxNbOfOutputs" Type="1">20</Property>
@@ -18234,7 +18234,7 @@
         <Property LongName="CANFDDecoder_4.SRRRFODP_BrstGrp_Prtctd_Consec03_SRRRFODPB5P_VOTk4PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_4.SRRRFODP_BrstGrp_Prtctd_Consec03_SRRRFODPB5P_VOTk4PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_4.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_4.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_4.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_4.selection" Type="3"><![CDATA[SRRRFODP.*_VOTk4\D]]></Property>
       <Property LongName="CANFDDecoder_4.maxNbOfOutputs" Type="1">20</Property>
@@ -18349,7 +18349,7 @@
         <Property LongName="CANFDDecoder_5.SRRRFODP_BrstGrp_Prtctd_Consec03_SRRRFODPB5P_VOTk5Pol2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_5.SRRRFODP_BrstGrp_Prtctd_Consec03_SRRRFODPB5P_VOTk5Pol2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_5.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_5.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_5.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_5.selection" Type="3"><![CDATA[SRRRFODP.*_VOTk5\D]]></Property>
       <Property LongName="CANFDDecoder_5.maxNbOfOutputs" Type="1">20</Property>
@@ -18464,7 +18464,7 @@
         <Property LongName="CANFDDecoder_6.SRRRFODP_BrstGrp_Prtctd_Consec03_SRRRFODPB5P_VOTk6PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_6.SRRRFODP_BrstGrp_Prtctd_Consec03_SRRRFODPB5P_VOTk6PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_6.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_6.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_6.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_6.selection" Type="3"><![CDATA[SRRRFODP.*_VOTk6\D]]></Property>
       <Property LongName="CANFDDecoder_6.maxNbOfOutputs" Type="1">20</Property>
@@ -18579,7 +18579,7 @@
         <Property LongName="CANFDDecoder_7.SRRRFODP_BrstGrp_Prtctd_Consec03_SRRRFODPB5P_VOTk7PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_7.SRRRFODP_BrstGrp_Prtctd_Consec03_SRRRFODPB5P_VOTk7PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_7.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_7.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_7.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_7.selection" Type="3"><![CDATA[SRRRFODP.*_VOTk7\D]]></Property>
       <Property LongName="CANFDDecoder_7.maxNbOfOutputs" Type="1">20</Property>
@@ -18694,7 +18694,7 @@
         <Property LongName="CANFDDecoder_8.SRRRFODP_BrstGrp_Prtctd_Consec03_SRRRFODPB5P_VOTk8PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_8.SRRRFODP_BrstGrp_Prtctd_Consec03_SRRRFODPB5P_VOTk8PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_8.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_8.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_8.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_8.selection" Type="3"><![CDATA[SRRRFODP.*_VOTk8\D]]></Property>
       <Property LongName="CANFDDecoder_8.maxNbOfOutputs" Type="1">20</Property>
@@ -18809,7 +18809,7 @@
         <Property LongName="CANFDDecoder_9.SRRRFODP_BrstGrp_Prtctd_Consec03_SRRRFODPB5P_VOTk9PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_9.SRRRFODP_BrstGrp_Prtctd_Consec03_SRRRFODPB5P_VOTk9PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_9.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_9.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_9.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_9.selection" Type="3"><![CDATA[SRRRFODP.*_VOTk9\D]]></Property>
       <Property LongName="CANFDDecoder_9.maxNbOfOutputs" Type="1">20</Property>
@@ -20569,7 +20569,7 @@
         <Property LongName="CANFDDecoder_1.SRRRRODP_BrstGrp_Prtctd_Last_Fra_SRRRRODPB6P_REOTk1TypAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_1.SRRRRODP_BrstGrp_Prtctd_Last_Fra_SRRRRODPB6P_REOTk1TypAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_1.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_1.selection" Type="3"><![CDATA[SRRRRODP.*_REOTk1\D]]></Property>
       <Property LongName="CANFDDecoder_1.maxNbOfOutputs" Type="1">9</Property>
@@ -20629,7 +20629,7 @@
         <Property LongName="CANFDDecoder_2.SRRRRODP_BrstGrp_Prtctd_Last_Fra_SRRRRODPB6P_REOTk2TypAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_2.SRRRRODP_BrstGrp_Prtctd_Last_Fra_SRRRRODPB6P_REOTk2TypAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_2.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_2.selection" Type="3"><![CDATA[SRRRRODP.*_REOTk2\D]]></Property>
       <Property LongName="CANFDDecoder_2.maxNbOfOutputs" Type="1">9</Property>
@@ -20689,7 +20689,7 @@
         <Property LongName="CANFDDecoder_3.SRRRRODP_BrstGrp_Prtctd_Last_Fra_SRRRRODPB6P_REOTk3TypAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_3.SRRRRODP_BrstGrp_Prtctd_Last_Fra_SRRRRODPB6P_REOTk3TypAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_3.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_3.selection" Type="3"><![CDATA[SRRRRODP.*_REOTk3\D]]></Property>
       <Property LongName="CANFDDecoder_3.maxNbOfOutputs" Type="1">9</Property>
@@ -21172,7 +21172,7 @@
         <Property LongName="CANFDDecoder_1.SRRRRODP_BrstGrp_Prtctd_First_Fr_SRRRRODPB1P_VOTk1TypCnfdAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_1.SRRRRODP_BrstGrp_Prtctd_First_Fr_SRRRRODPB1P_VOTk1TypCnfdAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_1.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_1.selection" Type="3"><![CDATA[SRRRRODP.*_VOTk1\D]]></Property>
       <Property LongName="CANFDDecoder_1.maxNbOfOutputs" Type="1">20</Property>
@@ -21287,7 +21287,7 @@
         <Property LongName="CANFDDecoder_10.SRRRRODP_BrstGrp_Prtctd_Consec03_SRRRRODPB5P_VOTk10PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_10.SRRRRODP_BrstGrp_Prtctd_Consec03_SRRRRODPB5P_VOTk10PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_10.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_10.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_10.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_10.selection" Type="3"><![CDATA[SRRRRODP.*_VOTk10\D]]></Property>
       <Property LongName="CANFDDecoder_10.maxNbOfOutputs" Type="1">20</Property>
@@ -21402,7 +21402,7 @@
         <Property LongName="CANFDDecoder_2.SRRRRODP_BrstGrp_Prtctd_First_Fr_SRRRRODPB1P_VOTk2PoILgthAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_2.SRRRRODP_BrstGrp_Prtctd_First_Fr_SRRRRODPB1P_VOTk2PoILgthAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_2.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_2.selection" Type="3"><![CDATA[SRRRRODP.*_VOTk2\D]]></Property>
       <Property LongName="CANFDDecoder_2.maxNbOfOutputs" Type="1">20</Property>
@@ -21517,7 +21517,7 @@
         <Property LongName="CANFDDecoder_3.SRRRRODP_BrstGrp_Prtctd_Consec03_SRRRRODPB5P_VOTk3PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_3.SRRRRODP_BrstGrp_Prtctd_Consec03_SRRRRODPB5P_VOTk3PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_3.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_3.selection" Type="3"><![CDATA[SRRRRODP.*_VOTk3\D]]></Property>
       <Property LongName="CANFDDecoder_3.maxNbOfOutputs" Type="1">20</Property>
@@ -21632,7 +21632,7 @@
         <Property LongName="CANFDDecoder_4.SRRRRODP_BrstGrp_Prtctd_Consec03_SRRRRODPB5P_VOTk4PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_4.SRRRRODP_BrstGrp_Prtctd_Consec03_SRRRRODPB5P_VOTk4PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_4.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_4.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_4.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_4.selection" Type="3"><![CDATA[SRRRRODP.*_VOTk4\D]]></Property>
       <Property LongName="CANFDDecoder_4.maxNbOfOutputs" Type="1">20</Property>
@@ -21747,7 +21747,7 @@
         <Property LongName="CANFDDecoder_5.SRRRRODP_BrstGrp_Prtctd_Consec03_SRRRRODPB5P_VOTk5Pol2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_5.SRRRRODP_BrstGrp_Prtctd_Consec03_SRRRRODPB5P_VOTk5Pol2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_5.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_5.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_5.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_5.selection" Type="3"><![CDATA[SRRRRODP.*_VOTk5\D]]></Property>
       <Property LongName="CANFDDecoder_5.maxNbOfOutputs" Type="1">20</Property>
@@ -21862,7 +21862,7 @@
         <Property LongName="CANFDDecoder_6.SRRRRODP_BrstGrp_Prtctd_Consec03_SRRRRODPB5P_VOTk6PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_6.SRRRRODP_BrstGrp_Prtctd_Consec03_SRRRRODPB5P_VOTk6PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_6.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_6.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_6.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_6.selection" Type="3"><![CDATA[SRRRRODP.*_VOTk6\D]]></Property>
       <Property LongName="CANFDDecoder_6.maxNbOfOutputs" Type="1">20</Property>
@@ -21977,7 +21977,7 @@
         <Property LongName="CANFDDecoder_7.SRRRRODP_BrstGrp_Prtctd_Consec03_SRRRRODPB5P_VOTk7PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_7.SRRRRODP_BrstGrp_Prtctd_Consec03_SRRRRODPB5P_VOTk7PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_7.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_7.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_7.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_7.selection" Type="3"><![CDATA[SRRRRODP.*_VOTk7\D]]></Property>
       <Property LongName="CANFDDecoder_7.maxNbOfOutputs" Type="1">20</Property>
@@ -22092,7 +22092,7 @@
         <Property LongName="CANFDDecoder_8.SRRRRODP_BrstGrp_Prtctd_Consec03_SRRRRODPB5P_VOTk8PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_8.SRRRRODP_BrstGrp_Prtctd_Consec03_SRRRRODPB5P_VOTk8PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_8.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_8.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_8.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_8.selection" Type="3"><![CDATA[SRRRRODP.*_VOTk8\D]]></Property>
       <Property LongName="CANFDDecoder_8.maxNbOfOutputs" Type="1">20</Property>
@@ -22207,7 +22207,7 @@
         <Property LongName="CANFDDecoder_9.SRRRRODP_BrstGrp_Prtctd_Consec03_SRRRRODPB5P_VOTk9PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_9.SRRRRODP_BrstGrp_Prtctd_Consec03_SRRRRODPB5P_VOTk9PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_9.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_9.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_9.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_9.selection" Type="3"><![CDATA[SRRRRODP.*_VOTk9\D]]></Property>
       <Property LongName="CANFDDecoder_9.maxNbOfOutputs" Type="1">20</Property>
@@ -23967,7 +23967,7 @@
         <Property LongName="CANFDDecoder_1.SRRSLRODP_BrstGrp_Prtctd_Last_Fr_SRRSLRODPB6P_REOTk1TypAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_1.SRRSLRODP_BrstGrp_Prtctd_Last_Fr_SRRSLRODPB6P_REOTk1TypAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_1.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_1.selection" Type="3"><![CDATA[SRRSLRODP.*_REOTk1\D]]></Property>
       <Property LongName="CANFDDecoder_1.maxNbOfOutputs" Type="1">9</Property>
@@ -24027,7 +24027,7 @@
         <Property LongName="CANFDDecoder_2.SRRSLRODP_BrstGrp_Prtctd_Last_Fr_SRRSLRODPB6P_REOTk2TypAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_2.SRRSLRODP_BrstGrp_Prtctd_Last_Fr_SRRSLRODPB6P_REOTk2TypAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_2.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_2.selection" Type="3"><![CDATA[SRRSLRODP.*_REOTk2\D]]></Property>
       <Property LongName="CANFDDecoder_2.maxNbOfOutputs" Type="1">9</Property>
@@ -24087,7 +24087,7 @@
         <Property LongName="CANFDDecoder_3.SRRSLRODP_BrstGrp_Prtctd_Last_Fr_SRRSLRODPB6P_REOTk3TypAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_3.SRRSLRODP_BrstGrp_Prtctd_Last_Fr_SRRSLRODPB6P_REOTk3TypAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_3.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_3.selection" Type="3"><![CDATA[SRRSLRODP.*_REOTk3\D]]></Property>
       <Property LongName="CANFDDecoder_3.maxNbOfOutputs" Type="1">9</Property>
@@ -24570,7 +24570,7 @@
         <Property LongName="CANFDDecoder_1.SRRSLRODP_BrstGrp_Prtctd_First_F_SRRSLRODPB1P_VOTk1TypCnfdAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_1.SRRSLRODP_BrstGrp_Prtctd_First_F_SRRSLRODPB1P_VOTk1TypCnfdAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_1.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_1.selection" Type="3"><![CDATA[SRRSLRODP.*_VOTk1\D]]></Property>
       <Property LongName="CANFDDecoder_1.maxNbOfOutputs" Type="1">20</Property>
@@ -24685,7 +24685,7 @@
         <Property LongName="CANFDDecoder_10.SRRSLRODP_BrstGrp_Prtctd_Conse03_SRRSLRODPB5P_VOTk10PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_10.SRRSLRODP_BrstGrp_Prtctd_Conse03_SRRSLRODPB5P_VOTk10PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_10.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_10.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_10.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_10.selection" Type="3"><![CDATA[SRRSLRODP.*_VOTk10\D]]></Property>
       <Property LongName="CANFDDecoder_10.maxNbOfOutputs" Type="1">20</Property>
@@ -24800,7 +24800,7 @@
         <Property LongName="CANFDDecoder_2.SRRSLRODP_BrstGrp_Prtctd_First_F_SRRSLRODPB1P_VOTk2PoILgthAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_2.SRRSLRODP_BrstGrp_Prtctd_First_F_SRRSLRODPB1P_VOTk2PoILgthAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_2.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_2.selection" Type="3"><![CDATA[SRRSLRODP.*_VOTk2\D]]></Property>
       <Property LongName="CANFDDecoder_2.maxNbOfOutputs" Type="1">20</Property>
@@ -24915,7 +24915,7 @@
         <Property LongName="CANFDDecoder_3.SRRSLRODP_BrstGrp_Prtctd_Conse03_SRRSLRODPB5P_VOTk3PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_3.SRRSLRODP_BrstGrp_Prtctd_Conse03_SRRSLRODPB5P_VOTk3PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_3.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_3.selection" Type="3"><![CDATA[SRRSLRODP.*_VOTk3\D]]></Property>
       <Property LongName="CANFDDecoder_3.maxNbOfOutputs" Type="1">20</Property>
@@ -25030,7 +25030,7 @@
         <Property LongName="CANFDDecoder_4.SRRSLRODP_BrstGrp_Prtctd_Conse03_SRRSLRODPB5P_VOTk4PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_4.SRRSLRODP_BrstGrp_Prtctd_Conse03_SRRSLRODPB5P_VOTk4PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_4.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_4.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_4.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_4.selection" Type="3"><![CDATA[SRRSLRODP.*_VOTk4\D]]></Property>
       <Property LongName="CANFDDecoder_4.maxNbOfOutputs" Type="1">20</Property>
@@ -25145,7 +25145,7 @@
         <Property LongName="CANFDDecoder_5.SRRSLRODP_BrstGrp_Prtctd_Conse03_SRRSLRODPB5P_VOTk5Pol2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_5.SRRSLRODP_BrstGrp_Prtctd_Conse03_SRRSLRODPB5P_VOTk5Pol2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_5.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_5.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_5.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_5.selection" Type="3"><![CDATA[SRRSLRODP.*_VOTk5\D]]></Property>
       <Property LongName="CANFDDecoder_5.maxNbOfOutputs" Type="1">20</Property>
@@ -25260,7 +25260,7 @@
         <Property LongName="CANFDDecoder_6.SRRSLRODP_BrstGrp_Prtctd_Conse03_SRRSLRODPB5P_VOTk6PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_6.SRRSLRODP_BrstGrp_Prtctd_Conse03_SRRSLRODPB5P_VOTk6PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_6.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_6.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_6.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_6.selection" Type="3"><![CDATA[SRRSLRODP.*_VOTk6\D]]></Property>
       <Property LongName="CANFDDecoder_6.maxNbOfOutputs" Type="1">20</Property>
@@ -25375,7 +25375,7 @@
         <Property LongName="CANFDDecoder_7.SRRSLRODP_BrstGrp_Prtctd_Conse03_SRRSLRODPB5P_VOTk7PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_7.SRRSLRODP_BrstGrp_Prtctd_Conse03_SRRSLRODPB5P_VOTk7PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_7.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_7.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_7.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_7.selection" Type="3"><![CDATA[SRRSLRODP.*_VOTk7\D]]></Property>
       <Property LongName="CANFDDecoder_7.maxNbOfOutputs" Type="1">20</Property>
@@ -25490,7 +25490,7 @@
         <Property LongName="CANFDDecoder_8.SRRSLRODP_BrstGrp_Prtctd_Conse03_SRRSLRODPB5P_VOTk8PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_8.SRRSLRODP_BrstGrp_Prtctd_Conse03_SRRSLRODPB5P_VOTk8PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_8.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_8.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_8.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_8.selection" Type="3"><![CDATA[SRRSLRODP.*_VOTk8\D]]></Property>
       <Property LongName="CANFDDecoder_8.maxNbOfOutputs" Type="1">20</Property>
@@ -25605,7 +25605,7 @@
         <Property LongName="CANFDDecoder_9.SRRSLRODP_BrstGrp_Prtctd_Conse03_SRRSLRODPB5P_VOTk9PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_9.SRRSLRODP_BrstGrp_Prtctd_Conse03_SRRSLRODPB5P_VOTk9PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_9.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_9.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_9.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_9.selection" Type="3"><![CDATA[SRRSLRODP.*_VOTk9\D]]></Property>
       <Property LongName="CANFDDecoder_9.maxNbOfOutputs" Type="1">20</Property>
@@ -27365,7 +27365,7 @@
         <Property LongName="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_Last_Fr_SRRSRRODPB6P_REOTk1TypAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_Last_Fr_SRRSRRODPB6P_REOTk1TypAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_1.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_1.selection" Type="3"><![CDATA[SRRSRRODP.*_REOTk1\D]]></Property>
       <Property LongName="CANFDDecoder_1.maxNbOfOutputs" Type="1">9</Property>
@@ -27425,7 +27425,7 @@
         <Property LongName="CANFDDecoder_2.SRRSRRODP_BrstGrp_Prtctd_Last_Fr_SRRSRRODPB6P_REOTk2TypAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_2.SRRSRRODP_BrstGrp_Prtctd_Last_Fr_SRRSRRODPB6P_REOTk2TypAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_2.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_2.selection" Type="3"><![CDATA[SRRSRRODP.*_REOTk2\D]]></Property>
       <Property LongName="CANFDDecoder_2.maxNbOfOutputs" Type="1">9</Property>
@@ -27485,7 +27485,7 @@
         <Property LongName="CANFDDecoder_3.SRRSRRODP_BrstGrp_Prtctd_Last_Fr_SRRSRRODPB6P_REOTk3TypAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_3.SRRSRRODP_BrstGrp_Prtctd_Last_Fr_SRRSRRODPB6P_REOTk3TypAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_3.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_3.selection" Type="3"><![CDATA[SRRSRRODP.*_REOTk3\D]]></Property>
       <Property LongName="CANFDDecoder_3.maxNbOfOutputs" Type="1">9</Property>
@@ -27968,7 +27968,7 @@
         <Property LongName="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_First_F_SRRSRRODPB1P_VOTk1TypCnfdAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_1.SRRSRRODP_BrstGrp_Prtctd_First_F_SRRSRRODPB1P_VOTk1TypCnfdAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_1.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_1.selection" Type="3"><![CDATA[SRRSRRODP.*_VOTk1\D]]></Property>
       <Property LongName="CANFDDecoder_1.maxNbOfOutputs" Type="1">20</Property>
@@ -28083,7 +28083,7 @@
         <Property LongName="CANFDDecoder_10.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk10PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_10.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk10PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_10.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_10.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_10.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_10.selection" Type="3"><![CDATA[SRRSRRODP.*_VOTk10\D]]></Property>
       <Property LongName="CANFDDecoder_10.maxNbOfOutputs" Type="1">20</Property>
@@ -28198,7 +28198,7 @@
         <Property LongName="CANFDDecoder_2.SRRSRRODP_BrstGrp_Prtctd_First_F_SRRSRRODPB1P_VOTk2PoILgthAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_2.SRRSRRODP_BrstGrp_Prtctd_First_F_SRRSRRODPB1P_VOTk2PoILgthAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_2.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_2.selection" Type="3"><![CDATA[SRRSRRODP.*_VOTk2\D]]></Property>
       <Property LongName="CANFDDecoder_2.maxNbOfOutputs" Type="1">20</Property>
@@ -28313,7 +28313,7 @@
         <Property LongName="CANFDDecoder_3.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk3PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_3.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk3PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_3.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_3.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_3.selection" Type="3"><![CDATA[SRRSRRODP.*_VOTk3\D]]></Property>
       <Property LongName="CANFDDecoder_3.maxNbOfOutputs" Type="1">20</Property>
@@ -28428,7 +28428,7 @@
         <Property LongName="CANFDDecoder_4.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk4PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_4.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk4PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_4.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_4.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_4.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_4.selection" Type="3"><![CDATA[SRRSRRODP.*_VOTk4\D]]></Property>
       <Property LongName="CANFDDecoder_4.maxNbOfOutputs" Type="1">20</Property>
@@ -28543,7 +28543,7 @@
         <Property LongName="CANFDDecoder_5.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk5Pol2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_5.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk5Pol2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_5.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_5.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_5.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_5.selection" Type="3"><![CDATA[SRRSRRODP.*_VOTk5\D]]></Property>
       <Property LongName="CANFDDecoder_5.maxNbOfOutputs" Type="1">20</Property>
@@ -28658,7 +28658,7 @@
         <Property LongName="CANFDDecoder_6.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk6PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_6.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk6PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_6.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_6.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_6.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_6.selection" Type="3"><![CDATA[SRRSRRODP.*_VOTk6\D]]></Property>
       <Property LongName="CANFDDecoder_6.maxNbOfOutputs" Type="1">20</Property>
@@ -28773,7 +28773,7 @@
         <Property LongName="CANFDDecoder_7.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk7PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_7.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk7PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_7.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_7.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_7.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_7.selection" Type="3"><![CDATA[SRRSRRODP.*_VOTk7\D]]></Property>
       <Property LongName="CANFDDecoder_7.maxNbOfOutputs" Type="1">20</Property>
@@ -28888,7 +28888,7 @@
         <Property LongName="CANFDDecoder_8.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk8PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_8.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk8PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_8.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_8.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_8.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_8.selection" Type="3"><![CDATA[SRRSRRODP.*_VOTk8\D]]></Property>
       <Property LongName="CANFDDecoder_8.maxNbOfOutputs" Type="1">20</Property>
@@ -29003,7 +29003,7 @@
         <Property LongName="CANFDDecoder_9.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk9PoI2LPsAuth.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_9.SRRSRRODP_BrstGrp_Prtctd_Conse03_SRRSRRODPB5P_VOTk9PoI2LPsAuth.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_9.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/cantools/dbc/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../cantools/dbc/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_9.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_9.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_9.selection" Type="3"><![CDATA[SRRSRRODP.*_VOTk9\D]]></Property>
       <Property LongName="CANFDDecoder_9.maxNbOfOutputs" Type="1">20</Property>

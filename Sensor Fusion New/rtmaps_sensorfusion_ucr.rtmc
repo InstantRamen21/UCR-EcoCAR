@@ -2566,6 +2566,208 @@
       </OutputBox>
     </RTBoardView>
   </MacroComponentModel>
+  <MacroComponentModel Model="FCODP_FVLL" Version="">
+    <Component InstanceName="bypass_1" Model="bypass" Version="1.5.6" x="0" y="0" z="0">
+      <Input Name="input_1" LongName="bypass_1.input_1">
+        <Property LongName="bypass_1.input_1.readerType" Type="1">0</Property>
+        <Property LongName="bypass_1.input_1.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output_1" LongName="bypass_1.output_1">
+        <Property LongName="bypass_1.output_1.fifosize" Type="1">16</Property>
+        <Property LongName="bypass_1.output_1.periodic" Type="0">false</Property>
+        <Property LongName="bypass_1.output_1.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="bypass_1.nb_channels" Type="1">1</Property>
+      <Property LongName="bypass_1.us_timestamp_offset_1" Type="1">0</Property>
+      <Property LongName="bypass_1.special_actions_1" Type="4"><![CDATA[4|0|None|Reset to zero after timeout|Hold max value until timeout|Hold min value until timeout]]></Property>
+      <Property LongName="bypass_1.threaded" Type="0">true</Property>
+      <Property LongName="bypass_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="CANFDDecoder_2" Model="CANFDDecoder" Version="3.1.0" x="0" y="0" z="0">
+      <Input Name="input" LongName="CANFDDecoder_2.input">
+        <Property LongName="CANFDDecoder_2.input.readerType" Type="1">0</Property>
+        <Property LongName="CANFDDecoder_2.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVLLLVRlvtoMrkngAuth" LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVLLLVRlvtoMrkngAuth">
+        <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVLLLVRlvtoMrkngAuth.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVLLLVRlvtoMrkngAuth.periodic" Type="0">false</Property>
+        <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVLLLVRlvtoMrkngAuth.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVLLBndryCrsTmAuth" LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVLLBndryCrsTmAuth">
+        <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVLLBndryCrsTmAuth.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVLLBndryCrsTmAuth.periodic" Type="0">false</Property>
+        <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVLLBndryCrsTmAuth.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_2.show_available" Type="0">false</Property>
+      <Property LongName="CANFDDecoder_2.selection" Type="3"><![CDATA[FCODP.*_FVLL[^Tk]]]></Property>
+      <Property LongName="CANFDDecoder_2.maxNbOfOutputs" Type="1">2</Property>
+      <Property LongName="CANFDDecoder_2.create_val_outputs" Type="0">false</Property>
+      <Property LongName="CANFDDecoder_2.output_scalars_only" Type="0">true</Property>
+      <Property LongName="CANFDDecoder_2.verbose" Type="0">false</Property>
+      <Property LongName="CANFDDecoder_2.threaded" Type="0">false</Property>
+      <Property LongName="CANFDDecoder_2.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="PythonBridge_2" Model="PythonBridge" Version="4.5.0" x="0" y="0" z="0">
+      <Input Name="BndryCrsTmAuth" LongName="PythonBridge_2.BndryCrsTmAuth">
+        <Property LongName="PythonBridge_2.BndryCrsTmAuth.readerType" Type="1">4</Property>
+        <Property LongName="PythonBridge_2.BndryCrsTmAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="LVRlvtoMrkngAuth" LongName="PythonBridge_2.LVRlvtoMrkngAuth">
+        <Property LongName="PythonBridge_2.LVRlvtoMrkngAuth.readerType" Type="1">4</Property>
+        <Property LongName="PythonBridge_2.LVRlvtoMrkngAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="out" LongName="PythonBridge_2.out">
+        <Property LongName="PythonBridge_2.out.fifosize" Type="1">16</Property>
+        <Property LongName="PythonBridge_2.out.periodic" Type="0">false</Property>
+        <Property LongName="PythonBridge_2.out.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="PythonBridge_2.guard_begin" Type="0" SubType="128">true</Property>
+      <Property LongName="PythonBridge_2.internalInputs" Type="3" SubType="128"><![CDATA[BndryCrsTmAuth;11==#LVRlvtoMrkngAuth;11==]]></Property>
+      <Property LongName="PythonBridge_2.internalOutputs" Type="3" SubType="128"><![CDATA[out;25==;16]]></Property>
+      <Property LongName="PythonBridge_2.internalProperties" Type="3" SubType="128"><![CDATA[structName||13||FVLL||0]]></Property>
+      <ReadOnlyProperty LongName="PythonBridge_2.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
+      <Property LongName="PythonBridge_2.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
+      <Property LongName="PythonBridge_2.capturePythonPrint" Type="0">true</Property>
+      <Property LongName="PythonBridge_2.useTCPOnly" Type="0">false</Property>
+      <ReadOnlyProperty LongName="PythonBridge_2.pythonPID" Type="1">496168</ReadOnlyProperty>
+      <Property LongName="PythonBridge_2.FileSHMSize" Type="1">15000000</Property>
+      <Property LongName="PythonBridge_2.useNuitka" Type="0">false</Property>
+      <Property LongName="PythonBridge_2.loadingTimeout" Type="1">8000000</Property>
+      <ReadOnlyProperty LongName="PythonBridge_2.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="PythonBridge_2.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
+      <Property LongName="PythonBridge_2.className" Type="3"><![CDATA[rtmaps_python]]></Property>
+      <Property LongName="PythonBridge_2.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="PythonBridge_2.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_2.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
+      <Property LongName="PythonBridge_2.samplingPeriod" Type="1" SubType="1">40000</Property>
+      <Property LongName="PythonBridge_2.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
+      <ReadOnlyProperty LongName="PythonBridge_2.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="PythonBridge_2.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
+      <Property LongName="PythonBridge_2.structName" Type="3"><![CDATA[FVLL]]></Property>
+      <Property LongName="PythonBridge_2.guard_end" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="PythonBridge_2.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
+      <Property LongName="PythonBridge_2.threaded" Type="0">true</Property>
+      <Property LongName="PythonBridge_2.priority" Type="1">128</Property>
+    </Component>
+    <Connection Output="bypass_1.output_1" Input="CANFDDecoder_2.input"/>
+    <Connection Output="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVLLBndryCrsTmAuth" Input="PythonBridge_2.BndryCrsTmAuth"/>
+    <Connection Output="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVLLLVRlvtoMrkngAuth" Input="PythonBridge_2.LVRlvtoMrkngAuth"/>
+    <Input Name="CANFD" Target="bypass_1.input_1"/>
+    <Output Name="data" Target="PythonBridge_2.out"/>
+    <RTBoardView ID="JavaStudio1.0">
+      <ConnectionShape InstanceName="CANFDDecoder_2.input" color="0"/>
+      <ConnectionShape InstanceName="PythonBridge_2.BndryCrsTmAuth" color="0"/>
+      <ConnectionShape InstanceName="PythonBridge_2.LVRlvtoMrkngAuth" color="0"/>
+      <InputBox InstanceName="CANFD" x="832" y="232" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <OutputBox InstanceName="data" x="1072" y="288" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
+    </RTBoardView>
+  </MacroComponentModel>
+  <MacroComponentModel Model="FCODP_FVRL" Version="">
+    <Component InstanceName="bypass_1" Model="bypass" Version="1.5.6" x="0" y="0" z="0">
+      <Input Name="input_1" LongName="bypass_1.input_1">
+        <Property LongName="bypass_1.input_1.readerType" Type="1">0</Property>
+        <Property LongName="bypass_1.input_1.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output_1" LongName="bypass_1.output_1">
+        <Property LongName="bypass_1.output_1.fifosize" Type="1">16</Property>
+        <Property LongName="bypass_1.output_1.periodic" Type="0">false</Property>
+        <Property LongName="bypass_1.output_1.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="bypass_1.nb_channels" Type="1">1</Property>
+      <Property LongName="bypass_1.us_timestamp_offset_1" Type="1">0</Property>
+      <Property LongName="bypass_1.special_actions_1" Type="4"><![CDATA[4|0|None|Reset to zero after timeout|Hold max value until timeout|Hold min value until timeout]]></Property>
+      <Property LongName="bypass_1.threaded" Type="0">true</Property>
+      <Property LongName="bypass_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="CANFDDecoder_2" Model="CANFDDecoder" Version="3.1.0" x="0" y="0" z="0">
+      <Input Name="input" LongName="CANFDDecoder_2.input">
+        <Property LongName="CANFDDecoder_2.input.readerType" Type="1">0</Property>
+        <Property LongName="CANFDDecoder_2.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVRLLVRlvtoMrkngAuth" LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVRLLVRlvtoMrkngAuth">
+        <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVRLLVRlvtoMrkngAuth.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVRLLVRlvtoMrkngAuth.periodic" Type="0">false</Property>
+        <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVRLLVRlvtoMrkngAuth.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVRLBndryCrsTmAuth" LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVRLBndryCrsTmAuth">
+        <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVRLBndryCrsTmAuth.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVRLBndryCrsTmAuth.periodic" Type="0">false</Property>
+        <Property LongName="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVRLBndryCrsTmAuth.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/DBC/GM_GB_DWCAN8.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN8.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_2.show_available" Type="0">false</Property>
+      <Property LongName="CANFDDecoder_2.selection" Type="3"><![CDATA[FCODP.*_FVRL[^Tk]]]></Property>
+      <Property LongName="CANFDDecoder_2.maxNbOfOutputs" Type="1">2</Property>
+      <Property LongName="CANFDDecoder_2.create_val_outputs" Type="0">false</Property>
+      <Property LongName="CANFDDecoder_2.output_scalars_only" Type="0">true</Property>
+      <Property LongName="CANFDDecoder_2.verbose" Type="0">false</Property>
+      <Property LongName="CANFDDecoder_2.threaded" Type="0">false</Property>
+      <Property LongName="CANFDDecoder_2.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="PythonBridge_2" Model="PythonBridge" Version="4.5.0" x="0" y="0" z="0">
+      <Input Name="BndryCrsTmAuth" LongName="PythonBridge_2.BndryCrsTmAuth">
+        <Property LongName="PythonBridge_2.BndryCrsTmAuth.readerType" Type="1">4</Property>
+        <Property LongName="PythonBridge_2.BndryCrsTmAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="LVRlvtoMrkngAuth" LongName="PythonBridge_2.LVRlvtoMrkngAuth">
+        <Property LongName="PythonBridge_2.LVRlvtoMrkngAuth.readerType" Type="1">4</Property>
+        <Property LongName="PythonBridge_2.LVRlvtoMrkngAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="out" LongName="PythonBridge_2.out">
+        <Property LongName="PythonBridge_2.out.fifosize" Type="1">16</Property>
+        <Property LongName="PythonBridge_2.out.periodic" Type="0">false</Property>
+        <Property LongName="PythonBridge_2.out.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="PythonBridge_2.guard_begin" Type="0" SubType="128">true</Property>
+      <Property LongName="PythonBridge_2.internalInputs" Type="3" SubType="128"><![CDATA[BndryCrsTmAuth;11==#LVRlvtoMrkngAuth;11==]]></Property>
+      <Property LongName="PythonBridge_2.internalOutputs" Type="3" SubType="128"><![CDATA[out;25==;16]]></Property>
+      <Property LongName="PythonBridge_2.internalProperties" Type="3" SubType="128"><![CDATA[structName||13||FVRL||0]]></Property>
+      <ReadOnlyProperty LongName="PythonBridge_2.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
+      <Property LongName="PythonBridge_2.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
+      <Property LongName="PythonBridge_2.capturePythonPrint" Type="0">true</Property>
+      <Property LongName="PythonBridge_2.useTCPOnly" Type="0">false</Property>
+      <ReadOnlyProperty LongName="PythonBridge_2.pythonPID" Type="1">503356</ReadOnlyProperty>
+      <Property LongName="PythonBridge_2.FileSHMSize" Type="1">15000000</Property>
+      <Property LongName="PythonBridge_2.useNuitka" Type="0">false</Property>
+      <Property LongName="PythonBridge_2.loadingTimeout" Type="1">8000000</Property>
+      <ReadOnlyProperty LongName="PythonBridge_2.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="PythonBridge_2.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
+      <Property LongName="PythonBridge_2.className" Type="3"><![CDATA[rtmaps_python]]></Property>
+      <Property LongName="PythonBridge_2.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="PythonBridge_2.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_2.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
+      <Property LongName="PythonBridge_2.samplingPeriod" Type="1" SubType="1">40000</Property>
+      <Property LongName="PythonBridge_2.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
+      <ReadOnlyProperty LongName="PythonBridge_2.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="PythonBridge_2.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
+      <Property LongName="PythonBridge_2.structName" Type="3"><![CDATA[FVRL]]></Property>
+      <Property LongName="PythonBridge_2.guard_end" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="PythonBridge_2.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
+      <Property LongName="PythonBridge_2.threaded" Type="0">true</Property>
+      <Property LongName="PythonBridge_2.priority" Type="1">128</Property>
+    </Component>
+    <Connection Output="bypass_1.output_1" Input="CANFDDecoder_2.input"/>
+    <Connection Output="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVRLBndryCrsTmAuth" Input="PythonBridge_2.BndryCrsTmAuth"/>
+    <Connection Output="CANFDDecoder_2.FCODP_BrstGrp_Prtctd_Consecuti04_FCODPB2P_FVRLLVRlvtoMrkngAuth" Input="PythonBridge_2.LVRlvtoMrkngAuth"/>
+    <Input Name="CANFD" Target="bypass_1.input_1"/>
+    <Output Name="data" Target="PythonBridge_2.out"/>
+    <RTBoardView ID="JavaStudio1.0">
+      <ConnectionShape InstanceName="CANFDDecoder_2.input" color="0"/>
+      <ConnectionShape InstanceName="PythonBridge_2.BndryCrsTmAuth" color="0"/>
+      <ConnectionShape InstanceName="PythonBridge_2.LVRlvtoMrkngAuth" color="0"/>
+      <InputBox InstanceName="CANFD" x="912" y="216" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <OutputBox InstanceName="data" x="944" y="328" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
+    </RTBoardView>
+  </MacroComponentModel>
   <MacroComponentModel Model="FCODP_FVVO" Version="">
     <Component InstanceName="bypass_1" Model="bypass" Version="1.5.6" x="0" y="0" z="0">
       <Input Name="input_1" LongName="bypass_1.input_1">
@@ -7281,7 +7483,7 @@
       <ReadOnlyProperty LongName="PythonBridge_1.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_1.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_1.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_1.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_1.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_1.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_1.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_1.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -7351,7 +7553,7 @@
       <ReadOnlyProperty LongName="PythonBridge_2.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_2.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_2.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_2.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_2.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_2.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_2.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_2.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -7389,7 +7591,7 @@
       <ReadOnlyProperty LongName="PythonBridge_3.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_3.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_3.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_3.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_3.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_3.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_3.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_3.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -10587,7 +10789,7 @@
       <ReadOnlyProperty LongName="PythonBridge_1.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_1.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_1.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_1.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_1.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_1.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_1.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_1.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -10657,7 +10859,7 @@
       <ReadOnlyProperty LongName="PythonBridge_2.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_2.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_2.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_2.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_2.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_2.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_2.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_2.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -10727,7 +10929,7 @@
       <ReadOnlyProperty LongName="PythonBridge_3.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_3.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_3.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_3.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_3.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_3.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_3.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_3.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -10765,7 +10967,7 @@
       <ReadOnlyProperty LongName="PythonBridge_4.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_4.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_4.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_4.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_4.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_4.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_4.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_4.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -13985,7 +14187,7 @@
       <ReadOnlyProperty LongName="PythonBridge_1.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_1.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_1.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_1.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_1.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_1.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_1.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_1.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -14055,7 +14257,7 @@
       <ReadOnlyProperty LongName="PythonBridge_2.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_2.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_2.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_2.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_2.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_2.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_2.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_2.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -14125,7 +14327,7 @@
       <ReadOnlyProperty LongName="PythonBridge_3.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_3.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_3.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_3.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_3.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_3.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_3.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_3.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -14163,7 +14365,7 @@
       <ReadOnlyProperty LongName="PythonBridge_4.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_4.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_4.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_4.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_4.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_4.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_4.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_4.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -17383,7 +17585,7 @@
       <ReadOnlyProperty LongName="PythonBridge_1.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_1.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_1.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_1.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_1.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_1.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_1.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_1.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -17453,7 +17655,7 @@
       <ReadOnlyProperty LongName="PythonBridge_2.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_2.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_2.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_2.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_2.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_2.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_2.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_2.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -17523,7 +17725,7 @@
       <ReadOnlyProperty LongName="PythonBridge_3.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_3.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_3.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_3.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_3.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_3.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_3.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_3.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -17561,7 +17763,7 @@
       <ReadOnlyProperty LongName="PythonBridge_4.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_4.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_4.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_4.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_4.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_4.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_4.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_4.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -20781,7 +20983,7 @@
       <ReadOnlyProperty LongName="PythonBridge_1.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_1.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_1.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_1.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_1.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_1.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_1.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_1.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -20851,7 +21053,7 @@
       <ReadOnlyProperty LongName="PythonBridge_2.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_2.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_2.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_2.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_2.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_2.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_2.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_2.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -20921,7 +21123,7 @@
       <ReadOnlyProperty LongName="PythonBridge_3.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_3.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_3.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_3.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_3.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_3.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_3.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_3.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -20959,7 +21161,7 @@
       <ReadOnlyProperty LongName="PythonBridge_4.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_4.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_4.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_4.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_4.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_4.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_4.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_4.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -24179,7 +24381,7 @@
       <ReadOnlyProperty LongName="PythonBridge_1.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_1.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_1.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_1.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_1.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_1.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_1.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_1.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -24249,7 +24451,7 @@
       <ReadOnlyProperty LongName="PythonBridge_2.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_2.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_2.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_2.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_2.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_2.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_2.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_2.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -24319,7 +24521,7 @@
       <ReadOnlyProperty LongName="PythonBridge_3.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_3.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_3.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_3.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_3.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_3.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_3.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_3.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -24357,7 +24559,7 @@
       <ReadOnlyProperty LongName="PythonBridge_4.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_4.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_4.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_4.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_4.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_4.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_4.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_4.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -27577,7 +27779,7 @@
       <ReadOnlyProperty LongName="PythonBridge_1.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_1.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_1.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_1.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_1.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_1.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_1.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_1.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -27647,7 +27849,7 @@
       <ReadOnlyProperty LongName="PythonBridge_2.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_2.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_2.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_2.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_2.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_2.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_2.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_2.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -27717,7 +27919,7 @@
       <ReadOnlyProperty LongName="PythonBridge_3.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_3.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_3.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_3.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_3.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_3.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_3.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_3.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -27755,7 +27957,7 @@
       <ReadOnlyProperty LongName="PythonBridge_4.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="PythonBridge_4.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="PythonBridge_4.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="PythonBridge_4.pythonFilename" Type="3" SubType="80"><![CDATA[C:\Users\marco\projects\EcoCAR-CAV\Sensor Fusion New\Python_Scripts\rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
+      <Property LongName="PythonBridge_4.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/marco/projects/EcoCAR-CAV/Sensor Fusion New/Python_Scripts/rtmaps_pack_struct.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_pack_struct.py]]></Relative></Property>
       <Property LongName="PythonBridge_4.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="PythonBridge_4.samplingPeriod" Type="1" SubType="1">40000</Property>
       <Property LongName="PythonBridge_4.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>

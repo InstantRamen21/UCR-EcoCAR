@@ -169,46 +169,47 @@ def generate_script(
     script.append(
         "register <<C:/Program Files/Intempora/RTMaps 4/packages/rtmaps_canfd_processing.pck>>")
 
-    script.append(f"data_vectorizer {macrocomponent_prefix}data_vectorizer_1")
-    script.append(
-        f"{macrocomponent_prefix}data_vectorizer_1.p_nb_inputs = {numtracks}")
     script.append(f"bypass {macrocomponent_prefix}bypass_1")
     script.append(
         f"{macrocomponent_prefix}CANFD.output -> {macrocomponent_prefix}bypass_1.input_1")
 
-    # set sampling rate?
-    for (i, signals) in enumerate(tracks_signals, start=1):
-        script.append(f"CANFDDecoder {macrocomponent_prefix}CANFDDecoder_{i}")
+    if tracks_signals[0]:
+        script.append(f"data_vectorizer {macrocomponent_prefix}data_vectorizer_1")
         script.append(
-            rf"{macrocomponent_prefix}CANFDDecoder_{i}.selection = <<{group1}.*_{group2}Tk{tracks[i-1]}\D>>")
-        script.append(
-            f"{macrocomponent_prefix}bypass_1.output_1 -> {macrocomponent_prefix}CANFDDecoder_{i}.input")
-        script.append(
-            f"{macrocomponent_prefix}CANFDDecoder_{i}.maxNbOfOutputs = {len(signals)}")
-        script.append(
-            f"{macrocomponent_prefix}CANFDDecoder_{i}.create_val_outputs = false")
-        script.append(
-            f"{macrocomponent_prefix}CANFDDecoder_{i}.database = <<{input_file}>>")
-
-        script.append(f"PythonBridge {macrocomponent_prefix}PythonBridge_{i}")
-
-        if nuitka:
+            f"{macrocomponent_prefix}data_vectorizer_1.p_nb_inputs = {numtracks}")
+        # set sampling rate?
+        for (i, signals) in enumerate(tracks_signals, start=1):
+            script.append(f"CANFDDecoder {macrocomponent_prefix}CANFDDecoder_{i}")
             script.append(
-                f"{macrocomponent_prefix}PythonBridge_{i}.useNuitka = true")
+                rf"{macrocomponent_prefix}CANFDDecoder_{i}.selection = <<{group1}.*_{group2}Tk{tracks[i-1]}\D>>")
             script.append(
-                f"{macrocomponent_prefix}PythonBridge_{i}.pythonExecutable = <<{os.getcwd()}/build/rtmaps_pack_struct/rtmaps_pack_struct.exe>>")
-        else:
+                f"{macrocomponent_prefix}bypass_1.output_1 -> {macrocomponent_prefix}CANFDDecoder_{i}.input")
             script.append(
-                f"{macrocomponent_prefix}PythonBridge_{i}.pythonFilename = <<{os.getcwd()}/rtmaps_pack_struct.py>>")
+                f"{macrocomponent_prefix}CANFDDecoder_{i}.maxNbOfOutputs = {len(signals)}")
+            script.append(
+                f"{macrocomponent_prefix}CANFDDecoder_{i}.create_val_outputs = false")
+            script.append(
+                f"{macrocomponent_prefix}CANFDDecoder_{i}.database = <<{input_file}>>")
 
-        script.append(
-            f"{macrocomponent_prefix}PythonBridge_{i}.structName = <<{group2}_Track>>")
-        for (message, signal) in signals:
-            script.append(
-                f"{macrocomponent_prefix}CANFDDecoder_{i}.{message.name}_{signal.name} -> {macrocomponent_prefix}PythonBridge_{i}.{signal.name.split(group2)[-1].split(f"Tk{tracks[i-1]}")[-1].replace("Lgthdth", "PoILgth").replace("Pol", "PoI").replace("DynPrpStAuth", "DynPrpStsAuth")}")
+            script.append(f"PythonBridge {macrocomponent_prefix}PythonBridge_{i}")
 
-        script.append(
-            f"{macrocomponent_prefix}PythonBridge_{i}.out -> {macrocomponent_prefix}data_vectorizer_1.i_data_{i}")
+            if nuitka:
+                script.append(
+                    f"{macrocomponent_prefix}PythonBridge_{i}.useNuitka = true")
+                script.append(
+                    f"{macrocomponent_prefix}PythonBridge_{i}.pythonExecutable = <<{os.getcwd()}/build/rtmaps_pack_struct/rtmaps_pack_struct.exe>>")
+            else:
+                script.append(
+                    f"{macrocomponent_prefix}PythonBridge_{i}.pythonFilename = <<{os.getcwd()}/rtmaps_pack_struct.py>>")
+
+            script.append(
+                f"{macrocomponent_prefix}PythonBridge_{i}.structName = <<{group2}_Track>>")
+            for (message, signal) in signals:
+                script.append(
+                    f"{macrocomponent_prefix}CANFDDecoder_{i}.{message.name}_{signal.name} -> {macrocomponent_prefix}PythonBridge_{i}.{signal.name.split(group2)[-1].split(f"Tk{tracks[i-1]}")[-1].replace("Lgthdth", "PoILgth").replace("Pol", "PoI").replace("DynPrpStAuth", "DynPrpStsAuth")}")
+
+            script.append(
+                f"{macrocomponent_prefix}PythonBridge_{i}.out -> {macrocomponent_prefix}data_vectorizer_1.i_data_{i}")
 
     script.append(
         f"PythonBridge {macrocomponent_prefix}PythonBridge_{numtracks + 1}")
@@ -223,8 +224,9 @@ def generate_script(
             f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.pythonFilename = <<{os.getcwd()}/rtmaps_pack_struct.py>>")
     script.append(
         f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.structName = <<{group2}>>")
-    script.append(
-        f"{macrocomponent_prefix}data_vectorizer_1.o_data -> {macrocomponent_prefix}PythonBridge_{numtracks + 1}.Tracks")
+    if tracks_signals[0]:
+        script.append(
+            f"{macrocomponent_prefix}data_vectorizer_1.o_data -> {macrocomponent_prefix}PythonBridge_{numtracks + 1}.Tracks")
 
     if shared_signals:
         script.append(

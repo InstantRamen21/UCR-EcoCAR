@@ -41,6 +41,8 @@ groups: list[tuple[str, str, Iterable[int] | Iterable[str]]] = [
     ("SRRRRODP", "REO", range(1, 4)),
     ("SRRSLRODP", "REO", range(1, 4)),
     ("SRRSRRODP", "REO", range(1, 4)),
+    ("FCODP", "FVRL", [""]),
+    ("FCODP", "FVLL", [""]),
 ]
 
 
@@ -86,7 +88,8 @@ def generate_struct(shared_signals: list[tuple[cantools.database.Message | canto
     shared_fields = [(signal.name.split(group2)[-1], signal_to_type(signal))
                      for (_, signal) in shared_signals]
 
-    shared_fields_str = ',\n\t\t'.join(
+    shared_fields_str = f'("Tracks", {group2}_Track*{numtracks}),\n\t\t' if fields else ""
+    shared_fields_str += ',\n\t\t'.join(
         f'("{name}", {type})' for (name, type) in shared_fields)
 
     enum_map = generate_enums(signals, group)
@@ -98,30 +101,38 @@ def generate_struct(shared_signals: list[tuple[cantools.database.Message | canto
 
     type_hints = "\n\t".join(
         f"{name}: {enum_map.get(name, type)}" for (name, type) in fields)
-    shared_type_hints = "\n\t".join(
+    shared_type_hints = f'Tracks: list[{group2}_Track]\n\t' if fields else ""
+    shared_type_hints += "\n\t".join(
         f"{name}: {shared_enum_map.get(name, type)}" for (name, type) in shared_fields)
+    if shared_fields:
+        shared_type_hints += '\n'
 
-    struct = f'''class {group2}_Track(StructureWithEnums):
+    struct = []
+    if fields:
+        struct.append(f'''class {group2}_Track(StructureWithEnums):
     _pack_ = 1  # align memory
     _fields_ = [
         {fields_str}]
-    _map = {{
+''')
+        if enum_map:
+            struct.append(f'''\t_map = {{
         {struct_map}}}
-    {type_hints}
+''')
+        struct.append(f"\t{type_hints}\n\n\n")
 
-class {group2}(StructureWithEnums):
+    struct.append(f'''class {group2}(StructureWithEnums):
     numtracks = {numtracks}
     _pack_ = 1  # align memory
     _fields_ = [
-        ("Tracks", {group2}_Track*{numtracks}),
         {shared_fields_str}]
-    _map = {{
+''')
+    if shared_enum_map:
+        struct.append(f'''\t_map = {{
         {shared_struct_map}}}
-    Tracks: list[{group2}_Track]
-    {shared_type_hints}
-'''
+''')
+    struct.append(f"\t{shared_type_hints}")
 
-    return struct
+    return "".join(struct)
 
 
 def generate_struct_file(structs: dict[str: str]):
@@ -130,7 +141,7 @@ import enum
 from StructureWithEnums import *
 
 
-{"\n\n".join(f'''class {name}(enum.IntEnum):
+{"\n\n\n".join(f'''class {name}(enum.IntEnum):
 \t{",\n\t".join(f'{str(v).upper().replace(" ", "_").replace("2ND", "SECOND").replace("/", "_OR_")} = {k}' for (k, v) in enum.items())}''' for (enum, name) in zip(enums, enum_names))}
 
 
@@ -185,10 +196,10 @@ def generate_script(
             script.append(
                 f"{macrocomponent_prefix}PythonBridge_{i}.useNuitka = true")
             script.append(
-                f"{macrocomponent_prefix}PythonBridge_{i}.pythonExecutable = <<{os.getcwd()}\\build\\rtmaps_pack_struct\\rtmaps_pack_struct.exe>>")
+                f"{macrocomponent_prefix}PythonBridge_{i}.pythonExecutable = <<{os.getcwd()}/build/rtmaps_pack_struct/rtmaps_pack_struct.exe>>")
         else:
             script.append(
-                f"{macrocomponent_prefix}PythonBridge_{i}.pythonFilename = <<{os.getcwd()}\\rtmaps_pack_struct.py>>")
+                f"{macrocomponent_prefix}PythonBridge_{i}.pythonFilename = <<{os.getcwd()}/rtmaps_pack_struct.py>>")
 
         script.append(
             f"{macrocomponent_prefix}PythonBridge_{i}.structName = <<{group2}_Track>>")
@@ -206,15 +217,15 @@ def generate_script(
         script.append(
             f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.useNuitka = true")
         script.append(
-            f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.pythonExecutable = <<{os.getcwd()}\\build\\rtmaps_pack_struct\\rtmaps_pack_struct.exe>>")
+            f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.pythonExecutable = <<{os.getcwd()}/build/rtmaps_pack_struct/rtmaps_pack_struct.exe>>")
     else:
         script.append(
-            f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.pythonFilename = <<{os.getcwd()}\\rtmaps_pack_struct.py>>")
+            f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.pythonFilename = <<{os.getcwd()}/rtmaps_pack_struct.py>>")
     script.append(
         f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.structName = <<{group2}>>")
     script.append(
         f"{macrocomponent_prefix}data_vectorizer_1.o_data -> {macrocomponent_prefix}PythonBridge_{numtracks + 1}.Tracks")
-    
+
     if shared_signals:
         script.append(
             f"CANFDDecoder {macrocomponent_prefix}CANFDDecoder_{numtracks + 1}")
@@ -236,7 +247,7 @@ def generate_script(
     script.append(
         f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.out -> {macrocomponent_prefix}data.input")
 
-    with open(f"{os.getcwd()}\\out\\{group1}_{group2}.txt", "w") as f:
+    with open(f"{os.getcwd()}/out/{group1}_{group2}.txt", "w") as f:
         print('\n'.join(script), file=f)
 
 

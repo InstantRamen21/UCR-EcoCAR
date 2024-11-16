@@ -8,17 +8,20 @@ class PoIPsVis(enum.IntEnum):
     VISIBLE = 1,
     PROJECTED = 2
 
+
 class BrkLgtSts(enum.IntEnum):
     UNKNOWN = 0,
     OFF = 1,
     ON = 2,
     FLASHING = 3
 
+
 class CnfdSts(enum.IntEnum):
     HIGHLY_SPECULATIVE = 0,
     SPECULATIVE = 1,
     CONFIDENT = 2,
     HIGHLY_CONFIDENT = 3
+
 
 class FVVO_DynPrp(enum.IntEnum):
     HAS_NEVER_MOVED = 0,
@@ -29,9 +32,11 @@ class FVVO_DynPrp(enum.IntEnum):
     CROSSING_FROM_RIGHT_TO_LEFT = 5,
     UNKNOWN = 6
 
+
 class DynPrpSts(enum.IntEnum):
     STOPPED = 0,
     NOT_STOPPED = 1
+
 
 class LnAsmt(enum.IntEnum):
     UNKNOWN = 0,
@@ -41,11 +46,13 @@ class LnAsmt(enum.IntEnum):
     SECOND_RIGHT_LANE = 4,
     SECOND_LEFT_LANE = 5
 
+
 class MSts(enum.IntEnum):
     NO_OBJECT = 0,
     NEW_OBJECT = 1,
     LATENT_TRACK_NOT_DETECTED_THIS_CYCLE = 2,
     MEASURED_THIS_CYCLE = 3
+
 
 class TSLgtSts(enum.IntEnum):
     UNKNOWN = 0,
@@ -54,11 +61,13 @@ class TSLgtSts(enum.IntEnum):
     RIGHT = 3,
     BOTH = 4
 
+
 class VO_Typ(enum.IntEnum):
     UNKNOWN = 0,
     MOTORCYCLE = 1,
     VEHICLE = 2,
     TRUCK = 3
+
 
 class VO_DynPrp(enum.IntEnum):
     HAS_NEVER_MOVED = 0,
@@ -67,11 +76,13 @@ class VO_DynPrp(enum.IntEnum):
     CROSSING_FROM_LEFT_TO_RIGHT = 3,
     CROSSING_FROM_RIGHT_TO_LEFT = 4
 
+
 class Clr(enum.IntEnum):
     UNKNOWN = 0,
     WHITE = 1,
     YELLOW_OR_ORANGE = 2,
     OTHER = 3
+
 
 class PstnTyp(enum.IntEnum):
     UNKNOWN = 0,
@@ -88,11 +99,13 @@ class PstnTyp(enum.IntEnum):
     FIFTH_NEXT_LEFT_LANE = 11,
     FIFTH_NEXT_RIGHT_LANE = 12
 
+
 class Qlty(enum.IntEnum):
     VERY_LOW_QUALITY = 0,
     LOW_QUALITY = 1,
     PREDICTION = 2,
     HIGH_QUALITY = 3
+
 
 class FVLB_Typ(enum.IntEnum):
     UNDECIDED = 0,
@@ -104,9 +117,11 @@ class FVLB_Typ(enum.IntEnum):
     VIRTUAL = 6,
     TRIPLE_LINE = 7
 
+
 class DtnAqTmStmInv(enum.IntEnum):
     FALSE = 0,
     TRUE = 1
+
 
 class REO_Typ(enum.IntEnum):
     UNKNOWN = 0,
@@ -205,16 +220,14 @@ class FVVO_Track(StructureWithEnums):
     TypCnfdAuth: CnfdSts
     VehLnCrsTmAuth: ctypes.c_double
 
+
 class FVVO(StructureWithEnums):
     numtracks = 10
     _pack_ = 1  # align memory
     _fields_ = [
         ("Tracks", FVVO_Track*10),
-        ]
-    _map = {
-        }
+    ]
     Tracks: list[FVVO_Track]
-    
 
 
 class VO_Track(StructureWithEnums):
@@ -267,16 +280,14 @@ class VO_Track(StructureWithEnums):
     PoILVCAuth: ctypes.c_double
     TypCnfdAuth: CnfdSts
 
+
 class VO(StructureWithEnums):
     numtracks = 10
     _pack_ = 1  # align memory
     _fields_ = [
         ("Tracks", VO_Track*10),
-        ]
-    _map = {
-        }
+    ]
     Tracks: list[VO_Track]
-    
 
 
 class FVLB_Track(StructureWithEnums):
@@ -318,6 +329,7 @@ class FVLB_Track(StructureWithEnums):
     VSLgDistAuth: ctypes.c_int64
     WdthAuth: ctypes.c_double
 
+
 class FVLB(StructureWithEnums):
     numtracks = 11
     _pack_ = 1  # align memory
@@ -358,15 +370,31 @@ class REO_Track(StructureWithEnums):
     TypAuth: REO_Typ
     TypCnfdAuth: CnfdSts
 
+
 class REO(StructureWithEnums):
     numtracks = 2
     _pack_ = 1  # align memory
     _fields_ = [
         ("Tracks", REO_Track*2),
-        ]
-    _map = {
-        }
+    ]
     Tracks: list[REO_Track]
-    
 
 
+class FVRL(StructureWithEnums):
+    numtracks = 1
+    _pack_ = 1  # align memory
+    _fields_ = [
+        ("BndryCrsTmAuth", ctypes.c_double),
+        ("LVRlvtoMrkngAuth", ctypes.c_double)]
+    BndryCrsTmAuth: ctypes.c_double
+    LVRlvtoMrkngAuth: ctypes.c_double
+
+
+class FVLL(StructureWithEnums):
+    numtracks = 1
+    _pack_ = 1  # align memory
+    _fields_ = [
+        ("BndryCrsTmAuth", ctypes.c_double),
+        ("LVRlvtoMrkngAuth", ctypes.c_double)]
+    BndryCrsTmAuth: ctypes.c_double
+    LVRlvtoMrkngAuth: ctypes.c_double

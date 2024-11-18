@@ -1,13 +1,12 @@
 import sys
-import openpyxl
 import re
 import os
 import tkinter as tk
 from tkinter import filedialog
 import cantools
 import cantools.database
-import textwrap
 from typing import Iterable
+from pathlib import Path
 
 # c++ example
 # struct MyCStyleStructType
@@ -174,12 +173,14 @@ def generate_script(
         f"{macrocomponent_prefix}CANFD.output -> {macrocomponent_prefix}bypass_1.input_1")
 
     if tracks_signals[0]:
-        script.append(f"data_vectorizer {macrocomponent_prefix}data_vectorizer_1")
+        script.append(
+            f"data_vectorizer {macrocomponent_prefix}data_vectorizer_1")
         script.append(
             f"{macrocomponent_prefix}data_vectorizer_1.p_nb_inputs = {numtracks}")
         # set sampling rate?
         for (i, signals) in enumerate(tracks_signals, start=1):
-            script.append(f"CANFDDecoder {macrocomponent_prefix}CANFDDecoder_{i}")
+            script.append(
+                f"CANFDDecoder {macrocomponent_prefix}CANFDDecoder_{i}")
             script.append(
                 rf"{macrocomponent_prefix}CANFDDecoder_{i}.selection = <<{group1}.*_{group2}Tk{tracks[i-1]}\D>>")
             script.append(
@@ -191,7 +192,8 @@ def generate_script(
             script.append(
                 f"{macrocomponent_prefix}CANFDDecoder_{i}.database = <<{input_file}>>")
 
-            script.append(f"PythonBridge {macrocomponent_prefix}PythonBridge_{i}")
+            script.append(
+                f"PythonBridge {macrocomponent_prefix}PythonBridge_{i}")
 
             if nuitka:
                 script.append(
@@ -249,7 +251,9 @@ def generate_script(
     script.append(
         f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.out -> {macrocomponent_prefix}data.input")
 
-    with open(f"{os.getcwd()}/out/{group1}_{group2}.txt", "w") as f:
+    dbc = Path(os.getcwd()) / "out" / f"{group1}_{group2}.txt"
+
+    with dbc.open("w") as f:
         print('\n'.join(script), file=f)
 
 

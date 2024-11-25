@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<ComponentResources xmlns="http://schemas.intempora.com/RTMaps/2011/ComponentResources" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="ByteFlip" xsi:noNamespaceSchemaLocation="http://www.intempora.com/schemas/RTMaps/2011/ComponentResources.xsd">
+<Type>Component</Type>
+<IconFile/>
+<Lang lang="ENG">
+<GroupName/>
+<Documentation>
+<Component>
+<Alias>ByteFlip</Alias>
+<Description>
+<span><![CDATA[Flips the byte order of the input value.]]></span>
+</Description>
+</Component>
+<Output MAPSName="Out">
+<Alias>Out</Alias>
+<Description>
+<span><![CDATA[Input value with the byte order flipped]]></span>
+</Description>
+</Output>
+<Input MAPSName="In">
+<Alias>In</Alias>
+<Description>
+<span><![CDATA[Value to be flipped]]></span>
+</Description>
+</Input>
+</Documentation>
+</Lang>
+</ComponentResources>

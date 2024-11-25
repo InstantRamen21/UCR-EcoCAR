@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MacroPackage version="4.8.0" PackageVersion="" xmlns="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram.xsd http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram_RTBoardView.xsd">
+  <RequiredPackages>
+    <File><![CDATA[/opt/rtmaps/packages/rtmaps_can_processing.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_can_processing.pck]]></Relative></File>
+    <File><![CDATA[/opt/rtmaps/packages/rtmaps_can_SocketCAN.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_can_SocketCAN.pck]]></Relative></File>
+  </RequiredPackages>
+  <RequiredMacroPackages/>
+  <MacroComponentModel Model="DIDRequest" Version="">
+    <Component InstanceName="can_filter" Model="can_filter" Version="2.0.1" x="1248" y="192" z="0">
+      <Input Name="can_frames_in" LongName="can_filter.can_frames_in">
+        <Property LongName="can_filter.can_frames_in.readerType" Type="1">0</Property>
+        <Property LongName="can_filter.can_frames_in.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="can_frames_out" LongName="can_filter.can_frames_out">
+        <Property LongName="can_filter.can_frames_out.fifosize" Type="1">16</Property>
+        <Property LongName="can_filter.can_frames_out.periodic" Type="0">false</Property>
+        <Property LongName="can_filter.can_frames_out.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="can_filter.output_as_uniframe" Type="0">false</Property>
+      <Property LongName="can_filter.filtered_IDs" Type="3"><![CDATA[0x14daf145]]></Property>
+      <Property LongName="can_filter.threaded" Type="0">false</Property>
+      <Property LongName="can_filter.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="CANMux" Model="CANMux" Version="2.0.0" x="472" y="192" z="0">
+      <Input Name="oCAN0" LongName="CANMux.oCAN0">
+        <Property LongName="CANMux.oCAN0.readerType" Type="1">0</Property>
+        <Property LongName="CANMux.oCAN0.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="oCAN1" LongName="CANMux.oCAN1">
+        <Property LongName="CANMux.oCAN1.readerType" Type="1">0</Property>
+        <Property LongName="CANMux.oCAN1.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="oCAN" LongName="CANMux.oCAN">
+        <Property LongName="CANMux.oCAN.fifosize" Type="1">16</Property>
+        <Property LongName="CANMux.oCAN.periodic" Type="0">false</Property>
+        <Property LongName="CANMux.oCAN.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="CANMux.output_as_uniframe" Type="0">false</Property>
+      <Property LongName="CANMux.pNumberOfInputs" Type="1">2</Property>
+      <Property LongName="CANMux.pOutputCANFrameVectorSize" Type="1">1</Property>
+      <Property LongName="CANMux.threaded" Type="0">false</Property>
+      <Property LongName="CANMux.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="Condition" Model="Condition" Version="9.0.0" x="184" y="24" z="0">
+      <Input Name="generate" LongName="Condition.generate">
+        <Property LongName="Condition.generate.readerType" Type="1">0</Property>
+        <Property LongName="Condition.generate.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="Condition.output">
+        <Property LongName="Condition.output.fifosize" Type="1">16</Property>
+        <Property LongName="Condition.output.periodic" Type="0">false</Property>
+        <Property LongName="Condition.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputInteger" LongName="Condition.outputInteger">
+        <Property LongName="Condition.outputInteger.fifosize" Type="1">16</Property>
+        <Property LongName="Condition.outputInteger.periodic" Type="0">false</Property>
+        <Property LongName="Condition.outputInteger.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputInteger64" LongName="Condition.outputInteger64">
+        <Property LongName="Condition.outputInteger64.fifosize" Type="1">16</Property>
+        <Property LongName="Condition.outputInteger64.periodic" Type="0">false</Property>
+        <Property LongName="Condition.outputInteger64.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputFloat32" LongName="Condition.outputFloat32">
+        <Property LongName="Condition.outputFloat32.fifosize" Type="1">16</Property>
+        <Property LongName="Condition.outputFloat32.periodic" Type="0">false</Property>
+        <Property LongName="Condition.outputFloat32.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Condition.condition" Type="3"><![CDATA[generate >= 0]]></Property>
+      <Property LongName="Condition.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <Property LongName="Condition.expression" Type="3"><![CDATA[1]]></Property>
+      <Property LongName="Condition.expression_false" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Condition.autoConnect" Type="0">false</Property>
+      <Property LongName="Condition.then" Type="3"><![CDATA[DIDRequest::RequestFrameGenerator.generateCANFrame]]></Property>
+      <Property LongName="Condition.else" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Condition.preFormat" Type="0">false</Property>
+      <Property LongName="Condition.name" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Condition.unit" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Condition.period" Type="1">100000</Property>
+      <Property LongName="Condition.async_commands" Type="0">true</Property>
+      <Property LongName="Condition.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="Condition.threaded" Type="0">true</Property>
+      <Property LongName="Condition.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="RequestFrameGenerator" Model="CANFramesGenerator" Version="2.0.1" x="184" y="192" z="0">
+      <Output Name="output" LongName="RequestFrameGenerator.output">
+        <Property LongName="RequestFrameGenerator.output.fifosize" Type="1">16</Property>
+        <Property LongName="RequestFrameGenerator.output.periodic" Type="0">false</Property>
+        <Property LongName="RequestFrameGenerator.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="RequestFrameGenerator.output_as_uniframe" Type="0">false</Property>
+      <Property LongName="RequestFrameGenerator.identifier" Type="1" SubType="8">0x14da45f1</Property>
+      <Property LongName="RequestFrameGenerator.extended" Type="0">true</Property>
+      <Property LongName="RequestFrameGenerator.remote" Type="0">false</Property>
+      <Property LongName="RequestFrameGenerator.dataLength" Type="1">8</Property>
+      <Property LongName="RequestFrameGenerator.timingsFrames" Type="0">false</Property>
+      <Property LongName="RequestFrameGenerator.mode" Type="4"><![CDATA[2|1|generatePeriodically|generateOnAction]]></Property>
+      <Property LongName="RequestFrameGenerator.period" Type="1">1000000</Property>
+      <Property LongName="RequestFrameGenerator.dataValue0" Type="1">3</Property>
+      <Property LongName="RequestFrameGenerator.dataValue1" Type="1">34</Property>
+      <Property LongName="RequestFrameGenerator.dataValue2" Type="1">240</Property>
+      <Property LongName="RequestFrameGenerator.dataValue3" Type="1">132</Property>
+      <Property LongName="RequestFrameGenerator.dataValue4" Type="1">0</Property>
+      <Property LongName="RequestFrameGenerator.dataValue5" Type="1">0</Property>
+      <Property LongName="RequestFrameGenerator.dataValue6" Type="1">0</Property>
+      <Property LongName="RequestFrameGenerator.dataValue7" Type="1">0</Property>
+      <Property LongName="RequestFrameGenerator.threaded" Type="0">true</Property>
+      <Property LongName="RequestFrameGenerator.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="socketcan2_1" Model="socketcan2" Version="2.2.1" x="824" y="192" z="0">
+      <Input Name="i_frame" LongName="socketcan2_1.i_frame">
+        <Property LongName="socketcan2_1.i_frame.readerType" Type="1">0</Property>
+        <Property LongName="socketcan2_1.i_frame.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="o_frame" LongName="socketcan2_1.o_frame">
+        <Property LongName="socketcan2_1.o_frame.fifosize" Type="1">16</Property>
+        <Property LongName="socketcan2_1.o_frame.periodic" Type="0">false</Property>
+        <Property LongName="socketcan2_1.o_frame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="socketcan2_1.p_bus_type" Type="4"><![CDATA[2|0|CAN|CAN FD]]></Property>
+      <Property LongName="socketcan2_1.p_frame_type" Type="4"><![CDATA[2|1|MAPSCANUniFrame|MAPSCANFrame (Legacy)]]></Property>
+      <Property LongName="socketcan2_1.can_bridge_package" Type="3" SubType="80"><![CDATA[]]></Property>
+      <Property LongName="socketcan2_1.can_bridge_channel" Type="3"><![CDATA[]]></Property>
+      <Property LongName="socketcan2_1.p_interface" Type="3"><![CDATA[can0]]></Property>
+      <ReadOnlyProperty LongName="socketcan2_1.p_interface_index" Type="3"><![CDATA[10]]></ReadOnlyProperty>
+      <ReadOnlyProperty LongName="socketcan2_1.p_subsection_begin_rx" Type="3" SubType="256"><![CDATA[RX]]></ReadOnlyProperty>
+      <Property LongName="socketcan2_1.p_enable_rx" Type="0">true</Property>
+      <Property LongName="socketcan2_1.p_rx_mode" Type="4"><![CDATA[2|0|Polling|Event-Based]]></Property>
+      <Property LongName="socketcan2_1.p_rx_polling_period_us" Type="1" SubType="1">5000</Property>
+      <Property LongName="socketcan2_1.p_rx_queue_size" Type="1">256</Property>
+      <Property LongName="socketcan2_1.p_rx_id_filter" Type="3"><![CDATA[]]></Property>
+      <Property LongName="socketcan2_1.p_vectorize_rx_frames" Type="0">true</Property>
+      <Property LongName="socketcan2_1.p_use_hardware_ts" Type="0">false</Property>
+      <ReadOnlyProperty LongName="socketcan2_1.p_subsection_end_rx" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="socketcan2_1.p_subsection_begin_tx" Type="3" SubType="256"><![CDATA[TX]]></ReadOnlyProperty>
+      <Property LongName="socketcan2_1.p_enable_tx" Type="0">true</Property>
+      <ReadOnlyProperty LongName="socketcan2_1.p_subsection_end_tx" Type="0" SubType="512">true</ReadOnlyProperty>
+      <Property LongName="socketcan2_1.threaded" Type="0">true</Property>
+      <Property LongName="socketcan2_1.priority" Type="1">128</Property>
+    </Component>
+    <Connection Output="socketcan2_1.o_frame" Input="can_filter.can_frames_in"/>
+    <Connection Output="RequestFrameGenerator.output" Input="CANMux.oCAN0"/>
+    <Connection Output="CANMux.oCAN" Input="socketcan2_1.i_frame"/>
+    <Input Name="TriggerRequest" Target="Condition.generate"/>
+    <Input Name="ContRequest" Target="CANMux.oCAN1"/>
+    <Output Name="ResponseFrames" Target="can_filter.can_frames_out"/>
+    <Property Name="RequestFrameID" Target="RequestFrameGenerator.identifier"/>
+    <Property Name="FilterResponseID" Target="can_filter.filtered_IDs"/>
+    <Property Name="TriggerName" Target="Condition.then"/>
+    <RTBoardView ID="JavaStudio1.0">
+      <CommentBox x="1185" y="15" z="-1" w="165" h="529" align="5" bgcolor="d2d2d2" fgcolor="0">Filter CAN IDs to only those for DID request (0x142af1xx)</CommentBox>
+      <CommentBox x="1355" y="15" z="-1" w="120" h="529" align="5" bgcolor="d2d2d2" fgcolor="0">Outputs</CommentBox>
+      <CommentBox x="4" y="14" z="-1" w="114" h="529" align="5" bgcolor="d2d2d2" fgcolor="0">Inputs</CommentBox>
+      <CommentBox x="121" y="14" z="-2" w="1060" h="529" align="5" bgcolor="d2d2d2" fgcolor="0">Make Request</CommentBox>
+      <ConnectionShape InstanceName="can_filter.can_frames_in" color="0"/>
+      <ConnectionShape InstanceName="CANMux.oCAN0" color="0"/>
+      <ConnectionShape InstanceName="socketcan2_1.i_frame" color="0"/>
+      <InputBox InstanceName="TriggerRequest" x="96" y="48" z="0" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="ContRequest" x="96" y="304" z="0" reversed="false">
+        <Description/>
+      </InputBox>
+      <OutputBox InstanceName="ResponseFrames" x="1360" y="320" z="0" reversed="false">
+        <Description/>
+      </OutputBox>
+    </RTBoardView>
+  </MacroComponentModel>
+</MacroPackage>

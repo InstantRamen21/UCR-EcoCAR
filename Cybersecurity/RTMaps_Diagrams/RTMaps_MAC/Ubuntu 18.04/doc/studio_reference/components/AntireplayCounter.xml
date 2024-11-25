@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<ComponentResources xmlns="http://schemas.intempora.com/RTMaps/2011/ComponentResources" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="AntireplayCounter" xsi:noNamespaceSchemaLocation="http://www.intempora.com/schemas/RTMaps/2011/ComponentResources.xsd">
+<Type>Component</Type>
+<IconFile/>
+<Lang lang="ENG">
+<GroupName/>
+<Documentation>
+<Component>
+<Alias>AntireplayCounter</Alias>
+<Description>
+<span><![CDATA[<p>This component is used to generate the anti-replay counter needed to authenticate secured CAN messages. The same anti-replay counter component is used for both the Prtctd message and the PCSM message.</p>
+<p>The counter value can be initialized either by a value stored in a file (set by the Counter_Value_File property), or through the input SetCount.</p>]]></span>
+</Description>
+</Component>
+<Property MAPSName="Counter_Value_File">
+<Alias>Counter_Value_File</Alias>
+<Description>
+<span><![CDATA[Path to file that contains the value of the counter. This file should contain a single line with a number, nothing more. The value is read on diagram startup, and the current counter is written to the file on diagram shutdown.]]></span>
+</Description>
+</Property>
+<Output MAPSName="Count">
+<Alias>Count</Alias>
+<Description>
+<span><![CDATA[counter value if input was Trigger. Used for Prtctd messge.]]></span>
+</Description>
+</Output>
+<Output MAPSName="CountPCSM">
+<Alias>CountPCSM</Alias>
+<Description>
+<span><![CDATA[counter value if input was TriggerPCSM. Used for PCSM messge.]]></span>
+</Description>
+</Output>
+<Input MAPSName="Trigger">
+<Alias>Trigger</Alias>
+<Description>
+<span><![CDATA[Used to trigger an increment in the counter when you send a Prtctd message.]]></span>
+</Description>
+</Input>
+<Input MAPSName="TriggerPCSM">
+<Alias>TriggerPCSM</Alias>
+<Description>
+<span><![CDATA[Used to trigger an increment in the counter when you send a PCSM message.]]></span>
+</Description>
+</Input>
+<Input MAPSName="SetCount">
+<Alias>SetCount</Alias>
+<Description>
+<span><![CDATA[Sets the current counter value to what is recieved on this input. The input is ignored if the current counter value is greater than the input.]]></span>
+</Description>
+</Input>
+</Documentation>
+</Lang>
+</ComponentResources>

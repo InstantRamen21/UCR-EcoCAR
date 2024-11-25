@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MacroPackage version="4.8.0" PackageVersion="" xmlns="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram.xsd http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram_RTBoardView.xsd">
+  <RequiredPackages>
+    <File><![CDATA[/opt/rtmaps/packages/rtmaps_can_processing.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_can_processing.pck]]></Relative></File>
+    <File><![CDATA[/opt/rtmaps/packages/rtmaps_can_SocketCAN.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_can_SocketCAN.pck]]></Relative></File>
+    <File><![CDATA[/opt/rtmaps/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]></Relative></File>
+  </RequiredPackages>
+  <RequiredMacroPackages/>
+  <MacroComponentModel Model="DTC_request" Version="">
+    <Component InstanceName="can_filter_1_1" Model="can_filter" Version="2.0.1" x="592" y="264" z="0">
+      <Input Name="can_frames_in" LongName="can_filter_1_1.can_frames_in">
+        <Property LongName="can_filter_1_1.can_frames_in.readerType" Type="1">0</Property>
+        <Property LongName="can_filter_1_1.can_frames_in.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="can_frames_out" LongName="can_filter_1_1.can_frames_out">
+        <Property LongName="can_filter_1_1.can_frames_out.fifosize" Type="1">16</Property>
+        <Property LongName="can_filter_1_1.can_frames_out.periodic" Type="0">false</Property>
+        <Property LongName="can_filter_1_1.can_frames_out.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="can_filter_1_1.output_as_uniframe" Type="0">false</Property>
+      <Property LongName="can_filter_1_1.filtered_IDs" Type="3"><![CDATA[0x14daf1cb;]]></Property>
+      <Property LongName="can_filter_1_1.threaded" Type="0">false</Property>
+      <Property LongName="can_filter_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="Condition_1_1" Model="Condition" Version="9.0.0" x="472" y="16" z="0">
+      <Input Name="button" LongName="Condition_1_1.button">
+        <Property LongName="Condition_1_1.button.readerType" Type="1">0</Property>
+        <Property LongName="Condition_1_1.button.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="Condition_1_1.output">
+        <Property LongName="Condition_1_1.output.fifosize" Type="1">16</Property>
+        <Property LongName="Condition_1_1.output.periodic" Type="0">false</Property>
+        <Property LongName="Condition_1_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputInteger" LongName="Condition_1_1.outputInteger">
+        <Property LongName="Condition_1_1.outputInteger.fifosize" Type="1">16</Property>
+        <Property LongName="Condition_1_1.outputInteger.periodic" Type="0">false</Property>
+        <Property LongName="Condition_1_1.outputInteger.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputInteger64" LongName="Condition_1_1.outputInteger64">
+        <Property LongName="Condition_1_1.outputInteger64.fifosize" Type="1">16</Property>
+        <Property LongName="Condition_1_1.outputInteger64.periodic" Type="0">false</Property>
+        <Property LongName="Condition_1_1.outputInteger64.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputFloat32" LongName="Condition_1_1.outputFloat32">
+        <Property LongName="Condition_1_1.outputFloat32.fifosize" Type="1">16</Property>
+        <Property LongName="Condition_1_1.outputFloat32.periodic" Type="0">false</Property>
+        <Property LongName="Condition_1_1.outputFloat32.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Condition_1_1.condition" Type="3"><![CDATA[button > 0]]></Property>
+      <Property LongName="Condition_1_1.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <Property LongName="Condition_1_1.expression" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Condition_1_1.expression_false" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Condition_1_1.autoConnect" Type="0">false</Property>
+      <Property LongName="Condition_1_1.then" Type="3"><![CDATA[DTCRequestFrameGenerator.generateCANFrame]]></Property>
+      <Property LongName="Condition_1_1.else" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Condition_1_1.preFormat" Type="0">false</Property>
+      <Property LongName="Condition_1_1.name" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Condition_1_1.unit" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Condition_1_1.period" Type="1">100000</Property>
+      <Property LongName="Condition_1_1.async_commands" Type="0">true</Property>
+      <Property LongName="Condition_1_1.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="Condition_1_1.threaded" Type="0">true</Property>
+      <Property LongName="Condition_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="DTCRequestFrameGenerator_1" Model="CANFramesGenerator" Version="2.0.1" x="224" y="136" z="0">
+      <Output Name="output" LongName="DTCRequestFrameGenerator_1.output">
+        <Property LongName="DTCRequestFrameGenerator_1.output.fifosize" Type="1">16</Property>
+        <Property LongName="DTCRequestFrameGenerator_1.output.periodic" Type="0">false</Property>
+        <Property LongName="DTCRequestFrameGenerator_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="DTCRequestFrameGenerator_1.output_as_uniframe" Type="0">false</Property>
+      <Property LongName="DTCRequestFrameGenerator_1.identifier" Type="1" SubType="8">0x10dbfef1</Property>
+      <Property LongName="DTCRequestFrameGenerator_1.extended" Type="0">true</Property>
+      <Property LongName="DTCRequestFrameGenerator_1.remote" Type="0">false</Property>
+      <Property LongName="DTCRequestFrameGenerator_1.dataLength" Type="1">8</Property>
+      <Property LongName="DTCRequestFrameGenerator_1.timingsFrames" Type="0">false</Property>
+      <Property LongName="DTCRequestFrameGenerator_1.mode" Type="4"><![CDATA[2|1|generatePeriodically|generateOnAction]]></Property>
+      <Property LongName="DTCRequestFrameGenerator_1.period" Type="1">1000000</Property>
+      <Property LongName="DTCRequestFrameGenerator_1.dataValue0" Type="1">3</Property>
+      <Property LongName="DTCRequestFrameGenerator_1.dataValue1" Type="1">25</Property>
+      <Property LongName="DTCRequestFrameGenerator_1.dataValue2" Type="1">2</Property>
+      <Property LongName="DTCRequestFrameGenerator_1.dataValue3" Type="1">175</Property>
+      <Property LongName="DTCRequestFrameGenerator_1.dataValue4" Type="1">0</Property>
+      <Property LongName="DTCRequestFrameGenerator_1.dataValue5" Type="1">0</Property>
+      <Property LongName="DTCRequestFrameGenerator_1.dataValue6" Type="1">0</Property>
+      <Property LongName="DTCRequestFrameGenerator_1.dataValue7" Type="1">0</Property>
+      <Property LongName="DTCRequestFrameGenerator_1.threaded" Type="0">true</Property>
+      <Property LongName="DTCRequestFrameGenerator_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="PythonBridge_1_1" Model="PythonBridge" Version="4.4.7" x="848" y="272" z="0">
+      <Input Name="in" LongName="PythonBridge_1_1.in">
+        <Property LongName="PythonBridge_1_1.in.readerType" Type="1">0</Property>
+        <Property LongName="PythonBridge_1_1.in.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="DTCs" LongName="PythonBridge_1_1.DTCs">
+        <Property LongName="PythonBridge_1_1.DTCs.fifosize" Type="1">16</Property>
+        <Property LongName="PythonBridge_1_1.DTCs.periodic" Type="0">false</Property>
+        <Property LongName="PythonBridge_1_1.DTCs.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="PythonBridge_1_1.guard_begin" Type="0" SubType="128">true</Property>
+      <Property LongName="PythonBridge_1_1.internalInputs" Type="3" SubType="128"><![CDATA[in;16==]]></Property>
+      <Property LongName="PythonBridge_1_1.internalOutputs" Type="3" SubType="128"><![CDATA[DTCs;0==;100000]]></Property>
+      <Property LongName="PythonBridge_1_1.internalProperties" Type="3" SubType="128"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="PythonBridge_1_1.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
+      <Property LongName="PythonBridge_1_1.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
+      <Property LongName="PythonBridge_1_1.capturePythonPrint" Type="0">true</Property>
+      <Property LongName="PythonBridge_1_1.useTCPOnly" Type="0">false</Property>
+      <ReadOnlyProperty LongName="PythonBridge_1_1.pythonPID" Type="1">47056</ReadOnlyProperty>
+      <Property LongName="PythonBridge_1_1.FileSHMSize" Type="1">15000000</Property>
+      <Property LongName="PythonBridge_1_1.useNuitka" Type="0">false</Property>
+      <ReadOnlyProperty LongName="PythonBridge_1_1.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="PythonBridge_1_1.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
+      <Property LongName="PythonBridge_1_1.className" Type="3"><![CDATA[rtmaps_python]]></Property>
+      <Property LongName="PythonBridge_1_1.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="PythonBridge_1_1.pythonFilename" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/Diagnostics/Python_Scripts/rtmaps_LYRIQ_DTCDecoder.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Python_Scripts/rtmaps_LYRIQ_DTCDecoder.py]]></Relative></Property>
+      <Property LongName="PythonBridge_1_1.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
+      <Property LongName="PythonBridge_1_1.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
+      <ReadOnlyProperty LongName="PythonBridge_1_1.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="PythonBridge_1_1.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
+      <Property LongName="PythonBridge_1_1.guard_end" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="PythonBridge_1_1.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
+      <Property LongName="PythonBridge_1_1.threaded" Type="0">true</Property>
+      <Property LongName="PythonBridge_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="RecFile_1_1" Model="RecFile" Version="2.16.1" x="1096" y="256" z="0">
+      <Input Name="PythonBridge_1_1.DTCs.input" LongName="RecFile_1_1.PythonBridge_1_1.DTCs.input">
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.trigger" Type="0">true</Property>
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.triggerAtStart" Type="4"><![CDATA[3|0|Do not change|True|False]]></Property>
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.triggerBufferTime" Type="1" SubType="1">0</Property>
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.triggerBufferSize" Type="1">0</Property>
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.triggerReleaseTime" Type="1" SubType="1">0</Property>
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.triggerReleaseSize" Type="1">0</Property>
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.recordPath" Type="3" SubType="32"><![CDATA[]]></Property>
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.fastRecordPath" Type="3" SubType="32"><![CDATA[]]></Property>
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.alias" Type="3"><![CDATA[]]></Property>
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.record_to_subfolder" Type="0">false</Property>
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.subfolder_relative_path" Type="3"><![CDATA[]]></Property>
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.useTimestamp" Type="0">false</Property>
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.threaded" Type="0">true</Property>
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.priority" Type="1">128</Property>
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.create_secondary_file" Type="0">true</Property>
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.overload_extension" Type="3"><![CDATA[]]></Property>
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.endl" Type="0">false</Property>
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.timestamp" Type="0">false</Property>
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.timeFormat" Type="4"><![CDATA[4|2|YYYY/MM/DD hh:mm:ss.etc UTC|YYYY/MM/DD hh:mm:ss.etc Local Time|hh:mm:ss.etc|no format]]></Property>
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.append_utc_local_suffix" Type="0">true</Property>
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.timestampingPrecision" Type="4"><![CDATA[2|1|Milliseconds|Microseconds]]></Property>
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.separator" Type="4"><![CDATA[3|0|space|tab|semicolon]]></Property>
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.flushAfterEachData" Type="0">false</Property>
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.input.readerType" Type="1">0</Property>
+        <Property LongName="RecFile_1_1.PythonBridge_1_1.DTCs.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Property LongName="RecFile_1_1.path" Type="3" SubType="32"><![CDATA[/home/autera-admin/RTMaps/logs/dtc/]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../RTMaps/logs/dtc]]></Relative></Property>
+      <ReadOnlyProperty LongName="RecFile_1_1.recordPath" Type="3"><![CDATA[]]></ReadOnlyProperty>
+      <Property LongName="RecFile_1_1.fastRecordPath" Type="3" SubType="32"><![CDATA[]]></Property>
+      <Property LongName="RecFile_1_1.comments" Type="3"><![CDATA[]]></Property>
+      <Property LongName="RecFile_1_1.blackbox" Type="1" SubType="128">0</Property>
+      <Property LongName="RecFile_1_1.record_buffer_delay" Type="1">1000000</Property>
+      <Property LongName="RecFile_1_1.delay" Type="1" SubType="128">0</Property>
+      <Property LongName="RecFile_1_1.createFolder" Type="0">true</Property>
+      <Property LongName="RecFile_1_1.record_to_subfolders" Type="0">false</Property>
+      <Property LongName="RecFile_1_1.add_record_start_time_to_folder_and_file_names" Type="0">false</Property>
+      <Property LongName="RecFile_1_1.allow_record_overwrite" Type="0">false</Property>
+      <ReadOnlyProperty LongName="RecFile_1_1.record_start_time" Type="3"><![CDATA[]]></ReadOnlyProperty>
+      <ReadOnlyProperty LongName="RecFile_1_1.triggered_record_methods" Type="3"><![CDATA[]]></ReadOnlyProperty>
+      <Property LongName="RecFile_1_1.threaded" Type="0">false</Property>
+      <Property LongName="RecFile_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="socketcan2_1_1" Model="socketcan2" Version="2.2.1" x="400" y="192" z="0">
+      <Input Name="i_frame" LongName="socketcan2_1_1.i_frame">
+        <Property LongName="socketcan2_1_1.i_frame.readerType" Type="1">0</Property>
+        <Property LongName="socketcan2_1_1.i_frame.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="o_frame" LongName="socketcan2_1_1.o_frame">
+        <Property LongName="socketcan2_1_1.o_frame.fifosize" Type="1">16</Property>
+        <Property LongName="socketcan2_1_1.o_frame.periodic" Type="0">false</Property>
+        <Property LongName="socketcan2_1_1.o_frame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="socketcan2_1_1.p_bus_type" Type="4"><![CDATA[2|0|CAN|CAN FD]]></Property>
+      <Property LongName="socketcan2_1_1.p_frame_type" Type="4"><![CDATA[2|1|MAPSCANUniFrame|MAPSCANFrame (Legacy)]]></Property>
+      <Property LongName="socketcan2_1_1.can_bridge_package" Type="3" SubType="80"><![CDATA[]]></Property>
+      <Property LongName="socketcan2_1_1.can_bridge_channel" Type="3"><![CDATA[]]></Property>
+      <Property LongName="socketcan2_1_1.p_interface" Type="3"><![CDATA[can2]]></Property>
+      <ReadOnlyProperty LongName="socketcan2_1_1.p_interface_index" Type="3"><![CDATA[13]]></ReadOnlyProperty>
+      <ReadOnlyProperty LongName="socketcan2_1_1.p_subsection_begin_rx" Type="3" SubType="256"><![CDATA[RX]]></ReadOnlyProperty>
+      <Property LongName="socketcan2_1_1.p_enable_rx" Type="0">true</Property>
+      <Property LongName="socketcan2_1_1.p_rx_mode" Type="4"><![CDATA[2|0|Polling|Event-Based]]></Property>
+      <Property LongName="socketcan2_1_1.p_rx_polling_period_us" Type="1" SubType="1">5000</Property>
+      <Property LongName="socketcan2_1_1.p_rx_queue_size" Type="1">256</Property>
+      <Property LongName="socketcan2_1_1.p_rx_id_filter" Type="3"><![CDATA[]]></Property>
+      <Property LongName="socketcan2_1_1.p_vectorize_rx_frames" Type="0">true</Property>
+      <Property LongName="socketcan2_1_1.p_use_hardware_ts" Type="0">false</Property>
+      <ReadOnlyProperty LongName="socketcan2_1_1.p_subsection_end_rx" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="socketcan2_1_1.p_subsection_begin_tx" Type="3" SubType="256"><![CDATA[TX]]></ReadOnlyProperty>
+      <Property LongName="socketcan2_1_1.p_enable_tx" Type="0">true</Property>
+      <ReadOnlyProperty LongName="socketcan2_1_1.p_subsection_end_tx" Type="0" SubType="512">true</ReadOnlyProperty>
+      <Property LongName="socketcan2_1_1.threaded" Type="0">true</Property>
+      <Property LongName="socketcan2_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Connection Output="socketcan2_1_1.o_frame" Input="can_filter_1_1.can_frames_in"/>
+    <Connection Output="can_filter_1_1.can_frames_out" Input="PythonBridge_1_1.in"/>
+    <Connection Output="PythonBridge_1_1.DTCs" Input="RecFile_1_1.PythonBridge_1_1.DTCs.input">
+      <Record Method="txt" neverskipping="false" useTimestamp="false"/>
+    </Connection>
+    <Connection Output="DTCRequestFrameGenerator_1.output" Input="socketcan2_1_1.i_frame"/>
+    <Input Name="TriggerRequest" Target="Condition_1_1.button"/>
+    <Property Name="requestFrameID" Target="DTCRequestFrameGenerator_1.identifier"/>
+    <Property Name="FilterResponseID" Target="can_filter_1_1.filtered_IDs"/>
+    <RTBoardView ID="JavaStudio1.0">
+      <ComponentBox InstanceName="can_filter_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="Condition_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="DTCRequestFrameGenerator_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="PythonBridge_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="RecFile_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="socketcan2_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ConnectionShape InstanceName="can_filter_1_1.can_frames_in" color="0"/>
+      <ConnectionShape InstanceName="PythonBridge_1_1.in" color="0"/>
+      <ConnectionShape InstanceName="RecFile_1_1.PythonBridge_1_1.DTCs.input" color="0"/>
+      <ConnectionShape InstanceName="socketcan2_1_1.i_frame" color="0"/>
+      <InputBox InstanceName="TriggerRequest" x="328" y="64" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+    </RTBoardView>
+  </MacroComponentModel>
+</MacroPackage>

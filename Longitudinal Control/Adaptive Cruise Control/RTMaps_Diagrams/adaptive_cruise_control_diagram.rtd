@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RTMapsDiagram version="4.8.0" EngineVersion="4.11" xmlns="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram.xsd">
+  <RequiredPackages>
+    <File Version="4.0.1"><![CDATA[C:/Program Files/Intempora/RTMaps 4/packages/rtmaps_blf/rtmaps_blf.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_blf/rtmaps_blf.pck]]></Relative></File>
+  </RequiredPackages>
+  <RequiredMacroPackages>
+    <File><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-acc/Longitudinal Control/longitudinal_control.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../longitudinal_control.rtmc]]></Relative></File>
+  </RequiredMacroPackages>
+  <EngineProperties>
+    <Property LongName="Engine.startTimespeed" Type="1">1000</Property>
+    <Property LongName="Engine.startTime" Type="1">1698930708000000</Property>
+    <Property LongName="Engine.session" Type="3"><![CDATA[unspecified]]></Property>
+    <Property LongName="Engine.recordingAtStart" Type="0">true</Property>
+    <Property LongName="Engine.recording" Type="0">true</Property>
+    <Property LongName="Engine.sequentialStart" Type="0">false</Property>
+    <Property LongName="Engine.shutdownTimeout" Type="1">10000000</Property>
+    <Property LongName="Engine.autoDetectStartTime" Type="0">true</Property>
+    <Property LongName="Engine.coreFunctionsToSaveInDiag" Type="4"><![CDATA[0|-1]]></Property>
+    <Property LongName="Engine.useUTCTimeReference" Type="0">false</Property>
+    <Property LongName="Engine.fastForwardThreshold" Type="1">2000</Property>
+    <Property LongName="Engine.fastRewindThreshold" Type="1">-2000</Property>
+    <Property LongName="Engine.priorityClass" Type="4"><![CDATA[3|0|Shared Time|Preemptive|Auto]]></Property>
+    <Property LongName="Engine.posixTimerThread" Type="4"><![CDATA[3|0|Auto|Timer Interval|Real Time Clock]]></Property>
+    <Property LongName="Engine.posixRealTimeClockIrqFrequency" Type="4"><![CDATA[4|0|1024|2048|4096|8192]]></Property>
+    <Property LongName="Engine.posixPreemptiveSchedulingPolicy" Type="4"><![CDATA[2|0|FIFO|Round Robin]]></Property>
+    <Property LongName="Engine.windowsUsePerformanceCounter" Type="0">true</Property>
+  </EngineProperties>
+  <ClocksManagement>
+    <Property LongName="ClocksManagement.activeClock" Type="4"><![CDATA[1|0|RTMaps_standard_clock]]></Property>
+  </ClocksManagement>
+  <MacroComponent InstanceName="adaptive_cruise_control_1" Model="adaptive_cruise_control" x="472" y="192" z="0">
+    <PropertyOverload LongName="autoStart" Type="0">true</PropertyOverload>
+    <InputPropertyOverload LongName="CAN2.readerType" Type="1">0</InputPropertyOverload>
+    <InputPropertyOverload LongName="CAN2.subsampling" Type="1">1</InputPropertyOverload>
+    <InputPropertyOverload LongName="EVCCAN.readerType" Type="1">0</InputPropertyOverload>
+    <InputPropertyOverload LongName="EVCCAN.subsampling" Type="1">1</InputPropertyOverload>
+    <InputPropertyOverload LongName="leading_speed.readerType" Type="1">4</InputPropertyOverload>
+    <InputPropertyOverload LongName="leading_speed.subsampling" Type="1">1</InputPropertyOverload>
+    <InputPropertyOverload LongName="simulation_time_step.readerType" Type="1">4</InputPropertyOverload>
+    <InputPropertyOverload LongName="simulation_time_step.subsampling" Type="1">1</InputPropertyOverload>
+  </MacroComponent>
+  <Component InstanceName="BLFFileReader_1" Model="BLFFileReader" Version="2.2.3" x="168" y="192" z="0">
+    <Output LongName="BLFFileReader_1.CanFdMessage64Rx_1" Name="CanFdMessage64Rx_1">
+      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_1.subsampling" Type="1">1</Property>
+      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_1.fifosize" Type="1">10000</Property>
+      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_1.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="BLFFileReader_1.CanFdMessage64Rx_2" Name="CanFdMessage64Rx_2">
+      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_2.subsampling" Type="1">1</Property>
+      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_2.fifosize" Type="1">10000</Property>
+      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_2.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="BLFFileReader_1.CanFdMessage64Rx_3" Name="CanFdMessage64Rx_3">
+      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_3.subsampling" Type="1">1</Property>
+      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_3.fifosize" Type="1">10000</Property>
+      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_3.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="BLFFileReader_1.CanFdMessage64Rx_4" Name="CanFdMessage64Rx_4">
+      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_4.subsampling" Type="1">1</Property>
+      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_4.fifosize" Type="1">10000</Property>
+      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_4.periodic" Type="0">false</Property>
+    </Output>
+    <Property LongName="BLFFileReader_1.logs" Type="0">true</Property>
+    <Property LongName="BLFFileReader_1.samplesSearch" Type="1">10000</Property>
+    <Property LongName="BLFFileReader_1.fileName" Type="3" SubType="80"><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-acc/BVE/UCR_20231102_131300_supercruise.blf]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../BVE/UCR_20231102_131300_supercruise.blf]]></Relative></Property>
+    <Property LongName="BLFFileReader_1.offset" Type="1">-1</Property>
+    <ReadOnlyProperty LongName="BLFFileReader_1.nb_channels" Type="1">4</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="BLFFileReader_1.first_data_timestamp" Type="1" SubType="1">1698930709000000</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="BLFFileReader_1.last_data_timestamp" Type="1" SubType="1">1698931395999000</ReadOnlyProperty>
+    <Property LongName="BLFFileReader_1.replay_mode" Type="4"><![CDATA[3|0|BLF file timestamps|Immediate|Periodic]]></Property>
+    <ReadOnlyProperty LongName="BLFFileReader_1.startTimestampUTC" Type="1" SubType="1">1698930709000000</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="BLFFileReader_1.endTimestampUTC" Type="1" SubType="1">1698931395999000</ReadOnlyProperty>
+    <Property LongName="BLFFileReader_1.threaded" Type="0">true</Property>
+    <Property LongName="BLFFileReader_1.priority" Type="1">128</Property>
+    <Property LongName="BLFFileReader_1.autoStart" Type="0">true</Property>
+  </Component>
+  <Connection Output="BLFFileReader_1.CanFdMessage64Rx_1" Input="adaptive_cruise_control_1.CAN2"/>
+  <RTBoardView ID="JavaStudio1.0">
+    <ConnectionShape InstanceName="adaptive_cruise_control_1.CAN2" color="0"/>
+    <ConnectionShape InstanceName="CANDecoder_6.input" color="0"/>
+    <ConnectionShape InstanceName="CANFrameViewer_1.input" color="0"/>
+    <ConnectionShape InstanceName="Condition_3.speed" color="0"/>
+    <ConnectionShape InstanceName="Condition_3.speed_limit" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_1.input_1" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_1.input_2" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_1.input_3" color="0"/>
+    <ConnectionShape InstanceName="Gauge_1.input" color="0"/>
+    <ConnectionShape InstanceName="Gauge_6.input" color="0"/>
+    <ConnectionShape InstanceName="ImageViewer_1.input" color="0"/>
+    <ConnectionShape InstanceName="ImageViewer_1_2.input" color="0"/>
+    <ConnectionShape InstanceName="ImageViewer_1_3.input" color="0"/>
+    <ConnectionShape InstanceName="ImageViewer_1_4.input" color="0"/>
+    <ConnectionShape InstanceName="Led_7.input0" color="0"/>
+    <ConnectionShape InstanceName="Led_7_4.input0" color="0"/>
+    <ConnectionShape InstanceName="Map_bird_view.input" color="0"/>
+    <ConnectionShape InstanceName="NMEA_GPGGA_frame_decoder_6.iStream8" color="0"/>
+    <ConnectionShape InstanceName="NMEA_GPRMC_frame_decoder_15.iStream8" color="0"/>
+    <ConnectionShape InstanceName="Oscilloscope_5.inputA" color="0"/>
+    <ConnectionShape InstanceName="Oscilloscope_5.inputB" color="0"/>
+  </RTBoardView>
+</RTMapsDiagram>

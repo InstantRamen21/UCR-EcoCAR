@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<ComponentResources xmlns="http://schemas.intempora.com/RTMaps/2011/ComponentResources" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="aliveCounter" xsi:noNamespaceSchemaLocation="http://www.intempora.com/schemas/RTMaps/2011/ComponentResources.xsd">
+<Type>Component</Type>
+<IconFile/>
+<Lang lang="ENG">
+<GroupName/>
+<Documentation>
+<Component>
+<Alias>AliveRollingCounter</Alias>
+<Description>
+<span><![CDATA[This component is used to generate an Alive Rolling Counter (ARC). The counter starts at 0 and is incremented each time it recieves an input on the trigger. The counter rolls over and is set back to 0 after reaching 3.]]></span>
+</Description>
+</Component>
+<Output MAPSName="ARC">
+<Alias>ARC</Alias>
+<Description>
+<span><![CDATA[Counter value that is output after component is triggered.]]></span>
+</Description>
+</Output>
+<Input MAPSName="Trigger">
+<Alias>Trigger</Alias>
+<Description>
+<span><![CDATA[Triggers an increment in the counter]]></span>
+</Description>
+</Input>
+</Documentation>
+</Lang>
+</ComponentResources>

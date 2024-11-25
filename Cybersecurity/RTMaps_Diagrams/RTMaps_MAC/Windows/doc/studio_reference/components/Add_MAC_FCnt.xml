@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<ComponentResources xmlns="http://schemas.intempora.com/RTMaps/2011/ComponentResources" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Add_MAC_FCnt" xsi:noNamespaceSchemaLocation="http://www.intempora.com/schemas/RTMaps/2011/ComponentResources.xsd">
+<Type>Component</Type>
+<IconFile/>
+<Lang lang="ENG">
+<GroupName/>
+<Documentation>
+<Component>
+<Alias>Add_MAC_FCnt</Alias>
+<Description>
+<span><![CDATA[This component is used to generate a MAC and add it to a message MAC signal. It also fills in the FCnt signal.]]></span>
+</Description>
+</Component>
+<Property MAPSName="keyVal">
+<Alias>keyVal</Alias>
+<Description>
+<span><![CDATA[16 byte (32 hex character) key used to generate the MAC. This must be written in hexidecimal.]]></span>
+</Description>
+</Property>
+<Property MAPSName="MACLength">
+<Alias>MACLength</Alias>
+<Description>
+<span><![CDATA[MAC signal length, in bits, for the input message. This can be found from the DBC or ARXML file.]]></span>
+</Description>
+</Property>
+<Property MAPSName="FCntLength">
+<Alias>FCntLength</Alias>
+<Description>
+<span><![CDATA[FCnt (Freshness Counter) signal length, in bits, for the input message. This can be found from the DBC or ARXML file.]]></span>
+</Description>
+</Property>
+<Output MAPSName="OutputFrame">
+<Alias>OutputFrame</Alias>
+<Description>
+<span><![CDATA[CAN FD message frame with MAC and FCnt signals filled in]]></span>
+</Description>
+</Output>
+<Input MAPSName="InputFrame">
+<Alias>InputFrame</Alias>
+<Description>
+<span><![CDATA[CAN FD message frame]]></span>
+</Description>
+</Input>
+<Input MAPSName="antireplayCnt">
+<Alias>antireplayCnt</Alias>
+<Description>
+<span><![CDATA[Full 8 byte anti-replay counter]]></span>
+</Description>
+</Input>
+</Documentation>
+</Lang>
+</ComponentResources>

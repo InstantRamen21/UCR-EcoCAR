@@ -4,4 +4,9 @@ DBC/GM_GB_DWCAN8.dbc
 DBC/GM_GB_DWCAN9.dbc
 BVE/LYRIQ_HighwayCycle_SCC_Nov-2.mp4
 BVE/UCR_20231102_131300_supercruise.blf
+<<<<<<< HEAD
 Sensor Fusion New/Cpp_Scripts/test_pkg.u/build
+=======
+BVE/UCR_20231101_142000_noADAS.blf
+BVE/UCR_20231116_093733_acc.blf 
+>>>>>>> cybersecurity

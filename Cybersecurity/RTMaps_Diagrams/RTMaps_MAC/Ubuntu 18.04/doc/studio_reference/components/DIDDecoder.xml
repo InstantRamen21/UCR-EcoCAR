@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<ComponentResources xmlns="http://schemas.intempora.com/RTMaps/2011/ComponentResources" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="DIDDecoder" xsi:noNamespaceSchemaLocation="http://www.intempora.com/schemas/RTMaps/2011/ComponentResources.xsd">
+<Type>Component</Type>
+<IconFile/>
+<Lang lang="ENG">
+<GroupName/>
+<Documentation>
+<Component>
+<Alias>DIDDecoder</Alias>
+<Description>
+<span><![CDATA[<p>This component is used to decode the response from the 0xF084 DID request that replies with the anti-replay counter values. </p>
+
+<p>An output is created for each message ID you list in the MsgIDs property.</p>
+
+<p><b>Notes:</b></p>
+<ul>
+<li>The DID response will be split across multiple frames. These can, but are not required to, be vectorized.</li>
+<li>The counter values will only be output once the full expected number of CAN frames are recieved.</li>
+<li>This component does <b>NOT</b> do any filtering. Unexpected input frames will result in the component reseting.</li>
+<li>The continuation request frame is sent out when the first frame is parsed successfully. It will always use physical addressing 0x14DA, and determine the module address and tester ID from the input frame.</li>
+</ul>]]></span>
+</Description>
+</Component>
+<Property MAPSName="MsgIDs">
+<Alias>MsgIDs</Alias>
+<Description>
+<span><![CDATA[Put the message IDs <b>(in hexadecimal)</b> as a comma seperated list for the messages that you want the counter value for]]></span>
+</Description>
+</Property>
+<Output MAPSName="ContRequest">
+<Alias>ContRequest</Alias>
+<Description>
+<span><![CDATA[The CAN frame needed to send the continuation request.]]></span>
+</Description>
+</Output>
+<Output MAPSName="Status">
+<Alias>Status</Alias>
+<Description>
+<span><![CDATA[The response code. 0x62 is a positive response. Any other responses will display a warning in the console.]]></span>
+</Description>
+</Output>
+<Input MAPSName="ResponseFrames">
+<Alias>ResponseFrames</Alias>
+<Description>
+<span><![CDATA[Response CAN frames from the 0xF084 DID request that replies with the anti-replay counter values. ]]></span>
+</Description>
+</Input>
+</Documentation>
+</Lang>
+</ComponentResources>

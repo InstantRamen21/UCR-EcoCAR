@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MacroPackage version="4.8.0" PackageVersion="" xmlns="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram.xsd http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram_RTBoardView.xsd">
+  <RequiredPackages>
+    <File><![CDATA[C:/Program Files/Intempora/RTMaps 4/packages/rtmaps_canfd_processing.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_canfd_processing.pck]]></Relative></File>
+    <File><![CDATA[C:/Program Files/Intempora/RTMaps 4/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]></Relative></File>
+  </RequiredPackages>
+  <RequiredMacroPackages/>
+  <MacroComponentModel Model="adaptive_cruise_control" Version="">
+    <Component InstanceName="CANFDDecoder_CAN2" Model="CANFDDecoder" Version="3.1.0" x="240" y="96" z="0">
+      <Input Name="input" LongName="CANFDDecoder_CAN2.input">
+        <Property LongName="CANFDDecoder_CAN2.input.readerType" Type="1">0</Property>
+        <Property LongName="CANFDDecoder_CAN2.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="BdyGenInfo3_Prtctd_PDU_BGI3P_BrkPedPstnAuth" LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_BGI3P_BrkPedPstnAuth">
+        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_BGI3P_BrkPedPstnAuth.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_BGI3P_BrkPedPstnAuth.periodic" Type="0">false</Property>
+        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_BGI3P_BrkPedPstnAuth.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts" LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts">
+        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts.periodic" Type="0">false</Property>
+        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val" LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val">
+        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val.periodic" Type="0">false</Property>
+        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts" LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts">
+        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts.periodic" Type="0">false</Property>
+        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts_val" LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts_val">
+        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts_val.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts_val.periodic" Type="0">false</Property>
+        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts_val.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth" LongName="CANFDDecoder_CAN2.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth">
+        <Property LongName="CANFDDecoder_CAN2.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDDecoder_CAN2.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth.periodic" Type="0">false</Property>
+        <Property LongName="CANFDDecoder_CAN2.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="CANFDDecoder_CAN2.database" Type="3" SubType="80"><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-acc/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_CAN2.show_available" Type="0">false</Property>
+      <Property LongName="CANFDDecoder_CAN2.selection" Type="3"><![CDATA[VSADP_VehSpdAvgDrvnAuth$|CruzCtlSwBank1Sts$|CruzCtlSwBank2Sts|BGI3P_BrkPedPstnAuth$]]></Property>
+      <Property LongName="CANFDDecoder_CAN2.maxNbOfOutputs" Type="1">30</Property>
+      <Property LongName="CANFDDecoder_CAN2.create_val_outputs" Type="0">true</Property>
+      <Property LongName="CANFDDecoder_CAN2.output_scalars_only" Type="0">true</Property>
+      <Property LongName="CANFDDecoder_CAN2.verbose" Type="0">false</Property>
+      <Property LongName="CANFDDecoder_CAN2.threaded" Type="0">false</Property>
+      <Property LongName="CANFDDecoder_CAN2.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="CANFDDecoder_EVC" Model="CANFDDecoder" Version="3.1.0" x="240" y="336" z="0">
+      <Input Name="input" LongName="CANFDDecoder_EVC.input">
+        <Property LongName="CANFDDecoder_EVC.input.readerType" Type="1">0</Property>
+        <Property LongName="CANFDDecoder_EVC.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts" LongName="CANFDDecoder_EVC.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts">
+        <Property LongName="CANFDDecoder_EVC.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDDecoder_EVC.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts.periodic" Type="0">false</Property>
+        <Property LongName="CANFDDecoder_EVC.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val" LongName="CANFDDecoder_EVC.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val">
+        <Property LongName="CANFDDecoder_EVC.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDDecoder_EVC.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val.periodic" Type="0">false</Property>
+        <Property LongName="CANFDDecoder_EVC.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth" LongName="CANFDDecoder_EVC.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth">
+        <Property LongName="CANFDDecoder_EVC.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDDecoder_EVC.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth.periodic" Type="0">false</Property>
+        <Property LongName="CANFDDecoder_EVC.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="CANFDDecoder_EVC.database" Type="3" SubType="80"><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-acc/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_EVC.show_available" Type="0">false</Property>
+      <Property LongName="CANFDDecoder_EVC.selection" Type="3"><![CDATA[VSADP_VehSpdAvgDrvnAuth$|CruzCtlSwBank1Sts$]]></Property>
+      <Property LongName="CANFDDecoder_EVC.maxNbOfOutputs" Type="1">30</Property>
+      <Property LongName="CANFDDecoder_EVC.create_val_outputs" Type="0">true</Property>
+      <Property LongName="CANFDDecoder_EVC.output_scalars_only" Type="0">true</Property>
+      <Property LongName="CANFDDecoder_EVC.verbose" Type="0">false</Property>
+      <Property LongName="CANFDDecoder_EVC.threaded" Type="0">false</Property>
+      <Property LongName="CANFDDecoder_EVC.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="EncoderAccReqOutput_1" Model="CANFDEncoder" Version="3.1.0" x="1944" y="240" z="0">
+      <Output Name="oCANFDFrame" LongName="EncoderAccReqOutput_1.oCANFDFrame">
+        <Property LongName="EncoderAccReqOutput_1.oCANFDFrame.fifosize" Type="1">16</Property>
+        <Property LongName="EncoderAccReqOutput_1.oCANFDFrame.periodic" Type="0">false</Property>
+        <Property LongName="EncoderAccReqOutput_1.oCANFDFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="EncoderAccReqOutput_1.output_as_uniframe" Type="0">false</Property>
+      <Property LongName="EncoderAccReqOutput_1.database" Type="3" SubType="80"><![CDATA[]]></Property>
+      <Property LongName="EncoderAccReqOutput_1.waitForMessageCompletion" Type="0">true</Property>
+      <Property LongName="EncoderAccReqOutput_1.show_available" Type="0">false</Property>
+      <Property LongName="EncoderAccReqOutput_1.selection" Type="3"><![CDATA[]]></Property>
+      <Property LongName="EncoderAccReqOutput_1.maxNbOfInputs" Type="1">30</Property>
+      <Property LongName="EncoderAccReqOutput_1.readersMode" Type="4"><![CDATA[2|0|fifoReader|samplingReader]]></Property>
+      <Property LongName="EncoderAccReqOutput_1.verbose" Type="0">false</Property>
+      <Property LongName="EncoderAccReqOutput_1.threaded" Type="0">true</Property>
+      <Property LongName="EncoderAccReqOutput_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="lowpassFilter" Model="PythonBridge" Version="4.5.0" x="720" y="120" z="0">
+      <Input Name="input" LongName="lowpassFilter.input">
+        <Property LongName="lowpassFilter.input.readerType" Type="1">0</Property>
+        <Property LongName="lowpassFilter.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="filtered_output" LongName="lowpassFilter.filtered_output">
+        <Property LongName="lowpassFilter.filtered_output.fifosize" Type="1">16</Property>
+        <Property LongName="lowpassFilter.filtered_output.periodic" Type="0">false</Property>
+        <Property LongName="lowpassFilter.filtered_output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="lowpassFilter.guard_begin" Type="0" SubType="128">true</Property>
+      <Property LongName="lowpassFilter.internalInputs" Type="3" SubType="128"><![CDATA[input;1==]]></Property>
+      <Property LongName="lowpassFilter.internalOutputs" Type="3" SubType="128"><![CDATA[filtered_output;1==;0]]></Property>
+      <Property LongName="lowpassFilter.internalProperties" Type="3" SubType="128"><![CDATA[alpha||11||0.8]]></Property>
+      <ReadOnlyProperty LongName="lowpassFilter.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
+      <Property LongName="lowpassFilter.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
+      <Property LongName="lowpassFilter.capturePythonPrint" Type="0">true</Property>
+      <Property LongName="lowpassFilter.useTCPOnly" Type="0">false</Property>
+      <ReadOnlyProperty LongName="lowpassFilter.pythonPID" Type="1">21224</ReadOnlyProperty>
+      <Property LongName="lowpassFilter.FileSHMSize" Type="1">15000000</Property>
+      <Property LongName="lowpassFilter.useNuitka" Type="0">false</Property>
+      <Property LongName="lowpassFilter.loadingTimeout" Type="1">8000000</Property>
+      <ReadOnlyProperty LongName="lowpassFilter.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="lowpassFilter.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
+      <Property LongName="lowpassFilter.className" Type="3"><![CDATA[rtmaps_python]]></Property>
+      <Property LongName="lowpassFilter.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="lowpassFilter.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-acc/Longitudinal Control/Adaptive Cruise Control/Python_Scripts/lowpassFilter.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Adaptive Cruise Control/Python_Scripts/lowpassFilter.py]]></Relative></Property>
+      <Property LongName="lowpassFilter.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
+      <Property LongName="lowpassFilter.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
+      <ReadOnlyProperty LongName="lowpassFilter.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="lowpassFilter.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
+      <Property LongName="lowpassFilter.alpha" Type="2">0.8</Property>
+      <Property LongName="lowpassFilter.guard_end" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="lowpassFilter.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
+      <Property LongName="lowpassFilter.threaded" Type="0">true</Property>
+      <Property LongName="lowpassFilter.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="setAccController" Model="PythonBridge" Version="4.5.0" x="1672" y="248" z="0">
+      <Input Name="current_speed" LongName="setAccController.current_speed">
+        <Property LongName="setAccController.current_speed.readerType" Type="1">0</Property>
+        <Property LongName="setAccController.current_speed.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="target_speed" LongName="setAccController.target_speed">
+        <Property LongName="setAccController.target_speed.readerType" Type="1">4</Property>
+        <Property LongName="setAccController.target_speed.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="simulation_time_step" LongName="setAccController.simulation_time_step">
+        <Property LongName="setAccController.simulation_time_step.readerType" Type="1">4</Property>
+        <Property LongName="setAccController.simulation_time_step.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="acceleration" LongName="setAccController.acceleration">
+        <Property LongName="setAccController.acceleration.fifosize" Type="1">16</Property>
+        <Property LongName="setAccController.acceleration.periodic" Type="0">false</Property>
+        <Property LongName="setAccController.acceleration.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="setAccController.guard_begin" Type="0" SubType="128">true</Property>
+      <Property LongName="setAccController.internalInputs" Type="3" SubType="128"><![CDATA[current_speed;11==#target_speed;11==#simulation_time_step;11==]]></Property>
+      <Property LongName="setAccController.internalOutputs" Type="3" SubType="128"><![CDATA[acceleration;11==;0]]></Property>
+      <Property LongName="setAccController.internalProperties" Type="3" SubType="128"><![CDATA[Kp_acc||11||0.4#Ki_acc||11||0.1#Kd_acc||11||0.2#Kp_dec||11||0.4#Ki_dec||11||0.05#Kd_dec||11||0.15#acc_limit||11||2#dec_limit||11||-2#gradual_reduction_factor||11||0.5]]></Property>
+      <ReadOnlyProperty LongName="setAccController.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
+      <Property LongName="setAccController.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
+      <Property LongName="setAccController.capturePythonPrint" Type="0">true</Property>
+      <Property LongName="setAccController.useTCPOnly" Type="0">false</Property>
+      <ReadOnlyProperty LongName="setAccController.pythonPID" Type="1">15660</ReadOnlyProperty>
+      <Property LongName="setAccController.FileSHMSize" Type="1">15000000</Property>
+      <Property LongName="setAccController.useNuitka" Type="0">false</Property>
+      <Property LongName="setAccController.loadingTimeout" Type="1">8000000</Property>
+      <ReadOnlyProperty LongName="setAccController.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="setAccController.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
+      <Property LongName="setAccController.className" Type="3"><![CDATA[rtmaps_python]]></Property>
+      <Property LongName="setAccController.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="setAccController.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-acc/Longitudinal Control/Adaptive Cruise Control/Python_Scripts/setAccController.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Adaptive Cruise Control/Python_Scripts/setAccController.py]]></Relative></Property>
+      <Property LongName="setAccController.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
+      <Property LongName="setAccController.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
+      <ReadOnlyProperty LongName="setAccController.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="setAccController.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
+      <Property LongName="setAccController.Kp_acc" Type="2">0.4</Property>
+      <Property LongName="setAccController.Ki_acc" Type="2">0.1</Property>
+      <Property LongName="setAccController.Kd_acc" Type="2">0.2</Property>
+      <Property LongName="setAccController.Kp_dec" Type="2">0.4</Property>
+      <Property LongName="setAccController.Ki_dec" Type="2">0.05</Property>
+      <Property LongName="setAccController.Kd_dec" Type="2">0.15</Property>
+      <Property LongName="setAccController.acc_limit" Type="2">2</Property>
+      <Property LongName="setAccController.dec_limit" Type="2">-2</Property>
+      <Property LongName="setAccController.gradual_reduction_factor" Type="2">0.5</Property>
+      <Property LongName="setAccController.guard_end" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="setAccController.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
+      <Property LongName="setAccController.threaded" Type="0">true</Property>
+      <Property LongName="setAccController.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="setSpeedController" Model="PythonBridge" Version="4.5.0" x="1352" y="184" z="0">
+      <Input Name="state" LongName="setSpeedController.state">
+        <Property LongName="setSpeedController.state.readerType" Type="1">0</Property>
+        <Property LongName="setSpeedController.state.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="speed" LongName="setSpeedController.speed">
+        <Property LongName="setSpeedController.speed.readerType" Type="1">4</Property>
+        <Property LongName="setSpeedController.speed.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="cruiseSpeedIncAndDec" LongName="setSpeedController.cruiseSpeedIncAndDec">
+        <Property LongName="setSpeedController.cruiseSpeedIncAndDec.readerType" Type="1">4</Property>
+        <Property LongName="setSpeedController.cruiseSpeedIncAndDec.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="clstFlwDist" LongName="setSpeedController.clstFlwDist">
+        <Property LongName="setSpeedController.clstFlwDist.readerType" Type="1">4</Property>
+        <Property LongName="setSpeedController.clstFlwDist.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="farFlwDist" LongName="setSpeedController.farFlwDist">
+        <Property LongName="setSpeedController.farFlwDist.readerType" Type="1">4</Property>
+        <Property LongName="setSpeedController.farFlwDist.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="posOfOurCar" LongName="setSpeedController.posOfOurCar">
+        <Property LongName="setSpeedController.posOfOurCar.readerType" Type="1">4</Property>
+        <Property LongName="setSpeedController.posOfOurCar.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="posOfFrontCar" LongName="setSpeedController.posOfFrontCar">
+        <Property LongName="setSpeedController.posOfFrontCar.readerType" Type="1">4</Property>
+        <Property LongName="setSpeedController.posOfFrontCar.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="frontCarDetected" LongName="setSpeedController.frontCarDetected">
+        <Property LongName="setSpeedController.frontCarDetected.readerType" Type="1">4</Property>
+        <Property LongName="setSpeedController.frontCarDetected.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="setSpeed" LongName="setSpeedController.setSpeed">
+        <Property LongName="setSpeedController.setSpeed.fifosize" Type="1">16</Property>
+        <Property LongName="setSpeedController.setSpeed.periodic" Type="0">false</Property>
+        <Property LongName="setSpeedController.setSpeed.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="setSpeedController.guard_begin" Type="0" SubType="128">true</Property>
+      <Property LongName="setSpeedController.internalInputs" Type="3" SubType="128"><![CDATA[state;1==#speed;1==#cruiseSpeedIncAndDec;1==#clstFlwDist;1==#farFlwDist;1==#posOfOurCar;1==#posOfFrontCar;1==#frontCarDetected;1==]]></Property>
+      <Property LongName="setSpeedController.internalOutputs" Type="3" SubType="128"><![CDATA[setSpeed;0==;0]]></Property>
+      <Property LongName="setSpeedController.internalProperties" Type="3" SubType="128"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="setSpeedController.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
+      <Property LongName="setSpeedController.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
+      <Property LongName="setSpeedController.capturePythonPrint" Type="0">true</Property>
+      <Property LongName="setSpeedController.useTCPOnly" Type="0">false</Property>
+      <ReadOnlyProperty LongName="setSpeedController.pythonPID" Type="1">22340</ReadOnlyProperty>
+      <Property LongName="setSpeedController.FileSHMSize" Type="1">15000000</Property>
+      <Property LongName="setSpeedController.useNuitka" Type="0">false</Property>
+      <Property LongName="setSpeedController.loadingTimeout" Type="1">8000000</Property>
+      <ReadOnlyProperty LongName="setSpeedController.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="setSpeedController.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
+      <Property LongName="setSpeedController.className" Type="3"><![CDATA[rtmaps_python]]></Property>
+      <Property LongName="setSpeedController.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="setSpeedController.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-acc/Longitudinal Control/Adaptive Cruise Control/Python_Scripts/setSpeedController.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Adaptive Cruise Control/Python_Scripts/setSpeedController.py]]></Relative></Property>
+      <Property LongName="setSpeedController.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
+      <Property LongName="setSpeedController.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
+      <ReadOnlyProperty LongName="setSpeedController.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="setSpeedController.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
+      <Property LongName="setSpeedController.guard_end" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="setSpeedController.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
+      <Property LongName="setSpeedController.threaded" Type="0">true</Property>
+      <Property LongName="setSpeedController.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="stateController" Model="PythonBridge" Version="4.5.0" x="976" y="216" z="0">
+      <Input Name="enable" LongName="stateController.enable">
+        <Property LongName="stateController.enable.readerType" Type="1">0</Property>
+        <Property LongName="stateController.enable.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="stateIn" LongName="stateController.stateIn">
+        <Property LongName="stateController.stateIn.readerType" Type="1">4</Property>
+        <Property LongName="stateController.stateIn.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="speed" LongName="stateController.speed">
+        <Property LongName="stateController.speed.readerType" Type="1">4</Property>
+        <Property LongName="stateController.speed.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="brake" LongName="stateController.brake">
+        <Property LongName="stateController.brake.readerType" Type="1">4</Property>
+        <Property LongName="stateController.brake.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="throttlePercentage" LongName="stateController.throttlePercentage">
+        <Property LongName="stateController.throttlePercentage.readerType" Type="1">4</Property>
+        <Property LongName="stateController.throttlePercentage.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="cruiseSpeedIncAndDec" LongName="stateController.cruiseSpeedIncAndDec">
+        <Property LongName="stateController.cruiseSpeedIncAndDec.readerType" Type="1">4</Property>
+        <Property LongName="stateController.cruiseSpeedIncAndDec.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="stateOut" LongName="stateController.stateOut">
+        <Property LongName="stateController.stateOut.fifosize" Type="1">16</Property>
+        <Property LongName="stateController.stateOut.periodic" Type="0">false</Property>
+        <Property LongName="stateController.stateOut.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="speedOutput" LongName="stateController.speedOutput">
+        <Property LongName="stateController.speedOutput.fifosize" Type="1">16</Property>
+        <Property LongName="stateController.speedOutput.periodic" Type="0">false</Property>
+        <Property LongName="stateController.speedOutput.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="brakeOverRideOutput" LongName="stateController.brakeOverRideOutput">
+        <Property LongName="stateController.brakeOverRideOutput.fifosize" Type="1">16</Property>
+        <Property LongName="stateController.brakeOverRideOutput.periodic" Type="0">false</Property>
+        <Property LongName="stateController.brakeOverRideOutput.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="stateController.guard_begin" Type="0" SubType="128">true</Property>
+      <Property LongName="stateController.internalInputs" Type="3" SubType="128"><![CDATA[enable;1==#stateIn;1==#speed;1==#brake;1==#throttlePercentage;1==#cruiseSpeedIncAndDec;1==]]></Property>
+      <Property LongName="stateController.internalOutputs" Type="3" SubType="128"><![CDATA[stateOut;0==;0#speedOutput;0==;0#brakeOverRideOutput;0==;0]]></Property>
+      <Property LongName="stateController.internalProperties" Type="3" SubType="128"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="stateController.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
+      <Property LongName="stateController.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
+      <Property LongName="stateController.capturePythonPrint" Type="0">true</Property>
+      <Property LongName="stateController.useTCPOnly" Type="0">false</Property>
+      <ReadOnlyProperty LongName="stateController.pythonPID" Type="1">23064</ReadOnlyProperty>
+      <Property LongName="stateController.FileSHMSize" Type="1">15000000</Property>
+      <Property LongName="stateController.useNuitka" Type="0">false</Property>
+      <Property LongName="stateController.loadingTimeout" Type="1">8000000</Property>
+      <ReadOnlyProperty LongName="stateController.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="stateController.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
+      <Property LongName="stateController.className" Type="3"><![CDATA[rtmaps_python]]></Property>
+      <Property LongName="stateController.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="stateController.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-acc/Longitudinal Control/Adaptive Cruise Control/Python_Scripts/stateController.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Adaptive Cruise Control/Python_Scripts/stateController.py]]></Relative></Property>
+      <Property LongName="stateController.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
+      <Property LongName="stateController.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
+      <ReadOnlyProperty LongName="stateController.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="stateController.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
+      <Property LongName="stateController.guard_end" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="stateController.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
+      <Property LongName="stateController.threaded" Type="0">true</Property>
+      <Property LongName="stateController.priority" Type="1">128</Property>
+    </Component>
+    <Connection Output="CANFDDecoder_CAN2.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth" Input="setAccController.current_speed"/>
+    <Input Name="CAN2" Target="CANFDDecoder_CAN2.input"/>
+    <Input Name="EVCCAN" Target="CANFDDecoder_EVC.input"/>
+    <Input Name="leading_distance"/>
+    <Input Name="leading_speed" Target="setAccController.target_speed"/>
+    <Input Name="simulation_time_step" Target="setAccController.simulation_time_step"/>
+    <RTBoardView ID="JavaStudio1.0">
+      <CommentBox x="64" y="41" z="-1" w="566" h="625" align="2" bgcolor="d2d2d2" fgcolor="0">Input signals</CommentBox>
+      <ConnectionShape InstanceName="setAccController.current_speed" color="0"/>
+      <InputBox InstanceName="CAN2" x="128" y="120" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="EVCCAN" x="128" y="360" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="leading_distance" x="216" y="568" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="leading_speed" x="216" y="536" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="simulation_time_step" x="216" y="608" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+    </RTBoardView>
+  </MacroComponentModel>
+</MacroPackage>

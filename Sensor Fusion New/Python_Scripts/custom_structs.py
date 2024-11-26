@@ -1,6 +1,6 @@
-from ctypes import *
+import ctypes
 import enum
-from StructureWithEnums import *
+from StructureWithEnums import StructureWithEnums
 
 
 class PoIPsVis(enum.IntEnum):
@@ -62,7 +62,7 @@ class TSLgtSts(enum.IntEnum):
     BOTH = 4
 
 
-class VO_Typ(enum.IntEnum):
+class FVVO_Typ(enum.IntEnum):
     UNKNOWN = 0,
     MOTORCYCLE = 1,
     VEHICLE = 2,
@@ -182,7 +182,7 @@ class FVVO_Track(StructureWithEnums):
         "LnAsmtAuth": LnAsmt,
         "MStsAuth": MSts,
         "TSLgtStsAuth": TSLgtSts,
-        "TypAuth": VO_Typ,
+        "TypAuth": FVVO_Typ,
         "TypCnfdAuth": CnfdSts}
     PoI4LgPsAuth: ctypes.c_double
     PoI4LPsAuth: ctypes.c_double
@@ -216,7 +216,7 @@ class FVVO_Track(StructureWithEnums):
     PoILVCAuth: ctypes.c_double
     PoIWAuth: ctypes.c_double
     TSLgtStsAuth: TSLgtSts
-    TypAuth: VO_Typ
+    TypAuth: FVVO_Typ
     TypCnfdAuth: CnfdSts
     VehLnCrsTmAuth: ctypes.c_double
 

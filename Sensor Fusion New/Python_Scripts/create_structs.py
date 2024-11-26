@@ -1,3 +1,4 @@
+import math
 import sys
 import re
 import os
@@ -23,25 +24,25 @@ from pathlib import Path
 #     _pack_ = 1 # align memory
 
 # range [start, finish)
-groups: list[tuple[str, str, Iterable[int] | Iterable[str]]] = [
-    ("FCODP", "FVVO", range(1, 11)),
-    ("LRRODP", "VO", range(1, 11)),
-    ("SRRLFODP", "VO", range(1, 11)),
-    ("SRRLRCODP", "VO", range(1, 11)),
-    ("SRRRFODP", "VO", range(1, 11)),
-    ("SRRRRODP", "VO", range(1, 11)),
-    ("SRRSLRODP", "VO", range(1, 11)),
-    ("SRRSRRODP", "VO", range(1, 11)),
-    ("FCODP", "FVLB", range(1, 12)),
-    ("LRRODP", "REO", ["Lt", "Rt"]),
-    ("SRRLFODP", "REO", range(1, 4)),
-    ("SRRLRCODP", "REO", range(1, 4)),
-    ("SRRRFODP", "REO", range(1, 4)),
-    ("SRRRRODP", "REO", range(1, 4)),
-    ("SRRSLRODP", "REO", range(1, 4)),
-    ("SRRSRRODP", "REO", range(1, 4)),
-    ("FCODP", "FVRL", [""]),
-    ("FCODP", "FVLL", [""]),
+groups: list[tuple[str, str, Iterable[int] | Iterable[str], int]] = [
+    ("FCODP", "FVVO", range(1, 11), 33),
+    ("LRRODP", "VO", range(1, 11), 20),
+    ("SRRLFODP", "VO", range(1, 11), 20),
+    ("SRRLRCODP", "VO", range(1, 11), 20),
+    ("SRRRFODP", "VO", range(1, 11), 20),
+    ("SRRRRODP", "VO", range(1, 11), 20),
+    ("SRRSLRODP", "VO", range(1, 11), 20),
+    ("SRRSRRODP", "VO", range(1, 11), 20),
+    ("FCODP", "FVLB", range(1, 12), 33),
+    ("LRRODP", "REO", ["Lt", "Rt"], 20),
+    ("SRRLFODP", "REO", range(1, 4), 20),
+    ("SRRLRCODP", "REO", range(1, 4), 20),
+    ("SRRRFODP", "REO", range(1, 4), 20),
+    ("SRRRRODP", "REO", range(1, 4), 20),
+    ("SRRSLRODP", "REO", range(1, 4), 20),
+    ("SRRSRRODP", "REO", range(1, 4), 20),
+    ("FCODP", "FVRL", [""], 33),
+    ("FCODP", "FVLL", [""], 33),
 ]
 
 
@@ -51,7 +52,7 @@ enum_names: list[str] = []
 
 def generate_enums(signals: list[tuple[cantools.database.Message | cantools.database.Any, cantools.database.Signal | cantools.database.Any]],
                    group: tuple[str, str, Iterable[int] | Iterable[str]]):
-    (_, group2, tracks) = group
+    (_, group2, tracks, _) = group
     signal_names: dict[str, str] = {}
 
     for (_, signal) in ((message, signal) for (message, signal) in signals if signal.choices):
@@ -71,7 +72,7 @@ def generate_enums(signals: list[tuple[cantools.database.Message | cantools.data
 def generate_struct(shared_signals: list[tuple[cantools.database.Message | cantools.database.Any, cantools.database.Signal | cantools.database.Any]],
                     signals: list[tuple[cantools.database.Message | cantools.database.Any, cantools.database.Signal | cantools.database.Any]],
                     group: tuple[str, str, Iterable[int] | Iterable[str]]):
-    (_, group2, tracks) = group
+    (_, group2, tracks, _) = group
     numtracks = len(tracks)
 
     def signal_is_float(signal: cantools.database.Signal) -> bool:
@@ -155,7 +156,7 @@ def generate_script(
         shared_signals: list[tuple[cantools.database.Message | cantools.database.Any, cantools.database.Signal | cantools.database.Any]],
         tracks_signals: list[list[tuple[cantools.database.Message | cantools.database.Any, cantools.database.Signal | cantools.database.Any]]],
         group: tuple[str, str, Iterable[int] | Iterable[str]]):
-    (group1, group2, tracks) = group
+    (group1, group2, tracks, freq) = group
 
     numtracks = len(tracks)
     nuitka = False
@@ -205,6 +206,8 @@ def generate_script(
                     f"{macrocomponent_prefix}PythonBridge_{i}.pythonFilename = <<{os.getcwd()}/rtmaps_pack_struct.py>>")
 
             script.append(
+                f"{macrocomponent_prefix}PythonBridge_{i}.samplingPeriod = {math.floor(1/freq * 10e5)}")
+            script.append(
                 f"{macrocomponent_prefix}PythonBridge_{i}.structName = <<{group2}_Track>>")
             for (message, signal) in signals:
                 script.append(
@@ -224,6 +227,8 @@ def generate_script(
     else:
         script.append(
             f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.pythonFilename = <<{os.getcwd()}/rtmaps_pack_struct.py>>")
+    script.append(
+                f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.samplingPeriod = {math.floor(1/freq * 10e5)}")
     script.append(
         f"{macrocomponent_prefix}PythonBridge_{numtracks + 1}.structName = <<{group2}>>")
     if tracks_signals[0]:
@@ -270,9 +275,10 @@ if not input_file:
 
 db = cantools.database.load_file(input_file)
 structs: dict[str: str] = {}
+signal_dict: dict[cantools.database.Message | cantools.database.Any: list[cantools.database.Signal | cantools.database.Any]] = {}
 
 for group in groups:
-    (group1, group2, tracks) = group
+    (group1, group2, tracks, _) = group
 
     signals = [(message, signal) for message in db.messages if group1 in message.name
                for signal in message.signals if group1 in signal.name and group2 in signal.name]
@@ -280,11 +286,24 @@ for group in groups:
                       for track in tracks]
 
     shared_signals = [(message, signal)
-                      for (message, signal) in signals if not "Tk" in signal.name]
+                      for (message, signal) in signals if "Tk" not in signal.name]
     generate_script(shared_signals, tracks_signals, group)
 
     if group2 not in structs:
         structs[group2] = generate_struct(
             shared_signals, tracks_signals[0], group)
+    
+    for (message, signal) in signals:
+        signal_dict.setdefault(message, []).append(signal)
+    
+
+with open(os.getcwd() + "/out/signal_names.txt", "w") as f:
+    for object in signal_dict.items():
+        message: cantools.database.Message
+        signals: list[cantools.database.Signal]
+        message, signals = object
+        print(message.name, message.frame_id, file=f)
+        for signal in signals:
+            print(f"\t{signal.name} ({signal.start}:{signal.length})", file=f)
 
 generate_struct_file(structs)

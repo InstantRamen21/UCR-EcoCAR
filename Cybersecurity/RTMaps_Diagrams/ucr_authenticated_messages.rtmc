@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <MacroPackage version="4.8.0" PackageVersion="" xmlns="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram.xsd http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram_RTBoardView.xsd">
   <RequiredPackages>
-    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV/Cybersecurity/RTMaps_Diagrams/RTMaps_MAC/Ubuntu 22.04/RTMaps_MAC.pck]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/RTMaps_MAC/Ubuntu 22.04/RTMaps_MAC.pck]]></Relative></File>
-    <File><![CDATA[/opt/rtmaps/packages/rtmaps_can_SocketCAN.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_can_SocketCAN.pck]]></Relative></File>
+    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-acc/Cybersecurity/RTMaps_Diagrams/RTMaps_MAC/Ubuntu 22.04/RTMaps_MAC.pck]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/RTMaps_MAC/Ubuntu 22.04/RTMaps_MAC.pck]]></Relative></File>
     <File><![CDATA[/opt/rtmaps/packages/rtmaps_canfd_processing.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_canfd_processing.pck]]></Relative></File>
   </RequiredPackages>
   <RequiredMacroPackages>
-    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV/Cybersecurity/RTMaps_Diagrams/AuthCAN_macros.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/AuthCAN_macros.rtmc]]></Relative></File>
-    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV/Cybersecurity/RTMaps_Diagrams/DID_macros.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/DID_macros.rtmc]]></Relative></File>
+    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-acc/Cybersecurity/RTMaps_Diagrams/AuthCAN_macros.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/AuthCAN_macros.rtmc]]></Relative></File>
+    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-acc/Cybersecurity/RTMaps_Diagrams/DID_macros.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/DID_macros.rtmc]]></Relative></File>
   </RequiredMacroPackages>
   <MacroComponentModel Model="send_APA_steering_angle_command" Version="">
     <Component InstanceName="bypass_2_1_1" Model="bypass" Version="1.5.5" x="280" y="312" z="0">
@@ -382,38 +381,6 @@
       <Property LongName="PCSM_to_Prtctd_Ratio.threaded" Type="0">true</Property>
       <Property LongName="PCSM_to_Prtctd_Ratio.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="socketcan2" Model="socketcan2" Version="2.2.1" x="1440" y="96" z="0">
-      <Input Name="i_frame" LongName="socketcan2.i_frame">
-        <Property LongName="socketcan2.i_frame.readerType" Type="1">0</Property>
-        <Property LongName="socketcan2.i_frame.subsampling" Type="1">1</Property>
-      </Input>
-      <Output Name="o_frame" LongName="socketcan2.o_frame">
-        <Property LongName="socketcan2.o_frame.fifosize" Type="1">16</Property>
-        <Property LongName="socketcan2.o_frame.periodic" Type="0">false</Property>
-        <Property LongName="socketcan2.o_frame.subsampling" Type="1">1</Property>
-      </Output>
-      <Property LongName="socketcan2.p_bus_type" Type="4"><![CDATA[2|1|CAN|CAN FD]]></Property>
-      <Property LongName="socketcan2.p_frame_type" Type="4"><![CDATA[2|1|MAPSCANUniFrame|MAPSCANFDFrame (Legacy)]]></Property>
-      <Property LongName="socketcan2.can_bridge_package" Type="3" SubType="80"><![CDATA[]]></Property>
-      <Property LongName="socketcan2.can_bridge_channel" Type="3"><![CDATA[]]></Property>
-      <Property LongName="socketcan2.p_interface" Type="3"><![CDATA[can0]]></Property>
-      <ReadOnlyProperty LongName="socketcan2.p_interface_index" Type="3"><![CDATA[10]]></ReadOnlyProperty>
-      <ReadOnlyProperty LongName="socketcan2.p_subsection_begin_rx" Type="3" SubType="256"><![CDATA[RX]]></ReadOnlyProperty>
-      <Property LongName="socketcan2.p_enable_rx" Type="0">true</Property>
-      <Property LongName="socketcan2.p_rx_mode" Type="4"><![CDATA[2|0|Polling|Event-Based]]></Property>
-      <Property LongName="socketcan2.p_rx_polling_period_us" Type="1" SubType="1">5000</Property>
-      <Property LongName="socketcan2.p_rx_queue_size" Type="1">256</Property>
-      <Property LongName="socketcan2.p_rx_id_filter" Type="3"><![CDATA[]]></Property>
-      <Property LongName="socketcan2.p_vectorize_rx_frames" Type="0">true</Property>
-      <Property LongName="socketcan2.p_use_hardware_ts" Type="0">false</Property>
-      <ReadOnlyProperty LongName="socketcan2.p_subsection_end_rx" Type="0" SubType="512">true</ReadOnlyProperty>
-      <ReadOnlyProperty LongName="socketcan2.p_subsection_begin_tx" Type="3" SubType="256"><![CDATA[TX]]></ReadOnlyProperty>
-      <Property LongName="socketcan2.p_enable_tx" Type="0">true</Property>
-      <Property LongName="socketcan2.p_canfd_tx_enable_brs" Type="0">true</Property>
-      <ReadOnlyProperty LongName="socketcan2.p_subsection_end_tx" Type="0" SubType="512">true</ReadOnlyProperty>
-      <Property LongName="socketcan2.threaded" Type="0">true</Property>
-      <Property LongName="socketcan2.priority" Type="1">128</Property>
-    </Component>
     <Component InstanceName="starting_request_1_1" Model="number_generator" Version="1.0.3" x="458" y="763" z="0">
       <Output Name="o_float64" LongName="starting_request_1_1.o_float64">
         <Property LongName="starting_request_1_1.o_float64.fifosize" Type="1">16</Property>
@@ -551,13 +518,13 @@
     <Connection Output="default_0_1_1.o_int32" Input="multiplexer_2_1_1.input_1"/>
     <Connection Output="convert_to_int32_1_1.output" Input="multiplexer_2_1_1.input_2"/>
     <Connection Output="DIDDecoder_1_1.count_BB" Input="numbers_converter_1_1_1.input"/>
-    <Connection Output="CANFDMux.oCANFD" Input="socketcan2.i_frame"/>
     <Connection Output="multiplexer_2_1_1.output" Input="switcher_1_1_1.index"/>
     <Connection Output="starting_request_1_1.o_float64" Input="switcher_1_1_1.input_1"/>
     <Connection Output="counter_1_1_1.count" Input="TriggerPCSM_1_1.Count"/>
     <Connection Output="PCSM_to_Prtctd_Ratio.o_int64" Input="TriggerPCSM_1_1.PCSM_to_Prtctd_Ratio"/>
     <Input Name="enable" Target="CtlAngReqActv.enable"/>
     <Input Name="angle" Target="bypass_2_1_1.input_1"/>
+    <Output Name="CANFDMessage" Target="CANFDMux.oCANFD"/>
     <Property Name="PCSM_to_Prtctd_Ratio" Target="PCSM_to_Prtctd_Ratio.p_value_0"/>
     <Property Name="TriggerName" Target="DIDRequest.TriggerName"/>
     <Property Name="max" Target="max.p_value_0"/>
@@ -591,7 +558,6 @@
       <ConnectionShape InstanceName="multiplexer_2_1_1.input_1" color="0"/>
       <ConnectionShape InstanceName="multiplexer_2_1_1.input_2" color="0"/>
       <ConnectionShape InstanceName="numbers_converter_1_1_1.input" color="0"/>
-      <ConnectionShape InstanceName="socketcan2.i_frame" color="0"/>
       <ConnectionShape InstanceName="switcher_1_1_1.index" color="0"/>
       <ConnectionShape InstanceName="switcher_1_1_1.input_1" color="0"/>
       <ConnectionShape InstanceName="TriggerPCSM_1_1.Count" color="0"/>
@@ -602,6 +568,9 @@
       <InputBox InstanceName="angle" x="184" y="336" z="-1" reversed="false">
         <Description/>
       </InputBox>
+      <OutputBox InstanceName="CANFDMessage" x="1408" y="136" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
     </RTBoardView>
   </MacroComponentModel>
   <MacroComponentModel Model="send_brake_acceleration_command" Version="">
@@ -1337,38 +1306,6 @@
       <Property LongName="ReqTyp_if_notenable.threaded" Type="0">true</Property>
       <Property LongName="ReqTyp_if_notenable.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="socketcan2" Model="socketcan2" Version="2.2.1" x="1760" y="56" z="0">
-      <Input Name="i_frame" LongName="socketcan2.i_frame">
-        <Property LongName="socketcan2.i_frame.readerType" Type="1">0</Property>
-        <Property LongName="socketcan2.i_frame.subsampling" Type="1">1</Property>
-      </Input>
-      <Output Name="o_frame" LongName="socketcan2.o_frame">
-        <Property LongName="socketcan2.o_frame.fifosize" Type="1">16</Property>
-        <Property LongName="socketcan2.o_frame.periodic" Type="0">false</Property>
-        <Property LongName="socketcan2.o_frame.subsampling" Type="1">1</Property>
-      </Output>
-      <Property LongName="socketcan2.p_bus_type" Type="4"><![CDATA[2|1|CAN|CAN FD]]></Property>
-      <Property LongName="socketcan2.p_frame_type" Type="4"><![CDATA[2|1|MAPSCANUniFrame|MAPSCANFDFrame (Legacy)]]></Property>
-      <Property LongName="socketcan2.can_bridge_package" Type="3" SubType="80"><![CDATA[]]></Property>
-      <Property LongName="socketcan2.can_bridge_channel" Type="3"><![CDATA[]]></Property>
-      <Property LongName="socketcan2.p_interface" Type="3"><![CDATA[can0]]></Property>
-      <ReadOnlyProperty LongName="socketcan2.p_interface_index" Type="3"><![CDATA[10]]></ReadOnlyProperty>
-      <ReadOnlyProperty LongName="socketcan2.p_subsection_begin_rx" Type="3" SubType="256"><![CDATA[RX]]></ReadOnlyProperty>
-      <Property LongName="socketcan2.p_enable_rx" Type="0">true</Property>
-      <Property LongName="socketcan2.p_rx_mode" Type="4"><![CDATA[2|0|Polling|Event-Based]]></Property>
-      <Property LongName="socketcan2.p_rx_polling_period_us" Type="1" SubType="1">5000</Property>
-      <Property LongName="socketcan2.p_rx_queue_size" Type="1">256</Property>
-      <Property LongName="socketcan2.p_rx_id_filter" Type="3"><![CDATA[]]></Property>
-      <Property LongName="socketcan2.p_vectorize_rx_frames" Type="0">true</Property>
-      <Property LongName="socketcan2.p_use_hardware_ts" Type="0">false</Property>
-      <ReadOnlyProperty LongName="socketcan2.p_subsection_end_rx" Type="0" SubType="512">true</ReadOnlyProperty>
-      <ReadOnlyProperty LongName="socketcan2.p_subsection_begin_tx" Type="3" SubType="256"><![CDATA[TX]]></ReadOnlyProperty>
-      <Property LongName="socketcan2.p_enable_tx" Type="0">true</Property>
-      <Property LongName="socketcan2.p_canfd_tx_enable_brs" Type="0">true</Property>
-      <ReadOnlyProperty LongName="socketcan2.p_subsection_end_tx" Type="0" SubType="512">true</ReadOnlyProperty>
-      <Property LongName="socketcan2.threaded" Type="0">true</Property>
-      <Property LongName="socketcan2.priority" Type="1">128</Property>
-    </Component>
     <Component InstanceName="starting_request" Model="number_generator" Version="1.0.3" x="528" y="1160" z="0">
       <Output Name="o_float64" LongName="starting_request.o_float64">
         <Property LongName="starting_request.o_float64.fifosize" Type="1">16</Property>
@@ -1557,14 +1494,14 @@
     <Connection Output="bypass_1.output_1" Input="ReqTyp_if_enable_speed_more.enable"/>
     <Connection Output="bypass_3.output_1" Input="ReqTyp_if_enable_speed_more.speed"/>
     <Connection Output="bypass_1.output_1" Input="ReqTyp_if_notenable.enable"/>
-    <Connection Output="CANFDMux.oCANFD" Input="socketcan2.i_frame"/>
     <Connection Output="multiplexer_2.output" Input="switcher_1.index"/>
     <Connection Output="starting_request.o_float64" Input="switcher_1.input_1"/>
     <Connection Output="counter.count" Input="TriggerPCSM.Count"/>
     <Connection Output="PCSM_to_Prtctd_Ratio.o_int64" Input="TriggerPCSM.PCSM_to_Prtctd_Ratio"/>
     <Input Name="enable" Target="bypass_1.input_1"/>
-    <Input Name="deceleration" Target="bypass_2.input_1"/>
-    <Input Name="speed" Target="bypass_3.input_1"/>
+    <Input Name="deceleration_mps2" Target="bypass_2.input_1"/>
+    <Input Name="speed_mph" Target="bypass_3.input_1"/>
+    <Output Name="CANFDMessage" Target="CANFDMux.oCANFD"/>
     <Property Name="PCSM_to_Prtctd_Ratio" Target="PCSM_to_Prtctd_Ratio.p_value_0"/>
     <Property Name="TriggerName" Target="DIDRequest.TriggerName"/>
     <Property Name="max" Target="max.p_value_0"/>
@@ -1627,7 +1564,6 @@
       <ConnectionShape InstanceName="ReqTyp_if_enable_speed_more.enable" color="0"/>
       <ConnectionShape InstanceName="ReqTyp_if_enable_speed_more.speed" color="0"/>
       <ConnectionShape InstanceName="ReqTyp_if_notenable.enable" color="0"/>
-      <ConnectionShape InstanceName="socketcan2.i_frame" color="0"/>
       <ConnectionShape InstanceName="switcher_1.index" color="0"/>
       <ConnectionShape InstanceName="switcher_1.input_1" color="0"/>
       <ConnectionShape InstanceName="TriggerPCSM.Count" color="0"/>
@@ -1635,12 +1571,15 @@
       <InputBox InstanceName="enable" x="224" y="112" z="-1" reversed="false">
         <Description/>
       </InputBox>
-      <InputBox InstanceName="deceleration" x="216" y="320" z="-1" reversed="false">
+      <InputBox InstanceName="deceleration_mps2" x="216" y="320" z="-1" reversed="false">
         <Description/>
       </InputBox>
-      <InputBox InstanceName="speed" x="224" y="200" z="-1" reversed="false">
+      <InputBox InstanceName="speed_mph" x="224" y="200" z="-1" reversed="false">
         <Description/>
       </InputBox>
+      <OutputBox InstanceName="CANFDMessage" x="1752" y="112" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
     </RTBoardView>
   </MacroComponentModel>
   <MacroComponentModel Model="send_steering_torque_command" Version="">
@@ -1989,38 +1928,6 @@
       <Property LongName="PCSM_to_Prtctd_Ratio.threaded" Type="0">true</Property>
       <Property LongName="PCSM_to_Prtctd_Ratio.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="socketcan2_1" Model="socketcan2" Version="2.2.1" x="1496" y="104" z="0">
-      <Input Name="i_frame" LongName="socketcan2_1.i_frame">
-        <Property LongName="socketcan2_1.i_frame.readerType" Type="1">0</Property>
-        <Property LongName="socketcan2_1.i_frame.subsampling" Type="1">1</Property>
-      </Input>
-      <Output Name="o_frame" LongName="socketcan2_1.o_frame">
-        <Property LongName="socketcan2_1.o_frame.fifosize" Type="1">16</Property>
-        <Property LongName="socketcan2_1.o_frame.periodic" Type="0">false</Property>
-        <Property LongName="socketcan2_1.o_frame.subsampling" Type="1">1</Property>
-      </Output>
-      <Property LongName="socketcan2_1.p_bus_type" Type="4"><![CDATA[2|1|CAN|CAN FD]]></Property>
-      <Property LongName="socketcan2_1.p_frame_type" Type="4"><![CDATA[2|1|MAPSCANUniFrame|MAPSCANFDFrame (Legacy)]]></Property>
-      <Property LongName="socketcan2_1.can_bridge_package" Type="3" SubType="80"><![CDATA[]]></Property>
-      <Property LongName="socketcan2_1.can_bridge_channel" Type="3"><![CDATA[]]></Property>
-      <Property LongName="socketcan2_1.p_interface" Type="3"><![CDATA[can0]]></Property>
-      <ReadOnlyProperty LongName="socketcan2_1.p_interface_index" Type="3"><![CDATA[10]]></ReadOnlyProperty>
-      <ReadOnlyProperty LongName="socketcan2_1.p_subsection_begin_rx" Type="3" SubType="256"><![CDATA[RX]]></ReadOnlyProperty>
-      <Property LongName="socketcan2_1.p_enable_rx" Type="0">true</Property>
-      <Property LongName="socketcan2_1.p_rx_mode" Type="4"><![CDATA[2|0|Polling|Event-Based]]></Property>
-      <Property LongName="socketcan2_1.p_rx_polling_period_us" Type="1" SubType="1">5000</Property>
-      <Property LongName="socketcan2_1.p_rx_queue_size" Type="1">256</Property>
-      <Property LongName="socketcan2_1.p_rx_id_filter" Type="3"><![CDATA[]]></Property>
-      <Property LongName="socketcan2_1.p_vectorize_rx_frames" Type="0">true</Property>
-      <Property LongName="socketcan2_1.p_use_hardware_ts" Type="0">false</Property>
-      <ReadOnlyProperty LongName="socketcan2_1.p_subsection_end_rx" Type="0" SubType="512">true</ReadOnlyProperty>
-      <ReadOnlyProperty LongName="socketcan2_1.p_subsection_begin_tx" Type="3" SubType="256"><![CDATA[TX]]></ReadOnlyProperty>
-      <Property LongName="socketcan2_1.p_enable_tx" Type="0">true</Property>
-      <Property LongName="socketcan2_1.p_canfd_tx_enable_brs" Type="0">true</Property>
-      <ReadOnlyProperty LongName="socketcan2_1.p_subsection_end_tx" Type="0" SubType="512">true</ReadOnlyProperty>
-      <Property LongName="socketcan2_1.threaded" Type="0">true</Property>
-      <Property LongName="socketcan2_1.priority" Type="1">128</Property>
-    </Component>
     <Component InstanceName="starting_request" Model="number_generator" Version="1.0.3" x="496" y="760" z="0">
       <Output Name="o_float64" LongName="starting_request.o_float64">
         <Property LongName="starting_request.o_float64.fifosize" Type="1">16</Property>
@@ -2256,13 +2163,13 @@
     <Connection Output="convert_to_int32.output" Input="multiplexer_2.input_2"/>
     <Connection Output="constant_0.o_float64" Input="numbers_converter.input"/>
     <Connection Output="DIDDecoder.count_284" Input="numbers_converter_1.input"/>
-    <Connection Output="CANFDMux.oCANFD" Input="socketcan2_1.i_frame"/>
     <Connection Output="multiplexer_2.output" Input="switcher_1.index"/>
     <Connection Output="starting_request.o_float64" Input="switcher_1.input_1"/>
     <Connection Output="counter.count" Input="TriggerPCSM.Count"/>
     <Connection Output="PCSM_to_Prtctd_Ratio.o_int64" Input="TriggerPCSM.PCSM_to_Prtctd_Ratio"/>
     <Input Name="enable" Target="StrqReqSts.enable"/>
     <Input Name="torque" Target="bypass.input_1"/>
+    <Output Name="CANFDMessage" Target="CANFDMux.oCANFD"/>
     <Property Name="PCSM_to_Prtctd_Ratio" Target="PCSM_to_Prtctd_Ratio.p_value_0"/>
     <Property Name="TriggerName" Target="DIDRequest.TriggerName"/>
     <Property Name="max" Target="max.p_value_0"/>
@@ -2302,7 +2209,6 @@
       <ConnectionShape InstanceName="multiplexer_2.input_2" color="0"/>
       <ConnectionShape InstanceName="numbers_converter.input" color="0"/>
       <ConnectionShape InstanceName="numbers_converter_1.input" color="0"/>
-      <ConnectionShape InstanceName="socketcan2_1.i_frame" color="0"/>
       <ConnectionShape InstanceName="switcher_1.index" color="0"/>
       <ConnectionShape InstanceName="switcher_1.input_1" color="0"/>
       <ConnectionShape InstanceName="TriggerPCSM.Count" color="0"/>
@@ -2313,6 +2219,9 @@
       <InputBox InstanceName="torque" x="232" y="328" z="-1" reversed="false">
         <Description/>
       </InputBox>
+      <OutputBox InstanceName="CANFDMessage" x="1464" y="168" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
     </RTBoardView>
   </MacroComponentModel>
 </MacroPackage>

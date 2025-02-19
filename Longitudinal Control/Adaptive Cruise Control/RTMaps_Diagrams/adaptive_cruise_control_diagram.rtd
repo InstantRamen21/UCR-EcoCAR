@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <RTMapsDiagram version="4.8.0" EngineVersion="4.11" xmlns="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram.xsd">
   <RequiredPackages>
-    <File Version="4.0.1"><![CDATA[C:/Program Files/Intempora/RTMaps 4/packages/rtmaps_blf/rtmaps_blf.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_blf/rtmaps_blf.pck]]></Relative></File>
+    <File Version="2.2.2"><![CDATA[/opt/rtmaps/packages/rtmaps_can_SocketCAN.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_can_SocketCAN.pck]]></Relative></File>
+    <File Version="5.2.0"><![CDATA[/opt/rtmaps/packages/rtmaps_canfd_processing.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_canfd_processing.pck]]></Relative></File>
+    <File Version="4.4.7"><![CDATA[/opt/rtmaps/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]></Relative></File>
   </RequiredPackages>
   <RequiredMacroPackages>
-    <File><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-acc/Longitudinal Control/longitudinal_control.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../longitudinal_control.rtmc]]></Relative></File>
+    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-acc/Cybersecurity/RTMaps_Diagrams/ucr_authenticated_messages.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../Cybersecurity/RTMaps_Diagrams/ucr_authenticated_messages.rtmc]]></Relative></File>
+    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-acc/Longitudinal Control/longitudinal_control.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../longitudinal_control.rtmc]]></Relative></File>
+    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno/Longitudinal Control/rtmaps_constants_ucr.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../../EcoCAR-CAV-dyno/Longitudinal Control/rtmaps_constants_ucr.rtmc]]></Relative></File>
   </RequiredMacroPackages>
   <EngineProperties>
     <Property LongName="Engine.startTimespeed" Type="1">1000</Property>
-    <Property LongName="Engine.startTime" Type="1">1698930708000000</Property>
+    <Property LongName="Engine.startTime" Type="1">0</Property>
     <Property LongName="Engine.session" Type="3"><![CDATA[unspecified]]></Property>
     <Property LongName="Engine.recordingAtStart" Type="0">true</Property>
     <Property LongName="Engine.recording" Type="0">true</Property>
@@ -28,68 +32,501 @@
   <ClocksManagement>
     <Property LongName="ClocksManagement.activeClock" Type="4"><![CDATA[1|0|RTMaps_standard_clock]]></Property>
   </ClocksManagement>
-  <MacroComponent InstanceName="adaptive_cruise_control_1" Model="adaptive_cruise_control" x="472" y="192" z="0">
+  <MacroComponent InstanceName="adaptive_cruise_control_1" Model="adaptive_cruise_control" x="384" y="304" z="0">
     <PropertyOverload LongName="autoStart" Type="0">true</PropertyOverload>
-    <InputPropertyOverload LongName="CAN2.readerType" Type="1">0</InputPropertyOverload>
-    <InputPropertyOverload LongName="CAN2.subsampling" Type="1">1</InputPropertyOverload>
-    <InputPropertyOverload LongName="EVCCAN.readerType" Type="1">0</InputPropertyOverload>
-    <InputPropertyOverload LongName="EVCCAN.subsampling" Type="1">1</InputPropertyOverload>
+    <InputPropertyOverload LongName="leading_distance.readerType" Type="1">4</InputPropertyOverload>
+    <InputPropertyOverload LongName="leading_distance.subsampling" Type="1">1</InputPropertyOverload>
     <InputPropertyOverload LongName="leading_speed.readerType" Type="1">4</InputPropertyOverload>
     <InputPropertyOverload LongName="leading_speed.subsampling" Type="1">1</InputPropertyOverload>
-    <InputPropertyOverload LongName="simulation_time_step.readerType" Type="1">4</InputPropertyOverload>
-    <InputPropertyOverload LongName="simulation_time_step.subsampling" Type="1">1</InputPropertyOverload>
+    <InputPropertyOverload LongName="current_speed_mph.readerType" Type="1">0</InputPropertyOverload>
+    <InputPropertyOverload LongName="current_speed_mph.subsampling" Type="1">1</InputPropertyOverload>
+    <InputPropertyOverload LongName="acc_state.readerType" Type="1">0</InputPropertyOverload>
+    <InputPropertyOverload LongName="acc_state.subsampling" Type="1">1</InputPropertyOverload>
+    <InputPropertyOverload LongName="set_speed_mph.readerType" Type="1">0</InputPropertyOverload>
+    <InputPropertyOverload LongName="set_speed_mph.subsampling" Type="1">1</InputPropertyOverload>
+    <InputPropertyOverload LongName="gap_selection.readerType" Type="1">4</InputPropertyOverload>
+    <InputPropertyOverload LongName="gap_selection.subsampling" Type="1">1</InputPropertyOverload>
+    <OutputPropertyOverload LongName="acceleration_mps2.subsampling" Type="1">1</OutputPropertyOverload>
+    <OutputPropertyOverload LongName="acceleration_mps2.fifosize" Type="1">16</OutputPropertyOverload>
+    <OutputPropertyOverload LongName="acceleration_mps2.periodic" Type="0">false</OutputPropertyOverload>
   </MacroComponent>
-  <Component InstanceName="BLFFileReader_1" Model="BLFFileReader" Version="2.2.3" x="168" y="192" z="0">
-    <Output LongName="BLFFileReader_1.CanFdMessage64Rx_1" Name="CanFdMessage64Rx_1">
-      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_1.subsampling" Type="1">1</Property>
-      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_1.fifosize" Type="1">10000</Property>
-      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_1.periodic" Type="0">false</Property>
+  <MacroComponent InstanceName="kmph_to_mph_1_1" Model="kmph_to_mph" x="-56" y="152" z="0">
+    <PropertyOverload LongName="autoStart" Type="0">true</PropertyOverload>
+    <InputPropertyOverload LongName="kmph.readerType" Type="1">0</InputPropertyOverload>
+    <InputPropertyOverload LongName="kmph.subsampling" Type="1">1</InputPropertyOverload>
+    <OutputPropertyOverload LongName="mph.subsampling" Type="1">1</OutputPropertyOverload>
+    <OutputPropertyOverload LongName="mph.fifosize" Type="1">16</OutputPropertyOverload>
+    <OutputPropertyOverload LongName="mph.periodic" Type="0">false</OutputPropertyOverload>
+  </MacroComponent>
+  <MacroComponent InstanceName="send_brake_acceleration_command_1_1" Model="send_brake_acceleration_command" x="1112" y="400" z="0">
+    <PropertyOverload LongName="PCSM_to_Prtctd_Ratio" Type="3"><![CDATA[15]]></PropertyOverload>
+    <PropertyOverload LongName="TriggerName" Type="3"><![CDATA[send_brake_acceleration_command_1::DIDRequest::RequestFrameGenerator.generateCANFrame]]></PropertyOverload>
+    <PropertyOverload LongName="max" Type="3"><![CDATA[0]]></PropertyOverload>
+    <PropertyOverload LongName="min" Type="3"><![CDATA[-5]]></PropertyOverload>
+    <PropertyOverload LongName="autoStart" Type="0">true</PropertyOverload>
+    <InputPropertyOverload LongName="enable.readerType" Type="1">0</InputPropertyOverload>
+    <InputPropertyOverload LongName="enable.subsampling" Type="1">1</InputPropertyOverload>
+    <InputPropertyOverload LongName="deceleration_mps2.readerType" Type="1">0</InputPropertyOverload>
+    <InputPropertyOverload LongName="deceleration_mps2.subsampling" Type="1">1</InputPropertyOverload>
+    <InputPropertyOverload LongName="speed_mph.readerType" Type="1">0</InputPropertyOverload>
+    <InputPropertyOverload LongName="speed_mph.subsampling" Type="1">1</InputPropertyOverload>
+    <OutputPropertyOverload LongName="CANFDMessage.subsampling" Type="1">1</OutputPropertyOverload>
+    <OutputPropertyOverload LongName="CANFDMessage.fifosize" Type="1">16</OutputPropertyOverload>
+    <OutputPropertyOverload LongName="CANFDMessage.periodic" Type="0">false</OutputPropertyOverload>
+  </MacroComponent>
+  <Component InstanceName="CANFDDecoder_CAN2_1" Model="CANFDDecoder" Version="3.1.0" x="-576" y="264" z="0">
+    <Input LongName="CANFDDecoder_CAN2_1.input" Name="input">
+      <Property LongName="CANFDDecoder_CAN2_1.input.readerType" Type="1">0</Property>
+      <Property LongName="CANFDDecoder_CAN2_1.input.subsampling" Type="1">1</Property>
+    </Input>
+    <Output LongName="CANFDDecoder_CAN2_1.BdyGenInfo3_Prtctd_PDU_BGI3P_BrkPedPstnAuth" Name="BdyGenInfo3_Prtctd_PDU_BGI3P_BrkPedPstnAuth">
+      <Property LongName="CANFDDecoder_CAN2_1.BdyGenInfo3_Prtctd_PDU_BGI3P_BrkPedPstnAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_CAN2_1.BdyGenInfo3_Prtctd_PDU_BGI3P_BrkPedPstnAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_CAN2_1.BdyGenInfo3_Prtctd_PDU_BGI3P_BrkPedPstnAuth.periodic" Type="0">false</Property>
     </Output>
-    <Output LongName="BLFFileReader_1.CanFdMessage64Rx_2" Name="CanFdMessage64Rx_2">
-      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_2.subsampling" Type="1">1</Property>
-      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_2.fifosize" Type="1">10000</Property>
-      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_2.periodic" Type="0">false</Property>
+    <Output LongName="CANFDDecoder_CAN2_1.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts" Name="BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts">
+      <Property LongName="CANFDDecoder_CAN2_1.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_CAN2_1.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_CAN2_1.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts.periodic" Type="0">false</Property>
     </Output>
-    <Output LongName="BLFFileReader_1.CanFdMessage64Rx_3" Name="CanFdMessage64Rx_3">
-      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_3.subsampling" Type="1">1</Property>
-      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_3.fifosize" Type="1">10000</Property>
-      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_3.periodic" Type="0">false</Property>
+    <Output LongName="CANFDDecoder_CAN2_1.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val" Name="BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val">
+      <Property LongName="CANFDDecoder_CAN2_1.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_CAN2_1.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_CAN2_1.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val.periodic" Type="0">false</Property>
     </Output>
-    <Output LongName="BLFFileReader_1.CanFdMessage64Rx_4" Name="CanFdMessage64Rx_4">
-      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_4.subsampling" Type="1">1</Property>
-      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_4.fifosize" Type="1">10000</Property>
-      <Property LongName="BLFFileReader_1.CanFdMessage64Rx_4.periodic" Type="0">false</Property>
+    <Output LongName="CANFDDecoder_CAN2_1.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts" Name="BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts">
+      <Property LongName="CANFDDecoder_CAN2_1.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_CAN2_1.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_CAN2_1.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts.periodic" Type="0">false</Property>
     </Output>
-    <Property LongName="BLFFileReader_1.logs" Type="0">true</Property>
-    <Property LongName="BLFFileReader_1.samplesSearch" Type="1">10000</Property>
-    <Property LongName="BLFFileReader_1.fileName" Type="3" SubType="80"><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-acc/BVE/UCR_20231102_131300_supercruise.blf]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../BVE/UCR_20231102_131300_supercruise.blf]]></Relative></Property>
-    <Property LongName="BLFFileReader_1.offset" Type="1">-1</Property>
-    <ReadOnlyProperty LongName="BLFFileReader_1.nb_channels" Type="1">4</ReadOnlyProperty>
-    <ReadOnlyProperty LongName="BLFFileReader_1.first_data_timestamp" Type="1" SubType="1">1698930709000000</ReadOnlyProperty>
-    <ReadOnlyProperty LongName="BLFFileReader_1.last_data_timestamp" Type="1" SubType="1">1698931395999000</ReadOnlyProperty>
-    <Property LongName="BLFFileReader_1.replay_mode" Type="4"><![CDATA[3|0|BLF file timestamps|Immediate|Periodic]]></Property>
-    <ReadOnlyProperty LongName="BLFFileReader_1.startTimestampUTC" Type="1" SubType="1">1698930709000000</ReadOnlyProperty>
-    <ReadOnlyProperty LongName="BLFFileReader_1.endTimestampUTC" Type="1" SubType="1">1698931395999000</ReadOnlyProperty>
-    <Property LongName="BLFFileReader_1.threaded" Type="0">true</Property>
-    <Property LongName="BLFFileReader_1.priority" Type="1">128</Property>
-    <Property LongName="BLFFileReader_1.autoStart" Type="0">true</Property>
+    <Output LongName="CANFDDecoder_CAN2_1.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts_val" Name="BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts_val">
+      <Property LongName="CANFDDecoder_CAN2_1.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts_val.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_CAN2_1.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts_val.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_CAN2_1.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts_val.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_CAN2_1.SrlDat20_Prtctd_PDU_VMI1P_AccelActlPstnAuth" Name="SrlDat20_Prtctd_PDU_VMI1P_AccelActlPstnAuth">
+      <Property LongName="CANFDDecoder_CAN2_1.SrlDat20_Prtctd_PDU_VMI1P_AccelActlPstnAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_CAN2_1.SrlDat20_Prtctd_PDU_VMI1P_AccelActlPstnAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_CAN2_1.SrlDat20_Prtctd_PDU_VMI1P_AccelActlPstnAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_CAN2_1.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth" Name="VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth">
+      <Property LongName="CANFDDecoder_CAN2_1.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_CAN2_1.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_CAN2_1.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth.periodic" Type="0">false</Property>
+    </Output>
+    <Property LongName="CANFDDecoder_CAN2_1.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-acc/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
+    <Property LongName="CANFDDecoder_CAN2_1.show_available" Type="0">false</Property>
+    <Property LongName="CANFDDecoder_CAN2_1.selection" Type="3"><![CDATA[VSADP_VehSpdAvgDrvnAuth$|CruzCtlSwBank1Sts$|CruzCtlSwBank2Sts|BGI3P_BrkPedPstnAuth$|VMI1P_AccelActlPstnAuth$]]></Property>
+    <Property LongName="CANFDDecoder_CAN2_1.maxNbOfOutputs" Type="1">30</Property>
+    <Property LongName="CANFDDecoder_CAN2_1.create_val_outputs" Type="0">true</Property>
+    <Property LongName="CANFDDecoder_CAN2_1.output_scalars_only" Type="0">true</Property>
+    <Property LongName="CANFDDecoder_CAN2_1.verbose" Type="0">false</Property>
+    <Property LongName="CANFDDecoder_CAN2_1.threaded" Type="0">false</Property>
+    <Property LongName="CANFDDecoder_CAN2_1.priority" Type="1">128</Property>
+    <Property LongName="CANFDDecoder_CAN2_1.autoStart" Type="0">true</Property>
   </Component>
-  <Connection Output="BLFFileReader_1.CanFdMessage64Rx_1" Input="adaptive_cruise_control_1.CAN2"/>
+  <Component InstanceName="CANFDDecoder_EVC_1" Model="CANFDDecoder" Version="3.1.0" x="-576" y="528" z="0">
+    <Input LongName="CANFDDecoder_EVC_1.input" Name="input">
+      <Property LongName="CANFDDecoder_EVC_1.input.readerType" Type="1">0</Property>
+      <Property LongName="CANFDDecoder_EVC_1.input.subsampling" Type="1">1</Property>
+    </Input>
+    <Output LongName="CANFDDecoder_EVC_1.CAVSwitchStatus_LongCtrlSwitch" Name="CAVSwitchStatus_LongCtrlSwitch">
+      <Property LongName="CANFDDecoder_EVC_1.CAVSwitchStatus_LongCtrlSwitch.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_EVC_1.CAVSwitchStatus_LongCtrlSwitch.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_EVC_1.CAVSwitchStatus_LongCtrlSwitch.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CANFDDecoder_EVC_1.CAVSwitchStatus_LongCtrlSwitch_val" Name="CAVSwitchStatus_LongCtrlSwitch_val">
+      <Property LongName="CANFDDecoder_EVC_1.CAVSwitchStatus_LongCtrlSwitch_val.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDDecoder_EVC_1.CAVSwitchStatus_LongCtrlSwitch_val.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDDecoder_EVC_1.CAVSwitchStatus_LongCtrlSwitch_val.periodic" Type="0">false</Property>
+    </Output>
+    <Property LongName="CANFDDecoder_EVC_1.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-acc/DBC/EVC_DataLogging_Rev3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../DBC/EVC_DataLogging_Rev3.dbc]]></Relative></Property>
+    <Property LongName="CANFDDecoder_EVC_1.show_available" Type="0">false</Property>
+    <Property LongName="CANFDDecoder_EVC_1.selection" Type="3"><![CDATA[LongCtrlswitch]]></Property>
+    <Property LongName="CANFDDecoder_EVC_1.maxNbOfOutputs" Type="1">30</Property>
+    <Property LongName="CANFDDecoder_EVC_1.create_val_outputs" Type="0">true</Property>
+    <Property LongName="CANFDDecoder_EVC_1.output_scalars_only" Type="0">true</Property>
+    <Property LongName="CANFDDecoder_EVC_1.verbose" Type="0">false</Property>
+    <Property LongName="CANFDDecoder_EVC_1.threaded" Type="0">false</Property>
+    <Property LongName="CANFDDecoder_EVC_1.priority" Type="1">128</Property>
+    <Property LongName="CANFDDecoder_EVC_1.autoStart" Type="0">true</Property>
+  </Component>
+  <Component InstanceName="CANFDEncoder_1_1" Model="CANFDEncoder" Version="3.1.0" x="1080" y="208" z="0">
+    <Input LongName="CANFDEncoder_1_1.VehicleLevelData_LngAccel" Name="VehicleLevelData_LngAccel">
+      <Property LongName="CANFDEncoder_1_1.VehicleLevelData_LngAccel.readerType" Type="1">0</Property>
+      <Property LongName="CANFDEncoder_1_1.VehicleLevelData_LngAccel.subsampling" Type="1">1</Property>
+    </Input>
+    <Output LongName="CANFDEncoder_1_1.oCANFDFrame" Name="oCANFDFrame">
+      <Property LongName="CANFDEncoder_1_1.oCANFDFrame.subsampling" Type="1">1</Property>
+      <Property LongName="CANFDEncoder_1_1.oCANFDFrame.fifosize" Type="1">16</Property>
+      <Property LongName="CANFDEncoder_1_1.oCANFDFrame.periodic" Type="0">false</Property>
+    </Output>
+    <Property LongName="CANFDEncoder_1_1.output_as_uniframe" Type="0">false</Property>
+    <Property LongName="CANFDEncoder_1_1.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-acc/DBC/EVC_DataLogging_Rev3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../DBC/EVC_DataLogging_Rev3.dbc]]></Relative></Property>
+    <Property LongName="CANFDEncoder_1_1.waitForMessageCompletion" Type="0">true</Property>
+    <Property LongName="CANFDEncoder_1_1.show_available" Type="0">false</Property>
+    <Property LongName="CANFDEncoder_1_1.selection" Type="3"><![CDATA[Lngaccel]]></Property>
+    <Property LongName="CANFDEncoder_1_1.maxNbOfInputs" Type="1">30</Property>
+    <Property LongName="CANFDEncoder_1_1.readersMode" Type="4"><![CDATA[2|0|fifoReader|samplingReader]]></Property>
+    <Property LongName="CANFDEncoder_1_1.verbose" Type="0">false</Property>
+    <Property LongName="CANFDEncoder_1_1.threaded" Type="0">true</Property>
+    <Property LongName="CANFDEncoder_1_1.priority" Type="1">128</Property>
+    <Property LongName="CANFDEncoder_1_1.autoStart" Type="0">true</Property>
+  </Component>
+  <Component InstanceName="socketcan2_CAN2_1" Model="socketcan2" Version="2.2.1" x="1320" y="424" z="0">
+    <Input LongName="socketcan2_CAN2_1.i_frame" Name="i_frame">
+      <Property LongName="socketcan2_CAN2_1.i_frame.readerType" Type="1">0</Property>
+      <Property LongName="socketcan2_CAN2_1.i_frame.subsampling" Type="1">1</Property>
+    </Input>
+    <Output LongName="socketcan2_CAN2_1.o_frame" Name="o_frame">
+      <Property LongName="socketcan2_CAN2_1.o_frame.subsampling" Type="1">1</Property>
+      <Property LongName="socketcan2_CAN2_1.o_frame.fifosize" Type="1">16</Property>
+      <Property LongName="socketcan2_CAN2_1.o_frame.periodic" Type="0">false</Property>
+    </Output>
+    <Property LongName="socketcan2_CAN2_1.p_bus_type" Type="4"><![CDATA[2|1|CAN|CAN FD]]></Property>
+    <Property LongName="socketcan2_CAN2_1.p_frame_type" Type="4"><![CDATA[2|1|MAPSCANUniFrame|MAPSCANFDFrame (Legacy)]]></Property>
+    <Property LongName="socketcan2_CAN2_1.can_bridge_package" Type="3" SubType="80"><![CDATA[]]></Property>
+    <Property LongName="socketcan2_CAN2_1.can_bridge_channel" Type="3"><![CDATA[]]></Property>
+    <Property LongName="socketcan2_CAN2_1.p_interface" Type="3"><![CDATA[can0]]></Property>
+    <ReadOnlyProperty LongName="socketcan2_CAN2_1.p_interface_index" Type="3"><![CDATA[10]]></ReadOnlyProperty>
+    <ReadOnlyProperty LongName="socketcan2_CAN2_1.p_subsection_begin_rx" Type="3" SubType="256"><![CDATA[RX]]></ReadOnlyProperty>
+    <Property LongName="socketcan2_CAN2_1.p_enable_rx" Type="0">true</Property>
+    <Property LongName="socketcan2_CAN2_1.p_rx_mode" Type="4"><![CDATA[2|0|Polling|Event-Based]]></Property>
+    <Property LongName="socketcan2_CAN2_1.p_rx_polling_period_us" Type="1" SubType="1">5000</Property>
+    <Property LongName="socketcan2_CAN2_1.p_rx_queue_size" Type="1">256</Property>
+    <Property LongName="socketcan2_CAN2_1.p_rx_id_filter" Type="3"><![CDATA[]]></Property>
+    <Property LongName="socketcan2_CAN2_1.p_vectorize_rx_frames" Type="0">true</Property>
+    <Property LongName="socketcan2_CAN2_1.p_use_hardware_ts" Type="0">false</Property>
+    <ReadOnlyProperty LongName="socketcan2_CAN2_1.p_subsection_end_rx" Type="0" SubType="512">true</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="socketcan2_CAN2_1.p_subsection_begin_tx" Type="3" SubType="256"><![CDATA[TX]]></ReadOnlyProperty>
+    <Property LongName="socketcan2_CAN2_1.p_enable_tx" Type="0">true</Property>
+    <Property LongName="socketcan2_CAN2_1.p_canfd_tx_enable_brs" Type="0">true</Property>
+    <ReadOnlyProperty LongName="socketcan2_CAN2_1.p_subsection_end_tx" Type="0" SubType="512">true</ReadOnlyProperty>
+    <Property LongName="socketcan2_CAN2_1.threaded" Type="0">true</Property>
+    <Property LongName="socketcan2_CAN2_1.priority" Type="1">128</Property>
+    <Property LongName="socketcan2_CAN2_1.autoStart" Type="0">true</Property>
+  </Component>
+  <Component InstanceName="socketcan2_EVCCAN_1" Model="socketcan2" Version="2.2.1" x="1496" y="208" z="0">
+    <Input LongName="socketcan2_EVCCAN_1.i_frame" Name="i_frame">
+      <Property LongName="socketcan2_EVCCAN_1.i_frame.readerType" Type="1">0</Property>
+      <Property LongName="socketcan2_EVCCAN_1.i_frame.subsampling" Type="1">1</Property>
+    </Input>
+    <Output LongName="socketcan2_EVCCAN_1.o_frame" Name="o_frame">
+      <Property LongName="socketcan2_EVCCAN_1.o_frame.subsampling" Type="1">1</Property>
+      <Property LongName="socketcan2_EVCCAN_1.o_frame.fifosize" Type="1">16</Property>
+      <Property LongName="socketcan2_EVCCAN_1.o_frame.periodic" Type="0">false</Property>
+    </Output>
+    <Property LongName="socketcan2_EVCCAN_1.p_bus_type" Type="4"><![CDATA[2|1|CAN|CAN FD]]></Property>
+    <Property LongName="socketcan2_EVCCAN_1.p_frame_type" Type="4"><![CDATA[2|1|MAPSCANUniFrame|MAPSCANFDFrame (Legacy)]]></Property>
+    <Property LongName="socketcan2_EVCCAN_1.can_bridge_package" Type="3" SubType="80"><![CDATA[]]></Property>
+    <Property LongName="socketcan2_EVCCAN_1.can_bridge_channel" Type="3"><![CDATA[]]></Property>
+    <Property LongName="socketcan2_EVCCAN_1.p_interface" Type="3"><![CDATA[can0]]></Property>
+    <ReadOnlyProperty LongName="socketcan2_EVCCAN_1.p_interface_index" Type="3"><![CDATA[10]]></ReadOnlyProperty>
+    <ReadOnlyProperty LongName="socketcan2_EVCCAN_1.p_subsection_begin_rx" Type="3" SubType="256"><![CDATA[RX]]></ReadOnlyProperty>
+    <Property LongName="socketcan2_EVCCAN_1.p_enable_rx" Type="0">true</Property>
+    <Property LongName="socketcan2_EVCCAN_1.p_rx_mode" Type="4"><![CDATA[2|0|Polling|Event-Based]]></Property>
+    <Property LongName="socketcan2_EVCCAN_1.p_rx_polling_period_us" Type="1" SubType="1">5000</Property>
+    <Property LongName="socketcan2_EVCCAN_1.p_rx_queue_size" Type="1">256</Property>
+    <Property LongName="socketcan2_EVCCAN_1.p_rx_id_filter" Type="3"><![CDATA[]]></Property>
+    <Property LongName="socketcan2_EVCCAN_1.p_vectorize_rx_frames" Type="0">true</Property>
+    <Property LongName="socketcan2_EVCCAN_1.p_use_hardware_ts" Type="0">false</Property>
+    <ReadOnlyProperty LongName="socketcan2_EVCCAN_1.p_subsection_end_rx" Type="0" SubType="512">true</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="socketcan2_EVCCAN_1.p_subsection_begin_tx" Type="3" SubType="256"><![CDATA[TX]]></ReadOnlyProperty>
+    <Property LongName="socketcan2_EVCCAN_1.p_enable_tx" Type="0">true</Property>
+    <Property LongName="socketcan2_EVCCAN_1.p_canfd_tx_enable_brs" Type="0">true</Property>
+    <ReadOnlyProperty LongName="socketcan2_EVCCAN_1.p_subsection_end_tx" Type="0" SubType="512">true</ReadOnlyProperty>
+    <Property LongName="socketcan2_EVCCAN_1.threaded" Type="0">true</Property>
+    <Property LongName="socketcan2_EVCCAN_1.priority" Type="1">128</Property>
+    <Property LongName="socketcan2_EVCCAN_1.autoStart" Type="0">true</Property>
+  </Component>
+  <Component InstanceName="stateController_1" Model="PythonBridge" Version="4.4.7" x="24" y="264" z="0">
+    <Input LongName="stateController_1.current_speed_mph" Name="current_speed_mph">
+      <Property LongName="stateController_1.current_speed_mph.readerType" Type="1">0</Property>
+      <Property LongName="stateController_1.current_speed_mph.subsampling" Type="1">1</Property>
+    </Input>
+    <Input LongName="stateController_1.longitudinal_switch" Name="longitudinal_switch">
+      <Property LongName="stateController_1.longitudinal_switch.readerType" Type="1">4</Property>
+      <Property LongName="stateController_1.longitudinal_switch.subsampling" Type="1">1</Property>
+    </Input>
+    <Input LongName="stateController_1.brake_pedal_position" Name="brake_pedal_position">
+      <Property LongName="stateController_1.brake_pedal_position.readerType" Type="1">4</Property>
+      <Property LongName="stateController_1.brake_pedal_position.subsampling" Type="1">1</Property>
+    </Input>
+    <Input LongName="stateController_1.accelerator_pedal_position" Name="accelerator_pedal_position">
+      <Property LongName="stateController_1.accelerator_pedal_position.readerType" Type="1">4</Property>
+      <Property LongName="stateController_1.accelerator_pedal_position.subsampling" Type="1">1</Property>
+    </Input>
+    <Input LongName="stateController_1.cruise_control_switch_bank1_status" Name="cruise_control_switch_bank1_status">
+      <Property LongName="stateController_1.cruise_control_switch_bank1_status.readerType" Type="1">4</Property>
+      <Property LongName="stateController_1.cruise_control_switch_bank1_status.subsampling" Type="1">1</Property>
+    </Input>
+    <Input LongName="stateController_1.cruise_control_switch_bank2_status" Name="cruise_control_switch_bank2_status">
+      <Property LongName="stateController_1.cruise_control_switch_bank2_status.readerType" Type="1">4</Property>
+      <Property LongName="stateController_1.cruise_control_switch_bank2_status.subsampling" Type="1">1</Property>
+    </Input>
+    <Output LongName="stateController_1.state" Name="state">
+      <Property LongName="stateController_1.state.subsampling" Type="1">1</Property>
+      <Property LongName="stateController_1.state.fifosize" Type="1">16</Property>
+      <Property LongName="stateController_1.state.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="stateController_1.set_speed_mph" Name="set_speed_mph">
+      <Property LongName="stateController_1.set_speed_mph.subsampling" Type="1">1</Property>
+      <Property LongName="stateController_1.set_speed_mph.fifosize" Type="1">16</Property>
+      <Property LongName="stateController_1.set_speed_mph.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="stateController_1.gap_selection" Name="gap_selection">
+      <Property LongName="stateController_1.gap_selection.subsampling" Type="1">1</Property>
+      <Property LongName="stateController_1.gap_selection.fifosize" Type="1">16</Property>
+      <Property LongName="stateController_1.gap_selection.periodic" Type="0">false</Property>
+    </Output>
+    <Property LongName="stateController_1.guard_begin" Type="0" SubType="128">true</Property>
+    <Property LongName="stateController_1.internalInputs" Type="3" SubType="128"><![CDATA[current_speed_mph;1==#longitudinal_switch;1==#brake_pedal_position;1==#accelerator_pedal_position;1==#cruise_control_switch_bank1_status;1==#cruise_control_switch_bank2_status;1==]]></Property>
+    <Property LongName="stateController_1.internalOutputs" Type="3" SubType="128"><![CDATA[state;1==;0#set_speed_mph;1==;0#gap_selection;1==;0]]></Property>
+    <Property LongName="stateController_1.internalProperties" Type="3" SubType="128"><![CDATA[max_set_speed||8||65#min_set_speed||8||0#active_speed_threshold||8||0#brake_pedal_position_threshold||8||5#accelerator_pedal_position_threshold||8||5]]></Property>
+    <ReadOnlyProperty LongName="stateController_1.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
+    <Property LongName="stateController_1.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
+    <Property LongName="stateController_1.capturePythonPrint" Type="0">true</Property>
+    <Property LongName="stateController_1.useTCPOnly" Type="0">false</Property>
+    <ReadOnlyProperty LongName="stateController_1.pythonPID" Type="1">257216</ReadOnlyProperty>
+    <Property LongName="stateController_1.FileSHMSize" Type="1">15000000</Property>
+    <Property LongName="stateController_1.useNuitka" Type="0">false</Property>
+    <ReadOnlyProperty LongName="stateController_1.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="stateController_1.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
+    <Property LongName="stateController_1.className" Type="3"><![CDATA[rtmaps_python]]></Property>
+    <Property LongName="stateController_1.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
+    <Property LongName="stateController_1.pythonFilename" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-acc/Longitudinal Control/Adaptive Cruise Control/Python_Scripts/stateController.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Python_Scripts/stateController.py]]></Relative></Property>
+    <Property LongName="stateController_1.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
+    <Property LongName="stateController_1.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
+    <ReadOnlyProperty LongName="stateController_1.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="stateController_1.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
+    <Property LongName="stateController_1.max_set_speed" Type="1">65</Property>
+    <Property LongName="stateController_1.min_set_speed" Type="1">0</Property>
+    <Property LongName="stateController_1.active_speed_threshold" Type="1">0</Property>
+    <Property LongName="stateController_1.brake_pedal_position_threshold" Type="1">5</Property>
+    <Property LongName="stateController_1.accelerator_pedal_position_threshold" Type="1">5</Property>
+    <Property LongName="stateController_1.guard_end" Type="0" SubType="128">true</Property>
+    <ReadOnlyProperty LongName="stateController_1.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
+    <Property LongName="stateController_1.threaded" Type="0">true</Property>
+    <Property LongName="stateController_1.priority" Type="1">128</Property>
+    <Property LongName="stateController_1.autoStart" Type="0">true</Property>
+  </Component>
+  <Component InstanceName="when_acc_larger_than_0_1" Model="Condition" Version="9.0.0" x="696" y="208" z="0">
+    <Input LongName="when_acc_larger_than_0_1.acceleration" Name="acceleration">
+      <Property LongName="when_acc_larger_than_0_1.acceleration.readerType" Type="1">0</Property>
+      <Property LongName="when_acc_larger_than_0_1.acceleration.subsampling" Type="1">1</Property>
+    </Input>
+    <Output LongName="when_acc_larger_than_0_1.output" Name="output">
+      <Property LongName="when_acc_larger_than_0_1.output.subsampling" Type="1">1</Property>
+      <Property LongName="when_acc_larger_than_0_1.output.fifosize" Type="1">16</Property>
+      <Property LongName="when_acc_larger_than_0_1.output.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="when_acc_larger_than_0_1.outputInteger" Name="outputInteger">
+      <Property LongName="when_acc_larger_than_0_1.outputInteger.subsampling" Type="1">1</Property>
+      <Property LongName="when_acc_larger_than_0_1.outputInteger.fifosize" Type="1">16</Property>
+      <Property LongName="when_acc_larger_than_0_1.outputInteger.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="when_acc_larger_than_0_1.outputInteger64" Name="outputInteger64">
+      <Property LongName="when_acc_larger_than_0_1.outputInteger64.subsampling" Type="1">1</Property>
+      <Property LongName="when_acc_larger_than_0_1.outputInteger64.fifosize" Type="1">16</Property>
+      <Property LongName="when_acc_larger_than_0_1.outputInteger64.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="when_acc_larger_than_0_1.outputFloat32" Name="outputFloat32">
+      <Property LongName="when_acc_larger_than_0_1.outputFloat32.subsampling" Type="1">1</Property>
+      <Property LongName="when_acc_larger_than_0_1.outputFloat32.fifosize" Type="1">16</Property>
+      <Property LongName="when_acc_larger_than_0_1.outputFloat32.periodic" Type="0">false</Property>
+    </Output>
+    <Property LongName="when_acc_larger_than_0_1.condition" Type="3"><![CDATA[acceleration>0]]></Property>
+    <Property LongName="when_acc_larger_than_0_1.when" Type="4"><![CDATA[4|1|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+    <Property LongName="when_acc_larger_than_0_1.expression" Type="3"><![CDATA[acceleration]]></Property>
+    <Property LongName="when_acc_larger_than_0_1.expression_false" Type="3"><![CDATA[]]></Property>
+    <Property LongName="when_acc_larger_than_0_1.autoConnect" Type="0">false</Property>
+    <Property LongName="when_acc_larger_than_0_1.then" Type="3"><![CDATA[]]></Property>
+    <Property LongName="when_acc_larger_than_0_1.else" Type="3"><![CDATA[]]></Property>
+    <Property LongName="when_acc_larger_than_0_1.preFormat" Type="0">false</Property>
+    <Property LongName="when_acc_larger_than_0_1.name" Type="3"><![CDATA[]]></Property>
+    <Property LongName="when_acc_larger_than_0_1.unit" Type="3"><![CDATA[]]></Property>
+    <Property LongName="when_acc_larger_than_0_1.period" Type="1">100000</Property>
+    <Property LongName="when_acc_larger_than_0_1.async_commands" Type="0">true</Property>
+    <Property LongName="when_acc_larger_than_0_1.synchroTolerance" Type="1">-1</Property>
+    <Property LongName="when_acc_larger_than_0_1.threaded" Type="0">true</Property>
+    <Property LongName="when_acc_larger_than_0_1.priority" Type="1">128</Property>
+    <Property LongName="when_acc_larger_than_0_1.autoStart" Type="0">true</Property>
+  </Component>
+  <Component InstanceName="when_acc_less_than_0_1" Model="Condition" Version="9.0.0" x="696" y="384" z="0">
+    <Input LongName="when_acc_less_than_0_1.acceleration" Name="acceleration">
+      <Property LongName="when_acc_less_than_0_1.acceleration.readerType" Type="1">0</Property>
+      <Property LongName="when_acc_less_than_0_1.acceleration.subsampling" Type="1">1</Property>
+    </Input>
+    <Output LongName="when_acc_less_than_0_1.output" Name="output">
+      <Property LongName="when_acc_less_than_0_1.output.subsampling" Type="1">1</Property>
+      <Property LongName="when_acc_less_than_0_1.output.fifosize" Type="1">16</Property>
+      <Property LongName="when_acc_less_than_0_1.output.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="when_acc_less_than_0_1.outputInteger" Name="outputInteger">
+      <Property LongName="when_acc_less_than_0_1.outputInteger.subsampling" Type="1">1</Property>
+      <Property LongName="when_acc_less_than_0_1.outputInteger.fifosize" Type="1">16</Property>
+      <Property LongName="when_acc_less_than_0_1.outputInteger.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="when_acc_less_than_0_1.outputInteger64" Name="outputInteger64">
+      <Property LongName="when_acc_less_than_0_1.outputInteger64.subsampling" Type="1">1</Property>
+      <Property LongName="when_acc_less_than_0_1.outputInteger64.fifosize" Type="1">16</Property>
+      <Property LongName="when_acc_less_than_0_1.outputInteger64.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="when_acc_less_than_0_1.outputFloat32" Name="outputFloat32">
+      <Property LongName="when_acc_less_than_0_1.outputFloat32.subsampling" Type="1">1</Property>
+      <Property LongName="when_acc_less_than_0_1.outputFloat32.fifosize" Type="1">16</Property>
+      <Property LongName="when_acc_less_than_0_1.outputFloat32.periodic" Type="0">false</Property>
+    </Output>
+    <Property LongName="when_acc_less_than_0_1.condition" Type="3"><![CDATA[acceleration<0]]></Property>
+    <Property LongName="when_acc_less_than_0_1.when" Type="4"><![CDATA[4|1|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+    <Property LongName="when_acc_less_than_0_1.expression" Type="3"><![CDATA[acceleration]]></Property>
+    <Property LongName="when_acc_less_than_0_1.expression_false" Type="3"><![CDATA[]]></Property>
+    <Property LongName="when_acc_less_than_0_1.autoConnect" Type="0">false</Property>
+    <Property LongName="when_acc_less_than_0_1.then" Type="3"><![CDATA[]]></Property>
+    <Property LongName="when_acc_less_than_0_1.else" Type="3"><![CDATA[]]></Property>
+    <Property LongName="when_acc_less_than_0_1.preFormat" Type="0">false</Property>
+    <Property LongName="when_acc_less_than_0_1.name" Type="3"><![CDATA[]]></Property>
+    <Property LongName="when_acc_less_than_0_1.unit" Type="3"><![CDATA[]]></Property>
+    <Property LongName="when_acc_less_than_0_1.period" Type="1">100000</Property>
+    <Property LongName="when_acc_less_than_0_1.async_commands" Type="0">true</Property>
+    <Property LongName="when_acc_less_than_0_1.synchroTolerance" Type="1">-1</Property>
+    <Property LongName="when_acc_less_than_0_1.threaded" Type="0">true</Property>
+    <Property LongName="when_acc_less_than_0_1.priority" Type="1">128</Property>
+    <Property LongName="when_acc_less_than_0_1.autoStart" Type="0">true</Property>
+  </Component>
+  <Connection Output="when_acc_larger_than_0_1.output" Input="CANFDEncoder_1_1.VehicleLevelData_LngAccel"/>
+  <Connection Output="send_brake_acceleration_command_1_1.CANFDMessage" Input="socketcan2_CAN2_1.i_frame"/>
+  <Connection Output="CANFDEncoder_1_1.oCANFDFrame" Input="socketcan2_EVCCAN_1.i_frame"/>
+  <Connection Output="kmph_to_mph_1_1.mph" Input="stateController_1.current_speed_mph"/>
+  <Connection Output="CANFDDecoder_EVC_1.CAVSwitchStatus_LongCtrlSwitch_val" Input="stateController_1.longitudinal_switch"/>
+  <Connection Output="CANFDDecoder_CAN2_1.BdyGenInfo3_Prtctd_PDU_BGI3P_BrkPedPstnAuth" Input="stateController_1.brake_pedal_position"/>
+  <Connection Output="CANFDDecoder_CAN2_1.SrlDat20_Prtctd_PDU_VMI1P_AccelActlPstnAuth" Input="stateController_1.accelerator_pedal_position"/>
+  <Connection Output="CANFDDecoder_CAN2_1.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val" Input="stateController_1.cruise_control_switch_bank1_status"/>
+  <Connection Output="CANFDDecoder_CAN2_1.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts_val" Input="stateController_1.cruise_control_switch_bank2_status"/>
+  <Connection Output="adaptive_cruise_control_1.acceleration_mps2" Input="when_acc_larger_than_0_1.acceleration"/>
+  <Connection Output="adaptive_cruise_control_1.acceleration_mps2" Input="when_acc_less_than_0_1.acceleration"/>
+  <Connection Output="kmph_to_mph_1_1.mph" Input="adaptive_cruise_control_1.current_speed_mph"/>
+  <Connection Output="stateController_1.state" Input="adaptive_cruise_control_1.acc_state"/>
+  <Connection Output="stateController_1.set_speed_mph" Input="adaptive_cruise_control_1.set_speed_mph"/>
+  <Connection Output="stateController_1.gap_selection" Input="adaptive_cruise_control_1.gap_selection"/>
+  <Connection Output="CANFDDecoder_CAN2_1.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth" Input="kmph_to_mph_1_1.kmph"/>
+  <Connection Output="when_acc_less_than_0_1.output" Input="send_brake_acceleration_command_1_1.deceleration_mps2"/>
   <RTBoardView ID="JavaStudio1.0">
-    <ConnectionShape InstanceName="adaptive_cruise_control_1.CAN2" color="0"/>
+    <ComponentBox InstanceName="CANFDDecoder_CAN2_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="CANFDDecoder_EVC_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="CANFDEncoder_1_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="CruzCtlSwBank2Sts_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="gap_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="kmph_to_mph_1_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="number_generator_1_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="resume_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="resume_2" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="resume_3" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="send_brake_acceleration_command_1_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="set_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="socketcan2_CAN2_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="socketcan2_EVCCAN_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="stateController_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="when_acc_larger_than_0_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="when_acc_less_than_0_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <CommentBox x="945" y="397" z="-1" w="487" h="205" align="5" bgcolor="d2d2d2" fgcolor="0">brake authenticated command placeholder</CommentBox>
+    <CommentBox x="1345" y="180" z="-1" w="354" h="166" align="6" bgcolor="d2d2d2" fgcolor="0">socket can</CommentBox>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1.acc_state" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1.current_speed_mph" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1.EVCCAN" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1.gap_selection" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1.leading_speed" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1.set_speed_mph" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1.simulation_time_step" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::current_speed_mph_to_mps.mph" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::kmph_to_mph_1.kmph" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::mph_to_mps_1.mph" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1.deceleration_mps2" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1.speed_mph" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.ACCActvAuth" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.ARCTrigger" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.ClsnImntBrkgAxlTrqRqActvAuth" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.ClsnImntBrkgAxlTrqRqAuth" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.Filler" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.LnCntrCtlAclPedLimRqAuth" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.LnCntrCtlActvAuth" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.ReqActvAuth" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.ReqMagAuth" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.ReqTypAuth" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.SetAntireplayCount" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.TriggerPCSM" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.TrqActvAuth" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.TrqDrvAstGoStatAuth" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.TrqMagAuth" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.TrqTypAuth" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::DIDRequest.ContRequest" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::DIDRequest.TriggerRequest" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::set_speed_mph_to_mps.mph" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::setAccController.current_speed_mps" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::setSpeedController.current_speed_mps" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::setSpeedController.set_speed_mps" color="0"/>
     <ConnectionShape InstanceName="CANDecoder_6.input" color="0"/>
+    <ConnectionShape InstanceName="CANFDDecoder_2.input" color="0"/>
+    <ConnectionShape InstanceName="CANFDEncoder_1_1.VehicleLevelData_LngAccel" color="0"/>
     <ConnectionShape InstanceName="CANFrameViewer_1.input" color="0"/>
+    <ConnectionShape InstanceName="closestFollowDistance.speedOfOurCar" color="0"/>
     <ConnectionShape InstanceName="Condition_3.speed" color="0"/>
     <ConnectionShape InstanceName="Condition_3.speed_limit" color="0"/>
+    <ConnectionShape InstanceName="ControllerComponent_1.Error" color="0"/>
     <ConnectionShape InstanceName="DataViewer_1.input_1" color="0"/>
     <ConnectionShape InstanceName="DataViewer_1.input_2" color="0"/>
     <ConnectionShape InstanceName="DataViewer_1.input_3" color="0"/>
+    <ConnectionShape InstanceName="DecoderActivAdpCrsCntrl.input" color="0"/>
+    <ConnectionShape InstanceName="DecoderCustomBrkOverride.input" color="0"/>
+    <ConnectionShape InstanceName="DecoderCustomThrottleOverride.input" color="0"/>
+    <ConnectionShape InstanceName="DecoderForResPosAndSetNeg.input" color="0"/>
+    <ConnectionShape InstanceName="EncoderAccReqOutput.CAV_CC_AccReq" color="0"/>
+    <ConnectionShape InstanceName="errorComponent.setSpeed" color="0"/>
+    <ConnectionShape InstanceName="errorComponent.speed" color="0"/>
+    <ConnectionShape InstanceName="farthestFollowDistance.speedOfOurCar" color="0"/>
+    <ConnectionShape InstanceName="FilterController.controllerForce" color="0"/>
+    <ConnectionShape InstanceName="FilterController.state" color="0"/>
     <ConnectionShape InstanceName="Gauge_1.input" color="0"/>
     <ConnectionShape InstanceName="Gauge_6.input" color="0"/>
     <ConnectionShape InstanceName="ImageViewer_1.input" color="0"/>
     <ConnectionShape InstanceName="ImageViewer_1_2.input" color="0"/>
     <ConnectionShape InstanceName="ImageViewer_1_3.input" color="0"/>
     <ConnectionShape InstanceName="ImageViewer_1_4.input" color="0"/>
+    <ConnectionShape InstanceName="kmph_to_mph_1_1.kmph" color="0"/>
     <ConnectionShape InstanceName="Led_7.input0" color="0"/>
     <ConnectionShape InstanceName="Led_7_4.input0" color="0"/>
     <ConnectionShape InstanceName="Map_bird_view.input" color="0"/>
@@ -97,5 +534,48 @@
     <ConnectionShape InstanceName="NMEA_GPRMC_frame_decoder_15.iStream8" color="0"/>
     <ConnectionShape InstanceName="Oscilloscope_5.inputA" color="0"/>
     <ConnectionShape InstanceName="Oscilloscope_5.inputB" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1.deceleration_mps2" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.ACCActvAuth" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.ARCTrigger" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.ClsnImntBrkgAxlTrqRqActvAuth" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.ClsnImntBrkgAxlTrqRqAuth" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.Filler" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.LnCntrCtlAclPedLimRqAuth" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.LnCntrCtlActvAuth" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.ReqActvAuth" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.ReqMagAuth" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.ReqTypAuth" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.SetAntireplayCount" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.TriggerPCSM" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.TrqActvAuth" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.TrqDrvAstGoStatAuth" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.TrqMagAuth" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.TrqTypAuth" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::CANFDMux.oCANFD0" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::CANFDMux.oCANFD1" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::DIDDecoder.ReponseFrames" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::DIDRequest.ContRequest" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::DIDRequest.TriggerRequest" color="0"/>
+    <ConnectionShape InstanceName="setSpeedControllerComponent.clstFlwDist" color="0"/>
+    <ConnectionShape InstanceName="setSpeedControllerComponent.cruiseSpeedIncAndDec" color="0"/>
+    <ConnectionShape InstanceName="setSpeedControllerComponent.farFlwDist" color="0"/>
+    <ConnectionShape InstanceName="setSpeedControllerComponent.speed" color="0"/>
+    <ConnectionShape InstanceName="setSpeedControllerComponent.state" color="0"/>
+    <ConnectionShape InstanceName="socketcan2_CAN2_1.i_frame" color="0"/>
+    <ConnectionShape InstanceName="socketcan2_EVCCAN_1.i_frame" color="0"/>
+    <ConnectionShape InstanceName="stateController_1.accelerator_pedal_position" color="0"/>
+    <ConnectionShape InstanceName="stateController_1.brake_pedal_position" color="0"/>
+    <ConnectionShape InstanceName="stateController_1.cruise_control_switch_bank1_status" color="0"/>
+    <ConnectionShape InstanceName="stateController_1.cruise_control_switch_bank2_status" color="0"/>
+    <ConnectionShape InstanceName="stateController_1.current_speed_mph" color="0"/>
+    <ConnectionShape InstanceName="stateController_1.longitudinal_switch" color="0"/>
+    <ConnectionShape InstanceName="stateControllerComponent.brake" color="0"/>
+    <ConnectionShape InstanceName="stateControllerComponent.cruiseSpeedIncAndDec" color="0"/>
+    <ConnectionShape InstanceName="stateControllerComponent.enable" color="0"/>
+    <ConnectionShape InstanceName="stateControllerComponent.speed" color="0"/>
+    <ConnectionShape InstanceName="stateControllerComponent.stateIn" color="0"/>
+    <ConnectionShape InstanceName="stateControllerComponent.throttlePercentage" color="0"/>
+    <ConnectionShape InstanceName="when_acc_larger_than_0_1.acceleration" color="0"/>
+    <ConnectionShape InstanceName="when_acc_less_than_0_1.acceleration" color="0"/>
   </RTBoardView>
 </RTMapsDiagram>

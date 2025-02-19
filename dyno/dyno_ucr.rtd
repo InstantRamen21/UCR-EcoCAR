@@ -444,7 +444,7 @@
       <Property LongName="ifUDPconnects.outputFloat32.fifosize" Type="1">16</Property>
       <Property LongName="ifUDPconnects.outputFloat32.periodic" Type="0">false</Property>
     </Output>
-    <Property LongName="ifUDPconnects.condition" Type="3"><![CDATA[sim_state == 1]]></Property>
+    <Property LongName="ifUDPconnects.condition" Type="3"><![CDATA[sim_state > 0]]></Property>
     <Property LongName="ifUDPconnects.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
     <Property LongName="ifUDPconnects.expression" Type="3"><![CDATA[1]]></Property>
     <Property LongName="ifUDPconnects.expression_false" Type="3"><![CDATA[0]]></Property>

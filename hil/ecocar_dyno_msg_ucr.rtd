@@ -2,8 +2,8 @@
 <RTMapsDiagram version="4.8.0" EngineVersion="4.11" xmlns="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram.xsd">
   <RequiredPackages/>
   <RequiredMacroPackages>
-    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV/hil/dyno_msgs.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/dyno_msgs.rtmc]]></Relative></File>
-    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV/hil/longitudinal_control.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/longitudinal_control.rtmc]]></Relative></File>
+    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno/hil/dyno_msgs.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/dyno_msgs.rtmc]]></Relative></File>
+    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno/hil/longitudinal_control.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/longitudinal_control.rtmc]]></Relative></File>
   </RequiredMacroPackages>
   <EngineProperties>
     <Property LongName="Engine.startTimespeed" Type="1">1000</Property>
@@ -245,6 +245,61 @@
     <Property LongName="data_vectorizer_1.priority" Type="1">128</Property>
     <Property LongName="data_vectorizer_1.autoStart" Type="0">true</Property>
   </Component>
+  <Component InstanceName="DataViewer_1" Model="DataViewer" Version="2.0.17" x="1096" y="176" z="0">
+    <Input LongName="DataViewer_1.input_0" Name="input_0">
+      <Property LongName="DataViewer_1.input_0.readerType" Type="1">4</Property>
+      <Property LongName="DataViewer_1.input_0.subsampling" Type="1">1</Property>
+    </Input>
+    <Input LongName="DataViewer_1.input_1" Name="input_1">
+      <Property LongName="DataViewer_1.input_1.readerType" Type="1">4</Property>
+      <Property LongName="DataViewer_1.input_1.subsampling" Type="1">1</Property>
+    </Input>
+    <Input LongName="DataViewer_1.input_2" Name="input_2">
+      <Property LongName="DataViewer_1.input_2.readerType" Type="1">4</Property>
+      <Property LongName="DataViewer_1.input_2.subsampling" Type="1">1</Property>
+    </Input>
+    <Input LongName="DataViewer_1.input_3" Name="input_3">
+      <Property LongName="DataViewer_1.input_3.readerType" Type="1">4</Property>
+      <Property LongName="DataViewer_1.input_3.subsampling" Type="1">1</Property>
+    </Input>
+    <Property LongName="DataViewer_1.begin_guard" Type="0" SubType="128">true</Property>
+    <ReadOnlyProperty LongName="DataViewer_1.widget_begin_config" Type="3" SubType="256"><![CDATA[General Configuration]]></ReadOnlyProperty>
+    <Property LongName="DataViewer_1.autoDirty" Type="0">true</Property>
+    <Property LongName="DataViewer_1.run" Type="0">true</Property>
+    <Property LongName="DataViewer_1.alwaysOnTop" Type="4"><![CDATA[4|0|Only at run time|Only at design time|No|Both at run time and design time]]></Property>
+    <Property LongName="DataViewer_1.moveable" Type="0">true</Property>
+    <Property LongName="DataViewer_1.hidden" Type="0">false</Property>
+    <Property LongName="DataViewer_1.title" Type="3"><![CDATA[]]></Property>
+    <Property LongName="DataViewer_1.x" Type="1">486</Property>
+    <Property LongName="DataViewer_1.y" Type="1">583</Property>
+    <Property LongName="DataViewer_1.width" Type="1">530</Property>
+    <Property LongName="DataViewer_1.height" Type="1">420</Property>
+    <Property LongName="DataViewer_1.end_guard" Type="0" SubType="128">true</Property>
+    <ReadOnlyProperty LongName="DataViewer_1.widget_end_config" Type="0" SubType="512">false</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="DataViewer_1.specific_begin_config" Type="3" SubType="256"><![CDATA[Specific Configuration]]></ReadOnlyProperty>
+    <Property LongName="DataViewer_1.nbInputs" Type="1">4</Property>
+    <Property LongName="DataViewer_1.compactMode" Type="0">false</Property>
+    <Property LongName="DataViewer_1.showInfo" Type="0">true</Property>
+    <Property LongName="DataViewer_1.showData" Type="0">true</Property>
+    <Property LongName="DataViewer_1.showPrettyTimestamp" Type="0">true</Property>
+    <Property LongName="DataViewer_1.float32Format" Type="3"><![CDATA[%9g]]></Property>
+    <Property LongName="DataViewer_1.float64Format" Type="3"><![CDATA[%9g]]></Property>
+    <Property LongName="DataViewer_1.integer8Format" Type="3"><![CDATA[%d]]></Property>
+    <Property LongName="DataViewer_1.integer16Format" Type="3"><![CDATA[%d]]></Property>
+    <Property LongName="DataViewer_1.integer32Format" Type="3"><![CDATA[%d]]></Property>
+    <Property LongName="DataViewer_1.integer64Format" Type="3"><![CDATA[%ld]]></Property>
+    <Property LongName="DataViewer_1.unsignedInteger8Format" Type="3"><![CDATA[%u]]></Property>
+    <Property LongName="DataViewer_1.unsignedInteger16Format" Type="3"><![CDATA[%u]]></Property>
+    <Property LongName="DataViewer_1.unsignedInteger32Format" Type="3"><![CDATA[%u]]></Property>
+    <Property LongName="DataViewer_1.unsignedInteger64Format" Type="3"><![CDATA[%lu]]></Property>
+    <Property LongName="DataViewer_1.hexDisplay" Type="0">false</Property>
+    <Property LongName="DataViewer_1.internalState" Type="3" SubType="128"><![CDATA[238;282]]></Property>
+    <Property LongName="DataViewer_1.expandedState" Type="3" SubType="128"><![CDATA[1|adaptive_cruise_control_1::setAccController.acceleration_mps2;0|Info:adaptive_cruise_control_1::setAccController.acceleration_mps2;1|Data:adaptive_cruise_control_1::setAccController.acceleration_mps2;1|msg1_receiver_1::dyno_req.element0;0|Info:msg1_receiver_1::dyno_req.element0;1|Data:msg1_receiver_1::dyno_req.element0;1|adaptive_cruise_control_1::setAccController.acc_state;0|Info:adaptive_cruise_control_1::setAccController.acc_state;1|Data:adaptive_cruise_control_1::setAccController.acc_state;1|msg1_receiver_1::time.element0;0|Info:msg1_receiver_1::time.element0;1|Data:msg1_receiver_1::time.element0]]></Property>
+    <ReadOnlyProperty LongName="DataViewer_1.specific_end_config" Type="0" SubType="512">true</ReadOnlyProperty>
+    <Property LongName="DataViewer_1.threaded" Type="0">true</Property>
+    <Property LongName="DataViewer_1.priority" Type="1">128</Property>
+    <Property LongName="DataViewer_1.autoStart" Type="0">true</Property>
+  </Component>
   <Component InstanceName="DataViewer_2" Model="DataViewer" Version="2.0.17" x="1016" y="416" z="0">
     <Input LongName="DataViewer_2.input_0" Name="input_0">
       <Property LongName="DataViewer_2.input_0.readerType" Type="1">4</Property>
@@ -274,8 +329,8 @@
     <Property LongName="DataViewer_2.moveable" Type="0">true</Property>
     <Property LongName="DataViewer_2.hidden" Type="0">false</Property>
     <Property LongName="DataViewer_2.title" Type="3"><![CDATA[]]></Property>
-    <Property LongName="DataViewer_2.x" Type="1">70</Property>
-    <Property LongName="DataViewer_2.y" Type="1">508</Property>
+    <Property LongName="DataViewer_2.x" Type="1">593</Property>
+    <Property LongName="DataViewer_2.y" Type="1">384</Property>
     <Property LongName="DataViewer_2.width" Type="1">870</Property>
     <Property LongName="DataViewer_2.height" Type="1">516</Property>
     <Property LongName="DataViewer_2.end_guard" Type="0" SubType="128">true</Property>
@@ -298,7 +353,7 @@
     <Property LongName="DataViewer_2.unsignedInteger64Format" Type="3"><![CDATA[%lu]]></Property>
     <Property LongName="DataViewer_2.hexDisplay" Type="0">false</Property>
     <Property LongName="DataViewer_2.internalState" Type="3" SubType="128"><![CDATA[635;225]]></Property>
-    <Property LongName="DataViewer_2.expandedState" Type="3" SubType="128"><![CDATA[1|speedgoat_performance_acc_model_1::Calc_1_1.outputFloat;0|Info:speedgoat_performance_acc_model_1::Calc_1_1.outputFloat;1|Data:speedgoat_performance_acc_model_1::Calc_1_1.outputFloat;1|speedgoat_performance_acc_model_1::kmph_to_mps_1::Calc_1.outputFloat;0|Info:speedgoat_performance_acc_model_1::kmph_to_mps_1::Calc_1.outputFloat;1|Data:speedgoat_performance_acc_model_1::kmph_to_mps_1::Calc_1.outputFloat;1|speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC;0|Info:speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC;1|Data:speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC;1|speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg;0|Info:speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg;1|Data:speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg;1|speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr;0|Info:speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr;1|Data:speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr]]></Property>
+    <Property LongName="DataViewer_2.expandedState" Type="3" SubType="128"><![CDATA[0|;0|;0|;0|;0|]]></Property>
     <ReadOnlyProperty LongName="DataViewer_2.specific_end_config" Type="0" SubType="512">true</ReadOnlyProperty>
     <Property LongName="DataViewer_2.threaded" Type="0">true</Property>
     <Property LongName="DataViewer_2.priority" Type="1">128</Property>
@@ -391,35 +446,6 @@
       <Property LongName="RecFile_1.msg1_receiver_1::rel_speed.element0.headerType" Type="4"><![CDATA[3|0|None|Manual|Auto (based on upstream graph)]]></Property>
       <Property LongName="RecFile_1.msg1_receiver_1::rel_speed.element0.manualHeader" Type="3"><![CDATA[Channel A; Channel B; Channel C;]]></Property>
       <Property LongName="RecFile_1.msg1_receiver_1::rel_speed.element0.force_float_format" Type="3"><![CDATA[]]></Property>
-    </Input>
-    <Input LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.input" Name="input">
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.input.readerType" Type="1">0</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.input.subsampling" Type="1">1</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.trigger" Type="0">true</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.triggerAtStart" Type="4"><![CDATA[3|0|Do not change|True|False]]></Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.triggerBufferTime" Type="1" SubType="1">0</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.triggerBufferSize" Type="1">0</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.triggerReleaseTime" Type="1" SubType="1">0</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.triggerReleaseSize" Type="1">0</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.recordPath" Type="3" SubType="32"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.fastRecordPath" Type="3" SubType="32"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.alias" Type="3"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.record_to_subfolder" Type="0">false</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.subfolder_relative_path" Type="3"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.useTimestamp" Type="0">false</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.threaded" Type="0">true</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.priority" Type="1">128</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.timestamp" Type="0">true</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.timeOfIssue" Type="0">false</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.timeFormat" Type="4"><![CDATA[4|3|YYYY/MM/DD hh:mm:ss.etc UTC|YYYY/MM/DD hh:mm:ss.etc Local Time|hh:mm:ss.etc|no format]]></Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.append_utc_local_suffix" Type="0">true</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.separatorChar" Type="4"><![CDATA[4|0|;|,|Tab|.]]></Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.timestampingPrecision" Type="4"><![CDATA[2|1|Milliseconds|Microseconds]]></Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.doubles_precision" Type="1">12</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.depacketize" Type="0">false</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.headerType" Type="4"><![CDATA[3|0|None|Manual|Auto (based on upstream graph)]]></Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.manualHeader" Type="3"><![CDATA[Channel A; Channel B; Channel C;]]></Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.force_float_format" Type="3"><![CDATA[]]></Property>
     </Input>
     <Input LongName="RecFile_1.data_vectorizer_1.o_data.input" Name="input">
       <Property LongName="RecFile_1.data_vectorizer_1.o_data.input.readerType" Type="1">0</Property>
@@ -624,6 +650,35 @@
       <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.manualHeader" Type="3"><![CDATA[Channel A; Channel B; Channel C;]]></Property>
       <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.force_float_format" Type="3"><![CDATA[]]></Property>
     </Input>
+    <Input LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.input" Name="input">
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.input.readerType" Type="1">0</Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.input.subsampling" Type="1">1</Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.trigger" Type="0">true</Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.triggerAtStart" Type="4"><![CDATA[3|0|Do not change|True|False]]></Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.triggerBufferTime" Type="1" SubType="1">0</Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.triggerBufferSize" Type="1">0</Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.triggerReleaseTime" Type="1" SubType="1">0</Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.triggerReleaseSize" Type="1">0</Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.recordPath" Type="3" SubType="32"><![CDATA[]]></Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.fastRecordPath" Type="3" SubType="32"><![CDATA[]]></Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.alias" Type="3"><![CDATA[]]></Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.record_to_subfolder" Type="0">false</Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.subfolder_relative_path" Type="3"><![CDATA[]]></Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.useTimestamp" Type="0">false</Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.threaded" Type="0">true</Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.priority" Type="1">128</Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.timestamp" Type="0">true</Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.timeOfIssue" Type="0">false</Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.timeFormat" Type="4"><![CDATA[4|3|YYYY/MM/DD hh:mm:ss.etc UTC|YYYY/MM/DD hh:mm:ss.etc Local Time|hh:mm:ss.etc|no format]]></Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.append_utc_local_suffix" Type="0">true</Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.separatorChar" Type="4"><![CDATA[4|0|;|,|Tab|.]]></Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.timestampingPrecision" Type="4"><![CDATA[2|1|Milliseconds|Microseconds]]></Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.doubles_precision" Type="1">12</Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.depacketize" Type="0">false</Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.headerType" Type="4"><![CDATA[3|0|None|Manual|Auto (based on upstream graph)]]></Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.manualHeader" Type="3"><![CDATA[Channel A; Channel B; Channel C;]]></Property>
+      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.force_float_format" Type="3"><![CDATA[]]></Property>
+    </Input>
     <Property LongName="RecFile_1.path" Type="3" SubType="32"><![CDATA[/home/autera-admin/hil_results/]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../hil_results]]></Relative></Property>
     <ReadOnlyProperty LongName="RecFile_1.recordPath" Type="3"><![CDATA[]]></ReadOnlyProperty>
     <Property LongName="RecFile_1.fastRecordPath" Type="3" SubType="32"><![CDATA[]]></Property>
@@ -635,8 +690,8 @@
     <Property LongName="RecFile_1.record_to_subfolders" Type="0">false</Property>
     <Property LongName="RecFile_1.add_record_start_time_to_folder_and_file_names" Type="0">false</Property>
     <Property LongName="RecFile_1.allow_record_overwrite" Type="0">false</Property>
-    <ReadOnlyProperty LongName="RecFile_1.record_start_time" Type="3"><![CDATA[]]></ReadOnlyProperty>
-    <ReadOnlyProperty LongName="RecFile_1.triggered_record_methods" Type="3"><![CDATA[msg1_receiver_1::rel_distance.element0 msg1_receiver_1::time.element0 msg1_receiver_1::rel_speed.element0 adaptive_cruise_control_1::setAccController.acceleration_mps2 data_vectorizer_1.o_data speedgoat_performance_acc_model_1::Calc_1_1.outputFloat speedgoat_performance_acc_model_1::kmph_to_mps_1::Calc_1.outputFloat speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth]]></ReadOnlyProperty>
+    <ReadOnlyProperty LongName="RecFile_1.record_start_time" Type="3"><![CDATA[20250407_150919717346]]></ReadOnlyProperty>
+    <ReadOnlyProperty LongName="RecFile_1.triggered_record_methods" Type="3"><![CDATA[msg1_receiver_1::rel_distance.element0 msg1_receiver_1::time.element0 msg1_receiver_1::rel_speed.element0 data_vectorizer_1.o_data speedgoat_performance_acc_model_1::Calc_1_1.outputFloat speedgoat_performance_acc_model_1::kmph_to_mps_1::Calc_1.outputFloat speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth adaptive_cruise_control_1::setAccController.acceleration_mps2]]></ReadOnlyProperty>
     <Property LongName="RecFile_1.threaded" Type="0">false</Property>
     <Property LongName="RecFile_1.priority" Type="1">128</Property>
     <Property LongName="RecFile_1.autoStart" Type="0">true</Property>
@@ -678,8 +733,8 @@
     <Property LongName="ViewDecoded.moveable" Type="0">true</Property>
     <Property LongName="ViewDecoded.hidden" Type="0">false</Property>
     <Property LongName="ViewDecoded.title" Type="3"><![CDATA[]]></Property>
-    <Property LongName="ViewDecoded.x" Type="1">70</Property>
-    <Property LongName="ViewDecoded.y" Type="1">577</Property>
+    <Property LongName="ViewDecoded.x" Type="1">1055</Property>
+    <Property LongName="ViewDecoded.y" Type="1">163</Property>
     <Property LongName="ViewDecoded.width" Type="1">613</Property>
     <Property LongName="ViewDecoded.height" Type="1">432</Property>
     <Property LongName="ViewDecoded.end_guard" Type="0" SubType="128">true</Property>
@@ -720,6 +775,10 @@
   <Connection Output="speedgoat_performance_acc_model_1.voltage" Input="data_vectorizer_1.i_data_4"/>
   <Connection Output="speedgoat_performance_acc_model_1.current" Input="data_vectorizer_1.i_data_5"/>
   <Connection Output="msg1_receiver_1.rel_distance_m" Input="data_vectorizer_1.i_data_6"/>
+  <Connection Output="adaptive_cruise_control_1.acceleration" Input="DataViewer_1.input_0"/>
+  <Connection Output="msg1_receiver_1.dyno_mode_request" Input="DataViewer_1.input_1"/>
+  <Connection Output="adaptive_cruise_control_1.acc_state" Input="DataViewer_1.input_2"/>
+  <Connection Output="msg1_receiver_1.sim_time" Input="DataViewer_1.input_3"/>
   <Connection Output="speedgoat_performance_acc_model_1.speed" Input="DataViewer_2.input_0"/>
   <Connection Output="speedgoat_performance_acc_model_1.avg_speed" Input="DataViewer_2.input_1"/>
   <Connection Output="speedgoat_performance_acc_model_1.SoC" Input="DataViewer_2.input_2"/>
@@ -734,11 +793,11 @@
   <Connection Output="msg1_receiver_1.sim_time" Input="ViewDecoded.input_6"/>
   <Connection Output="msg1_receiver_1.rel_distance_m" Input="adaptive_cruise_control_1.rel_distance_m"/>
   <Connection Output="msg1_receiver_1.rel_speed_mps" Input="adaptive_cruise_control_1.rel_speed_mps"/>
-  <Connection Output="Condition_1_1.output" Input="adaptive_cruise_control_1.sim_ego_speed_mps"/>
-  <Connection Output="msg1_receiver_1.sim_state" Input="adaptive_cruise_control_1.sim_state"/>
+  <Connection Output="msg1_receiver_1.sim_ego_speed_mps" Input="adaptive_cruise_control_1.sim_ego_speed_mps"/>
+  <Connection Output="msg1_receiver_1.sim_mode" Input="adaptive_cruise_control_1.sim_state"/>
   <Connection Output="adaptive_cruise_control_1.acc_state" Input="msg2_transmitter_1.acc_state"/>
   <Connection Output="msg1_receiver_1.dyno_mode_request" Input="msg2_transmitter_1.dyno_mode_state"/>
-  <Connection Output="Condition_1.output" Input="msg2_transmitter_1.cosim_feedback"/>
+  <Connection Output="adaptive_cruise_control_1.acceleration" Input="msg2_transmitter_1.cosim_feedback"/>
   <Connection Output="msg1_receiver_1.sim_time" Input="msg2_transmitter_1.sim_time"/>
   <Connection Output="adaptive_cruise_control_1.acceleration" Input="speedgoat_performance_acc_model_1.accel"/>
   <Connection Input="RecFile_1.msg1_receiver_1::rel_distance.element0.input" Output="msg1_receiver_1.rel_distance_m">
@@ -748,9 +807,6 @@
     <Record Method="tabbed_text" neverskipping="false" useTimestamp="false"/>
   </Connection>
   <Connection Input="RecFile_1.msg1_receiver_1::rel_speed.element0.input" Output="msg1_receiver_1.rel_speed_mps">
-    <Record Method="tabbed_text" neverskipping="false" useTimestamp="false"/>
-  </Connection>
-  <Connection Input="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.input" Output="adaptive_cruise_control_1.acceleration">
     <Record Method="tabbed_text" neverskipping="false" useTimestamp="false"/>
   </Connection>
   <Connection Input="RecFile_1.data_vectorizer_1.o_data.input" Output="data_vectorizer_1.o_data">
@@ -772,6 +828,9 @@
     <Record Method="tabbed_text" neverskipping="false" useTimestamp="false"/>
   </Connection>
   <Connection Input="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.input" Output="speedgoat_performance_acc_model_1.measured_accel">
+    <Record Method="tabbed_text" neverskipping="false" useTimestamp="false"/>
+  </Connection>
+  <Connection Input="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.input" Output="adaptive_cruise_control_1.acceleration">
     <Record Method="tabbed_text" neverskipping="false" useTimestamp="false"/>
   </Connection>
   <RTBoardView ID="JavaStudio1.0">

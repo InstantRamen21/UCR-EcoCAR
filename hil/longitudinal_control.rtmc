@@ -4,7 +4,7 @@
     <File><![CDATA[/opt/rtmaps/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]></Relative></File>
   </RequiredPackages>
   <RequiredMacroPackages>
-    <File><![CDATA[/home/autera-admin/longitudinal-control/rtmaps_constants_ucr.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/rtmaps_constants_ucr.rtmc]]></Relative></File>
+    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno/hil/rtmaps_constants_ucr.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/rtmaps_constants_ucr.rtmc]]></Relative></File>
   </RequiredMacroPackages>
   <MacroComponentModel Model="adaptive_cruise_control" Version="">
     <Component InstanceName="bypass_1" Model="bypass" Version="1.5.5" x="320" y="384" z="0">
@@ -121,14 +121,14 @@
       <Property LongName="setAccController.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
       <Property LongName="setAccController.capturePythonPrint" Type="0">true</Property>
       <Property LongName="setAccController.useTCPOnly" Type="0">false</Property>
-      <ReadOnlyProperty LongName="setAccController.pythonPID" Type="1">819057</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="setAccController.pythonPID" Type="1">1975599</ReadOnlyProperty>
       <Property LongName="setAccController.FileSHMSize" Type="1">15000000</Property>
       <Property LongName="setAccController.useNuitka" Type="0">false</Property>
       <ReadOnlyProperty LongName="setAccController.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
       <ReadOnlyProperty LongName="setAccController.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="setAccController.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="setAccController.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="setAccController.pythonFilename" Type="3" SubType="80"><![CDATA[/home/autera-admin/longitudinal-control/Adaptive Cruise Control/Python_Scripts/setAccController.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Adaptive Cruise Control/Python_Scripts/setAccController.py]]></Relative></Property>
+      <Property LongName="setAccController.pythonFilename" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno/hil/Adaptive Cruise Control/Python_Scripts/setAccController.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Adaptive Cruise Control/Python_Scripts/setAccController.py]]></Relative></Property>
       <Property LongName="setAccController.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="setAccController.samplingPeriod" Type="1" SubType="1">10000</Property>
       <Property LongName="setAccController.inputsBehavior" Type="4"><![CDATA[2|1|AllowEmptyInputs|Wait4AllInputs]]></Property>
@@ -174,14 +174,14 @@
       <Property LongName="setDistanceController.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
       <Property LongName="setDistanceController.capturePythonPrint" Type="0">true</Property>
       <Property LongName="setDistanceController.useTCPOnly" Type="0">false</Property>
-      <ReadOnlyProperty LongName="setDistanceController.pythonPID" Type="1">819094</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="setDistanceController.pythonPID" Type="1">1975643</ReadOnlyProperty>
       <Property LongName="setDistanceController.FileSHMSize" Type="1">15000000</Property>
       <Property LongName="setDistanceController.useNuitka" Type="0">false</Property>
       <ReadOnlyProperty LongName="setDistanceController.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
       <ReadOnlyProperty LongName="setDistanceController.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="setDistanceController.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="setDistanceController.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="setDistanceController.pythonFilename" Type="3" SubType="80"><![CDATA[/home/autera-admin/longitudinal-control/Adaptive Cruise Control/Python_Scripts/setDistanceController.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Adaptive Cruise Control/Python_Scripts/setDistanceController.py]]></Relative></Property>
+      <Property LongName="setDistanceController.pythonFilename" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno/hil/Adaptive Cruise Control/Python_Scripts/setDistanceController.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Adaptive Cruise Control/Python_Scripts/setDistanceController.py]]></Relative></Property>
       <Property LongName="setDistanceController.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="setDistanceController.inputsBehavior" Type="4"><![CDATA[2|1|AllowEmptyInputs|Wait4AllInputs]]></Property>
       <ReadOnlyProperty LongName="setDistanceController.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
@@ -232,14 +232,14 @@
       <Property LongName="setSpeedController.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
       <Property LongName="setSpeedController.capturePythonPrint" Type="0">true</Property>
       <Property LongName="setSpeedController.useTCPOnly" Type="0">false</Property>
-      <ReadOnlyProperty LongName="setSpeedController.pythonPID" Type="1">819131</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="setSpeedController.pythonPID" Type="1">1975681</ReadOnlyProperty>
       <Property LongName="setSpeedController.FileSHMSize" Type="1">15000000</Property>
       <Property LongName="setSpeedController.useNuitka" Type="0">false</Property>
       <ReadOnlyProperty LongName="setSpeedController.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
       <ReadOnlyProperty LongName="setSpeedController.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="setSpeedController.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="setSpeedController.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="setSpeedController.pythonFilename" Type="3" SubType="80"><![CDATA[/home/autera-admin/longitudinal-control/Adaptive Cruise Control/Python_Scripts/setSpeedController.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Adaptive Cruise Control/Python_Scripts/setSpeedController.py]]></Relative></Property>
+      <Property LongName="setSpeedController.pythonFilename" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno/hil/Adaptive Cruise Control/Python_Scripts/setSpeedController.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Adaptive Cruise Control/Python_Scripts/setSpeedController.py]]></Relative></Property>
       <Property LongName="setSpeedController.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
       <Property LongName="setSpeedController.samplingPeriod" Type="1" SubType="1">10000</Property>
       <Property LongName="setSpeedController.inputsBehavior" Type="4"><![CDATA[2|1|AllowEmptyInputs|Wait4AllInputs]]></Property>

@@ -6,7 +6,7 @@
     <File><![CDATA[/opt/rtmaps/packages/rtmaps_custom_data/rtmaps_custom_data.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_custom_data/rtmaps_custom_data.pck]]></Relative></File>
   </RequiredPackages>
   <RequiredMacroPackages>
-    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV/hil/rtmaps_constants_ucr.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/rtmaps_constants_ucr.rtmc]]></Relative></File>
+    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno/hil/rtmaps_constants_ucr.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/rtmaps_constants_ucr.rtmc]]></Relative></File>
   </RequiredMacroPackages>
   <MacroComponentModel Model="msg1_receiver" Version="">
     <Component InstanceName="dyno_req" Model="Devectorizer" Version="1.3.2" x="616" y="504" z="0">
@@ -690,7 +690,7 @@
         <Property LongName="CANFDDecoder_1_1.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth_Inv.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_1_1.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth_Inv.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_1_1.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_1_1.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_1_1.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_1_1.selection" Type="3"><![CDATA[WhlAngVel(?:R|L)RrAuth|.*VehSpdAvgDrvnAuth|BatPackPrcd|BatPrcd|SOC_BatSOC|LongAccelAuth]]></Property>
       <Property LongName="CANFDDecoder_1_1.maxNbOfOutputs" Type="1">30</Property>
@@ -711,7 +711,7 @@
         <Property LongName="CANFDEncoder_1.oCANFDFrame.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="CANFDEncoder_1.output_as_uniframe" Type="0">false</Property>
-      <Property LongName="CANFDEncoder_1.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/EVC_DataLogging_Rev3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/EVC_DataLogging_Rev3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder_1.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno/DBC/EVC_DataLogging_Rev3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/EVC_DataLogging_Rev3.dbc]]></Relative></Property>
       <Property LongName="CANFDEncoder_1.waitForMessageCompletion" Type="0">true</Property>
       <Property LongName="CANFDEncoder_1.show_available" Type="0">false</Property>
       <Property LongName="CANFDEncoder_1.selection" Type="3"><![CDATA[Lngaccel]]></Property>
@@ -732,7 +732,7 @@
         <Property LongName="CANFDEncoder_1_1.oCANFDFrame.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="CANFDEncoder_1_1.output_as_uniframe" Type="0">false</Property>
-      <Property LongName="CANFDEncoder_1_1.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder_1_1.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
       <Property LongName="CANFDEncoder_1_1.waitForMessageCompletion" Type="0">true</Property>
       <Property LongName="CANFDEncoder_1_1.show_available" Type="0">false</Property>
       <Property LongName="CANFDEncoder_1_1.selection" Type="3"><![CDATA[ACCBRP_ReqMagAuth]]></Property>

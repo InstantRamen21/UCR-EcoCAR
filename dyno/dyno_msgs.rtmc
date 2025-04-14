@@ -121,6 +121,20 @@
       <Property LongName="MAPS_TypeCast_1_1_2_1_1_1.threaded" Type="0">true</Property>
       <Property LongName="MAPS_TypeCast_1_1_2_1_1_1.priority" Type="1">128</Property>
     </Component>
+    <Component InstanceName="MAPS_TypeCast_1_1_2_1_1_1_1" Model="MAPS_TypeCast" Version="2.0.0" x="448" y="712" z="0">
+      <Input Name="i_data" LongName="MAPS_TypeCast_1_1_2_1_1_1_1.i_data">
+        <Property LongName="MAPS_TypeCast_1_1_2_1_1_1_1.i_data.readerType" Type="1">0</Property>
+        <Property LongName="MAPS_TypeCast_1_1_2_1_1_1_1.i_data.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="o_float64" LongName="MAPS_TypeCast_1_1_2_1_1_1_1.o_float64">
+        <Property LongName="MAPS_TypeCast_1_1_2_1_1_1_1.o_float64.fifosize" Type="1">16</Property>
+        <Property LongName="MAPS_TypeCast_1_1_2_1_1_1_1.o_float64.periodic" Type="0">false</Property>
+        <Property LongName="MAPS_TypeCast_1_1_2_1_1_1_1.o_float64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="MAPS_TypeCast_1_1_2_1_1_1_1.p_output_type" Type="4"><![CDATA[15|9|Int 8|UInt 8|Int 16|UInt 16|Int 32|UInt 32|Int 64|UInt 64|Float 32|Float 64|Struct|Real Object|CAN Frame|CAN FD Frame|CAN Universal Frame]]></Property>
+      <Property LongName="MAPS_TypeCast_1_1_2_1_1_1_1.threaded" Type="0">true</Property>
+      <Property LongName="MAPS_TypeCast_1_1_2_1_1_1_1.priority" Type="1">128</Property>
+    </Component>
     <Component InstanceName="MAPS_TypeCast_1_2_1" Model="MAPS_TypeCast" Version="2.0.0" x="440" y="104" z="0">
       <Input Name="i_data" LongName="MAPS_TypeCast_1_2_1.i_data">
         <Property LongName="MAPS_TypeCast_1_2_1.i_data.readerType" Type="1">0</Property>
@@ -330,6 +344,35 @@
       <Property LongName="vectors_manipulator_1_1_1_2_1_1_1.threaded" Type="0">false</Property>
       <Property LongName="vectors_manipulator_1_1_1_2_1_1_1.priority" Type="1">128</Property>
     </Component>
+    <Component InstanceName="vectors_manipulator_1_1_1_2_1_1_1_1" Model="vectors_manipulator" Version="1.1.4" x="288" y="712" z="0">
+      <Input Name="input" LongName="vectors_manipulator_1_1_1_2_1_1_1_1.input">
+        <Property LongName="vectors_manipulator_1_1_1_2_1_1_1_1.input.readerType" Type="1">0</Property>
+        <Property LongName="vectors_manipulator_1_1_1_2_1_1_1_1.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="vectors_manipulator_1_1_1_2_1_1_1_1.output">
+        <Property LongName="vectors_manipulator_1_1_1_2_1_1_1_1.output.fifosize" Type="1">16</Property>
+        <Property LongName="vectors_manipulator_1_1_1_2_1_1_1_1.output.periodic" Type="0">false</Property>
+        <Property LongName="vectors_manipulator_1_1_1_2_1_1_1_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="vectors_manipulator_1_1_1_2_1_1_1_1.dest_vector_elements" Type="3"><![CDATA[56-63]]></Property>
+      <Property LongName="vectors_manipulator_1_1_1_2_1_1_1_1.fill_in_missing_data" Type="0">false</Property>
+      <Property LongName="vectors_manipulator_1_1_1_2_1_1_1_1.threaded" Type="0">false</Property>
+      <Property LongName="vectors_manipulator_1_1_1_2_1_1_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="veh_dist" Model="Devectorizer" Version="1.3.2" x="616" y="712" z="0">
+      <Input Name="iVector" LongName="veh_dist.iVector">
+        <Property LongName="veh_dist.iVector.readerType" Type="1">0</Property>
+        <Property LongName="veh_dist.iVector.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="element0" LongName="veh_dist.element0">
+        <Property LongName="veh_dist.element0.fifosize" Type="1">16</Property>
+        <Property LongName="veh_dist.element0.periodic" Type="0">false</Property>
+        <Property LongName="veh_dist.element0.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="veh_dist.vectorSize" Type="1">1</Property>
+      <Property LongName="veh_dist.threaded" Type="0">true</Property>
+      <Property LongName="veh_dist.priority" Type="1">128</Property>
+    </Component>
     <Connection Output="MAPS_TypeCast_1_1_2_1_1.o_float64" Input="dyno_req.iVector"/>
     <Connection Output="MAPS_TypeCast_1_1_1.o_float64" Input="ego_speed.iVector"/>
     <Connection Output="vectors_manipulator_1_1.output" Input="MAPS_TypeCast_1_1.i_data"/>
@@ -338,6 +381,7 @@
     <Connection Output="vectors_manipulator_1_1_1_2_1.output" Input="MAPS_TypeCast_1_1_2_1.i_data"/>
     <Connection Output="vectors_manipulator_1_1_1_2_1_1.output" Input="MAPS_TypeCast_1_1_2_1_1.i_data"/>
     <Connection Output="vectors_manipulator_1_1_1_2_1_1_1.output" Input="MAPS_TypeCast_1_1_2_1_1_1.i_data"/>
+    <Connection Output="vectors_manipulator_1_1_1_2_1_1_1_1.output" Input="MAPS_TypeCast_1_1_2_1_1_1_1.i_data"/>
     <Connection Output="vectors_manipulator_1_1_1.output" Input="MAPS_TypeCast_1_2_1.i_data"/>
     <Connection Output="MAPS_TypeCast_1_1_2_1.o_float64" Input="mode.iVector"/>
     <Connection Output="MAPS_TypeCast_1_1.o_float64" Input="rel_distance.iVector"/>
@@ -351,6 +395,8 @@
     <Connection Output="UDPSocket_1_1.output" Input="vectors_manipulator_1_1_1_2_1.input"/>
     <Connection Output="UDPSocket_1_1.output" Input="vectors_manipulator_1_1_1_2_1_1.input"/>
     <Connection Output="UDPSocket_1_1.output" Input="vectors_manipulator_1_1_1_2_1_1_1.input"/>
+    <Connection Output="UDPSocket_1_1.output" Input="vectors_manipulator_1_1_1_2_1_1_1_1.input"/>
+    <Connection Output="MAPS_TypeCast_1_1_2_1_1_1_1.o_float64" Input="veh_dist.iVector"/>
     <Output Name="rel_distance_m" Target="rel_distance.element0"/>
     <Output Name="rel_speed_mps" Target="rel_speed.element0"/>
     <Output Name="sim_ego_speed_mps" Target="ego_speed.element0"/>
@@ -358,9 +404,16 @@
     <Output Name="sim_mode" Target="mode.element0"/>
     <Output Name="dyno_mode_request" Target="dyno_req.element0"/>
     <Output Name="sim_time" Target="time.element0"/>
+    <Output Name="veh_dist_m" Target="veh_dist.element0"/>
     <Property Name="Port" Target="UDPSocket_1_1.RemotePort"/>
     <Property Name="IP" Target="UDPSocket_1_1.RemoteIP"/>
     <RTBoardView ID="JavaStudio1.0">
+      <ComponentBox InstanceName="MAPS_TypeCast_1_1_2_1_1_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="vectors_manipulator_1_1_1_2_1_1_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
       <ConnectionShape InstanceName="dyno_req.iVector" color="0"/>
       <ConnectionShape InstanceName="ego_speed.iVector" color="0"/>
       <ConnectionShape InstanceName="MAPS_TypeCast_1_1.i_data" color="0"/>
@@ -369,6 +422,7 @@
       <ConnectionShape InstanceName="MAPS_TypeCast_1_1_2_1.i_data" color="0"/>
       <ConnectionShape InstanceName="MAPS_TypeCast_1_1_2_1_1.i_data" color="0"/>
       <ConnectionShape InstanceName="MAPS_TypeCast_1_1_2_1_1_1.i_data" color="0"/>
+      <ConnectionShape InstanceName="MAPS_TypeCast_1_1_2_1_1_1_1.i_data" color="0"/>
       <ConnectionShape InstanceName="MAPS_TypeCast_1_2_1.i_data" color="0"/>
       <ConnectionShape InstanceName="mode.iVector" color="0"/>
       <ConnectionShape InstanceName="rel_distance.iVector" color="0"/>
@@ -382,6 +436,8 @@
       <ConnectionShape InstanceName="vectors_manipulator_1_1_1_2_1.input" color="0"/>
       <ConnectionShape InstanceName="vectors_manipulator_1_1_1_2_1_1.input" color="0"/>
       <ConnectionShape InstanceName="vectors_manipulator_1_1_1_2_1_1_1.input" color="0"/>
+      <ConnectionShape InstanceName="vectors_manipulator_1_1_1_2_1_1_1_1.input" color="0"/>
+      <ConnectionShape InstanceName="veh_dist.iVector" color="0"/>
       <OutputBox InstanceName="rel_distance_m" x="760" y="40" z="0" reversed="false">
         <Description/>
       </OutputBox>
@@ -401,6 +457,9 @@
         <Description/>
       </OutputBox>
       <OutputBox InstanceName="sim_time" x="760" y="632" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="veh_dist_m" x="760" y="736" z="-1" reversed="false">
         <Description/>
       </OutputBox>
     </RTBoardView>

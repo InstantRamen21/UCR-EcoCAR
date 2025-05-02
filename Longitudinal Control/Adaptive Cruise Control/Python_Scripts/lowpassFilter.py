@@ -2,37 +2,38 @@ import rtmaps.core as rt
 import rtmaps.types
 from rtmaps.base_component import BaseComponent
 
+
 class rtmaps_python(BaseComponent):
     def __init__(self):
         BaseComponent.__init__(self)
     
     def Dynamic(self):
-        # Define input
         self.add_input("input", rtmaps.types.ANY)
-        # Define output
         self.add_output("filtered_output", rtmaps.types.ANY)
         
-        # Add filter parameters as properties
-        self.add_property("alpha", 0.8, rtmaps.types.FLOAT64)
+        self.add_property("alpha", 0.8, rtmaps.types.FLOAT64) 
+        self.add_property("window_size", 5, rtmaps.types.INTEGER32)  # New property for moving average
 
-        # Initialize filtered value
         self.filtered_value = None
-
-    def Birth(self):
-        print("Generalized low-pass filter initialized")
+        self.moving_average_window = []
 
     def Core(self):
-        # Read input
         input_data = self.inputs["input"].ioelt
-
-        # Get alpha value
         alpha = self.properties["alpha"].data
+        window_size = self.properties["window_size"].data
 
-        # Apply low-pass filter
-        self.filtered_value = alpha * input_data.data + (1 - alpha) * self.filtered_value if self.filtered_value else input_data.data
+        # Update moving average window
+        self.moving_average_window.append(input_data.data)
+        if len(self.moving_average_window) > window_size:
+            self.moving_average_window.pop(0)
 
-        # Write output
+        # Calculate moving average
+        moving_average = sum(self.moving_average_window) / len(self.moving_average_window)
+
+        # Apply low-pass filter on moving average
+        if self.filtered_value is None:
+            self.filtered_value = moving_average
+        else:
+            self.filtered_value = alpha * moving_average + (1 - alpha) * self.filtered_value
+
         self.outputs["filtered_output"].write(self.filtered_value)
-
-    def Death(self):
-        print("Generalized low-pass filter terminated")

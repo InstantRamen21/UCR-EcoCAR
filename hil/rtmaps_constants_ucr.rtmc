@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MacroPackage version="4.8.0" PackageVersion="" xmlns="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram.xsd http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram_RTBoardView.xsd">
+  <RequiredPackages/>
+  <RequiredMacroPackages/>
+  <MacroComponentModel Model="kmph_to_mph" Version="">
+    <Component InstanceName="bypass_1" Model="bypass" Version="1.5.6" x="136" y="48" z="0">
+      <Input Name="input_1" LongName="bypass_1.input_1">
+        <Property LongName="bypass_1.input_1.readerType" Type="1">0</Property>
+        <Property LongName="bypass_1.input_1.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output_1" LongName="bypass_1.output_1">
+        <Property LongName="bypass_1.output_1.fifosize" Type="1">16</Property>
+        <Property LongName="bypass_1.output_1.periodic" Type="0">false</Property>
+        <Property LongName="bypass_1.output_1.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="bypass_1.nb_channels" Type="1">1</Property>
+      <Property LongName="bypass_1.us_timestamp_offset_1" Type="1">0</Property>
+      <Property LongName="bypass_1.special_actions_1" Type="4"><![CDATA[4|0|None|Reset to zero after timeout|Hold max value until timeout|Hold min value until timeout]]></Property>
+      <Property LongName="bypass_1.threaded" Type="0">true</Property>
+      <Property LongName="bypass_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="Calc_1" Model="Calc" Version="2.0.0" x="320" y="88" z="0">
+      <Input Name="kmph" LongName="Calc_1.kmph">
+        <Property LongName="Calc_1.kmph.readerType" Type="1">0</Property>
+        <Property LongName="Calc_1.kmph.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="kmph2mph" LongName="Calc_1.kmph2mph">
+        <Property LongName="Calc_1.kmph2mph.readerType" Type="1">0</Property>
+        <Property LongName="Calc_1.kmph2mph.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="outputFloat" LongName="Calc_1.outputFloat">
+        <Property LongName="Calc_1.outputFloat.fifosize" Type="1">16</Property>
+        <Property LongName="Calc_1.outputFloat.periodic" Type="0">false</Property>
+        <Property LongName="Calc_1.outputFloat.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputInteger" LongName="Calc_1.outputInteger">
+        <Property LongName="Calc_1.outputInteger.fifosize" Type="1">16</Property>
+        <Property LongName="Calc_1.outputInteger.periodic" Type="0">false</Property>
+        <Property LongName="Calc_1.outputInteger.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputInteger64" LongName="Calc_1.outputInteger64">
+        <Property LongName="Calc_1.outputInteger64.fifosize" Type="1">16</Property>
+        <Property LongName="Calc_1.outputInteger64.periodic" Type="0">false</Property>
+        <Property LongName="Calc_1.outputInteger64.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputFloat32" LongName="Calc_1.outputFloat32">
+        <Property LongName="Calc_1.outputFloat32.fifosize" Type="1">16</Property>
+        <Property LongName="Calc_1.outputFloat32.periodic" Type="0">false</Property>
+        <Property LongName="Calc_1.outputFloat32.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Calc_1.expression" Type="3"><![CDATA[kmph/kmph2mph]]></Property>
+      <Property LongName="Calc_1.autoConnect" Type="0">false</Property>
+      <Property LongName="Calc_1.name" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Calc_1.unit" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Calc_1.period" Type="1">100000</Property>
+      <Property LongName="Calc_1.threaded" Type="0">true</Property>
+      <Property LongName="Calc_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="Float_constants_generator_1" Model="Float_constants_generator" Version="2.2" x="136" y="152" z="0">
+      <Output Name="output" LongName="Float_constants_generator_1.output">
+        <Property LongName="Float_constants_generator_1.output.fifosize" Type="1">16</Property>
+        <Property LongName="Float_constants_generator_1.output.periodic" Type="0">false</Property>
+        <Property LongName="Float_constants_generator_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Float_constants_generator_1.outputMode" Type="4"><![CDATA[3|0|Once at start|Periodic|Use trigger input]]></Property>
+      <Property LongName="Float_constants_generator_1.outputWhenValueChanges" Type="0">true</Property>
+      <Property LongName="Float_constants_generator_1.vectorSize" Type="1">1</Property>
+      <Property LongName="Float_constants_generator_1.value_1" Type="2">1.609344</Property>
+      <Property LongName="Float_constants_generator_1.threaded" Type="0">true</Property>
+      <Property LongName="Float_constants_generator_1.priority" Type="1">128</Property>
+    </Component>
+    <Connection Output="bypass_1.output_1" Input="Calc_1.kmph"/>
+    <Connection Output="Float_constants_generator_1.output" Input="Calc_1.kmph2mph"/>
+    <Input Name="kmph" Target="bypass_1.input_1"/>
+    <Output Name="mph" Target="Calc_1.outputFloat"/>
+    <RTBoardView ID="JavaStudio1.0">
+      <ConnectionShape InstanceName="Calc_1.kmph" color="0"/>
+      <ConnectionShape InstanceName="Calc_1.kmph2mph" color="0"/>
+      <InputBox InstanceName="kmph" x="64" y="72" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <OutputBox InstanceName="mph" x="496" y="104" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
+    </RTBoardView>
+  </MacroComponentModel>
+  <MacroComponentModel Model="kmph_to_mps" Version="">
+    <Component InstanceName="bypass_1" Model="bypass" Version="1.5.6" x="200" y="16" z="0">
+      <Input Name="input_1" LongName="bypass_1.input_1">
+        <Property LongName="bypass_1.input_1.readerType" Type="1">0</Property>
+        <Property LongName="bypass_1.input_1.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output_1" LongName="bypass_1.output_1">
+        <Property LongName="bypass_1.output_1.fifosize" Type="1">16</Property>
+        <Property LongName="bypass_1.output_1.periodic" Type="0">false</Property>
+        <Property LongName="bypass_1.output_1.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="bypass_1.nb_channels" Type="1">1</Property>
+      <Property LongName="bypass_1.us_timestamp_offset_1" Type="1">0</Property>
+      <Property LongName="bypass_1.special_actions_1" Type="4"><![CDATA[4|0|None|Reset to zero after timeout|Hold max value until timeout|Hold min value until timeout]]></Property>
+      <Property LongName="bypass_1.threaded" Type="0">true</Property>
+      <Property LongName="bypass_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="Calc_1" Model="Calc" Version="2.0.0" x="384" y="56" z="0">
+      <Input Name="kmph" LongName="Calc_1.kmph">
+        <Property LongName="Calc_1.kmph.readerType" Type="1">0</Property>
+        <Property LongName="Calc_1.kmph.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="kmph2mps" LongName="Calc_1.kmph2mps">
+        <Property LongName="Calc_1.kmph2mps.readerType" Type="1">0</Property>
+        <Property LongName="Calc_1.kmph2mps.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="outputFloat" LongName="Calc_1.outputFloat">
+        <Property LongName="Calc_1.outputFloat.fifosize" Type="1">16</Property>
+        <Property LongName="Calc_1.outputFloat.periodic" Type="0">false</Property>
+        <Property LongName="Calc_1.outputFloat.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputInteger" LongName="Calc_1.outputInteger">
+        <Property LongName="Calc_1.outputInteger.fifosize" Type="1">16</Property>
+        <Property LongName="Calc_1.outputInteger.periodic" Type="0">false</Property>
+        <Property LongName="Calc_1.outputInteger.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputInteger64" LongName="Calc_1.outputInteger64">
+        <Property LongName="Calc_1.outputInteger64.fifosize" Type="1">16</Property>
+        <Property LongName="Calc_1.outputInteger64.periodic" Type="0">false</Property>
+        <Property LongName="Calc_1.outputInteger64.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputFloat32" LongName="Calc_1.outputFloat32">
+        <Property LongName="Calc_1.outputFloat32.fifosize" Type="1">16</Property>
+        <Property LongName="Calc_1.outputFloat32.periodic" Type="0">false</Property>
+        <Property LongName="Calc_1.outputFloat32.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Calc_1.expression" Type="3"><![CDATA[kmph/kmph2mps]]></Property>
+      <Property LongName="Calc_1.autoConnect" Type="0">false</Property>
+      <Property LongName="Calc_1.name" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Calc_1.unit" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Calc_1.period" Type="1">100000</Property>
+      <Property LongName="Calc_1.threaded" Type="0">true</Property>
+      <Property LongName="Calc_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="Float_constants_generator_1" Model="Float_constants_generator" Version="2.2" x="200" y="120" z="0">
+      <Output Name="output" LongName="Float_constants_generator_1.output">
+        <Property LongName="Float_constants_generator_1.output.fifosize" Type="1">16</Property>
+        <Property LongName="Float_constants_generator_1.output.periodic" Type="0">false</Property>
+        <Property LongName="Float_constants_generator_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Float_constants_generator_1.outputMode" Type="4"><![CDATA[3|0|Once at start|Periodic|Use trigger input]]></Property>
+      <Property LongName="Float_constants_generator_1.outputWhenValueChanges" Type="0">true</Property>
+      <Property LongName="Float_constants_generator_1.vectorSize" Type="1">1</Property>
+      <Property LongName="Float_constants_generator_1.value_1" Type="2">3.6</Property>
+      <Property LongName="Float_constants_generator_1.threaded" Type="0">true</Property>
+      <Property LongName="Float_constants_generator_1.priority" Type="1">128</Property>
+    </Component>
+    <Connection Output="bypass_1.output_1" Input="Calc_1.kmph"/>
+    <Connection Output="Float_constants_generator_1.output" Input="Calc_1.kmph2mps"/>
+    <Input Name="kmph" Target="bypass_1.input_1"/>
+    <Output Name="mps" Target="Calc_1.outputFloat"/>
+    <RTBoardView ID="JavaStudio1.0">
+      <ConnectionShape InstanceName="Calc_1.kmph" color="0"/>
+      <ConnectionShape InstanceName="Calc_1.kmph2mps" color="0"/>
+      <InputBox InstanceName="kmph" x="128" y="40" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <OutputBox InstanceName="mps" x="560" y="72" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
+    </RTBoardView>
+  </MacroComponentModel>
+  <MacroComponentModel Model="mph_to_mps" Version="">
+    <Component InstanceName="bypass" Model="bypass" Version="1.5.6" x="136" y="16" z="0">
+      <Input Name="input_1" LongName="bypass.input_1">
+        <Property LongName="bypass.input_1.readerType" Type="1">0</Property>
+        <Property LongName="bypass.input_1.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output_1" LongName="bypass.output_1">
+        <Property LongName="bypass.output_1.fifosize" Type="1">16</Property>
+        <Property LongName="bypass.output_1.periodic" Type="0">false</Property>
+        <Property LongName="bypass.output_1.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="bypass.nb_channels" Type="1">1</Property>
+      <Property LongName="bypass.us_timestamp_offset_1" Type="1">0</Property>
+      <Property LongName="bypass.special_actions_1" Type="4"><![CDATA[4|0|None|Reset to zero after timeout|Hold max value until timeout|Hold min value until timeout]]></Property>
+      <Property LongName="bypass.threaded" Type="0">true</Property>
+      <Property LongName="bypass.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="Calc" Model="Calc" Version="2.0.0" x="312" y="56" z="0">
+      <Input Name="mph" LongName="Calc.mph">
+        <Property LongName="Calc.mph.readerType" Type="1">0</Property>
+        <Property LongName="Calc.mph.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="mph2mps" LongName="Calc.mph2mps">
+        <Property LongName="Calc.mph2mps.readerType" Type="1">0</Property>
+        <Property LongName="Calc.mph2mps.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="outputFloat" LongName="Calc.outputFloat">
+        <Property LongName="Calc.outputFloat.fifosize" Type="1">16</Property>
+        <Property LongName="Calc.outputFloat.periodic" Type="0">false</Property>
+        <Property LongName="Calc.outputFloat.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputInteger" LongName="Calc.outputInteger">
+        <Property LongName="Calc.outputInteger.fifosize" Type="1">16</Property>
+        <Property LongName="Calc.outputInteger.periodic" Type="0">false</Property>
+        <Property LongName="Calc.outputInteger.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputInteger64" LongName="Calc.outputInteger64">
+        <Property LongName="Calc.outputInteger64.fifosize" Type="1">16</Property>
+        <Property LongName="Calc.outputInteger64.periodic" Type="0">false</Property>
+        <Property LongName="Calc.outputInteger64.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputFloat32" LongName="Calc.outputFloat32">
+        <Property LongName="Calc.outputFloat32.fifosize" Type="1">16</Property>
+        <Property LongName="Calc.outputFloat32.periodic" Type="0">false</Property>
+        <Property LongName="Calc.outputFloat32.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Calc.expression" Type="3"><![CDATA[mph*mph2mps]]></Property>
+      <Property LongName="Calc.autoConnect" Type="0">false</Property>
+      <Property LongName="Calc.name" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Calc.unit" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Calc.period" Type="1">100000</Property>
+      <Property LongName="Calc.threaded" Type="0">true</Property>
+      <Property LongName="Calc.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="Float_constants_generator" Model="Float_constants_generator" Version="2.2" x="128" y="120" z="0">
+      <Output Name="output" LongName="Float_constants_generator.output">
+        <Property LongName="Float_constants_generator.output.fifosize" Type="1">16</Property>
+        <Property LongName="Float_constants_generator.output.periodic" Type="0">false</Property>
+        <Property LongName="Float_constants_generator.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Float_constants_generator.outputMode" Type="4"><![CDATA[3|0|Once at start|Periodic|Use trigger input]]></Property>
+      <Property LongName="Float_constants_generator.outputWhenValueChanges" Type="0">false</Property>
+      <Property LongName="Float_constants_generator.vectorSize" Type="1">1</Property>
+      <Property LongName="Float_constants_generator.value_1" Type="2">0.44704</Property>
+      <Property LongName="Float_constants_generator.threaded" Type="0">true</Property>
+      <Property LongName="Float_constants_generator.priority" Type="1">128</Property>
+    </Component>
+    <Connection Output="bypass.output_1" Input="Calc.mph"/>
+    <Connection Output="Float_constants_generator.output" Input="Calc.mph2mps"/>
+    <Input Name="mph" Target="bypass.input_1"/>
+    <Output Name="mps" Target="Calc.outputFloat"/>
+    <RTBoardView ID="JavaStudio1.0">
+      <ConnectionShape InstanceName="Calc.mph" color="0"/>
+      <ConnectionShape InstanceName="Calc.mph2mps" color="0"/>
+      <InputBox InstanceName="mph" x="32" y="32" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <OutputBox InstanceName="mps" x="512" y="80" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
+    </RTBoardView>
+  </MacroComponentModel>
+  <MacroComponentModel Model="mps_to_mph" Version="">
+    <Component InstanceName="bypass_1_1" Model="bypass" Version="1.5.6" x="112" y="16" z="0">
+      <Input Name="input_1" LongName="bypass_1_1.input_1">
+        <Property LongName="bypass_1_1.input_1.readerType" Type="1">0</Property>
+        <Property LongName="bypass_1_1.input_1.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output_1" LongName="bypass_1_1.output_1">
+        <Property LongName="bypass_1_1.output_1.fifosize" Type="1">16</Property>
+        <Property LongName="bypass_1_1.output_1.periodic" Type="0">false</Property>
+        <Property LongName="bypass_1_1.output_1.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="bypass_1_1.nb_channels" Type="1">1</Property>
+      <Property LongName="bypass_1_1.us_timestamp_offset_1" Type="1">0</Property>
+      <Property LongName="bypass_1_1.special_actions_1" Type="4"><![CDATA[4|0|None|Reset to zero after timeout|Hold max value until timeout|Hold min value until timeout]]></Property>
+      <Property LongName="bypass_1_1.threaded" Type="0">true</Property>
+      <Property LongName="bypass_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="Calc_1_1" Model="Calc" Version="2.0.0" x="312" y="56" z="0">
+      <Input Name="mph" LongName="Calc_1_1.mph">
+        <Property LongName="Calc_1_1.mph.readerType" Type="1">0</Property>
+        <Property LongName="Calc_1_1.mph.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="mph2mps" LongName="Calc_1_1.mph2mps">
+        <Property LongName="Calc_1_1.mph2mps.readerType" Type="1">0</Property>
+        <Property LongName="Calc_1_1.mph2mps.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="outputFloat" LongName="Calc_1_1.outputFloat">
+        <Property LongName="Calc_1_1.outputFloat.fifosize" Type="1">16</Property>
+        <Property LongName="Calc_1_1.outputFloat.periodic" Type="0">false</Property>
+        <Property LongName="Calc_1_1.outputFloat.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputInteger" LongName="Calc_1_1.outputInteger">
+        <Property LongName="Calc_1_1.outputInteger.fifosize" Type="1">16</Property>
+        <Property LongName="Calc_1_1.outputInteger.periodic" Type="0">false</Property>
+        <Property LongName="Calc_1_1.outputInteger.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputInteger64" LongName="Calc_1_1.outputInteger64">
+        <Property LongName="Calc_1_1.outputInteger64.fifosize" Type="1">16</Property>
+        <Property LongName="Calc_1_1.outputInteger64.periodic" Type="0">false</Property>
+        <Property LongName="Calc_1_1.outputInteger64.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputFloat32" LongName="Calc_1_1.outputFloat32">
+        <Property LongName="Calc_1_1.outputFloat32.fifosize" Type="1">16</Property>
+        <Property LongName="Calc_1_1.outputFloat32.periodic" Type="0">false</Property>
+        <Property LongName="Calc_1_1.outputFloat32.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Calc_1_1.expression" Type="3"><![CDATA[mph*mph2mps]]></Property>
+      <Property LongName="Calc_1_1.autoConnect" Type="0">false</Property>
+      <Property LongName="Calc_1_1.name" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Calc_1_1.unit" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Calc_1_1.period" Type="1">100000</Property>
+      <Property LongName="Calc_1_1.threaded" Type="0">true</Property>
+      <Property LongName="Calc_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="Float_constants_generator_1_1" Model="Float_constants_generator" Version="2.2" x="128" y="120" z="0">
+      <Output Name="output" LongName="Float_constants_generator_1_1.output">
+        <Property LongName="Float_constants_generator_1_1.output.fifosize" Type="1">16</Property>
+        <Property LongName="Float_constants_generator_1_1.output.periodic" Type="0">false</Property>
+        <Property LongName="Float_constants_generator_1_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Float_constants_generator_1_1.outputMode" Type="4"><![CDATA[3|0|Once at start|Periodic|Use trigger input]]></Property>
+      <Property LongName="Float_constants_generator_1_1.outputWhenValueChanges" Type="0">true</Property>
+      <Property LongName="Float_constants_generator_1_1.vectorSize" Type="1">1</Property>
+      <Property LongName="Float_constants_generator_1_1.value_1" Type="2">2.236936292</Property>
+      <Property LongName="Float_constants_generator_1_1.threaded" Type="0">true</Property>
+      <Property LongName="Float_constants_generator_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Connection Output="bypass_1_1.output_1" Input="Calc_1_1.mph"/>
+    <Connection Output="Float_constants_generator_1_1.output" Input="Calc_1_1.mph2mps"/>
+    <Input Name="mps" Target="bypass_1_1.input_1"/>
+    <Output Name="mph" Target="Calc_1_1.outputFloat"/>
+    <RTBoardView ID="JavaStudio1.0">
+      <ConnectionShape InstanceName="Calc_1_1.mph" color="0"/>
+      <ConnectionShape InstanceName="Calc_1_1.mph2mps" color="0"/>
+      <InputBox InstanceName="mps" x="24" y="32" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <OutputBox InstanceName="mph" x="480" y="96" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
+    </RTBoardView>
+  </MacroComponentModel>
+</MacroPackage>

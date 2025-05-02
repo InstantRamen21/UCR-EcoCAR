@@ -1,72 +1,107 @@
 import rtmaps.core as rt
 import rtmaps.types
-from rtmaps.base_component import BaseComponent  # base class
+from rtmaps.base_component import BaseComponent
+import numpy as np
+import time
+from stateController import AdaptiveCruiseControlMachine
 
-# Python class that will be called from RTMaps.
+
 class rtmaps_python(BaseComponent):
-    
-    # Constructor has to call the BaseComponent parent class
     def __init__(self):
-        BaseComponent.__init__(self)  # call base class constructor
-
-    # Dynamic is called frequently:
-    # - When loading the diagram
-    # - When connecting or disconnecting a wire
-    # Here you create your inputs, outputs and properties
+        BaseComponent.__init__(self)
+    
     def Dynamic(self):
-        # Adding an input called "in" of ANY type
-        self.add_input("state", rtmaps.types.ANY)  # define an input
-        self.add_input("speed", rtmaps.types.ANY)
-        self.add_input("cruiseSpeedIncAndDec", rtmaps.types.ANY)
-        self.add_input("clstFlwDist", rtmaps.types.ANY)
-        self.add_input("farFlwDist", rtmaps.types.ANY)
-        # self.add_input("distanceFromCars", rtmaps.types.ANY) aka d_current
-        self.add_input("posOfOurCar", rtmaps.types.ANY)
-        self.add_input("posOfFrontCar", rtmaps.types.ANY)
-        self.add_input("frontCarDetected", rtmaps.types.ANY)
-
-        # Define the output. The type is set to AUTO which means that the output will be typed automatically.
-        # You don’t need to set the buffer_size, in that case it will be set automatically.
-        self.add_output("setSpeed", rtmaps.types.AUTO)
+        # Define inputs
+        self.add_input("state", rtmaps.types.ANY)
+        self.add_input("set_speed_mps", rtmaps.types.FLOAT64)
+        self.add_input("target_distance_m", rtmaps.types.FLOAT64)
+        self.add_input("leading_distance_m", rtmaps.types.FLOAT64)
+        self.add_input("relative_speed_mps", rtmaps.types.FLOAT64)
+        self.add_input("current_speed_mps", rtmaps.types.FLOAT64)
         
-# Birth() will be called once at diagram execution startup
+        # Define outputs
+        self.add_output("target_speed_mps", rtmaps.types.FLOAT64)
+  
+        
+        # Add PID controller properties
+        self.add_property("Kp", 0.1, rtmaps.types.FLOAT64)
+        self.add_property("Ki", 0.01, rtmaps.types.FLOAT64)
+        self.add_property("Kd", 0.5, rtmaps.types.FLOAT64)
+        self.add_property("min_speed", -28.0, rtmaps.types.FLOAT64)
+        self.add_property("max_speed", 28.0, rtmaps.types.FLOAT64)
+
     def Birth(self):
-        print("Passing through Birth()")
+        self.previous_error = None
+        self.integral = 0
+        self.last_timestamp = None
+        print("Set Speed Controller initialized")
 
-# Core() is called every time you have a new inputs available, depending on your chosen reading policy
     def Core(self):
-        # Just copy the input to the output here
-        state = self.inputs["state"].ioelt
-        speed = self.inputs["speed"].ioelt
-        cruiseSpeedIncAndDec = self.inputs["cruiseSpeedIncAndDec"].ioelt
-        clstFlwDist = self.inputs["clstFlwDist"].ioelt
-        farFlwDist = self.inputs["farFlwDist"].ioelt
-        # distanceFromCars = self.inputs["distanceFromCars"].ioelt aka d_current
-        posOfOurCar = self.inputs["posOfOurCar"].ioelt
-        posOfFrontCar = self.inputs["posOfFrontCar"].ioelt
-        frontCarDetected = self.inputs["frontCarDetected"].ioelt
 
-        if (frontCarDetected == False):
-            setSpeed = speed
-
-            if state == 2: #State 2 == Active
-                if cruiseSpeedIncAndDec == 2: #Assuming it is a 1 or 0 for setting the speed
-                    setSpeed += 1
-                elif cruiseSpeedIncAndDec == 3:
-                    setSpeed -= 1
+        current_timestamp = time.time()
+        if self.last_timestamp:
+            dt =  current_timestamp - self.last_timestamp
+            self.last_timestamp = current_timestamp
         else:
-            if state == 2: #State 2 == Active
-                k = 0.1
-                d_relative = posOfFrontCar - posOfOurCar #ASK ABOUT ME
-                if clstFlwDist >= d_relative:
-                    setSpeed = speed - k * (clstFlwDist - d_relative)
-                elif (d_relative >= farFlwDist and d_relative >= clstFlwDist):
-                    setSpeed = speed + k * (farFlwDist - d_relative)
-                else:
-                    setSpeed = speed
+            self.last_timestamp = current_timestamp
+            return
+        current_speed = self.inputs["current_speed_mps"].ioelt.data
+        leading_distance = self.inputs["leading_distance_m"].ioelt.data
+        target_distance = self.inputs["target_distance_m"].ioelt.data
+        relative_speed = self.inputs["relative_speed_mps"].ioelt.data
+        set_speed = self.inputs["set_speed_mps"].ioelt.data
+        state = self.inputs["state"].ioelt.data
+        
+        if state == AdaptiveCruiseControlMachine.off.value or state == AdaptiveCruiseControlMachine.acc_standby.value:
+            self.previous_error = None
+            self.integral = 0
+            self.last_timestamp = None
+            self.outputs["target_speed_mps"].write(current_speed)
+            return
+        
+        
+        # Calculate the error (difference between current and target distance)
+        error = leading_distance - target_distance
 
-        self.outputs["setSpeed"].write(setSpeed)
+        # PID calculation
+        Kp = self.properties["Kp"].data
+        Ki = self.properties["Ki"].data
+        Kd = self.properties["Kd"].data
 
-# Death() will be called once at diagram execution shutdown
+        P = Kp * error
+ 
+        # PID calculation
+        self.integral += error * dt
+        I = Ki * self.integral
+        if self.previous_error:
+            D = Kd * (relative_speed) #(error - self.previous_error) / dt # 
+        else:
+            D = 0
+
+        # Calculate control action
+        control = P + I + D
+        
+
+        # Calculate target speed
+        target_speed = current_speed + control
+
+        # Apply min and max constraints to target speed
+        min_speed = self.properties["min_speed"].data
+        max_speed = self.properties["max_speed"].data
+        target_speed = np.clip(target_speed, min_speed, max_speed)
+
+        set_speed = self.inputs["set_speed_mps"].ioelt.data
+        target_speed = min(target_speed, set_speed)
+
+        # Write output
+        if set_speed >= target_speed:
+            self.outputs["target_speed_mps"].write(target_speed)
+        else:
+            self.outputs["target_speed_mps"].write(set_speed)
+
+        # Update previous error and timestamp
+        self.previous_error = error
+        self.last_timestamp = current_timestamp
+
     def Death(self):
-        print("Passing through Death()")
+        print("Set Speed Controller terminated")

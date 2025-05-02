@@ -1,0 +1,289 @@
+
+// Register required packages
+register "C:/Program Files/Intempora/RTMaps 4/packages/rtmaps_canfd_processing.pck"
+register "C:/Program Files/Intempora/RTMaps 4/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck"
+register "D:/Matlab/Controller/CruiseController/CruiseController/ControllerComponent.pck"
+
+// Set internal properties
+Engine.startTimespeed = 1000
+Engine.startTime = 0
+Engine.session = <<unspecified>>
+Engine.recordingAtStart = true
+Engine.recording = true
+Engine.sequentialStart = false
+Engine.shutdownTimeout = 10000000
+Engine.autoDetectStartTime = true
+Engine.coreFunctionsToSaveInDiag = <<0|-1>>
+Engine.useUTCTimeReference = false
+Engine.fastForwardThreshold = 2000
+Engine.fastRewindThreshold = -2000
+Engine.priorityClass = <<3|0|Shared Time|Preemptive|Auto>>
+Engine.posixTimerThread = <<3|0|Auto|Timer Interval|Real Time Clock>>
+Engine.posixRealTimeClockIrqFrequency = <<4|0|1024|2048|4096|8192>>
+Engine.posixPreemptiveSchedulingPolicy = <<2|0|FIFO|Round Robin>>
+Engine.windowsUsePerformanceCounter = true
+
+// Load core functions and set their properties
+
+// Create components
+CANFDDecoder CANFDDecoder_2
+CANFDDecoder_2.database = <<D:\RTMaps Diagram\DBC Files\LYRIQ_DBC_CAN2_CAN3_CAN8_CAN9\LYRIQ_DBC_CAN2_CAN3_CAN8_CAN9\GM_GB_DWCAN2.dbc>>
+CANFDDecoder_2.show_available = false
+CANFDDecoder_2.selection = <<VSADP_VehSpdAvgDrvnAuth>>
+CANFDDecoder_2.maxNbOfOutputs = 30
+CANFDDecoder_2.create_val_outputs = true
+CANFDDecoder_2.output_scalars_only = true
+CANFDDecoder_2.verbose = false
+CANFDDecoder_2.threaded = false
+CANFDDecoder_2.priority = 128
+CANFDDecoder_2.autoStart = true
+ControllerComponent ControllerComponent_1
+ControllerComponent_1.executionMode = <<3|0|Periodic|Triggered by First Input|Periodic Sampling While Post-Processing>>
+ControllerComponent_1.CruiseController_D = <<316.060242472587>>
+ControllerComponent_1.CruiseController_I = <<30.6816719731035>>
+ControllerComponent_1.CruiseController_InitialConditi = <<0.0>>
+ControllerComponent_1.CruiseController_InitialCondi_e = <<0.0>>
+ControllerComponent_1.CruiseController_LowerSaturatio = <<-0.5>>
+ControllerComponent_1.CruiseController_N = <<0.16058495965107>>
+ControllerComponent_1.CruiseController_P = <<610.883862680242>>
+ControllerComponent_1.CruiseController_UpperSaturatio = <<1>>
+ControllerComponent_1.threaded = true
+ControllerComponent_1.priority = 128
+ControllerComponent_1.autoStart = true
+CANFDDecoder DecoderActivAdpCrsCntrl
+DecoderActivAdpCrsCntrl.database = <<D:/RTMaps Diagram/DBC Files/LYRIQ_DBC_CAN2_CAN3_CAN8_CAN9/LYRIQ_DBC_CAN2_CAN3_CAN8_CAN9/GM_GB_DWCAN2.dbc>>
+DecoderActivAdpCrsCntrl.show_available = false
+DecoderActivAdpCrsCntrl.selection = <<AdptCrsCntrlEngd>>
+DecoderActivAdpCrsCntrl.maxNbOfOutputs = 30
+DecoderActivAdpCrsCntrl.create_val_outputs = true
+DecoderActivAdpCrsCntrl.output_scalars_only = true
+DecoderActivAdpCrsCntrl.verbose = false
+DecoderActivAdpCrsCntrl.threaded = false
+DecoderActivAdpCrsCntrl.priority = 128
+DecoderActivAdpCrsCntrl.autoStart = true
+CANFDDecoder DecoderCustomAccOverride
+DecoderCustomAccOverride.database = <<D:\RTMaps Diagram\DBC Files\LYRIQ_DBC_CAN2_CAN3_CAN8_CAN9\LYRIQ_DBC_CAN2_CAN3_CAN8_CAN9\EVC_DataLogging_Rev2_ucr.dbc>>
+DecoderCustomAccOverride.show_available = false
+DecoderCustomAccOverride.selection = <<AccOverride>>
+DecoderCustomAccOverride.maxNbOfOutputs = 30
+DecoderCustomAccOverride.create_val_outputs = true
+DecoderCustomAccOverride.output_scalars_only = true
+DecoderCustomAccOverride.verbose = false
+DecoderCustomAccOverride.threaded = false
+DecoderCustomAccOverride.priority = 128
+DecoderCustomAccOverride.autoStart = true
+CANFDDecoder DecoderCustomBrkOverride
+DecoderCustomBrkOverride.database = <<D:\RTMaps Diagram\DBC Files\LYRIQ_DBC_CAN2_CAN3_CAN8_CAN9\LYRIQ_DBC_CAN2_CAN3_CAN8_CAN9\EVC_DataLogging_Rev2_ucr.dbc>>
+DecoderCustomBrkOverride.show_available = false
+DecoderCustomBrkOverride.selection = <<BrakeOverride>>
+DecoderCustomBrkOverride.maxNbOfOutputs = 30
+DecoderCustomBrkOverride.create_val_outputs = true
+DecoderCustomBrkOverride.output_scalars_only = true
+DecoderCustomBrkOverride.verbose = false
+DecoderCustomBrkOverride.threaded = false
+DecoderCustomBrkOverride.priority = 128
+DecoderCustomBrkOverride.autoStart = true
+CANFDDecoder DecoderForResPosAndSetNeg
+DecoderForResPosAndSetNeg.database = <<D:\RTMaps Diagram\DBC Files\LYRIQ_DBC_CAN2_CAN3_CAN8_CAN9\LYRIQ_DBC_CAN2_CAN3_CAN8_CAN9\GM_GB_DWCAN2.dbc>>
+DecoderForResPosAndSetNeg.show_available = false
+DecoderForResPosAndSetNeg.selection = <<BGI3P_CruzSecSwStsAuth>>
+DecoderForResPosAndSetNeg.maxNbOfOutputs = 30
+DecoderForResPosAndSetNeg.create_val_outputs = true
+DecoderForResPosAndSetNeg.output_scalars_only = true
+DecoderForResPosAndSetNeg.verbose = false
+DecoderForResPosAndSetNeg.threaded = false
+DecoderForResPosAndSetNeg.priority = 128
+DecoderForResPosAndSetNeg.autoStart = true
+CANFDEncoder EncoderAccReqOutput
+EncoderAccReqOutput.output_as_uniframe = false
+EncoderAccReqOutput.database = <<D:\RTMaps Diagram\DBC Files\LYRIQ_DBC_CAN2_CAN3_CAN8_CAN9\LYRIQ_DBC_CAN2_CAN3_CAN8_CAN9\EVC_DataLogging_Rev2_ucr.dbc>>
+EncoderAccReqOutput.waitForMessageCompletion = true
+EncoderAccReqOutput.show_available = false
+EncoderAccReqOutput.selection = <<CC_AccReq>>
+EncoderAccReqOutput.maxNbOfInputs = 30
+EncoderAccReqOutput.readersMode = <<2|0|fifoReader|samplingReader>>
+EncoderAccReqOutput.verbose = false
+EncoderAccReqOutput.threaded = true
+EncoderAccReqOutput.priority = 128
+EncoderAccReqOutput.autoStart = true
+PythonBridge errorComponent
+errorComponent.guard_begin = true
+errorComponent.internalInputs = <<setSpeed;1==#speed;1==>>
+errorComponent.internalOutputs = <<error;0==;0>>
+errorComponent.internalProperties = <<>>
+errorComponent.deathBehavior = <<3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS>>
+errorComponent.capturePythonPrint = true
+errorComponent.useTCPOnly = false
+errorComponent.FileSHMSize = 15000000
+errorComponent.useNuitka = false
+errorComponent.className = <<rtmaps_python>>
+errorComponent.pythonExecutable = <<>>
+errorComponent.pythonFilename = <<D:/RTMaps Diagram/Python Rtmaps/errorComponent.py>>
+errorComponent.readingPolicy = <<5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps>>
+errorComponent.inputsBehavior = <<2|0|AllowEmptyInputs|Wait4AllInputs>>
+errorComponent.guard_end = true
+errorComponent.threaded = true
+errorComponent.priority = 128
+errorComponent.autoStart = true
+PythonBridge FilterController
+FilterController.guard_begin = true
+FilterController.internalInputs = <<controllerForce;1==#throttleOverride;1==#state;1==>>
+FilterController.internalOutputs = <<accelerationCommand;0==;0>>
+FilterController.internalProperties = <<>>
+FilterController.deathBehavior = <<3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS>>
+FilterController.capturePythonPrint = true
+FilterController.useTCPOnly = false
+FilterController.FileSHMSize = 15000000
+FilterController.useNuitka = false
+FilterController.className = <<rtmaps_python>>
+FilterController.pythonExecutable = <<>>
+FilterController.pythonFilename = <<D:/RTMaps Diagram/Python Rtmaps/controllerFilter.py>>
+FilterController.readingPolicy = <<5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps>>
+FilterController.inputsBehavior = <<2|0|AllowEmptyInputs|Wait4AllInputs>>
+FilterController.guard_end = true
+FilterController.threaded = true
+FilterController.priority = 128
+FilterController.autoStart = true
+PythonBridge setSpeedControllerComponent
+setSpeedControllerComponent.guard_begin = true
+setSpeedControllerComponent.internalInputs = <<state;1==#speed;1==#cruiseSpeedIncAndDec;1==>>
+setSpeedControllerComponent.internalOutputs = <<setSpeed;0==;0>>
+setSpeedControllerComponent.internalProperties = <<>>
+setSpeedControllerComponent.deathBehavior = <<3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS>>
+setSpeedControllerComponent.capturePythonPrint = true
+setSpeedControllerComponent.useTCPOnly = false
+setSpeedControllerComponent.FileSHMSize = 15000000
+setSpeedControllerComponent.useNuitka = false
+setSpeedControllerComponent.className = <<rtmaps_python>>
+setSpeedControllerComponent.pythonExecutable = <<>>
+setSpeedControllerComponent.pythonFilename = <<D:/RTMaps Diagram/Python Rtmaps/setSpeedComponent.py>>
+setSpeedControllerComponent.readingPolicy = <<5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps>>
+setSpeedControllerComponent.inputsBehavior = <<2|0|AllowEmptyInputs|Wait4AllInputs>>
+setSpeedControllerComponent.guard_end = true
+setSpeedControllerComponent.threaded = true
+setSpeedControllerComponent.priority = 128
+setSpeedControllerComponent.autoStart = true
+PythonBridge stateControllerComponent
+stateControllerComponent.guard_begin = true
+stateControllerComponent.internalInputs = <<enable;1==#stateIn;1==#speed;1==#brakeOverRide;1==#cruiseSpeedIncAndDec;1==>>
+stateControllerComponent.internalOutputs = <<stateOut;0==;0>>
+stateControllerComponent.internalProperties = <<>>
+stateControllerComponent.deathBehavior = <<3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS>>
+stateControllerComponent.capturePythonPrint = true
+stateControllerComponent.useTCPOnly = false
+stateControllerComponent.FileSHMSize = 15000000
+stateControllerComponent.useNuitka = false
+stateControllerComponent.className = <<rtmaps_python>>
+stateControllerComponent.pythonExecutable = <<>>
+stateControllerComponent.pythonFilename = <<D:/RTMaps Diagram/Python Rtmaps/stateComponentController.py>>
+stateControllerComponent.readingPolicy = <<5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps>>
+stateControllerComponent.inputsBehavior = <<2|0|AllowEmptyInputs|Wait4AllInputs>>
+stateControllerComponent.guard_end = true
+stateControllerComponent.threaded = true
+stateControllerComponent.priority = 128
+stateControllerComponent.autoStart = true
+
+// Connect components
+errorComponent.error -> ControllerComponent_1.Error
+FilterController.accelerationCommand -> EncoderAccReqOutput.CAV_CC_AccReq
+setSpeedControllerComponent.setSpeed -> errorComponent.setSpeed
+CANFDDecoder_2.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth -> errorComponent.speed
+ControllerComponent_1.RearAxleForce -> FilterController.controllerForce
+DecoderCustomAccOverride.CC_Override_AccOverride -> FilterController.throttleOverride
+stateControllerComponent.stateOut -> FilterController.state
+stateControllerComponent.stateOut -> setSpeedControllerComponent.state
+CANFDDecoder_2.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth -> setSpeedControllerComponent.speed
+DecoderForResPosAndSetNeg.BdyGenInfo3_Prtctd_PDU_BGI3P_CruzSecSwStsAuth -> setSpeedControllerComponent.cruiseSpeedIncAndDec
+DecoderActivAdpCrsCntrl.PDU_2077_AdptCrsCntrlEngd -> stateControllerComponent.enable
+stateControllerComponent.stateOut -> stateControllerComponent.stateIn
+CANFDDecoder_2.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth -> stateControllerComponent.speed
+DecoderCustomBrkOverride.CC_Override_BrakeOverride -> stateControllerComponent.brakeOverRide
+DecoderForResPosAndSetNeg.BdyGenInfo3_Prtctd_PDU_BGI3P_CruzSecSwStsAuth -> stateControllerComponent.cruiseSpeedIncAndDec
+CANFDDecoder_2.input.readerType = 0
+CANFDDecoder_2.input.subsampling = 1
+ControllerComponent_1.Error.readerType = 4
+ControllerComponent_1.Error.subsampling = 1
+DecoderActivAdpCrsCntrl.input.readerType = 0
+DecoderActivAdpCrsCntrl.input.subsampling = 1
+DecoderCustomAccOverride.input.readerType = 0
+DecoderCustomAccOverride.input.subsampling = 1
+DecoderCustomBrkOverride.input.readerType = 0
+DecoderCustomBrkOverride.input.subsampling = 1
+DecoderForResPosAndSetNeg.input.readerType = 0
+DecoderForResPosAndSetNeg.input.subsampling = 1
+EncoderAccReqOutput.CAV_CC_AccReq.readerType = 0
+EncoderAccReqOutput.CAV_CC_AccReq.subsampling = 1
+errorComponent.setSpeed.readerType = 0
+errorComponent.setSpeed.subsampling = 1
+errorComponent.speed.readerType = 4
+errorComponent.speed.subsampling = 1
+FilterController.controllerForce.readerType = 0
+FilterController.controllerForce.subsampling = 1
+FilterController.throttleOverride.readerType = 4
+FilterController.throttleOverride.subsampling = 1
+FilterController.state.readerType = 4
+FilterController.state.subsampling = 1
+setSpeedControllerComponent.state.readerType = 0
+setSpeedControllerComponent.state.subsampling = 1
+setSpeedControllerComponent.speed.readerType = 4
+setSpeedControllerComponent.speed.subsampling = 1
+setSpeedControllerComponent.cruiseSpeedIncAndDec.readerType = 4
+setSpeedControllerComponent.cruiseSpeedIncAndDec.subsampling = 1
+stateControllerComponent.enable.readerType = 0
+stateControllerComponent.enable.subsampling = 1
+stateControllerComponent.stateIn.readerType = 4
+stateControllerComponent.stateIn.subsampling = 1
+stateControllerComponent.speed.readerType = 4
+stateControllerComponent.speed.subsampling = 1
+stateControllerComponent.brakeOverRide.readerType = 4
+stateControllerComponent.brakeOverRide.subsampling = 1
+stateControllerComponent.cruiseSpeedIncAndDec.readerType = 4
+stateControllerComponent.cruiseSpeedIncAndDec.subsampling = 1
+CANFDDecoder_2.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth.subsampling = 1
+CANFDDecoder_2.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth.fifosize = 16
+CANFDDecoder_2.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth.periodic = false
+CANFDDecoder_2.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth_Inv.subsampling = 1
+CANFDDecoder_2.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth_Inv.fifosize = 16
+CANFDDecoder_2.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth_Inv.periodic = false
+CANFDDecoder_2.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth_Inv_val.subsampling = 1
+CANFDDecoder_2.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth_Inv_val.fifosize = 16
+CANFDDecoder_2.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth_Inv_val.periodic = false
+ControllerComponent_1.RearAxleForce.subsampling = 1
+ControllerComponent_1.RearAxleForce.fifosize = 16
+ControllerComponent_1.RearAxleForce.periodic = false
+DecoderActivAdpCrsCntrl.PDU_2077_AdptCrsCntrlEngd.subsampling = 1
+DecoderActivAdpCrsCntrl.PDU_2077_AdptCrsCntrlEngd.fifosize = 16
+DecoderActivAdpCrsCntrl.PDU_2077_AdptCrsCntrlEngd.periodic = false
+DecoderActivAdpCrsCntrl.PDU_2077_AdptCrsCntrlEngd_val.subsampling = 1
+DecoderActivAdpCrsCntrl.PDU_2077_AdptCrsCntrlEngd_val.fifosize = 16
+DecoderActivAdpCrsCntrl.PDU_2077_AdptCrsCntrlEngd_val.periodic = false
+DecoderCustomAccOverride.CC_Override_AccOverride.subsampling = 1
+DecoderCustomAccOverride.CC_Override_AccOverride.fifosize = 16
+DecoderCustomAccOverride.CC_Override_AccOverride.periodic = false
+DecoderCustomBrkOverride.CC_Override_BrakeOverride.subsampling = 1
+DecoderCustomBrkOverride.CC_Override_BrakeOverride.fifosize = 16
+DecoderCustomBrkOverride.CC_Override_BrakeOverride.periodic = false
+DecoderForResPosAndSetNeg.BdyGenInfo3_Prtctd_PDU_BGI3P_CruzSecSwStsAuth.subsampling = 1
+DecoderForResPosAndSetNeg.BdyGenInfo3_Prtctd_PDU_BGI3P_CruzSecSwStsAuth.fifosize = 16
+DecoderForResPosAndSetNeg.BdyGenInfo3_Prtctd_PDU_BGI3P_CruzSecSwStsAuth.periodic = false
+DecoderForResPosAndSetNeg.BdyGenInfo3_Prtctd_PDU_BGI3P_CruzSecSwStsAuth_val.subsampling = 1
+DecoderForResPosAndSetNeg.BdyGenInfo3_Prtctd_PDU_BGI3P_CruzSecSwStsAuth_val.fifosize = 16
+DecoderForResPosAndSetNeg.BdyGenInfo3_Prtctd_PDU_BGI3P_CruzSecSwStsAuth_val.periodic = false
+EncoderAccReqOutput.oCANFDFrame.subsampling = 1
+EncoderAccReqOutput.oCANFDFrame.fifosize = 16
+EncoderAccReqOutput.oCANFDFrame.periodic = false
+errorComponent.error.subsampling = 1
+errorComponent.error.fifosize = 16
+errorComponent.error.periodic = false
+FilterController.accelerationCommand.subsampling = 1
+FilterController.accelerationCommand.fifosize = 16
+FilterController.accelerationCommand.periodic = false
+setSpeedControllerComponent.setSpeed.subsampling = 1
+setSpeedControllerComponent.setSpeed.fifosize = 16
+setSpeedControllerComponent.setSpeed.periodic = false
+stateControllerComponent.stateOut.subsampling = 1
+stateControllerComponent.stateOut.fifosize = 16
+stateControllerComponent.stateOut.periodic = false
+
+// Set ClocksManagement properties
+ClocksManagement.activeClock = <<1|0|RTMaps_standard_clock>>

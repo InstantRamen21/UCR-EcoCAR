@@ -1,347 +1,1258 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <MacroPackage version="4.8.0" PackageVersion="" xmlns="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram.xsd http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram_RTBoardView.xsd">
   <RequiredPackages>
-    <File><![CDATA[C:/Program Files/Intempora/RTMaps 4/packages/rtmaps_canfd_processing.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_canfd_processing.pck]]></Relative></File>
-    <File><![CDATA[C:/Program Files/Intempora/RTMaps 4/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]></Relative></File>
+    <File><![CDATA[/opt/rtmaps/packages/rtmaps_pcap.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_pcap.pck]]></Relative></File>
+    <File><![CDATA[/opt/rtmaps/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]></Relative></File>
+    <File><![CDATA[/opt/rtmaps/packages/rtmaps_v2x/Package/Ubuntu22/RTMaps_V2X.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_v2x/Package/Ubuntu22/RTMaps_V2X.pck]]></Relative></File>
   </RequiredPackages>
-  <RequiredMacroPackages/>
+  <RequiredMacroPackages>
+    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno/Longitudinal Control/rtmaps_constants_ucr.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/rtmaps_constants_ucr.rtmc]]></Relative></File>
+  </RequiredMacroPackages>
   <MacroComponentModel Model="adaptive_cruise_control" Version="">
-    <Component InstanceName="CANFDDecoder_CAN2" Model="CANFDDecoder" Version="3.1.0" x="240" y="96" z="0">
-      <Input Name="input" LongName="CANFDDecoder_CAN2.input">
-        <Property LongName="CANFDDecoder_CAN2.input.readerType" Type="1">0</Property>
-        <Property LongName="CANFDDecoder_CAN2.input.subsampling" Type="1">1</Property>
+    <Component InstanceName="acc_state_bypass" Model="bypass" Version="1.5.5" x="864" y="216" z="0">
+      <Input Name="input_1" LongName="acc_state_bypass.input_1">
+        <Property LongName="acc_state_bypass.input_1.readerType" Type="1">0</Property>
+        <Property LongName="acc_state_bypass.input_1.subsampling" Type="1">1</Property>
       </Input>
-      <Output Name="BdyGenInfo3_Prtctd_PDU_BGI3P_BrkPedPstnAuth" LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_BGI3P_BrkPedPstnAuth">
-        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_BGI3P_BrkPedPstnAuth.fifosize" Type="1">16</Property>
-        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_BGI3P_BrkPedPstnAuth.periodic" Type="0">false</Property>
-        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_BGI3P_BrkPedPstnAuth.subsampling" Type="1">1</Property>
+      <Output Name="output_1" LongName="acc_state_bypass.output_1">
+        <Property LongName="acc_state_bypass.output_1.fifosize" Type="1">16</Property>
+        <Property LongName="acc_state_bypass.output_1.periodic" Type="0">false</Property>
+        <Property LongName="acc_state_bypass.output_1.subsampling" Type="1">1</Property>
       </Output>
-      <Output Name="BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts" LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts">
-        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts.fifosize" Type="1">16</Property>
-        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts.periodic" Type="0">false</Property>
-        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts.subsampling" Type="1">1</Property>
-      </Output>
-      <Output Name="BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val" LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val">
-        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val.fifosize" Type="1">16</Property>
-        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val.periodic" Type="0">false</Property>
-        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val.subsampling" Type="1">1</Property>
-      </Output>
-      <Output Name="BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts" LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts">
-        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts.fifosize" Type="1">16</Property>
-        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts.periodic" Type="0">false</Property>
-        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts.subsampling" Type="1">1</Property>
-      </Output>
-      <Output Name="BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts_val" LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts_val">
-        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts_val.fifosize" Type="1">16</Property>
-        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts_val.periodic" Type="0">false</Property>
-        <Property LongName="CANFDDecoder_CAN2.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank2Sts_val.subsampling" Type="1">1</Property>
-      </Output>
-      <Output Name="VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth" LongName="CANFDDecoder_CAN2.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth">
-        <Property LongName="CANFDDecoder_CAN2.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth.fifosize" Type="1">16</Property>
-        <Property LongName="CANFDDecoder_CAN2.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth.periodic" Type="0">false</Property>
-        <Property LongName="CANFDDecoder_CAN2.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth.subsampling" Type="1">1</Property>
-      </Output>
-      <Property LongName="CANFDDecoder_CAN2.database" Type="3" SubType="80"><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-acc/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
-      <Property LongName="CANFDDecoder_CAN2.show_available" Type="0">false</Property>
-      <Property LongName="CANFDDecoder_CAN2.selection" Type="3"><![CDATA[VSADP_VehSpdAvgDrvnAuth$|CruzCtlSwBank1Sts$|CruzCtlSwBank2Sts|BGI3P_BrkPedPstnAuth$]]></Property>
-      <Property LongName="CANFDDecoder_CAN2.maxNbOfOutputs" Type="1">30</Property>
-      <Property LongName="CANFDDecoder_CAN2.create_val_outputs" Type="0">true</Property>
-      <Property LongName="CANFDDecoder_CAN2.output_scalars_only" Type="0">true</Property>
-      <Property LongName="CANFDDecoder_CAN2.verbose" Type="0">false</Property>
-      <Property LongName="CANFDDecoder_CAN2.threaded" Type="0">false</Property>
-      <Property LongName="CANFDDecoder_CAN2.priority" Type="1">128</Property>
+      <Property LongName="acc_state_bypass.nb_channels" Type="1">1</Property>
+      <Property LongName="acc_state_bypass.us_timestamp_offset_1" Type="1">0</Property>
+      <Property LongName="acc_state_bypass.special_actions_1" Type="4"><![CDATA[4|0|None|Reset to zero after timeout|Hold max value until timeout|Hold min value until timeout]]></Property>
+      <Property LongName="acc_state_bypass.threaded" Type="0">true</Property>
+      <Property LongName="acc_state_bypass.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="CANFDDecoder_EVC" Model="CANFDDecoder" Version="3.1.0" x="240" y="336" z="0">
-      <Input Name="input" LongName="CANFDDecoder_EVC.input">
-        <Property LongName="CANFDDecoder_EVC.input.readerType" Type="1">0</Property>
-        <Property LongName="CANFDDecoder_EVC.input.subsampling" Type="1">1</Property>
+    <Component InstanceName="set_speed_bypass" Model="bypass" Version="1.5.5" x="912" y="56" z="0">
+      <Input Name="input_1" LongName="set_speed_bypass.input_1">
+        <Property LongName="set_speed_bypass.input_1.readerType" Type="1">0</Property>
+        <Property LongName="set_speed_bypass.input_1.subsampling" Type="1">1</Property>
       </Input>
-      <Output Name="BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts" LongName="CANFDDecoder_EVC.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts">
-        <Property LongName="CANFDDecoder_EVC.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts.fifosize" Type="1">16</Property>
-        <Property LongName="CANFDDecoder_EVC.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts.periodic" Type="0">false</Property>
-        <Property LongName="CANFDDecoder_EVC.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts.subsampling" Type="1">1</Property>
+      <Output Name="output_1" LongName="set_speed_bypass.output_1">
+        <Property LongName="set_speed_bypass.output_1.fifosize" Type="1">16</Property>
+        <Property LongName="set_speed_bypass.output_1.periodic" Type="0">false</Property>
+        <Property LongName="set_speed_bypass.output_1.subsampling" Type="1">1</Property>
       </Output>
-      <Output Name="BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val" LongName="CANFDDecoder_EVC.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val">
-        <Property LongName="CANFDDecoder_EVC.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val.fifosize" Type="1">16</Property>
-        <Property LongName="CANFDDecoder_EVC.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val.periodic" Type="0">false</Property>
-        <Property LongName="CANFDDecoder_EVC.BdyGenInfo3_Prtctd_PDU_CruzCtlSwBank1Sts_val.subsampling" Type="1">1</Property>
-      </Output>
-      <Output Name="VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth" LongName="CANFDDecoder_EVC.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth">
-        <Property LongName="CANFDDecoder_EVC.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth.fifosize" Type="1">16</Property>
-        <Property LongName="CANFDDecoder_EVC.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth.periodic" Type="0">false</Property>
-        <Property LongName="CANFDDecoder_EVC.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth.subsampling" Type="1">1</Property>
-      </Output>
-      <Property LongName="CANFDDecoder_EVC.database" Type="3" SubType="80"><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-acc/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
-      <Property LongName="CANFDDecoder_EVC.show_available" Type="0">false</Property>
-      <Property LongName="CANFDDecoder_EVC.selection" Type="3"><![CDATA[VSADP_VehSpdAvgDrvnAuth$|CruzCtlSwBank1Sts$]]></Property>
-      <Property LongName="CANFDDecoder_EVC.maxNbOfOutputs" Type="1">30</Property>
-      <Property LongName="CANFDDecoder_EVC.create_val_outputs" Type="0">true</Property>
-      <Property LongName="CANFDDecoder_EVC.output_scalars_only" Type="0">true</Property>
-      <Property LongName="CANFDDecoder_EVC.verbose" Type="0">false</Property>
-      <Property LongName="CANFDDecoder_EVC.threaded" Type="0">false</Property>
-      <Property LongName="CANFDDecoder_EVC.priority" Type="1">128</Property>
+      <Property LongName="set_speed_bypass.nb_channels" Type="1">1</Property>
+      <Property LongName="set_speed_bypass.us_timestamp_offset_1" Type="1">0</Property>
+      <Property LongName="set_speed_bypass.special_actions_1" Type="4"><![CDATA[4|0|None|Reset to zero after timeout|Hold max value until timeout|Hold min value until timeout]]></Property>
+      <Property LongName="set_speed_bypass.threaded" Type="0">true</Property>
+      <Property LongName="set_speed_bypass.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="EncoderAccReqOutput_1" Model="CANFDEncoder" Version="3.1.0" x="1944" y="240" z="0">
-      <Output Name="oCANFDFrame" LongName="EncoderAccReqOutput_1.oCANFDFrame">
-        <Property LongName="EncoderAccReqOutput_1.oCANFDFrame.fifosize" Type="1">16</Property>
-        <Property LongName="EncoderAccReqOutput_1.oCANFDFrame.periodic" Type="0">false</Property>
-        <Property LongName="EncoderAccReqOutput_1.oCANFDFrame.subsampling" Type="1">1</Property>
-      </Output>
-      <Property LongName="EncoderAccReqOutput_1.output_as_uniframe" Type="0">false</Property>
-      <Property LongName="EncoderAccReqOutput_1.database" Type="3" SubType="80"><![CDATA[]]></Property>
-      <Property LongName="EncoderAccReqOutput_1.waitForMessageCompletion" Type="0">true</Property>
-      <Property LongName="EncoderAccReqOutput_1.show_available" Type="0">false</Property>
-      <Property LongName="EncoderAccReqOutput_1.selection" Type="3"><![CDATA[]]></Property>
-      <Property LongName="EncoderAccReqOutput_1.maxNbOfInputs" Type="1">30</Property>
-      <Property LongName="EncoderAccReqOutput_1.readersMode" Type="4"><![CDATA[2|0|fifoReader|samplingReader]]></Property>
-      <Property LongName="EncoderAccReqOutput_1.verbose" Type="0">false</Property>
-      <Property LongName="EncoderAccReqOutput_1.threaded" Type="0">true</Property>
-      <Property LongName="EncoderAccReqOutput_1.priority" Type="1">128</Property>
-    </Component>
-    <Component InstanceName="lowpassFilter" Model="PythonBridge" Version="4.5.0" x="720" y="120" z="0">
-      <Input Name="input" LongName="lowpassFilter.input">
-        <Property LongName="lowpassFilter.input.readerType" Type="1">0</Property>
-        <Property LongName="lowpassFilter.input.subsampling" Type="1">1</Property>
+    <Component InstanceName="setAccController" Model="PythonBridge" Version="4.4.7" x="1656" y="368" z="0">
+      <Input Name="state" LongName="setAccController.state">
+        <Property LongName="setAccController.state.readerType" Type="1">4</Property>
+        <Property LongName="setAccController.state.subsampling" Type="1">1</Property>
       </Input>
-      <Output Name="filtered_output" LongName="lowpassFilter.filtered_output">
-        <Property LongName="lowpassFilter.filtered_output.fifosize" Type="1">16</Property>
-        <Property LongName="lowpassFilter.filtered_output.periodic" Type="0">false</Property>
-        <Property LongName="lowpassFilter.filtered_output.subsampling" Type="1">1</Property>
-      </Output>
-      <Property LongName="lowpassFilter.guard_begin" Type="0" SubType="128">true</Property>
-      <Property LongName="lowpassFilter.internalInputs" Type="3" SubType="128"><![CDATA[input;1==]]></Property>
-      <Property LongName="lowpassFilter.internalOutputs" Type="3" SubType="128"><![CDATA[filtered_output;1==;0]]></Property>
-      <Property LongName="lowpassFilter.internalProperties" Type="3" SubType="128"><![CDATA[alpha||11||0.8]]></Property>
-      <ReadOnlyProperty LongName="lowpassFilter.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
-      <Property LongName="lowpassFilter.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
-      <Property LongName="lowpassFilter.capturePythonPrint" Type="0">true</Property>
-      <Property LongName="lowpassFilter.useTCPOnly" Type="0">false</Property>
-      <ReadOnlyProperty LongName="lowpassFilter.pythonPID" Type="1">21224</ReadOnlyProperty>
-      <Property LongName="lowpassFilter.FileSHMSize" Type="1">15000000</Property>
-      <Property LongName="lowpassFilter.useNuitka" Type="0">false</Property>
-      <Property LongName="lowpassFilter.loadingTimeout" Type="1">8000000</Property>
-      <ReadOnlyProperty LongName="lowpassFilter.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
-      <ReadOnlyProperty LongName="lowpassFilter.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
-      <Property LongName="lowpassFilter.className" Type="3"><![CDATA[rtmaps_python]]></Property>
-      <Property LongName="lowpassFilter.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="lowpassFilter.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-acc/Longitudinal Control/Adaptive Cruise Control/Python_Scripts/lowpassFilter.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Adaptive Cruise Control/Python_Scripts/lowpassFilter.py]]></Relative></Property>
-      <Property LongName="lowpassFilter.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
-      <Property LongName="lowpassFilter.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
-      <ReadOnlyProperty LongName="lowpassFilter.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
-      <ReadOnlyProperty LongName="lowpassFilter.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
-      <Property LongName="lowpassFilter.alpha" Type="2">0.8</Property>
-      <Property LongName="lowpassFilter.guard_end" Type="0" SubType="128">true</Property>
-      <ReadOnlyProperty LongName="lowpassFilter.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
-      <Property LongName="lowpassFilter.threaded" Type="0">true</Property>
-      <Property LongName="lowpassFilter.priority" Type="1">128</Property>
-    </Component>
-    <Component InstanceName="setAccController" Model="PythonBridge" Version="4.5.0" x="1672" y="248" z="0">
-      <Input Name="current_speed" LongName="setAccController.current_speed">
-        <Property LongName="setAccController.current_speed.readerType" Type="1">0</Property>
-        <Property LongName="setAccController.current_speed.subsampling" Type="1">1</Property>
+      <Input Name="current_speed_mps" LongName="setAccController.current_speed_mps">
+        <Property LongName="setAccController.current_speed_mps.readerType" Type="1">4</Property>
+        <Property LongName="setAccController.current_speed_mps.subsampling" Type="1">1</Property>
       </Input>
-      <Input Name="target_speed" LongName="setAccController.target_speed">
-        <Property LongName="setAccController.target_speed.readerType" Type="1">4</Property>
-        <Property LongName="setAccController.target_speed.subsampling" Type="1">1</Property>
+      <Input Name="target_speed_mps" LongName="setAccController.target_speed_mps">
+        <Property LongName="setAccController.target_speed_mps.readerType" Type="1">4</Property>
+        <Property LongName="setAccController.target_speed_mps.subsampling" Type="1">1</Property>
       </Input>
-      <Input Name="simulation_time_step" LongName="setAccController.simulation_time_step">
-        <Property LongName="setAccController.simulation_time_step.readerType" Type="1">4</Property>
-        <Property LongName="setAccController.simulation_time_step.subsampling" Type="1">1</Property>
-      </Input>
-      <Output Name="acceleration" LongName="setAccController.acceleration">
-        <Property LongName="setAccController.acceleration.fifosize" Type="1">16</Property>
-        <Property LongName="setAccController.acceleration.periodic" Type="0">false</Property>
-        <Property LongName="setAccController.acceleration.subsampling" Type="1">1</Property>
+      <Output Name="acceleration_mps2" LongName="setAccController.acceleration_mps2">
+        <Property LongName="setAccController.acceleration_mps2.fifosize" Type="1">16</Property>
+        <Property LongName="setAccController.acceleration_mps2.periodic" Type="0">false</Property>
+        <Property LongName="setAccController.acceleration_mps2.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="setAccController.guard_begin" Type="0" SubType="128">true</Property>
-      <Property LongName="setAccController.internalInputs" Type="3" SubType="128"><![CDATA[current_speed;11==#target_speed;11==#simulation_time_step;11==]]></Property>
-      <Property LongName="setAccController.internalOutputs" Type="3" SubType="128"><![CDATA[acceleration;11==;0]]></Property>
-      <Property LongName="setAccController.internalProperties" Type="3" SubType="128"><![CDATA[Kp_acc||11||0.4#Ki_acc||11||0.1#Kd_acc||11||0.2#Kp_dec||11||0.4#Ki_dec||11||0.05#Kd_dec||11||0.15#acc_limit||11||2#dec_limit||11||-2#gradual_reduction_factor||11||0.5]]></Property>
+      <Property LongName="setAccController.internalInputs" Type="3" SubType="128"><![CDATA[state;1==#current_speed_mps;11==#target_speed_mps;11==]]></Property>
+      <Property LongName="setAccController.internalOutputs" Type="3" SubType="128"><![CDATA[acceleration_mps2;11==;0]]></Property>
+      <Property LongName="setAccController.internalProperties" Type="3" SubType="128"><![CDATA[Kp_acc||11||0.3#Ki_acc||11||0#Kd_acc||11||0.02#Kp_dec||11||0.5#Ki_dec||11||0#Kd_dec||11||0.015#max_accelaration||11||5#min_accelaration||11||-5#gradual_reduction_factor||11||0.125]]></Property>
       <ReadOnlyProperty LongName="setAccController.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
       <Property LongName="setAccController.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
       <Property LongName="setAccController.capturePythonPrint" Type="0">true</Property>
       <Property LongName="setAccController.useTCPOnly" Type="0">false</Property>
-      <ReadOnlyProperty LongName="setAccController.pythonPID" Type="1">15660</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="setAccController.pythonPID" Type="1">147297</ReadOnlyProperty>
       <Property LongName="setAccController.FileSHMSize" Type="1">15000000</Property>
       <Property LongName="setAccController.useNuitka" Type="0">false</Property>
-      <Property LongName="setAccController.loadingTimeout" Type="1">8000000</Property>
       <ReadOnlyProperty LongName="setAccController.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
       <ReadOnlyProperty LongName="setAccController.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="setAccController.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="setAccController.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="setAccController.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-acc/Longitudinal Control/Adaptive Cruise Control/Python_Scripts/setAccController.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Adaptive Cruise Control/Python_Scripts/setAccController.py]]></Relative></Property>
-      <Property LongName="setAccController.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
-      <Property LongName="setAccController.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
+      <Property LongName="setAccController.pythonFilename" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno/Longitudinal Control/Adaptive Cruise Control/Python_Scripts/setAccController.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Adaptive Cruise Control/Python_Scripts/setAccController.py]]></Relative></Property>
+      <Property LongName="setAccController.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
+      <Property LongName="setAccController.samplingPeriod" Type="1" SubType="1">10000</Property>
+      <Property LongName="setAccController.inputsBehavior" Type="4"><![CDATA[2|1|AllowEmptyInputs|Wait4AllInputs]]></Property>
       <ReadOnlyProperty LongName="setAccController.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
       <ReadOnlyProperty LongName="setAccController.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
-      <Property LongName="setAccController.Kp_acc" Type="2">0.4</Property>
-      <Property LongName="setAccController.Ki_acc" Type="2">0.1</Property>
-      <Property LongName="setAccController.Kd_acc" Type="2">0.2</Property>
-      <Property LongName="setAccController.Kp_dec" Type="2">0.4</Property>
-      <Property LongName="setAccController.Ki_dec" Type="2">0.05</Property>
-      <Property LongName="setAccController.Kd_dec" Type="2">0.15</Property>
-      <Property LongName="setAccController.acc_limit" Type="2">2</Property>
-      <Property LongName="setAccController.dec_limit" Type="2">-2</Property>
-      <Property LongName="setAccController.gradual_reduction_factor" Type="2">0.5</Property>
+      <Property LongName="setAccController.Kp_acc" Type="2">0.3</Property>
+      <Property LongName="setAccController.Ki_acc" Type="2">0</Property>
+      <Property LongName="setAccController.Kd_acc" Type="2">0.02</Property>
+      <Property LongName="setAccController.Kp_dec" Type="2">0.5</Property>
+      <Property LongName="setAccController.Ki_dec" Type="2">0</Property>
+      <Property LongName="setAccController.Kd_dec" Type="2">0.015</Property>
+      <Property LongName="setAccController.max_accelaration" Type="2">5</Property>
+      <Property LongName="setAccController.min_accelaration" Type="2">-5</Property>
+      <Property LongName="setAccController.gradual_reduction_factor" Type="2">0.125</Property>
       <Property LongName="setAccController.guard_end" Type="0" SubType="128">true</Property>
       <ReadOnlyProperty LongName="setAccController.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
       <Property LongName="setAccController.threaded" Type="0">true</Property>
       <Property LongName="setAccController.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="setSpeedController" Model="PythonBridge" Version="4.5.0" x="1352" y="184" z="0">
+    <Component InstanceName="setDistanceController" Model="PythonBridge" Version="4.4.7" x="1128" y="128" z="0">
+      <Input Name="state" LongName="setDistanceController.state">
+        <Property LongName="setDistanceController.state.readerType" Type="1">0</Property>
+        <Property LongName="setDistanceController.state.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="current_speed_mph" LongName="setDistanceController.current_speed_mph">
+        <Property LongName="setDistanceController.current_speed_mph.readerType" Type="1">4</Property>
+        <Property LongName="setDistanceController.current_speed_mph.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="gap_selection" LongName="setDistanceController.gap_selection">
+        <Property LongName="setDistanceController.gap_selection.readerType" Type="1">4</Property>
+        <Property LongName="setDistanceController.gap_selection.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="target_distance_m" LongName="setDistanceController.target_distance_m">
+        <Property LongName="setDistanceController.target_distance_m.fifosize" Type="1">16</Property>
+        <Property LongName="setDistanceController.target_distance_m.periodic" Type="0">false</Property>
+        <Property LongName="setDistanceController.target_distance_m.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="setDistanceController.guard_begin" Type="0" SubType="128">true</Property>
+      <Property LongName="setDistanceController.internalInputs" Type="3" SubType="128"><![CDATA[state;1==#current_speed_mph;11==#gap_selection;1==]]></Property>
+      <Property LongName="setDistanceController.internalOutputs" Type="3" SubType="128"><![CDATA[target_distance_m;11==;0]]></Property>
+      <Property LongName="setDistanceController.internalProperties" Type="3" SubType="128"><![CDATA[near_distance_coefficient||11||0.1#medium_distance_coefficient||11||0.2#far_distance_coefficient||11||0.3]]></Property>
+      <ReadOnlyProperty LongName="setDistanceController.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
+      <Property LongName="setDistanceController.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
+      <Property LongName="setDistanceController.capturePythonPrint" Type="0">true</Property>
+      <Property LongName="setDistanceController.useTCPOnly" Type="0">false</Property>
+      <ReadOnlyProperty LongName="setDistanceController.pythonPID" Type="1">147336</ReadOnlyProperty>
+      <Property LongName="setDistanceController.FileSHMSize" Type="1">15000000</Property>
+      <Property LongName="setDistanceController.useNuitka" Type="0">false</Property>
+      <ReadOnlyProperty LongName="setDistanceController.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="setDistanceController.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
+      <Property LongName="setDistanceController.className" Type="3"><![CDATA[rtmaps_python]]></Property>
+      <Property LongName="setDistanceController.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="setDistanceController.pythonFilename" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno/Longitudinal Control/Adaptive Cruise Control/Python_Scripts/setDistanceController.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Adaptive Cruise Control/Python_Scripts/setDistanceController.py]]></Relative></Property>
+      <Property LongName="setDistanceController.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
+      <Property LongName="setDistanceController.inputsBehavior" Type="4"><![CDATA[2|1|AllowEmptyInputs|Wait4AllInputs]]></Property>
+      <ReadOnlyProperty LongName="setDistanceController.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="setDistanceController.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
+      <Property LongName="setDistanceController.near_distance_coefficient" Type="2">0.1</Property>
+      <Property LongName="setDistanceController.medium_distance_coefficient" Type="2">0.2</Property>
+      <Property LongName="setDistanceController.far_distance_coefficient" Type="2">0.3</Property>
+      <Property LongName="setDistanceController.guard_end" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="setDistanceController.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
+      <Property LongName="setDistanceController.threaded" Type="0">true</Property>
+      <Property LongName="setDistanceController.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="setSpeedController" Model="PythonBridge" Version="4.4.7" x="1416" y="216" z="0">
       <Input Name="state" LongName="setSpeedController.state">
-        <Property LongName="setSpeedController.state.readerType" Type="1">0</Property>
+        <Property LongName="setSpeedController.state.readerType" Type="1">4</Property>
         <Property LongName="setSpeedController.state.subsampling" Type="1">1</Property>
       </Input>
-      <Input Name="speed" LongName="setSpeedController.speed">
-        <Property LongName="setSpeedController.speed.readerType" Type="1">4</Property>
-        <Property LongName="setSpeedController.speed.subsampling" Type="1">1</Property>
+      <Input Name="set_speed_mps" LongName="setSpeedController.set_speed_mps">
+        <Property LongName="setSpeedController.set_speed_mps.readerType" Type="1">4</Property>
+        <Property LongName="setSpeedController.set_speed_mps.subsampling" Type="1">1</Property>
       </Input>
-      <Input Name="cruiseSpeedIncAndDec" LongName="setSpeedController.cruiseSpeedIncAndDec">
-        <Property LongName="setSpeedController.cruiseSpeedIncAndDec.readerType" Type="1">4</Property>
-        <Property LongName="setSpeedController.cruiseSpeedIncAndDec.subsampling" Type="1">1</Property>
+      <Input Name="target_distance_m" LongName="setSpeedController.target_distance_m">
+        <Property LongName="setSpeedController.target_distance_m.readerType" Type="1">4</Property>
+        <Property LongName="setSpeedController.target_distance_m.subsampling" Type="1">1</Property>
       </Input>
-      <Input Name="clstFlwDist" LongName="setSpeedController.clstFlwDist">
-        <Property LongName="setSpeedController.clstFlwDist.readerType" Type="1">4</Property>
-        <Property LongName="setSpeedController.clstFlwDist.subsampling" Type="1">1</Property>
+      <Input Name="leading_distance_m" LongName="setSpeedController.leading_distance_m">
+        <Property LongName="setSpeedController.leading_distance_m.readerType" Type="1">4</Property>
+        <Property LongName="setSpeedController.leading_distance_m.subsampling" Type="1">1</Property>
       </Input>
-      <Input Name="farFlwDist" LongName="setSpeedController.farFlwDist">
-        <Property LongName="setSpeedController.farFlwDist.readerType" Type="1">4</Property>
-        <Property LongName="setSpeedController.farFlwDist.subsampling" Type="1">1</Property>
+      <Input Name="leading_speed_mps" LongName="setSpeedController.leading_speed_mps">
+        <Property LongName="setSpeedController.leading_speed_mps.readerType" Type="1">4</Property>
+        <Property LongName="setSpeedController.leading_speed_mps.subsampling" Type="1">1</Property>
       </Input>
-      <Input Name="posOfOurCar" LongName="setSpeedController.posOfOurCar">
-        <Property LongName="setSpeedController.posOfOurCar.readerType" Type="1">4</Property>
-        <Property LongName="setSpeedController.posOfOurCar.subsampling" Type="1">1</Property>
+      <Input Name="current_speed_mps" LongName="setSpeedController.current_speed_mps">
+        <Property LongName="setSpeedController.current_speed_mps.readerType" Type="1">4</Property>
+        <Property LongName="setSpeedController.current_speed_mps.subsampling" Type="1">1</Property>
       </Input>
-      <Input Name="posOfFrontCar" LongName="setSpeedController.posOfFrontCar">
-        <Property LongName="setSpeedController.posOfFrontCar.readerType" Type="1">4</Property>
-        <Property LongName="setSpeedController.posOfFrontCar.subsampling" Type="1">1</Property>
-      </Input>
-      <Input Name="frontCarDetected" LongName="setSpeedController.frontCarDetected">
-        <Property LongName="setSpeedController.frontCarDetected.readerType" Type="1">4</Property>
-        <Property LongName="setSpeedController.frontCarDetected.subsampling" Type="1">1</Property>
-      </Input>
-      <Output Name="setSpeed" LongName="setSpeedController.setSpeed">
-        <Property LongName="setSpeedController.setSpeed.fifosize" Type="1">16</Property>
-        <Property LongName="setSpeedController.setSpeed.periodic" Type="0">false</Property>
-        <Property LongName="setSpeedController.setSpeed.subsampling" Type="1">1</Property>
+      <Output Name="target_speed_mps" LongName="setSpeedController.target_speed_mps">
+        <Property LongName="setSpeedController.target_speed_mps.fifosize" Type="1">16</Property>
+        <Property LongName="setSpeedController.target_speed_mps.periodic" Type="0">false</Property>
+        <Property LongName="setSpeedController.target_speed_mps.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="setSpeedController.guard_begin" Type="0" SubType="128">true</Property>
-      <Property LongName="setSpeedController.internalInputs" Type="3" SubType="128"><![CDATA[state;1==#speed;1==#cruiseSpeedIncAndDec;1==#clstFlwDist;1==#farFlwDist;1==#posOfOurCar;1==#posOfFrontCar;1==#frontCarDetected;1==]]></Property>
-      <Property LongName="setSpeedController.internalOutputs" Type="3" SubType="128"><![CDATA[setSpeed;0==;0]]></Property>
-      <Property LongName="setSpeedController.internalProperties" Type="3" SubType="128"><![CDATA[]]></Property>
+      <Property LongName="setSpeedController.internalInputs" Type="3" SubType="128"><![CDATA[state;1==#set_speed_mps;11==#target_distance_m;11==#leading_distance_m;11==#leading_speed_mps;11==#current_speed_mps;11==]]></Property>
+      <Property LongName="setSpeedController.internalOutputs" Type="3" SubType="128"><![CDATA[target_speed_mps;11==;0]]></Property>
+      <Property LongName="setSpeedController.internalProperties" Type="3" SubType="128"><![CDATA[Kp||11||0.3#Ki||11||0#Kd||11||0.9#min_speed||11||-30#max_speed||11||30]]></Property>
       <ReadOnlyProperty LongName="setSpeedController.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
       <Property LongName="setSpeedController.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
       <Property LongName="setSpeedController.capturePythonPrint" Type="0">true</Property>
       <Property LongName="setSpeedController.useTCPOnly" Type="0">false</Property>
-      <ReadOnlyProperty LongName="setSpeedController.pythonPID" Type="1">22340</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="setSpeedController.pythonPID" Type="1">147379</ReadOnlyProperty>
       <Property LongName="setSpeedController.FileSHMSize" Type="1">15000000</Property>
       <Property LongName="setSpeedController.useNuitka" Type="0">false</Property>
-      <Property LongName="setSpeedController.loadingTimeout" Type="1">8000000</Property>
       <ReadOnlyProperty LongName="setSpeedController.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
       <ReadOnlyProperty LongName="setSpeedController.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
       <Property LongName="setSpeedController.className" Type="3"><![CDATA[rtmaps_python]]></Property>
       <Property LongName="setSpeedController.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="setSpeedController.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-acc/Longitudinal Control/Adaptive Cruise Control/Python_Scripts/setSpeedController.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Adaptive Cruise Control/Python_Scripts/setSpeedController.py]]></Relative></Property>
-      <Property LongName="setSpeedController.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
-      <Property LongName="setSpeedController.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
+      <Property LongName="setSpeedController.pythonFilename" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno/Longitudinal Control/Adaptive Cruise Control/Python_Scripts/setSpeedController.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Adaptive Cruise Control/Python_Scripts/setSpeedController.py]]></Relative></Property>
+      <Property LongName="setSpeedController.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
+      <Property LongName="setSpeedController.samplingPeriod" Type="1" SubType="1">10000</Property>
+      <Property LongName="setSpeedController.inputsBehavior" Type="4"><![CDATA[2|1|AllowEmptyInputs|Wait4AllInputs]]></Property>
       <ReadOnlyProperty LongName="setSpeedController.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
       <ReadOnlyProperty LongName="setSpeedController.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
+      <Property LongName="setSpeedController.Kp" Type="2">0.3</Property>
+      <Property LongName="setSpeedController.Ki" Type="2">0</Property>
+      <Property LongName="setSpeedController.Kd" Type="2">0.9</Property>
+      <Property LongName="setSpeedController.min_speed" Type="2">-30</Property>
+      <Property LongName="setSpeedController.max_speed" Type="2">30</Property>
       <Property LongName="setSpeedController.guard_end" Type="0" SubType="128">true</Property>
       <ReadOnlyProperty LongName="setSpeedController.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
       <Property LongName="setSpeedController.threaded" Type="0">true</Property>
       <Property LongName="setSpeedController.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="stateController" Model="PythonBridge" Version="4.5.0" x="976" y="216" z="0">
-      <Input Name="enable" LongName="stateController.enable">
-        <Property LongName="stateController.enable.readerType" Type="1">0</Property>
-        <Property LongName="stateController.enable.subsampling" Type="1">1</Property>
-      </Input>
-      <Input Name="stateIn" LongName="stateController.stateIn">
-        <Property LongName="stateController.stateIn.readerType" Type="1">4</Property>
-        <Property LongName="stateController.stateIn.subsampling" Type="1">1</Property>
-      </Input>
-      <Input Name="speed" LongName="stateController.speed">
-        <Property LongName="stateController.speed.readerType" Type="1">4</Property>
-        <Property LongName="stateController.speed.subsampling" Type="1">1</Property>
-      </Input>
-      <Input Name="brake" LongName="stateController.brake">
-        <Property LongName="stateController.brake.readerType" Type="1">4</Property>
-        <Property LongName="stateController.brake.subsampling" Type="1">1</Property>
-      </Input>
-      <Input Name="throttlePercentage" LongName="stateController.throttlePercentage">
-        <Property LongName="stateController.throttlePercentage.readerType" Type="1">4</Property>
-        <Property LongName="stateController.throttlePercentage.subsampling" Type="1">1</Property>
-      </Input>
-      <Input Name="cruiseSpeedIncAndDec" LongName="stateController.cruiseSpeedIncAndDec">
-        <Property LongName="stateController.cruiseSpeedIncAndDec.readerType" Type="1">4</Property>
-        <Property LongName="stateController.cruiseSpeedIncAndDec.subsampling" Type="1">1</Property>
-      </Input>
-      <Output Name="stateOut" LongName="stateController.stateOut">
-        <Property LongName="stateController.stateOut.fifosize" Type="1">16</Property>
-        <Property LongName="stateController.stateOut.periodic" Type="0">false</Property>
-        <Property LongName="stateController.stateOut.subsampling" Type="1">1</Property>
-      </Output>
-      <Output Name="speedOutput" LongName="stateController.speedOutput">
-        <Property LongName="stateController.speedOutput.fifosize" Type="1">16</Property>
-        <Property LongName="stateController.speedOutput.periodic" Type="0">false</Property>
-        <Property LongName="stateController.speedOutput.subsampling" Type="1">1</Property>
-      </Output>
-      <Output Name="brakeOverRideOutput" LongName="stateController.brakeOverRideOutput">
-        <Property LongName="stateController.brakeOverRideOutput.fifosize" Type="1">16</Property>
-        <Property LongName="stateController.brakeOverRideOutput.periodic" Type="0">false</Property>
-        <Property LongName="stateController.brakeOverRideOutput.subsampling" Type="1">1</Property>
-      </Output>
-      <Property LongName="stateController.guard_begin" Type="0" SubType="128">true</Property>
-      <Property LongName="stateController.internalInputs" Type="3" SubType="128"><![CDATA[enable;1==#stateIn;1==#speed;1==#brake;1==#throttlePercentage;1==#cruiseSpeedIncAndDec;1==]]></Property>
-      <Property LongName="stateController.internalOutputs" Type="3" SubType="128"><![CDATA[stateOut;0==;0#speedOutput;0==;0#brakeOverRideOutput;0==;0]]></Property>
-      <Property LongName="stateController.internalProperties" Type="3" SubType="128"><![CDATA[]]></Property>
-      <ReadOnlyProperty LongName="stateController.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
-      <Property LongName="stateController.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
-      <Property LongName="stateController.capturePythonPrint" Type="0">true</Property>
-      <Property LongName="stateController.useTCPOnly" Type="0">false</Property>
-      <ReadOnlyProperty LongName="stateController.pythonPID" Type="1">23064</ReadOnlyProperty>
-      <Property LongName="stateController.FileSHMSize" Type="1">15000000</Property>
-      <Property LongName="stateController.useNuitka" Type="0">false</Property>
-      <Property LongName="stateController.loadingTimeout" Type="1">8000000</Property>
-      <ReadOnlyProperty LongName="stateController.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
-      <ReadOnlyProperty LongName="stateController.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
-      <Property LongName="stateController.className" Type="3"><![CDATA[rtmaps_python]]></Property>
-      <Property LongName="stateController.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-      <Property LongName="stateController.pythonFilename" Type="3" SubType="80"><![CDATA[C:/Users/xuanp/OneDrive - email.ucr.edu/Study/Cecert/ECOCAR/github/EcoCAR-CAV-acc/Longitudinal Control/Adaptive Cruise Control/Python_Scripts/stateController.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/Adaptive Cruise Control/Python_Scripts/stateController.py]]></Relative></Property>
-      <Property LongName="stateController.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
-      <Property LongName="stateController.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
-      <ReadOnlyProperty LongName="stateController.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
-      <ReadOnlyProperty LongName="stateController.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
-      <Property LongName="stateController.guard_end" Type="0" SubType="128">true</Property>
-      <ReadOnlyProperty LongName="stateController.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
-      <Property LongName="stateController.threaded" Type="0">true</Property>
-      <Property LongName="stateController.priority" Type="1">128</Property>
-    </Component>
-    <Connection Output="CANFDDecoder_CAN2.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth" Input="setAccController.current_speed"/>
-    <Input Name="CAN2" Target="CANFDDecoder_CAN2.input"/>
-    <Input Name="EVCCAN" Target="CANFDDecoder_EVC.input"/>
-    <Input Name="leading_distance"/>
-    <Input Name="leading_speed" Target="setAccController.target_speed"/>
-    <Input Name="simulation_time_step" Target="setAccController.simulation_time_step"/>
+    <MacroComponent InstanceName="current_speed_mph_to_mps" Model="mph_to_mps" x="984" y="320" z="0">
+      <InputPropertyOverload LongName="mph.readerType" Type="1">0</InputPropertyOverload>
+      <InputPropertyOverload LongName="mph.subsampling" Type="1">1</InputPropertyOverload>
+      <OutputPropertyOverload LongName="mps.fifosize" Type="1">16</OutputPropertyOverload>
+      <OutputPropertyOverload LongName="mps.periodic" Type="0">false</OutputPropertyOverload>
+      <OutputPropertyOverload LongName="mps.subsampling" Type="1">1</OutputPropertyOverload>
+    </MacroComponent>
+    <MacroComponent InstanceName="set_speed_mph_to_mps" Model="mph_to_mps" x="1288" y="56" z="0">
+      <InputPropertyOverload LongName="mph.readerType" Type="1">0</InputPropertyOverload>
+      <InputPropertyOverload LongName="mph.subsampling" Type="1">1</InputPropertyOverload>
+      <OutputPropertyOverload LongName="mps.fifosize" Type="1">16</OutputPropertyOverload>
+      <OutputPropertyOverload LongName="mps.periodic" Type="0">false</OutputPropertyOverload>
+      <OutputPropertyOverload LongName="mps.subsampling" Type="1">1</OutputPropertyOverload>
+    </MacroComponent>
+    <Connection Output="set_speed_bypass.output_1" Input="set_speed_mph_to_mps.mph"/>
+    <Connection Output="current_speed_mph_to_mps.mps" Input="setAccController.current_speed_mps"/>
+    <Connection Output="acc_state_bypass.output_1" Input="setAccController.state"/>
+    <Connection Output="setSpeedController.target_speed_mps" Input="setAccController.target_speed_mps"/>
+    <Connection Output="set_speed_bypass.output_1" Input="setDistanceController.current_speed_mph"/>
+    <Connection Output="current_speed_mph_to_mps.mps" Input="setSpeedController.current_speed_mps"/>
+    <Connection Output="set_speed_mph_to_mps.mps" Input="setSpeedController.set_speed_mps"/>
+    <Connection Output="acc_state_bypass.output_1" Input="setSpeedController.state"/>
+    <Connection Output="setDistanceController.target_distance_m" Input="setSpeedController.target_distance_m"/>
+    <Input Name="leading_distance" Target="setSpeedController.leading_distance_m"/>
+    <Input Name="leading_speed" Target="setSpeedController.leading_speed_mps"/>
+    <Input Name="current_speed_mph" Target="current_speed_mph_to_mps.mph"/>
+    <Input Name="acc_state" Target="acc_state_bypass.input_1"/>
+    <Input Name="set_speed_mph" Target="set_speed_bypass.input_1"/>
+    <Input Name="gap_selection" Target="setDistanceController.gap_selection"/>
+    <Output Name="acceleration_mps2" Target="setAccController.acceleration_mps2"/>
     <RTBoardView ID="JavaStudio1.0">
-      <CommentBox x="64" y="41" z="-1" w="566" h="625" align="2" bgcolor="d2d2d2" fgcolor="0">Input signals</CommentBox>
-      <ConnectionShape InstanceName="setAccController.current_speed" color="0"/>
-      <InputBox InstanceName="CAN2" x="128" y="120" z="-1" reversed="false">
+      <CommentBox x="297" y="48" z="-1" w="322" h="625" align="2" bgcolor="d2d2d2" fgcolor="0">Input signals</CommentBox>
+      <ConnectionShape InstanceName="set_speed_mph_to_mps.mph" color="0"/>
+      <ConnectionShape InstanceName="setAccController.current_speed_mps" color="0"/>
+      <ConnectionShape InstanceName="setAccController.state" color="0"/>
+      <ConnectionShape InstanceName="setAccController.target_speed_mps" color="0"/>
+      <ConnectionShape InstanceName="setDistanceController.current_speed_mph" color="0"/>
+      <ConnectionShape InstanceName="setSpeedController.current_speed_mps" color="0"/>
+      <ConnectionShape InstanceName="setSpeedController.set_speed_mps" color="0"/>
+      <ConnectionShape InstanceName="setSpeedController.state" color="0"/>
+      <ConnectionShape InstanceName="setSpeedController.target_distance_m" color="0"/>
+      <InputBox InstanceName="leading_distance" x="504" y="568" z="-1" reversed="false">
         <Description/>
       </InputBox>
-      <InputBox InstanceName="EVCCAN" x="128" y="360" z="-1" reversed="false">
+      <InputBox InstanceName="leading_speed" x="504" y="536" z="-1" reversed="false">
         <Description/>
       </InputBox>
-      <InputBox InstanceName="leading_distance" x="216" y="568" z="-1" reversed="false">
+      <InputBox InstanceName="current_speed_mph" x="512" y="344" z="-1" reversed="false">
         <Description/>
       </InputBox>
-      <InputBox InstanceName="leading_speed" x="216" y="536" z="-1" reversed="false">
+      <InputBox InstanceName="acc_state" x="488" y="88" z="-1" reversed="false">
         <Description/>
       </InputBox>
-      <InputBox InstanceName="simulation_time_step" x="216" y="608" z="-1" reversed="false">
+      <InputBox InstanceName="set_speed_mph" x="488" y="128" z="-1" reversed="false">
         <Description/>
       </InputBox>
+      <InputBox InstanceName="gap_selection" x="488" y="168" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <OutputBox InstanceName="acceleration_mps2" x="1760" y="272" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
+    </RTBoardView>
+  </MacroComponentModel>
+  <MacroComponentModel Model="automated_intersection_navigation" Version="">
+    <Component InstanceName="DataViewer_4_1" Model="DataViewer" Version="2.0.17" x="2112" y="368" z="0">
+      <Input Name="input_0" LongName="DataViewer_4_1.input_0">
+        <Property LongName="DataViewer_4_1.input_0.readerType" Type="1">4</Property>
+        <Property LongName="DataViewer_4_1.input_0.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="input_1" LongName="DataViewer_4_1.input_1">
+        <Property LongName="DataViewer_4_1.input_1.readerType" Type="1">4</Property>
+        <Property LongName="DataViewer_4_1.input_1.subsampling" Type="1">1</Property>
+      </Input>
+      <Property LongName="DataViewer_4_1.begin_guard" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="DataViewer_4_1.widget_begin_config" Type="3" SubType="256"><![CDATA[General Configuration]]></ReadOnlyProperty>
+      <Property LongName="DataViewer_4_1.autoDirty" Type="0">true</Property>
+      <Property LongName="DataViewer_4_1.run" Type="0">true</Property>
+      <Property LongName="DataViewer_4_1.alwaysOnTop" Type="4"><![CDATA[4|0|Only at run time|Only at design time|No|Both at run time and design time]]></Property>
+      <Property LongName="DataViewer_4_1.moveable" Type="0">true</Property>
+      <Property LongName="DataViewer_4_1.hidden" Type="0">false</Property>
+      <Property LongName="DataViewer_4_1.title" Type="3"><![CDATA[]]></Property>
+      <Property LongName="DataViewer_4_1.x" Type="1">446</Property>
+      <Property LongName="DataViewer_4_1.y" Type="1">118</Property>
+      <Property LongName="DataViewer_4_1.width" Type="1">530</Property>
+      <Property LongName="DataViewer_4_1.height" Type="1">420</Property>
+      <Property LongName="DataViewer_4_1.end_guard" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="DataViewer_4_1.widget_end_config" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="DataViewer_4_1.specific_begin_config" Type="3" SubType="256"><![CDATA[Specific Configuration]]></ReadOnlyProperty>
+      <Property LongName="DataViewer_4_1.nbInputs" Type="1">2</Property>
+      <Property LongName="DataViewer_4_1.compactMode" Type="0">true</Property>
+      <Property LongName="DataViewer_4_1.showInfo" Type="0">true</Property>
+      <Property LongName="DataViewer_4_1.showData" Type="0">true</Property>
+      <Property LongName="DataViewer_4_1.showPrettyTimestamp" Type="0">true</Property>
+      <Property LongName="DataViewer_4_1.float32Format" Type="3"><![CDATA[%9g]]></Property>
+      <Property LongName="DataViewer_4_1.float64Format" Type="3"><![CDATA[%9g]]></Property>
+      <Property LongName="DataViewer_4_1.integer8Format" Type="3"><![CDATA[%d]]></Property>
+      <Property LongName="DataViewer_4_1.integer16Format" Type="3"><![CDATA[%d]]></Property>
+      <Property LongName="DataViewer_4_1.integer32Format" Type="3"><![CDATA[%I32d]]></Property>
+      <Property LongName="DataViewer_4_1.integer64Format" Type="3"><![CDATA[%I64d]]></Property>
+      <Property LongName="DataViewer_4_1.unsignedInteger8Format" Type="3"><![CDATA[%u]]></Property>
+      <Property LongName="DataViewer_4_1.unsignedInteger16Format" Type="3"><![CDATA[%u]]></Property>
+      <Property LongName="DataViewer_4_1.unsignedInteger32Format" Type="3"><![CDATA[%I32u]]></Property>
+      <Property LongName="DataViewer_4_1.unsignedInteger64Format" Type="3"><![CDATA[%I64u]]></Property>
+      <Property LongName="DataViewer_4_1.hexDisplay" Type="0">false</Property>
+      <Property LongName="DataViewer_4_1.internalState" Type="3" SubType="128"><![CDATA[238;282]]></Property>
+      <Property LongName="DataViewer_4_1.expandedState" Type="3" SubType="128"><![CDATA[1|DMTG.v_t_kmh;1|DMTG.v_t_mph]]></Property>
+      <ReadOnlyProperty LongName="DataViewer_4_1.specific_end_config" Type="0" SubType="512">true</ReadOnlyProperty>
+      <Property LongName="DataViewer_4_1.threaded" Type="0">true</Property>
+      <Property LongName="DataViewer_4_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="DMSI_1" Model="PythonBridge" Version="4.4.7" x="1728" y="368" z="0">
+      <Input Name="d_0" LongName="DMSI_1.d_0">
+        <Property LongName="DMSI_1.d_0.readerType" Type="1">0</Property>
+        <Property LongName="DMSI_1.d_0.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="v_c" LongName="DMSI_1.v_c">
+        <Property LongName="DMSI_1.v_c.readerType" Type="1">4</Property>
+        <Property LongName="DMSI_1.v_c.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="t_0" LongName="DMSI_1.t_0">
+        <Property LongName="DMSI_1.t_0.readerType" Type="1">4</Property>
+        <Property LongName="DMSI_1.t_0.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="gamma" LongName="DMSI_1.gamma">
+        <Property LongName="DMSI_1.gamma.readerType" Type="1">4</Property>
+        <Property LongName="DMSI_1.gamma.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="scenario" LongName="DMSI_1.scenario">
+        <Property LongName="DMSI_1.scenario.fifosize" Type="1">16</Property>
+        <Property LongName="DMSI_1.scenario.periodic" Type="0">false</Property>
+        <Property LongName="DMSI_1.scenario.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="d_0_out" LongName="DMSI_1.d_0_out">
+        <Property LongName="DMSI_1.d_0_out.fifosize" Type="1">16</Property>
+        <Property LongName="DMSI_1.d_0_out.periodic" Type="0">false</Property>
+        <Property LongName="DMSI_1.d_0_out.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="v_c_out" LongName="DMSI_1.v_c_out">
+        <Property LongName="DMSI_1.v_c_out.fifosize" Type="1">16</Property>
+        <Property LongName="DMSI_1.v_c_out.periodic" Type="0">false</Property>
+        <Property LongName="DMSI_1.v_c_out.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="t_0_out" LongName="DMSI_1.t_0_out">
+        <Property LongName="DMSI_1.t_0_out.fifosize" Type="1">16</Property>
+        <Property LongName="DMSI_1.t_0_out.periodic" Type="0">false</Property>
+        <Property LongName="DMSI_1.t_0_out.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="gamma_out" LongName="DMSI_1.gamma_out">
+        <Property LongName="DMSI_1.gamma_out.fifosize" Type="1">16</Property>
+        <Property LongName="DMSI_1.gamma_out.periodic" Type="0">false</Property>
+        <Property LongName="DMSI_1.gamma_out.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="DMSI_1.guard_begin" Type="0" SubType="128">true</Property>
+      <Property LongName="DMSI_1.internalInputs" Type="3" SubType="128"><![CDATA[d_0;11==#v_c;11==#t_0;11==#gamma;1==]]></Property>
+      <Property LongName="DMSI_1.internalOutputs" Type="3" SubType="128"><![CDATA[scenario;13==;0#d_0_out;11==;0#v_c_out;11==;0#t_0_out;11==;0#gamma_out;1==;0]]></Property>
+      <Property LongName="DMSI_1.internalProperties" Type="3" SubType="128"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="DMSI_1.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
+      <Property LongName="DMSI_1.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
+      <Property LongName="DMSI_1.capturePythonPrint" Type="0">true</Property>
+      <Property LongName="DMSI_1.useTCPOnly" Type="0">false</Property>
+      <ReadOnlyProperty LongName="DMSI_1.pythonPID" Type="1">285030</ReadOnlyProperty>
+      <Property LongName="DMSI_1.FileSHMSize" Type="1">15000000</Property>
+      <Property LongName="DMSI_1.useNuitka" Type="0">false</Property>
+      <ReadOnlyProperty LongName="DMSI_1.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="DMSI_1.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
+      <Property LongName="DMSI_1.className" Type="3"><![CDATA[rtmaps_python]]></Property>
+      <Property LongName="DMSI_1.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="DMSI_1.pythonFilename" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/AIN/EAD RTMaps Code 04142025 Justin Fababier v2/.EAD RTMaps Code/Python Code/DMSI.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../AIN/EAD RTMaps Code 04142025 Justin Fababier v2/.EAD RTMaps Code/Python Code/DMSI.py]]></Relative></Property>
+      <Property LongName="DMSI_1.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
+      <Property LongName="DMSI_1.inputsBehavior" Type="4"><![CDATA[2|1|AllowEmptyInputs|Wait4AllInputs]]></Property>
+      <ReadOnlyProperty LongName="DMSI_1.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="DMSI_1.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
+      <Property LongName="DMSI_1.guard_end" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="DMSI_1.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
+      <Property LongName="DMSI_1.threaded" Type="0">true</Property>
+      <Property LongName="DMSI_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="DMTG_1" Model="PythonBridge" Version="4.4.7" x="1928" y="368" z="0">
+      <Input Name="scenario" LongName="DMTG_1.scenario">
+        <Property LongName="DMTG_1.scenario.readerType" Type="1">0</Property>
+        <Property LongName="DMTG_1.scenario.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="d_0" LongName="DMTG_1.d_0">
+        <Property LongName="DMTG_1.d_0.readerType" Type="1">4</Property>
+        <Property LongName="DMTG_1.d_0.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="v_c" LongName="DMTG_1.v_c">
+        <Property LongName="DMTG_1.v_c.readerType" Type="1">4</Property>
+        <Property LongName="DMTG_1.v_c.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="t" LongName="DMTG_1.t">
+        <Property LongName="DMTG_1.t.readerType" Type="1">4</Property>
+        <Property LongName="DMTG_1.t.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="gamma" LongName="DMTG_1.gamma">
+        <Property LongName="DMTG_1.gamma.readerType" Type="1">4</Property>
+        <Property LongName="DMTG_1.gamma.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="v_t_kmh" LongName="DMTG_1.v_t_kmh">
+        <Property LongName="DMTG_1.v_t_kmh.fifosize" Type="1">16</Property>
+        <Property LongName="DMTG_1.v_t_kmh.periodic" Type="0">false</Property>
+        <Property LongName="DMTG_1.v_t_kmh.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="v_t_mph" LongName="DMTG_1.v_t_mph">
+        <Property LongName="DMTG_1.v_t_mph.fifosize" Type="1">16</Property>
+        <Property LongName="DMTG_1.v_t_mph.periodic" Type="0">false</Property>
+        <Property LongName="DMTG_1.v_t_mph.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="DMTG_1.guard_begin" Type="0" SubType="128">true</Property>
+      <Property LongName="DMTG_1.internalInputs" Type="3" SubType="128"><![CDATA[scenario;1==#d_0;11==#v_c;11==#t;1==#gamma;1==]]></Property>
+      <Property LongName="DMTG_1.internalOutputs" Type="3" SubType="128"><![CDATA[v_t_kmh;11==;0#v_t_mph;11==;0]]></Property>
+      <Property LongName="DMTG_1.internalProperties" Type="3" SubType="128"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="DMTG_1.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
+      <Property LongName="DMTG_1.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
+      <Property LongName="DMTG_1.capturePythonPrint" Type="0">true</Property>
+      <Property LongName="DMTG_1.useTCPOnly" Type="0">false</Property>
+      <ReadOnlyProperty LongName="DMTG_1.pythonPID" Type="1">285064</ReadOnlyProperty>
+      <Property LongName="DMTG_1.FileSHMSize" Type="1">15000000</Property>
+      <Property LongName="DMTG_1.useNuitka" Type="0">false</Property>
+      <ReadOnlyProperty LongName="DMTG_1.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="DMTG_1.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
+      <Property LongName="DMTG_1.className" Type="3"><![CDATA[rtmaps_python]]></Property>
+      <Property LongName="DMTG_1.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="DMTG_1.pythonFilename" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/AIN/EAD RTMaps Code 04142025 Justin Fababier v2/.EAD RTMaps Code/Python Code/DMTG.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../AIN/EAD RTMaps Code 04142025 Justin Fababier v2/.EAD RTMaps Code/Python Code/DMTG.py]]></Relative></Property>
+      <Property LongName="DMTG_1.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
+      <Property LongName="DMTG_1.inputsBehavior" Type="4"><![CDATA[2|1|AllowEmptyInputs|Wait4AllInputs]]></Property>
+      <ReadOnlyProperty LongName="DMTG_1.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="DMTG_1.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
+      <Property LongName="DMTG_1.guard_end" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="DMTG_1.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
+      <Property LongName="DMTG_1.threaded" Type="0">true</Property>
+      <Property LongName="DMTG_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="GPS_Generator_1" Model="PythonBridge" Version="4.4.7" x="1072" y="464" z="0">
+      <Output Name="longitude" LongName="GPS_Generator_1.longitude">
+        <Property LongName="GPS_Generator_1.longitude.fifosize" Type="1">16</Property>
+        <Property LongName="GPS_Generator_1.longitude.periodic" Type="0">false</Property>
+        <Property LongName="GPS_Generator_1.longitude.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="latitude" LongName="GPS_Generator_1.latitude">
+        <Property LongName="GPS_Generator_1.latitude.fifosize" Type="1">16</Property>
+        <Property LongName="GPS_Generator_1.latitude.periodic" Type="0">false</Property>
+        <Property LongName="GPS_Generator_1.latitude.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="GPS_Generator_1.guard_begin" Type="0" SubType="128">true</Property>
+      <Property LongName="GPS_Generator_1.internalInputs" Type="3" SubType="128"><![CDATA[]]></Property>
+      <Property LongName="GPS_Generator_1.internalOutputs" Type="3" SubType="128"><![CDATA[longitude;11==;0#latitude;11==;0]]></Property>
+      <Property LongName="GPS_Generator_1.internalProperties" Type="3" SubType="128"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="GPS_Generator_1.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
+      <Property LongName="GPS_Generator_1.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
+      <Property LongName="GPS_Generator_1.capturePythonPrint" Type="0">true</Property>
+      <Property LongName="GPS_Generator_1.useTCPOnly" Type="0">false</Property>
+      <ReadOnlyProperty LongName="GPS_Generator_1.pythonPID" Type="1">284990</ReadOnlyProperty>
+      <Property LongName="GPS_Generator_1.FileSHMSize" Type="1">15000000</Property>
+      <Property LongName="GPS_Generator_1.useNuitka" Type="0">false</Property>
+      <ReadOnlyProperty LongName="GPS_Generator_1.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="GPS_Generator_1.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
+      <Property LongName="GPS_Generator_1.className" Type="3"><![CDATA[rtmaps_python]]></Property>
+      <Property LongName="GPS_Generator_1.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="GPS_Generator_1.pythonFilename" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/AIN/EAD RTMaps Code 04142025 Justin Fababier v2/.EAD RTMaps Code/Python Code/GPS_Generator.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../AIN/EAD RTMaps Code 04142025 Justin Fababier v2/.EAD RTMaps Code/Python Code/GPS_Generator.py]]></Relative></Property>
+      <Property LongName="GPS_Generator_1.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
+      <Property LongName="GPS_Generator_1.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
+      <ReadOnlyProperty LongName="GPS_Generator_1.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="GPS_Generator_1.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
+      <Property LongName="GPS_Generator_1.guard_end" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="GPS_Generator_1.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
+      <Property LongName="GPS_Generator_1.threaded" Type="0">true</Property>
+      <Property LongName="GPS_Generator_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="GWE_1" Model="PythonBridge" Version="4.4.7" x="1392" y="136" z="0">
+      <Input Name="moy" LongName="GWE_1.moy">
+        <Property LongName="GWE_1.moy.readerType" Type="1">0</Property>
+        <Property LongName="GWE_1.moy.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="dsecond" LongName="GWE_1.dsecond">
+        <Property LongName="GWE_1.dsecond.readerType" Type="1">4</Property>
+        <Property LongName="GWE_1.dsecond.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="current_state" LongName="GWE_1.current_state">
+        <Property LongName="GWE_1.current_state.readerType" Type="1">4</Property>
+        <Property LongName="GWE_1.current_state.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="countdown" LongName="GWE_1.countdown">
+        <Property LongName="GWE_1.countdown.readerType" Type="1">4</Property>
+        <Property LongName="GWE_1.countdown.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="gamma" LongName="GWE_1.gamma">
+        <Property LongName="GWE_1.gamma.fifosize" Type="1">16</Property>
+        <Property LongName="GWE_1.gamma.periodic" Type="0">false</Property>
+        <Property LongName="GWE_1.gamma.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="t0_out" LongName="GWE_1.t0_out">
+        <Property LongName="GWE_1.t0_out.fifosize" Type="1">16</Property>
+        <Property LongName="GWE_1.t0_out.periodic" Type="0">false</Property>
+        <Property LongName="GWE_1.t0_out.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="GWE_1.guard_begin" Type="0" SubType="128">true</Property>
+      <Property LongName="GWE_1.internalInputs" Type="3" SubType="128"><![CDATA[moy;11==#dsecond;11==#current_state;13==#countdown;11==]]></Property>
+      <Property LongName="GWE_1.internalOutputs" Type="3" SubType="128"><![CDATA[gamma;1==;0#t0_out;11==;0]]></Property>
+      <Property LongName="GWE_1.internalProperties" Type="3" SubType="128"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="GWE_1.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
+      <Property LongName="GWE_1.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
+      <Property LongName="GWE_1.capturePythonPrint" Type="0">true</Property>
+      <Property LongName="GWE_1.useTCPOnly" Type="0">false</Property>
+      <ReadOnlyProperty LongName="GWE_1.pythonPID" Type="1">285141</ReadOnlyProperty>
+      <Property LongName="GWE_1.FileSHMSize" Type="1">15000000</Property>
+      <Property LongName="GWE_1.useNuitka" Type="0">false</Property>
+      <ReadOnlyProperty LongName="GWE_1.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="GWE_1.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
+      <Property LongName="GWE_1.className" Type="3"><![CDATA[rtmaps_python]]></Property>
+      <Property LongName="GWE_1.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="GWE_1.pythonFilename" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/AIN/EAD RTMaps Code 04142025 Justin Fababier v2/.EAD RTMaps Code/Python Code/GreenWindowEstimator.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../AIN/EAD RTMaps Code 04142025 Justin Fababier v2/.EAD RTMaps Code/Python Code/GreenWindowEstimator.py]]></Relative></Property>
+      <Property LongName="GWE_1.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
+      <Property LongName="GWE_1.inputsBehavior" Type="4"><![CDATA[2|1|AllowEmptyInputs|Wait4AllInputs]]></Property>
+      <ReadOnlyProperty LongName="GWE_1.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="GWE_1.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
+      <Property LongName="GWE_1.guard_end" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="GWE_1.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
+      <Property LongName="GWE_1.threaded" Type="0">true</Property>
+      <Property LongName="GWE_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="IEEE1609dot2Decoder_1_1" Model="IEEE1609dot2Decoder" Version="1.0.0" x="296" y="16" z="0">
+      <Input Name="i_data" LongName="IEEE1609dot2Decoder_1_1.i_data">
+        <Property LongName="IEEE1609dot2Decoder_1_1.i_data.readerType" Type="1">0</Property>
+        <Property LongName="IEEE1609dot2Decoder_1_1.i_data.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="status" LongName="IEEE1609dot2Decoder_1_1.status">
+        <Property LongName="IEEE1609dot2Decoder_1_1.status.fifosize" Type="1">16</Property>
+        <Property LongName="IEEE1609dot2Decoder_1_1.status.periodic" Type="0">false</Property>
+        <Property LongName="IEEE1609dot2Decoder_1_1.status.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="protocolVersion" LongName="IEEE1609dot2Decoder_1_1.protocolVersion">
+        <Property LongName="IEEE1609dot2Decoder_1_1.protocolVersion.fifosize" Type="1">16</Property>
+        <Property LongName="IEEE1609dot2Decoder_1_1.protocolVersion.periodic" Type="0">false</Property>
+        <Property LongName="IEEE1609dot2Decoder_1_1.protocolVersion.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="o_data" LongName="IEEE1609dot2Decoder_1_1.o_data">
+        <Property LongName="IEEE1609dot2Decoder_1_1.o_data.fifosize" Type="1">16</Property>
+        <Property LongName="IEEE1609dot2Decoder_1_1.o_data.periodic" Type="0">false</Property>
+        <Property LongName="IEEE1609dot2Decoder_1_1.o_data.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="IEEE1609dot2Decoder_1_1.max_output_data_size" Type="1">10240</Property>
+      <Property LongName="IEEE1609dot2Decoder_1_1.threaded" Type="0">true</Property>
+      <Property LongName="IEEE1609dot2Decoder_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="J2735_MAP_Decoder_1" Model="J2735Decoder" Version="1.0.1" x="872" y="496" z="0">
+      <Input Name="data" LongName="J2735_MAP_Decoder_1.data">
+        <Property LongName="J2735_MAP_Decoder_1.data.readerType" Type="1">0</Property>
+        <Property LongName="J2735_MAP_Decoder_1.data.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="status" LongName="J2735_MAP_Decoder_1.status">
+        <Property LongName="J2735_MAP_Decoder_1.status.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.status.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.status.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="timeStamp" LongName="J2735_MAP_Decoder_1.timeStamp">
+        <Property LongName="J2735_MAP_Decoder_1.timeStamp.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.timeStamp.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.timeStamp.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="layerType" LongName="J2735_MAP_Decoder_1.layerType">
+        <Property LongName="J2735_MAP_Decoder_1.layerType.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.layerType.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.layerType.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="layerTypeLen" LongName="J2735_MAP_Decoder_1.layerTypeLen">
+        <Property LongName="J2735_MAP_Decoder_1.layerTypeLen.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.layerTypeLen.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.layerTypeLen.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="num_Intersections" LongName="J2735_MAP_Decoder_1.num_Intersections">
+        <Property LongName="J2735_MAP_Decoder_1.num_Intersections.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.num_Intersections.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.num_Intersections.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_num_lanes" LongName="J2735_MAP_Decoder_1.Intersection_1_num_lanes">
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_num_lanes.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_num_lanes.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_num_lanes.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="intersectionID_MapData" LongName="J2735_MAP_Decoder_1.intersectionID_MapData">
+        <Property LongName="J2735_MAP_Decoder_1.intersectionID_MapData.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.intersectionID_MapData.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.intersectionID_MapData.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="longitude_refPoint" LongName="J2735_MAP_Decoder_1.longitude_refPoint">
+        <Property LongName="J2735_MAP_Decoder_1.longitude_refPoint.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.longitude_refPoint.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.longitude_refPoint.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="latitude_refPoint" LongName="J2735_MAP_Decoder_1.latitude_refPoint">
+        <Property LongName="J2735_MAP_Decoder_1.latitude_refPoint.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.latitude_refPoint.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.latitude_refPoint.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_Lane_1_ID" LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_ID">
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_ID.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_ID.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_ID.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_Lane_1_directionalUse" LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_directionalUse">
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_directionalUse.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_directionalUse.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_directionalUse.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_Lane_1_num_nodes" LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_num_nodes">
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_num_nodes.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_num_nodes.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_num_nodes.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_Lane_1_Node_1_delta_Lon" LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_1_delta_Lon">
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_1_delta_Lon.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_1_delta_Lon.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_1_delta_Lon.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_Lane_1_Node_1_delta_Lat" LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_1_delta_Lat">
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_1_delta_Lat.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_1_delta_Lat.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_1_delta_Lat.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_Lane_1_Node_2_delta_Lon" LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_2_delta_Lon">
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_2_delta_Lon.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_2_delta_Lon.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_2_delta_Lon.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_Lane_1_Node_2_delta_Lat" LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_2_delta_Lat">
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_2_delta_Lat.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_2_delta_Lat.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_2_delta_Lat.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_Lane_1_Node_3_delta_Lon" LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_3_delta_Lon">
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_3_delta_Lon.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_3_delta_Lon.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_3_delta_Lon.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_Lane_1_Node_3_delta_Lat" LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_3_delta_Lat">
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_3_delta_Lat.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_3_delta_Lat.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_3_delta_Lat.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_Lane_1_Node_4_delta_Lon" LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_4_delta_Lon">
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_4_delta_Lon.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_4_delta_Lon.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_4_delta_Lon.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_Lane_1_Node_4_delta_Lat" LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_4_delta_Lat">
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_4_delta_Lat.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_4_delta_Lat.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_4_delta_Lat.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_Lane_2_ID" LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_ID">
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_ID.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_ID.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_ID.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_Lane_2_directionalUse" LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_directionalUse">
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_directionalUse.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_directionalUse.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_directionalUse.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_Lane_2_num_nodes" LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_num_nodes">
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_num_nodes.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_num_nodes.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_num_nodes.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_Lane_2_Node_1_delta_Lon" LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_1_delta_Lon">
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_1_delta_Lon.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_1_delta_Lon.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_1_delta_Lon.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_Lane_2_Node_1_delta_Lat" LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_1_delta_Lat">
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_1_delta_Lat.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_1_delta_Lat.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_1_delta_Lat.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_Lane_2_Node_2_delta_Lon" LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_2_delta_Lon">
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_2_delta_Lon.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_2_delta_Lon.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_2_delta_Lon.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_Lane_2_Node_2_delta_Lat" LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_2_delta_Lat">
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_2_delta_Lat.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_2_delta_Lat.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_2_delta_Lat.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_Lane_2_Node_3_delta_Lon" LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_3_delta_Lon">
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_3_delta_Lon.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_3_delta_Lon.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_3_delta_Lon.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_Lane_2_Node_3_delta_Lat" LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_3_delta_Lat">
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_3_delta_Lat.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_3_delta_Lat.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_3_delta_Lat.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_Lane_2_Node_4_delta_Lon" LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_4_delta_Lon">
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_4_delta_Lon.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_4_delta_Lon.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_4_delta_Lon.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_Lane_2_Node_4_delta_Lat" LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_4_delta_Lat">
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_4_delta_Lat.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_4_delta_Lat.periodic" Type="0">false</Property>
+        <Property LongName="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_4_delta_Lat.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="J2735_MAP_Decoder_1.message_type" Type="4"><![CDATA[19|2|SAE_J2735_MessageFrame|SAE_J2735_BSM|SAE_J2735_MAP|SAE_J2735_SPAT|SAE_J2735_CommonSafetyRequest|SAE_J2735_EmergencyVehicleAlert|SAE_J2735_IntersectionCollision|SAE_J2735_NMEAcorrections|SAE_J2735_ProbeDataManagement|SAE_J2735_ProbeVehicleData|SAE_J2735_RoadSideAlert|SAE_J2735_RTCMcorrections|SAE_J2735_SignalRequestMessage|SAE_J2735_SignalStatusMessage|SAE_J2735_TravelerInformation|SAE_J2735_PersonalSafetyMessage|SAE_J2735_VehicleSafetyExtensions|SAE_J2735_SpecialVehicleExtensions|SAE_J2735_SupplementalVehicleExtensions]]></Property>
+      <Property LongName="J2735_MAP_Decoder_1.message_template" Type="3" SubType="16"><![CDATA[/home/autera-admin/github/AIN/EAD RTMaps Code 04142025 Justin Fababier v2/.EAD RTMaps Code/xpl_templates/J2735_MAP - Hung.xpl]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../AIN/EAD RTMaps Code 04142025 Justin Fababier v2/.EAD RTMaps Code/xpl_templates/J2735_MAP - Hung.xpl]]></Relative></Property>
+      <Property LongName="J2735_MAP_Decoder_1.decode_buffer_size" Type="1">16384</Property>
+      <Property LongName="J2735_MAP_Decoder_1.threaded" Type="0">true</Property>
+      <Property LongName="J2735_MAP_Decoder_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="J2735_SPAT_Decoder_1" Model="J2735Decoder" Version="1.0.1" x="872" y="120" z="0">
+      <Input Name="data" LongName="J2735_SPAT_Decoder_1.data">
+        <Property LongName="J2735_SPAT_Decoder_1.data.readerType" Type="1">0</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.data.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="status" LongName="J2735_SPAT_Decoder_1.status">
+        <Property LongName="J2735_SPAT_Decoder_1.status.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.status.periodic" Type="0">false</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.status.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_MOY" LongName="J2735_SPAT_Decoder_1.Intersection_1_MOY">
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MOY.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MOY.periodic" Type="0">false</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MOY.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_DSecond" LongName="J2735_SPAT_Decoder_1.Intersection_1_DSecond">
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_DSecond.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_DSecond.periodic" Type="0">false</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_DSecond.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="num_Intersections" LongName="J2735_SPAT_Decoder_1.num_Intersections">
+        <Property LongName="J2735_SPAT_Decoder_1.num_Intersections.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.num_Intersections.periodic" Type="0">false</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.num_Intersections.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="intersectionID_SPaT" LongName="J2735_SPAT_Decoder_1.intersectionID_SPaT">
+        <Property LongName="J2735_SPAT_Decoder_1.intersectionID_SPaT.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.intersectionID_SPaT.periodic" Type="0">false</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.intersectionID_SPaT.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_num_States" LongName="J2735_SPAT_Decoder_1.Intersection_1_num_States">
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_num_States.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_num_States.periodic" Type="0">false</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_num_States.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_MovementState_1_signalGroup" LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_signalGroup">
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_signalGroup.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_signalGroup.periodic" Type="0">false</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_signalGroup.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_MovementState_1_has_MovementEvent" LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_has_MovementEvent">
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_has_MovementEvent.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_has_MovementEvent.periodic" Type="0">false</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_has_MovementEvent.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_MovementState_1_MovementEvent_eventState" LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_eventState">
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_eventState.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_eventState.periodic" Type="0">false</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_eventState.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_MovementState_1_MovementEvent_eventStateLen" LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_eventStateLen">
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_eventStateLen.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_eventStateLen.periodic" Type="0">false</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_eventStateLen.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_MovementState_1_MovementEvent_startTime" LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_startTime">
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_startTime.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_startTime.periodic" Type="0">false</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_startTime.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_MovementState_1_MovementEvent_minEndTime" LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_minEndTime">
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_minEndTime.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_minEndTime.periodic" Type="0">false</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_minEndTime.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_MovementState_1_MovementEvent_likelyTime" LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_likelyTime">
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_likelyTime.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_likelyTime.periodic" Type="0">false</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_likelyTime.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_MovementState_1_MovementEvent_maxEndTime" LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_maxEndTime">
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_maxEndTime.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_maxEndTime.periodic" Type="0">false</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_maxEndTime.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_MovementState_1_MovementEvent_confidence" LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_confidence">
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_confidence.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_confidence.periodic" Type="0">false</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_confidence.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Intersection_1_MovementState_1_MovementEvent_nextTime" LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_nextTime">
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_nextTime.fifosize" Type="1">16</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_nextTime.periodic" Type="0">false</Property>
+        <Property LongName="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_nextTime.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="J2735_SPAT_Decoder_1.message_type" Type="4"><![CDATA[19|3|SAE_J2735_MessageFrame|SAE_J2735_BSM|SAE_J2735_MAP|SAE_J2735_SPAT|SAE_J2735_CommonSafetyRequest|SAE_J2735_EmergencyVehicleAlert|SAE_J2735_IntersectionCollision|SAE_J2735_NMEAcorrections|SAE_J2735_ProbeDataManagement|SAE_J2735_ProbeVehicleData|SAE_J2735_RoadSideAlert|SAE_J2735_RTCMcorrections|SAE_J2735_SignalRequestMessage|SAE_J2735_SignalStatusMessage|SAE_J2735_TravelerInformation|SAE_J2735_PersonalSafetyMessage|SAE_J2735_VehicleSafetyExtensions|SAE_J2735_SpecialVehicleExtensions|SAE_J2735_SupplementalVehicleExtensions]]></Property>
+      <Property LongName="J2735_SPAT_Decoder_1.message_template" Type="3" SubType="16"><![CDATA[/home/autera-admin/github/AIN/EAD RTMaps Code 04142025 Justin Fababier v2/.EAD RTMaps Code/xpl_templates/J2735_SPAT.xpl]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../AIN/EAD RTMaps Code 04142025 Justin Fababier v2/.EAD RTMaps Code/xpl_templates/J2735_SPAT.xpl]]></Relative></Property>
+      <Property LongName="J2735_SPAT_Decoder_1.decode_buffer_size" Type="1">16384</Property>
+      <Property LongName="J2735_SPAT_Decoder_1.threaded" Type="0">true</Property>
+      <Property LongName="J2735_SPAT_Decoder_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="J2735Decoder_1_1" Model="J2735Decoder" Version="1.0.1" x="480" y="16" z="0">
+      <Input Name="data" LongName="J2735Decoder_1_1.data">
+        <Property LongName="J2735Decoder_1_1.data.readerType" Type="1">0</Property>
+        <Property LongName="J2735Decoder_1_1.data.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="status" LongName="J2735Decoder_1_1.status">
+        <Property LongName="J2735Decoder_1_1.status.fifosize" Type="1">16</Property>
+        <Property LongName="J2735Decoder_1_1.status.periodic" Type="0">false</Property>
+        <Property LongName="J2735Decoder_1_1.status.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="messageId" LongName="J2735Decoder_1_1.messageId">
+        <Property LongName="J2735Decoder_1_1.messageId.fifosize" Type="1">16</Property>
+        <Property LongName="J2735Decoder_1_1.messageId.periodic" Type="0">false</Property>
+        <Property LongName="J2735Decoder_1_1.messageId.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="value" LongName="J2735Decoder_1_1.value">
+        <Property LongName="J2735Decoder_1_1.value.fifosize" Type="1">16</Property>
+        <Property LongName="J2735Decoder_1_1.value.periodic" Type="0">false</Property>
+        <Property LongName="J2735Decoder_1_1.value.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="valueLen" LongName="J2735Decoder_1_1.valueLen">
+        <Property LongName="J2735Decoder_1_1.valueLen.fifosize" Type="1">16</Property>
+        <Property LongName="J2735Decoder_1_1.valueLen.periodic" Type="0">false</Property>
+        <Property LongName="J2735Decoder_1_1.valueLen.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="J2735Decoder_1_1.message_type" Type="4"><![CDATA[19|0|SAE_J2735_MessageFrame|SAE_J2735_BSM|SAE_J2735_MAP|SAE_J2735_SPAT|SAE_J2735_CommonSafetyRequest|SAE_J2735_EmergencyVehicleAlert|SAE_J2735_IntersectionCollision|SAE_J2735_NMEAcorrections|SAE_J2735_ProbeDataManagement|SAE_J2735_ProbeVehicleData|SAE_J2735_RoadSideAlert|SAE_J2735_RTCMcorrections|SAE_J2735_SignalRequestMessage|SAE_J2735_SignalStatusMessage|SAE_J2735_TravelerInformation|SAE_J2735_PersonalSafetyMessage|SAE_J2735_VehicleSafetyExtensions|SAE_J2735_SpecialVehicleExtensions|SAE_J2735_SupplementalVehicleExtensions]]></Property>
+      <Property LongName="J2735Decoder_1_1.message_template" Type="3" SubType="16"><![CDATA[/home/autera-admin/github/AIN/EAD RTMaps Code 04142025 Justin Fababier v2/.EAD RTMaps Code/xpl_templates/J2735_MessageFrame.xpl]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../AIN/EAD RTMaps Code 04142025 Justin Fababier v2/.EAD RTMaps Code/xpl_templates/J2735_MessageFrame.xpl]]></Relative></Property>
+      <Property LongName="J2735Decoder_1_1.decode_buffer_size" Type="1">32768</Property>
+      <Property LongName="J2735Decoder_1_1.threaded" Type="0">true</Property>
+      <Property LongName="J2735Decoder_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="MapMatcher_1" Model="PythonBridge" Version="4.4.7" x="1456" y="496" z="0">
+      <Input Name="longitude_gps" LongName="MapMatcher_1.longitude_gps">
+        <Property LongName="MapMatcher_1.longitude_gps.readerType" Type="1">0</Property>
+        <Property LongName="MapMatcher_1.longitude_gps.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="latitude_gps" LongName="MapMatcher_1.latitude_gps">
+        <Property LongName="MapMatcher_1.latitude_gps.readerType" Type="1">4</Property>
+        <Property LongName="MapMatcher_1.latitude_gps.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="longitude_refPoint" LongName="MapMatcher_1.longitude_refPoint">
+        <Property LongName="MapMatcher_1.longitude_refPoint.readerType" Type="1">4</Property>
+        <Property LongName="MapMatcher_1.longitude_refPoint.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="latitude_refPoint" LongName="MapMatcher_1.latitude_refPoint">
+        <Property LongName="MapMatcher_1.latitude_refPoint.readerType" Type="1">4</Property>
+        <Property LongName="MapMatcher_1.latitude_refPoint.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="Intersection_1_Lane_1_ID" LongName="MapMatcher_1.Intersection_1_Lane_1_ID">
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_1_ID.readerType" Type="1">4</Property>
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_1_ID.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="Intersection_1_Lane_1_directionalUse" LongName="MapMatcher_1.Intersection_1_Lane_1_directionalUse">
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_1_directionalUse.readerType" Type="1">4</Property>
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_1_directionalUse.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="Intersection_1_Lane_1_Node_1_delta_lon" LongName="MapMatcher_1.Intersection_1_Lane_1_Node_1_delta_lon">
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_1_Node_1_delta_lon.readerType" Type="1">4</Property>
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_1_Node_1_delta_lon.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="Intersection_1_Lane_1_Node_1_delta_lat" LongName="MapMatcher_1.Intersection_1_Lane_1_Node_1_delta_lat">
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_1_Node_1_delta_lat.readerType" Type="1">4</Property>
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_1_Node_1_delta_lat.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="Intersection_1_Lane_1_Node_2_delta_lon" LongName="MapMatcher_1.Intersection_1_Lane_1_Node_2_delta_lon">
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_1_Node_2_delta_lon.readerType" Type="1">4</Property>
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_1_Node_2_delta_lon.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="Intersection_1_Lane_1_Node_2_delta_lat" LongName="MapMatcher_1.Intersection_1_Lane_1_Node_2_delta_lat">
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_1_Node_2_delta_lat.readerType" Type="1">4</Property>
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_1_Node_2_delta_lat.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="Intersection_1_Lane_1_Node_3_delta_lon" LongName="MapMatcher_1.Intersection_1_Lane_1_Node_3_delta_lon">
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_1_Node_3_delta_lon.readerType" Type="1">4</Property>
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_1_Node_3_delta_lon.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="Intersection_1_Lane_1_Node_3_delta_lat" LongName="MapMatcher_1.Intersection_1_Lane_1_Node_3_delta_lat">
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_1_Node_3_delta_lat.readerType" Type="1">4</Property>
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_1_Node_3_delta_lat.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="Intersection_1_Lane_1_Node_4_delta_lon" LongName="MapMatcher_1.Intersection_1_Lane_1_Node_4_delta_lon">
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_1_Node_4_delta_lon.readerType" Type="1">4</Property>
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_1_Node_4_delta_lon.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="Intersection_1_Lane_1_Node_4_delta_lat" LongName="MapMatcher_1.Intersection_1_Lane_1_Node_4_delta_lat">
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_1_Node_4_delta_lat.readerType" Type="1">4</Property>
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_1_Node_4_delta_lat.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="Intersection_1_Lane_2_ID" LongName="MapMatcher_1.Intersection_1_Lane_2_ID">
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_2_ID.readerType" Type="1">4</Property>
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_2_ID.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="Intersection_1_Lane_2_directionalUse" LongName="MapMatcher_1.Intersection_1_Lane_2_directionalUse">
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_2_directionalUse.readerType" Type="1">4</Property>
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_2_directionalUse.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="Intersection_1_Lane_2_Node_1_delta_lon" LongName="MapMatcher_1.Intersection_1_Lane_2_Node_1_delta_lon">
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_2_Node_1_delta_lon.readerType" Type="1">4</Property>
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_2_Node_1_delta_lon.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="Intersection_1_Lane_2_Node_1_delta_lat" LongName="MapMatcher_1.Intersection_1_Lane_2_Node_1_delta_lat">
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_2_Node_1_delta_lat.readerType" Type="1">4</Property>
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_2_Node_1_delta_lat.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="Intersection_1_Lane_2_Node_2_delta_lon" LongName="MapMatcher_1.Intersection_1_Lane_2_Node_2_delta_lon">
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_2_Node_2_delta_lon.readerType" Type="1">4</Property>
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_2_Node_2_delta_lon.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="Intersection_1_Lane_2_Node_2_delta_lat" LongName="MapMatcher_1.Intersection_1_Lane_2_Node_2_delta_lat">
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_2_Node_2_delta_lat.readerType" Type="1">4</Property>
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_2_Node_2_delta_lat.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="Intersection_1_Lane_2_Node_3_delta_lon" LongName="MapMatcher_1.Intersection_1_Lane_2_Node_3_delta_lon">
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_2_Node_3_delta_lon.readerType" Type="1">4</Property>
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_2_Node_3_delta_lon.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="Intersection_1_Lane_2_Node_3_delta_lat" LongName="MapMatcher_1.Intersection_1_Lane_2_Node_3_delta_lat">
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_2_Node_3_delta_lat.readerType" Type="1">4</Property>
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_2_Node_3_delta_lat.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="Intersection_1_Lane_2_Node_4_delta_lon" LongName="MapMatcher_1.Intersection_1_Lane_2_Node_4_delta_lon">
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_2_Node_4_delta_lon.readerType" Type="1">4</Property>
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_2_Node_4_delta_lon.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="Intersection_1_Lane_2_Node_4_delta_lat" LongName="MapMatcher_1.Intersection_1_Lane_2_Node_4_delta_lat">
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_2_Node_4_delta_lat.readerType" Type="1">4</Property>
+        <Property LongName="MapMatcher_1.Intersection_1_Lane_2_Node_4_delta_lat.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="distance_to_arrival" LongName="MapMatcher_1.distance_to_arrival">
+        <Property LongName="MapMatcher_1.distance_to_arrival.fifosize" Type="1">16</Property>
+        <Property LongName="MapMatcher_1.distance_to_arrival.periodic" Type="0">false</Property>
+        <Property LongName="MapMatcher_1.distance_to_arrival.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Lane_ID_matched" LongName="MapMatcher_1.Lane_ID_matched">
+        <Property LongName="MapMatcher_1.Lane_ID_matched.fifosize" Type="1">16</Property>
+        <Property LongName="MapMatcher_1.Lane_ID_matched.periodic" Type="0">false</Property>
+        <Property LongName="MapMatcher_1.Lane_ID_matched.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="MapMatcher_1.guard_begin" Type="0" SubType="128">true</Property>
+      <Property LongName="MapMatcher_1.internalInputs" Type="3" SubType="128"><![CDATA[longitude_gps;11==#latitude_gps;11==#longitude_refPoint;11==#latitude_refPoint;11==#Intersection_1_Lane_1_ID;11==#Intersection_1_Lane_1_directionalUse;11==#Intersection_1_Lane_1_Node_1_delta_lon;11==#Intersection_1_Lane_1_Node_1_delta_lat;11==#Intersection_1_Lane_1_Node_2_delta_lon;11==#Intersection_1_Lane_1_Node_2_delta_lat;11==#Intersection_1_Lane_1_Node_3_delta_lon;11==#Intersection_1_Lane_1_Node_3_delta_lat;11==#Intersection_1_Lane_1_Node_4_delta_lon;11==#Intersection_1_Lane_1_Node_4_delta_lat;11==#Intersection_1_Lane_2_ID;11==#Intersection_1_Lane_2_directionalUse;11==#Intersection_1_Lane_2_Node_1_delta_lon;11==#Intersection_1_Lane_2_Node_1_delta_lat;11==#Intersection_1_Lane_2_Node_2_delta_lon;11==#Intersection_1_Lane_2_Node_2_delta_lat;11==#Intersection_1_Lane_2_Node_3_delta_lon;11==#Intersection_1_Lane_2_Node_3_delta_lat;11==#Intersection_1_Lane_2_Node_4_delta_lon;11==#Intersection_1_Lane_2_Node_4_delta_lat;11==]]></Property>
+      <Property LongName="MapMatcher_1.internalOutputs" Type="3" SubType="128"><![CDATA[distance_to_arrival;11==;0#Lane_ID_matched;11==;0]]></Property>
+      <Property LongName="MapMatcher_1.internalProperties" Type="3" SubType="128"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="MapMatcher_1.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
+      <Property LongName="MapMatcher_1.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
+      <Property LongName="MapMatcher_1.capturePythonPrint" Type="0">true</Property>
+      <Property LongName="MapMatcher_1.useTCPOnly" Type="0">false</Property>
+      <ReadOnlyProperty LongName="MapMatcher_1.pythonPID" Type="1">285105</ReadOnlyProperty>
+      <Property LongName="MapMatcher_1.FileSHMSize" Type="1">15000000</Property>
+      <Property LongName="MapMatcher_1.useNuitka" Type="0">false</Property>
+      <ReadOnlyProperty LongName="MapMatcher_1.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="MapMatcher_1.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
+      <Property LongName="MapMatcher_1.className" Type="3"><![CDATA[rtmaps_python]]></Property>
+      <Property LongName="MapMatcher_1.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="MapMatcher_1.pythonFilename" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/AIN/EAD RTMaps Code 04142025 Justin Fababier v2/.EAD RTMaps Code/Python Code/MapMatcher.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../AIN/EAD RTMaps Code 04142025 Justin Fababier v2/.EAD RTMaps Code/Python Code/MapMatcher.py]]></Relative></Property>
+      <Property LongName="MapMatcher_1.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
+      <Property LongName="MapMatcher_1.inputsBehavior" Type="4"><![CDATA[2|1|AllowEmptyInputs|Wait4AllInputs]]></Property>
+      <ReadOnlyProperty LongName="MapMatcher_1.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="MapMatcher_1.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
+      <Property LongName="MapMatcher_1.guard_end" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="MapMatcher_1.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
+      <Property LongName="MapMatcher_1.threaded" Type="0">true</Property>
+      <Property LongName="MapMatcher_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="MessageDispatcher_1_1" Model="MessageDispatcher" Version="1.0.0" x="680" y="32" z="0">
+      <Input Name="messageId" LongName="MessageDispatcher_1_1.messageId">
+        <Property LongName="MessageDispatcher_1_1.messageId.readerType" Type="1">0</Property>
+        <Property LongName="MessageDispatcher_1_1.messageId.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="value" LongName="MessageDispatcher_1_1.value">
+        <Property LongName="MessageDispatcher_1_1.value.readerType" Type="1">0</Property>
+        <Property LongName="MessageDispatcher_1_1.value.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="MAP" LongName="MessageDispatcher_1_1.MAP">
+        <Property LongName="MessageDispatcher_1_1.MAP.fifosize" Type="1">16</Property>
+        <Property LongName="MessageDispatcher_1_1.MAP.periodic" Type="0">false</Property>
+        <Property LongName="MessageDispatcher_1_1.MAP.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="SPAT" LongName="MessageDispatcher_1_1.SPAT">
+        <Property LongName="MessageDispatcher_1_1.SPAT.fifosize" Type="1">16</Property>
+        <Property LongName="MessageDispatcher_1_1.SPAT.periodic" Type="0">false</Property>
+        <Property LongName="MessageDispatcher_1_1.SPAT.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="BSM" LongName="MessageDispatcher_1_1.BSM">
+        <Property LongName="MessageDispatcher_1_1.BSM.fifosize" Type="1">16</Property>
+        <Property LongName="MessageDispatcher_1_1.BSM.periodic" Type="0">false</Property>
+        <Property LongName="MessageDispatcher_1_1.BSM.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="MessageDispatcher_1_1.mapData" Type="0">true</Property>
+      <Property LongName="MessageDispatcher_1_1.signalPhaseAndTimingMessage" Type="0">true</Property>
+      <Property LongName="MessageDispatcher_1_1.basicSafetyMessage" Type="0">true</Property>
+      <Property LongName="MessageDispatcher_1_1.commonSafetyRequest" Type="0">false</Property>
+      <Property LongName="MessageDispatcher_1_1.emergencyVehicleAlert" Type="0">false</Property>
+      <Property LongName="MessageDispatcher_1_1.intersectionCollision" Type="0">false</Property>
+      <Property LongName="MessageDispatcher_1_1.nmeaCorrections" Type="0">false</Property>
+      <Property LongName="MessageDispatcher_1_1.probeDataManagement" Type="0">false</Property>
+      <Property LongName="MessageDispatcher_1_1.probeVehicleData" Type="0">false</Property>
+      <Property LongName="MessageDispatcher_1_1.roadSideAlert" Type="0">false</Property>
+      <Property LongName="MessageDispatcher_1_1.rtcmCorrections" Type="0">false</Property>
+      <Property LongName="MessageDispatcher_1_1.signalRequestMessage" Type="0">false</Property>
+      <Property LongName="MessageDispatcher_1_1.signalStatusMessage" Type="0">false</Property>
+      <Property LongName="MessageDispatcher_1_1.travelerInformation" Type="0">false</Property>
+      <Property LongName="MessageDispatcher_1_1.personalSafetyMessage" Type="0">false</Property>
+      <Property LongName="MessageDispatcher_1_1.threaded" Type="0">true</Property>
+      <Property LongName="MessageDispatcher_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="PCAPSplitter_1_1" Model="PCAPSplitter" Version="2.1.0" x="216" y="184" z="0">
+      <Input Name="input" LongName="PCAPSplitter_1_1.input">
+        <Property LongName="PCAPSplitter_1_1.input.readerType" Type="1">0</Property>
+        <Property LongName="PCAPSplitter_1_1.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="oStream8" LongName="PCAPSplitter_1_1.oStream8">
+        <Property LongName="PCAPSplitter_1_1.oStream8.fifosize" Type="1">64</Property>
+        <Property LongName="PCAPSplitter_1_1.oStream8.periodic" Type="0">false</Property>
+        <Property LongName="PCAPSplitter_1_1.oStream8.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="ipSrc" LongName="PCAPSplitter_1_1.ipSrc">
+        <Property LongName="PCAPSplitter_1_1.ipSrc.fifosize" Type="1">64</Property>
+        <Property LongName="PCAPSplitter_1_1.ipSrc.periodic" Type="0">false</Property>
+        <Property LongName="PCAPSplitter_1_1.ipSrc.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="ipDest" LongName="PCAPSplitter_1_1.ipDest">
+        <Property LongName="PCAPSplitter_1_1.ipDest.fifosize" Type="1">64</Property>
+        <Property LongName="PCAPSplitter_1_1.ipDest.periodic" Type="0">false</Property>
+        <Property LongName="PCAPSplitter_1_1.ipDest.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="protocol" LongName="PCAPSplitter_1_1.protocol">
+        <Property LongName="PCAPSplitter_1_1.protocol.fifosize" Type="1">64</Property>
+        <Property LongName="PCAPSplitter_1_1.protocol.periodic" Type="0">false</Property>
+        <Property LongName="PCAPSplitter_1_1.protocol.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="portSrc" LongName="PCAPSplitter_1_1.portSrc">
+        <Property LongName="PCAPSplitter_1_1.portSrc.fifosize" Type="1">64</Property>
+        <Property LongName="PCAPSplitter_1_1.portSrc.periodic" Type="0">false</Property>
+        <Property LongName="PCAPSplitter_1_1.portSrc.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="portDest" LongName="PCAPSplitter_1_1.portDest">
+        <Property LongName="PCAPSplitter_1_1.portDest.fifosize" Type="1">64</Property>
+        <Property LongName="PCAPSplitter_1_1.portDest.periodic" Type="0">false</Property>
+        <Property LongName="PCAPSplitter_1_1.portDest.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="pktInfo" LongName="PCAPSplitter_1_1.pktInfo">
+        <Property LongName="PCAPSplitter_1_1.pktInfo.fifosize" Type="1">64</Property>
+        <Property LongName="PCAPSplitter_1_1.pktInfo.periodic" Type="0">false</Property>
+        <Property LongName="PCAPSplitter_1_1.pktInfo.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="pktTs" LongName="PCAPSplitter_1_1.pktTs">
+        <Property LongName="PCAPSplitter_1_1.pktTs.fifosize" Type="1">64</Property>
+        <Property LongName="PCAPSplitter_1_1.pktTs.periodic" Type="0">false</Property>
+        <Property LongName="PCAPSplitter_1_1.pktTs.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="PCAPSplitter_1_1.linkType" Type="4"><![CDATA[2|0|DLT_EN10MB|DLT_LINUX_SLL]]></Property>
+      <Property LongName="PCAPSplitter_1_1.fragment_handling" Type="4"><![CDATA[2|1|Reconstruct packets|Forward fragments]]></Property>
+      <Property LongName="PCAPSplitter_1_1.max_stored_fragments_in_MB" Type="1">2</Property>
+      <Property LongName="PCAPSplitter_1_1.threaded" Type="0">true</Property>
+      <Property LongName="PCAPSplitter_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="Velocity_Generator_SI_1" Model="number_generator" Version="1.0.3" x="1344" y="312" z="0">
+      <Output Name="o_float64" LongName="Velocity_Generator_SI_1.o_float64">
+        <Property LongName="Velocity_Generator_SI_1.o_float64.fifosize" Type="1">16</Property>
+        <Property LongName="Velocity_Generator_SI_1.o_float64.periodic" Type="0">false</Property>
+        <Property LongName="Velocity_Generator_SI_1.o_float64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Velocity_Generator_SI_1.p_output_type" Type="4"><![CDATA[10|1|Float32|Float64|Integer8|Integer16|Integer32|Integer64|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="Velocity_Generator_SI_1.p_output_mode" Type="4"><![CDATA[3|1|Once at Start|Periodic|Triggered]]></Property>
+      <Property LongName="Velocity_Generator_SI_1.p_output_on_value_change" Type="0">true</Property>
+      <Property LongName="Velocity_Generator_SI_1.p_vector_size" Type="1">1</Property>
+      <Property LongName="Velocity_Generator_SI_1.p_output_period_us" Type="1" SubType="1">10000000</Property>
+      <Property LongName="Velocity_Generator_SI_1.p_value_0" Type="3"><![CDATA[25]]></Property>
+      <Property LongName="Velocity_Generator_SI_1.threaded" Type="0">true</Property>
+      <Property LongName="Velocity_Generator_SI_1.priority" Type="1">128</Property>
+    </Component>
+    <Connection Output="DMTG_1.v_t_kmh" Input="DataViewer_4_1.input_0"/>
+    <Connection Output="DMTG_1.v_t_mph" Input="DataViewer_4_1.input_1"/>
+    <Connection Output="MapMatcher_1.distance_to_arrival" Input="DMSI_1.d_0"/>
+    <Connection Output="GWE_1.gamma" Input="DMSI_1.gamma"/>
+    <Connection Output="GWE_1.t0_out" Input="DMSI_1.t_0"/>
+    <Connection Output="Velocity_Generator_SI_1.o_float64" Input="DMSI_1.v_c"/>
+    <Connection Output="DMSI_1.d_0_out" Input="DMTG_1.d_0"/>
+    <Connection Output="DMSI_1.gamma_out" Input="DMTG_1.gamma"/>
+    <Connection Output="DMSI_1.scenario" Input="DMTG_1.scenario"/>
+    <Connection Output="DMSI_1.t_0_out" Input="DMTG_1.t"/>
+    <Connection Output="DMSI_1.v_c_out" Input="DMTG_1.v_c"/>
+    <Connection Output="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_likelyTime" Input="GWE_1.countdown"/>
+    <Connection Output="J2735_SPAT_Decoder_1.Intersection_1_MovementState_1_MovementEvent_eventState" Input="GWE_1.current_state"/>
+    <Connection Output="J2735_SPAT_Decoder_1.Intersection_1_DSecond" Input="GWE_1.dsecond"/>
+    <Connection Output="J2735_SPAT_Decoder_1.Intersection_1_MOY" Input="GWE_1.moy"/>
+    <Connection Output="PCAPSplitter_1_1.oStream8" Input="IEEE1609dot2Decoder_1_1.i_data"/>
+    <Connection Output="MessageDispatcher_1_1.MAP" Input="J2735_MAP_Decoder_1.data"/>
+    <Connection Output="MessageDispatcher_1_1.SPAT" Input="J2735_SPAT_Decoder_1.data"/>
+    <Connection Output="IEEE1609dot2Decoder_1_1.o_data" Input="J2735Decoder_1_1.data"/>
+    <Connection Output="J2735_MAP_Decoder_1.Intersection_1_Lane_1_directionalUse" Input="MapMatcher_1.Intersection_1_Lane_1_directionalUse"/>
+    <Connection Output="J2735_MAP_Decoder_1.Intersection_1_Lane_1_ID" Input="MapMatcher_1.Intersection_1_Lane_1_ID"/>
+    <Connection Output="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_1_delta_Lat" Input="MapMatcher_1.Intersection_1_Lane_1_Node_1_delta_lat"/>
+    <Connection Output="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_1_delta_Lon" Input="MapMatcher_1.Intersection_1_Lane_1_Node_1_delta_lon"/>
+    <Connection Output="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_2_delta_Lat" Input="MapMatcher_1.Intersection_1_Lane_1_Node_2_delta_lat"/>
+    <Connection Output="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_2_delta_Lon" Input="MapMatcher_1.Intersection_1_Lane_1_Node_2_delta_lon"/>
+    <Connection Output="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_3_delta_Lat" Input="MapMatcher_1.Intersection_1_Lane_1_Node_3_delta_lat"/>
+    <Connection Output="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_3_delta_Lon" Input="MapMatcher_1.Intersection_1_Lane_1_Node_3_delta_lon"/>
+    <Connection Output="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_4_delta_Lat" Input="MapMatcher_1.Intersection_1_Lane_1_Node_4_delta_lat"/>
+    <Connection Output="J2735_MAP_Decoder_1.Intersection_1_Lane_1_Node_4_delta_Lon" Input="MapMatcher_1.Intersection_1_Lane_1_Node_4_delta_lon"/>
+    <Connection Output="J2735_MAP_Decoder_1.Intersection_1_Lane_2_directionalUse" Input="MapMatcher_1.Intersection_1_Lane_2_directionalUse"/>
+    <Connection Output="J2735_MAP_Decoder_1.Intersection_1_Lane_2_ID" Input="MapMatcher_1.Intersection_1_Lane_2_ID"/>
+    <Connection Output="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_1_delta_Lat" Input="MapMatcher_1.Intersection_1_Lane_2_Node_1_delta_lat"/>
+    <Connection Output="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_1_delta_Lon" Input="MapMatcher_1.Intersection_1_Lane_2_Node_1_delta_lon"/>
+    <Connection Output="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_2_delta_Lat" Input="MapMatcher_1.Intersection_1_Lane_2_Node_2_delta_lat"/>
+    <Connection Output="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_2_delta_Lon" Input="MapMatcher_1.Intersection_1_Lane_2_Node_2_delta_lon"/>
+    <Connection Output="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_3_delta_Lat" Input="MapMatcher_1.Intersection_1_Lane_2_Node_3_delta_lat"/>
+    <Connection Output="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_3_delta_Lon" Input="MapMatcher_1.Intersection_1_Lane_2_Node_3_delta_lon"/>
+    <Connection Output="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_4_delta_Lat" Input="MapMatcher_1.Intersection_1_Lane_2_Node_4_delta_lat"/>
+    <Connection Output="J2735_MAP_Decoder_1.Intersection_1_Lane_2_Node_4_delta_Lon" Input="MapMatcher_1.Intersection_1_Lane_2_Node_4_delta_lon"/>
+    <Connection Output="GPS_Generator_1.latitude" Input="MapMatcher_1.latitude_gps"/>
+    <Connection Output="J2735_MAP_Decoder_1.latitude_refPoint" Input="MapMatcher_1.latitude_refPoint"/>
+    <Connection Output="GPS_Generator_1.longitude" Input="MapMatcher_1.longitude_gps"/>
+    <Connection Output="J2735_MAP_Decoder_1.longitude_refPoint" Input="MapMatcher_1.longitude_refPoint"/>
+    <Connection Output="J2735Decoder_1_1.messageId" Input="MessageDispatcher_1_1.messageId"/>
+    <Connection Output="J2735Decoder_1_1.value" Input="MessageDispatcher_1_1.value"/>
+    <Input Name="input_1" Target="PCAPSplitter_1_1.input"/>
+    <Output Name="Intersection_1_MOY_1" Target="J2735_SPAT_Decoder_1.Intersection_1_MOY"/>
+    <Output Name="Intersection_1_DSecond_1" Target="J2735_SPAT_Decoder_1.Intersection_1_DSecond"/>
+    <Output Name="o_float64_1" Target="Velocity_Generator_SI_1.o_float64"/>
+    <Output Name="MAP_1" Target="MessageDispatcher_1_1.MAP"/>
+    <Output Name="scenario_1" Target="DMSI_1.scenario"/>
+    <Output Name="d_0_out_1" Target="DMSI_1.d_0_out"/>
+    <Output Name="v_c_out_1" Target="DMSI_1.v_c_out"/>
+    <Output Name="t_0_out_1" Target="DMSI_1.t_0_out"/>
+    <Output Name="distance_to_arrival_1" Target="MapMatcher_1.distance_to_arrival"/>
+    <Output Name="gamma_1" Target="GWE_1.gamma"/>
+    <Output Name="t0_out_1" Target="GWE_1.t0_out"/>
+    <RTBoardView ID="JavaStudio1.0">
+      <ComponentBox InstanceName="DataViewer_4_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="DMSI_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="DMTG_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="GPS_Generator_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="GWE_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="IEEE1609dot2Decoder_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="J2735_MAP_Decoder_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="J2735_SPAT_Decoder_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="J2735Decoder_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="MapMatcher_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="MessageDispatcher_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="PCAPSplitter_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="Velocity_Generator_SI_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ConnectionShape InstanceName="DataViewer_4_1.input_0" color="0"/>
+      <ConnectionShape InstanceName="DataViewer_4_1.input_1" color="0"/>
+      <ConnectionShape InstanceName="DMSI_1.d_0" color="0"/>
+      <ConnectionShape InstanceName="DMSI_1.gamma" color="0"/>
+      <ConnectionShape InstanceName="DMSI_1.t_0" color="0"/>
+      <ConnectionShape InstanceName="DMSI_1.v_c" color="0"/>
+      <ConnectionShape InstanceName="DMTG_1.d_0" color="0"/>
+      <ConnectionShape InstanceName="DMTG_1.gamma" color="0"/>
+      <ConnectionShape InstanceName="DMTG_1.scenario" color="0"/>
+      <ConnectionShape InstanceName="DMTG_1.t" color="0"/>
+      <ConnectionShape InstanceName="DMTG_1.v_c" color="0"/>
+      <ConnectionShape InstanceName="GWE_1.countdown" color="0"/>
+      <ConnectionShape InstanceName="GWE_1.current_state" color="0"/>
+      <ConnectionShape InstanceName="GWE_1.dsecond" color="0"/>
+      <ConnectionShape InstanceName="GWE_1.moy" color="0"/>
+      <ConnectionShape InstanceName="IEEE1609dot2Decoder_1_1.i_data" color="0"/>
+      <ConnectionShape InstanceName="J2735_MAP_Decoder_1.data" color="0"/>
+      <ConnectionShape InstanceName="J2735_SPAT_Decoder_1.data" color="0"/>
+      <ConnectionShape InstanceName="J2735Decoder_1_1.data" color="0"/>
+      <ConnectionShape InstanceName="MapMatcher_1.Intersection_1_Lane_1_directionalUse" color="0"/>
+      <ConnectionShape InstanceName="MapMatcher_1.Intersection_1_Lane_1_ID" color="0"/>
+      <ConnectionShape InstanceName="MapMatcher_1.Intersection_1_Lane_1_Node_1_delta_lat" color="0"/>
+      <ConnectionShape InstanceName="MapMatcher_1.Intersection_1_Lane_1_Node_1_delta_lon" color="0"/>
+      <ConnectionShape InstanceName="MapMatcher_1.Intersection_1_Lane_1_Node_2_delta_lat" color="0"/>
+      <ConnectionShape InstanceName="MapMatcher_1.Intersection_1_Lane_1_Node_2_delta_lon" color="0"/>
+      <ConnectionShape InstanceName="MapMatcher_1.Intersection_1_Lane_1_Node_3_delta_lat" color="0"/>
+      <ConnectionShape InstanceName="MapMatcher_1.Intersection_1_Lane_1_Node_3_delta_lon" color="0"/>
+      <ConnectionShape InstanceName="MapMatcher_1.Intersection_1_Lane_1_Node_4_delta_lat" color="0"/>
+      <ConnectionShape InstanceName="MapMatcher_1.Intersection_1_Lane_1_Node_4_delta_lon" color="0"/>
+      <ConnectionShape InstanceName="MapMatcher_1.Intersection_1_Lane_2_directionalUse" color="0"/>
+      <ConnectionShape InstanceName="MapMatcher_1.Intersection_1_Lane_2_ID" color="0"/>
+      <ConnectionShape InstanceName="MapMatcher_1.Intersection_1_Lane_2_Node_1_delta_lat" color="0"/>
+      <ConnectionShape InstanceName="MapMatcher_1.Intersection_1_Lane_2_Node_1_delta_lon" color="0"/>
+      <ConnectionShape InstanceName="MapMatcher_1.Intersection_1_Lane_2_Node_2_delta_lat" color="0"/>
+      <ConnectionShape InstanceName="MapMatcher_1.Intersection_1_Lane_2_Node_2_delta_lon" color="0"/>
+      <ConnectionShape InstanceName="MapMatcher_1.Intersection_1_Lane_2_Node_3_delta_lat" color="0"/>
+      <ConnectionShape InstanceName="MapMatcher_1.Intersection_1_Lane_2_Node_3_delta_lon" color="0"/>
+      <ConnectionShape InstanceName="MapMatcher_1.Intersection_1_Lane_2_Node_4_delta_lat" color="0"/>
+      <ConnectionShape InstanceName="MapMatcher_1.Intersection_1_Lane_2_Node_4_delta_lon" color="0"/>
+      <ConnectionShape InstanceName="MapMatcher_1.latitude_gps" color="0"/>
+      <ConnectionShape InstanceName="MapMatcher_1.latitude_refPoint" color="0"/>
+      <ConnectionShape InstanceName="MapMatcher_1.longitude_gps" color="0"/>
+      <ConnectionShape InstanceName="MapMatcher_1.longitude_refPoint" color="0"/>
+      <ConnectionShape InstanceName="MessageDispatcher_1_1.messageId" color="0"/>
+      <ConnectionShape InstanceName="MessageDispatcher_1_1.value" color="0"/>
+      <InputBox InstanceName="input_1" x="64" y="40" z="0" reversed="false">
+        <Description/>
+      </InputBox>
+      <OutputBox InstanceName="Intersection_1_MOY_1" x="976" y="160" z="0" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="Intersection_1_DSecond_1" x="976" y="176" z="0" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="o_float64_1" x="1448" y="336" z="0" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="MAP_1" x="784" y="56" z="0" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="scenario_1" x="1832" y="392" z="0" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="d_0_out_1" x="1832" y="408" z="0" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="v_c_out_1" x="1832" y="424" z="0" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="t_0_out_1" x="1832" y="440" z="0" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="distance_to_arrival_1" x="1560" y="520" z="0" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="gamma_1" x="1496" y="160" z="0" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="t0_out_1" x="1496" y="176" z="0" reversed="false">
+        <Description/>
+      </OutputBox>
     </RTBoardView>
   </MacroComponentModel>
 </MacroPackage>

@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <MacroPackage version="4.8.0" PackageVersion="" xmlns="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram.xsd http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram_RTBoardView.xsd">
   <RequiredPackages>
-    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV/Cybersecurity/RTMaps_Diagrams/RTMaps_MAC/Ubuntu 22.04/RTMaps_MAC.pck]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/RTMaps_MAC/Ubuntu 22.04/RTMaps_MAC.pck]]></Relative></File>
-    <File><![CDATA[/opt/rtmaps/packages/rtmaps_can_SocketCAN.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_can_SocketCAN.pck]]></Relative></File>
     <File><![CDATA[/opt/rtmaps/packages/rtmaps_canfd_processing.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_canfd_processing.pck]]></Relative></File>
+    <File><![CDATA[/opt/rtmaps/packages/RTMaps_MAC/Ubuntu 22.04/RTMaps_MAC.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/RTMaps_MAC/Ubuntu 22.04/RTMaps_MAC.pck]]></Relative></File>
   </RequiredPackages>
   <RequiredMacroPackages>
-    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV/Cybersecurity/RTMaps_Diagrams/AuthCAN_macros.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/AuthCAN_macros.rtmc]]></Relative></File>
-    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV/Cybersecurity/RTMaps_Diagrams/DID_macros.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/DID_macros.rtmc]]></Relative></File>
+    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/Macro-Packages/AuthCAN_macros.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/AuthCAN_macros.rtmc]]></Relative></File>
+    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/Macro-Packages/DID_macros.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/DID_macros.rtmc]]></Relative></File>
   </RequiredMacroPackages>
   <MacroComponentModel Model="send_APA_steering_angle_command" Version="">
     <Component InstanceName="bypass_2_1_1" Model="bypass" Version="1.5.5" x="280" y="312" z="0">
@@ -126,11 +125,7 @@
       <Property LongName="CtlAngReqActv.expression" Type="3"><![CDATA[1]]></Property>
       <Property LongName="CtlAngReqActv.expression_false" Type="3"><![CDATA[0]]></Property>
       <Property LongName="CtlAngReqActv.autoConnect" Type="0">false</Property>
-      <Property LongName="CtlAngReqActv.then" Type="3"><![CDATA[]]></Property>
-      <Property LongName="CtlAngReqActv.else" Type="3"><![CDATA[]]></Property>
       <Property LongName="CtlAngReqActv.preFormat" Type="0">false</Property>
-      <Property LongName="CtlAngReqActv.name" Type="3"><![CDATA[]]></Property>
-      <Property LongName="CtlAngReqActv.unit" Type="3"><![CDATA[]]></Property>
       <Property LongName="CtlAngReqActv.period" Type="1">100000</Property>
       <Property LongName="CtlAngReqActv.async_commands" Type="0">true</Property>
       <Property LongName="CtlAngReqActv.synchroTolerance" Type="1">-1</Property>
@@ -203,13 +198,8 @@
       <Property LongName="if_recv_1_1.condition" Type="3"><![CDATA[count!=0]]></Property>
       <Property LongName="if_recv_1_1.when" Type="4"><![CDATA[4|1|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
       <Property LongName="if_recv_1_1.expression" Type="3"><![CDATA[1]]></Property>
-      <Property LongName="if_recv_1_1.expression_false" Type="3"><![CDATA[]]></Property>
       <Property LongName="if_recv_1_1.autoConnect" Type="0">false</Property>
-      <Property LongName="if_recv_1_1.then" Type="3"><![CDATA[]]></Property>
-      <Property LongName="if_recv_1_1.else" Type="3"><![CDATA[]]></Property>
       <Property LongName="if_recv_1_1.preFormat" Type="0">false</Property>
-      <Property LongName="if_recv_1_1.name" Type="3"><![CDATA[]]></Property>
-      <Property LongName="if_recv_1_1.unit" Type="3"><![CDATA[]]></Property>
       <Property LongName="if_recv_1_1.period" Type="1">100000</Property>
       <Property LongName="if_recv_1_1.async_commands" Type="0">true</Property>
       <Property LongName="if_recv_1_1.synchroTolerance" Type="1">-1</Property>
@@ -264,11 +254,7 @@
       <Property LongName="maximum_deceleration.expression" Type="3"><![CDATA[angle]]></Property>
       <Property LongName="maximum_deceleration.expression_false" Type="3"><![CDATA[max]]></Property>
       <Property LongName="maximum_deceleration.autoConnect" Type="0">false</Property>
-      <Property LongName="maximum_deceleration.then" Type="3"><![CDATA[]]></Property>
-      <Property LongName="maximum_deceleration.else" Type="3"><![CDATA[]]></Property>
       <Property LongName="maximum_deceleration.preFormat" Type="0">false</Property>
-      <Property LongName="maximum_deceleration.name" Type="3"><![CDATA[]]></Property>
-      <Property LongName="maximum_deceleration.unit" Type="3"><![CDATA[]]></Property>
       <Property LongName="maximum_deceleration.period" Type="1">100000</Property>
       <Property LongName="maximum_deceleration.async_commands" Type="0">true</Property>
       <Property LongName="maximum_deceleration.synchroTolerance" Type="1">-1</Property>
@@ -323,11 +309,7 @@
       <Property LongName="minimum_deceleration.expression" Type="3"><![CDATA[angle]]></Property>
       <Property LongName="minimum_deceleration.expression_false" Type="3"><![CDATA[min]]></Property>
       <Property LongName="minimum_deceleration.autoConnect" Type="0">false</Property>
-      <Property LongName="minimum_deceleration.then" Type="3"><![CDATA[]]></Property>
-      <Property LongName="minimum_deceleration.else" Type="3"><![CDATA[]]></Property>
       <Property LongName="minimum_deceleration.preFormat" Type="0">false</Property>
-      <Property LongName="minimum_deceleration.name" Type="3"><![CDATA[]]></Property>
-      <Property LongName="minimum_deceleration.unit" Type="3"><![CDATA[]]></Property>
       <Property LongName="minimum_deceleration.period" Type="1">100000</Property>
       <Property LongName="minimum_deceleration.async_commands" Type="0">true</Property>
       <Property LongName="minimum_deceleration.synchroTolerance" Type="1">-1</Property>
@@ -381,38 +363,6 @@
       <Property LongName="PCSM_to_Prtctd_Ratio.p_value_0" Type="3"><![CDATA[15]]></Property>
       <Property LongName="PCSM_to_Prtctd_Ratio.threaded" Type="0">true</Property>
       <Property LongName="PCSM_to_Prtctd_Ratio.priority" Type="1">128</Property>
-    </Component>
-    <Component InstanceName="socketcan2" Model="socketcan2" Version="2.2.1" x="1440" y="96" z="0">
-      <Input Name="i_frame" LongName="socketcan2.i_frame">
-        <Property LongName="socketcan2.i_frame.readerType" Type="1">0</Property>
-        <Property LongName="socketcan2.i_frame.subsampling" Type="1">1</Property>
-      </Input>
-      <Output Name="o_frame" LongName="socketcan2.o_frame">
-        <Property LongName="socketcan2.o_frame.fifosize" Type="1">16</Property>
-        <Property LongName="socketcan2.o_frame.periodic" Type="0">false</Property>
-        <Property LongName="socketcan2.o_frame.subsampling" Type="1">1</Property>
-      </Output>
-      <Property LongName="socketcan2.p_bus_type" Type="4"><![CDATA[2|1|CAN|CAN FD]]></Property>
-      <Property LongName="socketcan2.p_frame_type" Type="4"><![CDATA[2|1|MAPSCANUniFrame|MAPSCANFDFrame (Legacy)]]></Property>
-      <Property LongName="socketcan2.can_bridge_package" Type="3" SubType="80"><![CDATA[]]></Property>
-      <Property LongName="socketcan2.can_bridge_channel" Type="3"><![CDATA[]]></Property>
-      <Property LongName="socketcan2.p_interface" Type="3"><![CDATA[can0]]></Property>
-      <ReadOnlyProperty LongName="socketcan2.p_interface_index" Type="3"><![CDATA[10]]></ReadOnlyProperty>
-      <ReadOnlyProperty LongName="socketcan2.p_subsection_begin_rx" Type="3" SubType="256"><![CDATA[RX]]></ReadOnlyProperty>
-      <Property LongName="socketcan2.p_enable_rx" Type="0">true</Property>
-      <Property LongName="socketcan2.p_rx_mode" Type="4"><![CDATA[2|0|Polling|Event-Based]]></Property>
-      <Property LongName="socketcan2.p_rx_polling_period_us" Type="1" SubType="1">5000</Property>
-      <Property LongName="socketcan2.p_rx_queue_size" Type="1">256</Property>
-      <Property LongName="socketcan2.p_rx_id_filter" Type="3"><![CDATA[]]></Property>
-      <Property LongName="socketcan2.p_vectorize_rx_frames" Type="0">true</Property>
-      <Property LongName="socketcan2.p_use_hardware_ts" Type="0">false</Property>
-      <ReadOnlyProperty LongName="socketcan2.p_subsection_end_rx" Type="0" SubType="512">true</ReadOnlyProperty>
-      <ReadOnlyProperty LongName="socketcan2.p_subsection_begin_tx" Type="3" SubType="256"><![CDATA[TX]]></ReadOnlyProperty>
-      <Property LongName="socketcan2.p_enable_tx" Type="0">true</Property>
-      <Property LongName="socketcan2.p_canfd_tx_enable_brs" Type="0">true</Property>
-      <ReadOnlyProperty LongName="socketcan2.p_subsection_end_tx" Type="0" SubType="512">true</ReadOnlyProperty>
-      <Property LongName="socketcan2.threaded" Type="0">true</Property>
-      <Property LongName="socketcan2.priority" Type="1">128</Property>
     </Component>
     <Component InstanceName="starting_request_1_1" Model="number_generator" Version="1.0.3" x="458" y="763" z="0">
       <Output Name="o_float64" LongName="starting_request_1_1.o_float64">
@@ -485,13 +435,8 @@
       <Property LongName="TriggerPCSM_1_1.condition" Type="3"><![CDATA[Count>PCSM_to_Prtctd_Ratio]]></Property>
       <Property LongName="TriggerPCSM_1_1.when" Type="4"><![CDATA[4|1|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
       <Property LongName="TriggerPCSM_1_1.expression" Type="3"><![CDATA[1000]]></Property>
-      <Property LongName="TriggerPCSM_1_1.expression_false" Type="3"><![CDATA[]]></Property>
       <Property LongName="TriggerPCSM_1_1.autoConnect" Type="0">false</Property>
-      <Property LongName="TriggerPCSM_1_1.then" Type="3"><![CDATA[]]></Property>
-      <Property LongName="TriggerPCSM_1_1.else" Type="3"><![CDATA[]]></Property>
       <Property LongName="TriggerPCSM_1_1.preFormat" Type="0">false</Property>
-      <Property LongName="TriggerPCSM_1_1.name" Type="3"><![CDATA[]]></Property>
-      <Property LongName="TriggerPCSM_1_1.unit" Type="3"><![CDATA[]]></Property>
       <Property LongName="TriggerPCSM_1_1.period" Type="1">1</Property>
       <Property LongName="TriggerPCSM_1_1.async_commands" Type="0">true</Property>
       <Property LongName="TriggerPCSM_1_1.synchroTolerance" Type="1">-1</Property>
@@ -551,13 +496,13 @@
     <Connection Output="default_0_1_1.o_int32" Input="multiplexer_2_1_1.input_1"/>
     <Connection Output="convert_to_int32_1_1.output" Input="multiplexer_2_1_1.input_2"/>
     <Connection Output="DIDDecoder_1_1.count_BB" Input="numbers_converter_1_1_1.input"/>
-    <Connection Output="CANFDMux.oCANFD" Input="socketcan2.i_frame"/>
     <Connection Output="multiplexer_2_1_1.output" Input="switcher_1_1_1.index"/>
     <Connection Output="starting_request_1_1.o_float64" Input="switcher_1_1_1.input_1"/>
     <Connection Output="counter_1_1_1.count" Input="TriggerPCSM_1_1.Count"/>
     <Connection Output="PCSM_to_Prtctd_Ratio.o_int64" Input="TriggerPCSM_1_1.PCSM_to_Prtctd_Ratio"/>
     <Input Name="enable" Target="CtlAngReqActv.enable"/>
     <Input Name="angle" Target="bypass_2_1_1.input_1"/>
+    <Output Name="CANFDMessage" Target="CANFDMux.oCANFD"/>
     <Property Name="PCSM_to_Prtctd_Ratio" Target="PCSM_to_Prtctd_Ratio.p_value_0"/>
     <Property Name="TriggerName" Target="DIDRequest.TriggerName"/>
     <Property Name="max" Target="max.p_value_0"/>
@@ -591,7 +536,6 @@
       <ConnectionShape InstanceName="multiplexer_2_1_1.input_1" color="0"/>
       <ConnectionShape InstanceName="multiplexer_2_1_1.input_2" color="0"/>
       <ConnectionShape InstanceName="numbers_converter_1_1_1.input" color="0"/>
-      <ConnectionShape InstanceName="socketcan2.i_frame" color="0"/>
       <ConnectionShape InstanceName="switcher_1_1_1.index" color="0"/>
       <ConnectionShape InstanceName="switcher_1_1_1.input_1" color="0"/>
       <ConnectionShape InstanceName="TriggerPCSM_1_1.Count" color="0"/>
@@ -602,6 +546,9 @@
       <InputBox InstanceName="angle" x="184" y="336" z="-1" reversed="false">
         <Description/>
       </InputBox>
+      <OutputBox InstanceName="CANFDMessage" x="1408" y="136" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
     </RTBoardView>
   </MacroComponentModel>
   <MacroComponentModel Model="send_brake_acceleration_command" Version="">
@@ -652,6 +599,39 @@
       <Property LongName="bypass_3.special_actions_1" Type="4"><![CDATA[4|0|None|Reset to zero after timeout|Hold max value until timeout|Hold min value until timeout]]></Property>
       <Property LongName="bypass_3.threaded" Type="0">true</Property>
       <Property LongName="bypass_3.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="Calc_1" Model="Calc" Version="2.0.0" x="512" y="200" z="0">
+      <Input Name="Torque" LongName="Calc_1.Torque">
+        <Property LongName="Calc_1.Torque.readerType" Type="1">0</Property>
+        <Property LongName="Calc_1.Torque.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="outputFloat" LongName="Calc_1.outputFloat">
+        <Property LongName="Calc_1.outputFloat.fifosize" Type="1">16</Property>
+        <Property LongName="Calc_1.outputFloat.periodic" Type="0">false</Property>
+        <Property LongName="Calc_1.outputFloat.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputInteger" LongName="Calc_1.outputInteger">
+        <Property LongName="Calc_1.outputInteger.fifosize" Type="1">16</Property>
+        <Property LongName="Calc_1.outputInteger.periodic" Type="0">false</Property>
+        <Property LongName="Calc_1.outputInteger.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputInteger64" LongName="Calc_1.outputInteger64">
+        <Property LongName="Calc_1.outputInteger64.fifosize" Type="1">16</Property>
+        <Property LongName="Calc_1.outputInteger64.periodic" Type="0">false</Property>
+        <Property LongName="Calc_1.outputInteger64.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputFloat32" LongName="Calc_1.outputFloat32">
+        <Property LongName="Calc_1.outputFloat32.fifosize" Type="1">16</Property>
+        <Property LongName="Calc_1.outputFloat32.periodic" Type="0">false</Property>
+        <Property LongName="Calc_1.outputFloat32.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Calc_1.expression" Type="3"><![CDATA[Torque / 75.215]]></Property>
+      <Property LongName="Calc_1.autoConnect" Type="0">false</Property>
+      <Property LongName="Calc_1.name" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Calc_1.unit" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Calc_1.period" Type="1">100000</Property>
+      <Property LongName="Calc_1.threaded" Type="0">true</Property>
+      <Property LongName="Calc_1.priority" Type="1">128</Property>
     </Component>
     <Component InstanceName="CANFDMux" Model="CANFDMux" Version="2.0.0" x="1600" y="56" z="0">
       <Input Name="oCANFD0" LongName="CANFDMux.oCANFD0">
@@ -922,7 +902,7 @@
       <Property LongName="InputToProperty_5.threaded" Type="0">true</Property>
       <Property LongName="InputToProperty_5.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="max" Model="number_generator" Version="1.0.3" x="504" y="208" z="0">
+    <Component InstanceName="max" Model="number_generator" Version="1.0.3" x="600" y="192" z="0">
       <Output Name="o_int64" LongName="max.o_int64">
         <Property LongName="max.o_int64.fifosize" Type="1">16</Property>
         <Property LongName="max.o_int64.periodic" Type="0">false</Property>
@@ -936,7 +916,7 @@
       <Property LongName="max.threaded" Type="0">true</Property>
       <Property LongName="max.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="maximum_deceleration" Model="Condition" Version="9.0.0" x="600" y="176" z="0">
+    <Component InstanceName="maximum_deceleration" Model="Condition" Version="9.0.0" x="680" y="136" z="0">
       <Input Name="deceleration" LongName="maximum_deceleration.deceleration">
         <Property LongName="maximum_deceleration.deceleration.readerType" Type="1">0</Property>
         <Property LongName="maximum_deceleration.deceleration.subsampling" Type="1">1</Property>
@@ -981,7 +961,7 @@
       <Property LongName="maximum_deceleration.threaded" Type="0">true</Property>
       <Property LongName="maximum_deceleration.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="min" Model="number_generator" Version="1.0.3" x="768" y="208" z="0">
+    <Component InstanceName="min" Model="number_generator" Version="1.0.3" x="808" y="168" z="0">
       <Output Name="o_int64" LongName="min.o_int64">
         <Property LongName="min.o_int64.fifosize" Type="1">16</Property>
         <Property LongName="min.o_int64.periodic" Type="0">false</Property>
@@ -991,11 +971,11 @@
       <Property LongName="min.p_output_mode" Type="4"><![CDATA[3|0|Once at Start|Periodic|Triggered]]></Property>
       <Property LongName="min.p_output_on_value_change" Type="0">true</Property>
       <Property LongName="min.p_vector_size" Type="1">1</Property>
-      <Property LongName="min.p_value_0" Type="3"><![CDATA[-5]]></Property>
+      <Property LongName="min.p_value_0" Type="3"><![CDATA[-100]]></Property>
       <Property LongName="min.threaded" Type="0">true</Property>
       <Property LongName="min.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="minimum_deceleration" Model="Condition" Version="9.0.0" x="872" y="176" z="0">
+    <Component InstanceName="minimum_deceleration" Model="Condition" Version="9.0.0" x="912" y="136" z="0">
       <Input Name="deceleration" LongName="minimum_deceleration.deceleration">
         <Property LongName="minimum_deceleration.deceleration.readerType" Type="1">0</Property>
         <Property LongName="minimum_deceleration.deceleration.subsampling" Type="1">1</Property>
@@ -1337,38 +1317,6 @@
       <Property LongName="ReqTyp_if_notenable.threaded" Type="0">true</Property>
       <Property LongName="ReqTyp_if_notenable.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="socketcan2" Model="socketcan2" Version="2.2.1" x="1760" y="56" z="0">
-      <Input Name="i_frame" LongName="socketcan2.i_frame">
-        <Property LongName="socketcan2.i_frame.readerType" Type="1">0</Property>
-        <Property LongName="socketcan2.i_frame.subsampling" Type="1">1</Property>
-      </Input>
-      <Output Name="o_frame" LongName="socketcan2.o_frame">
-        <Property LongName="socketcan2.o_frame.fifosize" Type="1">16</Property>
-        <Property LongName="socketcan2.o_frame.periodic" Type="0">false</Property>
-        <Property LongName="socketcan2.o_frame.subsampling" Type="1">1</Property>
-      </Output>
-      <Property LongName="socketcan2.p_bus_type" Type="4"><![CDATA[2|1|CAN|CAN FD]]></Property>
-      <Property LongName="socketcan2.p_frame_type" Type="4"><![CDATA[2|1|MAPSCANUniFrame|MAPSCANFDFrame (Legacy)]]></Property>
-      <Property LongName="socketcan2.can_bridge_package" Type="3" SubType="80"><![CDATA[]]></Property>
-      <Property LongName="socketcan2.can_bridge_channel" Type="3"><![CDATA[]]></Property>
-      <Property LongName="socketcan2.p_interface" Type="3"><![CDATA[can0]]></Property>
-      <ReadOnlyProperty LongName="socketcan2.p_interface_index" Type="3"><![CDATA[10]]></ReadOnlyProperty>
-      <ReadOnlyProperty LongName="socketcan2.p_subsection_begin_rx" Type="3" SubType="256"><![CDATA[RX]]></ReadOnlyProperty>
-      <Property LongName="socketcan2.p_enable_rx" Type="0">true</Property>
-      <Property LongName="socketcan2.p_rx_mode" Type="4"><![CDATA[2|0|Polling|Event-Based]]></Property>
-      <Property LongName="socketcan2.p_rx_polling_period_us" Type="1" SubType="1">5000</Property>
-      <Property LongName="socketcan2.p_rx_queue_size" Type="1">256</Property>
-      <Property LongName="socketcan2.p_rx_id_filter" Type="3"><![CDATA[]]></Property>
-      <Property LongName="socketcan2.p_vectorize_rx_frames" Type="0">true</Property>
-      <Property LongName="socketcan2.p_use_hardware_ts" Type="0">false</Property>
-      <ReadOnlyProperty LongName="socketcan2.p_subsection_end_rx" Type="0" SubType="512">true</ReadOnlyProperty>
-      <ReadOnlyProperty LongName="socketcan2.p_subsection_begin_tx" Type="3" SubType="256"><![CDATA[TX]]></ReadOnlyProperty>
-      <Property LongName="socketcan2.p_enable_tx" Type="0">true</Property>
-      <Property LongName="socketcan2.p_canfd_tx_enable_brs" Type="0">true</Property>
-      <ReadOnlyProperty LongName="socketcan2.p_subsection_end_tx" Type="0" SubType="512">true</ReadOnlyProperty>
-      <Property LongName="socketcan2.threaded" Type="0">true</Property>
-      <Property LongName="socketcan2.priority" Type="1">128</Property>
-    </Component>
     <Component InstanceName="starting_request" Model="number_generator" Version="1.0.3" x="528" y="1160" z="0">
       <Output Name="o_float64" LongName="starting_request.o_float64">
         <Property LongName="starting_request.o_float64.fifosize" Type="1">16</Property>
@@ -1498,6 +1446,7 @@
       <PropertyOverload LongName="DIDRequest.RequestFrameID" Type="1" SubType="8">0x14da28f1</PropertyOverload>
       <PropertyOverload LongName="DIDRequest.FilterResponseID" Type="3"><![CDATA[0x14daf128]]></PropertyOverload>
       <PropertyOverload LongName="DIDRequest.TriggerName" Type="3"><![CDATA[send_brake_acceleration_command_1::DIDRequest::RequestFrameGenerator.generateCANFrame]]></PropertyOverload>
+      <PropertyOverload LongName="DIDRequest.interface" Type="3"><![CDATA[can3]]></PropertyOverload>
       <InputPropertyOverload LongName="TriggerRequest.readerType" Type="1">0</InputPropertyOverload>
       <InputPropertyOverload LongName="TriggerRequest.subsampling" Type="1">1</InputPropertyOverload>
       <InputPropertyOverload LongName="ContRequest.readerType" Type="1">0</InputPropertyOverload>
@@ -1522,6 +1471,7 @@
     <Connection Output="numbers_converter.output" Input="AuthSrlDat35.TrqDrvAstGoStatAuth"/>
     <Connection Output="constant_0.o_float64" Input="AuthSrlDat35.TrqMagAuth"/>
     <Connection Output="numbers_converter.output" Input="AuthSrlDat35.TrqTypAuth"/>
+    <Connection Output="bypass_2.output_1" Input="Calc_1.Torque"/>
     <Connection Output="AuthSrlDat35.PrtctdFrame" Input="CANFDMux.oCANFD0"/>
     <Connection Output="AuthSrlDat35.PCSMFrame" Input="CANFDMux.oCANFD1"/>
     <Connection Output="ReqActv_ACCActv.output" Input="constant_0.i_trigger"/>
@@ -1540,7 +1490,7 @@
     <Connection Output="Conv2Text_3.output" Input="InputToProperty_2.input_0_p_value_0"/>
     <Connection Output="Conv2Text_2.output" Input="InputToProperty_3.input_0_p_value_0"/>
     <Connection Output="Conv2Text_1.output" Input="InputToProperty_5.input_0_p_value_0"/>
-    <Connection Output="bypass_2.output_1" Input="maximum_deceleration.deceleration"/>
+    <Connection Output="Calc_1.outputFloat" Input="maximum_deceleration.deceleration"/>
     <Connection Output="max.o_int64" Input="maximum_deceleration.max"/>
     <Connection Output="maximum_deceleration.output" Input="minimum_deceleration.deceleration"/>
     <Connection Output="min.o_int64" Input="minimum_deceleration.min"/>
@@ -1557,14 +1507,14 @@
     <Connection Output="bypass_1.output_1" Input="ReqTyp_if_enable_speed_more.enable"/>
     <Connection Output="bypass_3.output_1" Input="ReqTyp_if_enable_speed_more.speed"/>
     <Connection Output="bypass_1.output_1" Input="ReqTyp_if_notenable.enable"/>
-    <Connection Output="CANFDMux.oCANFD" Input="socketcan2.i_frame"/>
     <Connection Output="multiplexer_2.output" Input="switcher_1.index"/>
     <Connection Output="starting_request.o_float64" Input="switcher_1.input_1"/>
     <Connection Output="counter.count" Input="TriggerPCSM.Count"/>
     <Connection Output="PCSM_to_Prtctd_Ratio.o_int64" Input="TriggerPCSM.PCSM_to_Prtctd_Ratio"/>
     <Input Name="enable" Target="bypass_1.input_1"/>
-    <Input Name="deceleration" Target="bypass_2.input_1"/>
-    <Input Name="speed" Target="bypass_3.input_1"/>
+    <Input Name="deceleration_Nm" Target="bypass_2.input_1"/>
+    <Input Name="speed_mph" Target="bypass_3.input_1"/>
+    <Output Name="CANFDMessage" Target="CANFDMux.oCANFD"/>
     <Property Name="PCSM_to_Prtctd_Ratio" Target="PCSM_to_Prtctd_Ratio.p_value_0"/>
     <Property Name="TriggerName" Target="DIDRequest.TriggerName"/>
     <Property Name="max" Target="max.p_value_0"/>
@@ -1592,6 +1542,7 @@
       <ConnectionShape InstanceName="AuthSrlDat35.TrqDrvAstGoStatAuth" color="0"/>
       <ConnectionShape InstanceName="AuthSrlDat35.TrqMagAuth" color="0"/>
       <ConnectionShape InstanceName="AuthSrlDat35.TrqTypAuth" color="0"/>
+      <ConnectionShape InstanceName="Calc_1.Torque" color="0"/>
       <ConnectionShape InstanceName="CANFDMux.oCANFD0" color="0"/>
       <ConnectionShape InstanceName="CANFDMux.oCANFD1" color="0"/>
       <ConnectionShape InstanceName="constant_0.i_trigger" color="0"/>
@@ -1627,7 +1578,6 @@
       <ConnectionShape InstanceName="ReqTyp_if_enable_speed_more.enable" color="0"/>
       <ConnectionShape InstanceName="ReqTyp_if_enable_speed_more.speed" color="0"/>
       <ConnectionShape InstanceName="ReqTyp_if_notenable.enable" color="0"/>
-      <ConnectionShape InstanceName="socketcan2.i_frame" color="0"/>
       <ConnectionShape InstanceName="switcher_1.index" color="0"/>
       <ConnectionShape InstanceName="switcher_1.input_1" color="0"/>
       <ConnectionShape InstanceName="TriggerPCSM.Count" color="0"/>
@@ -1635,12 +1585,15 @@
       <InputBox InstanceName="enable" x="224" y="112" z="-1" reversed="false">
         <Description/>
       </InputBox>
-      <InputBox InstanceName="deceleration" x="216" y="320" z="-1" reversed="false">
+      <InputBox InstanceName="deceleration_Nm" x="216" y="320" z="-1" reversed="false">
         <Description/>
       </InputBox>
-      <InputBox InstanceName="speed" x="224" y="200" z="-1" reversed="false">
+      <InputBox InstanceName="speed_mph" x="224" y="200" z="-1" reversed="false">
         <Description/>
       </InputBox>
+      <OutputBox InstanceName="CANFDMessage" x="1752" y="112" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
     </RTBoardView>
   </MacroComponentModel>
   <MacroComponentModel Model="send_steering_torque_command" Version="">
@@ -1796,13 +1749,8 @@
       <Property LongName="if_recv.condition" Type="3"><![CDATA[count!=0]]></Property>
       <Property LongName="if_recv.when" Type="4"><![CDATA[4|1|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
       <Property LongName="if_recv.expression" Type="3"><![CDATA[1]]></Property>
-      <Property LongName="if_recv.expression_false" Type="3"><![CDATA[]]></Property>
       <Property LongName="if_recv.autoConnect" Type="0">false</Property>
-      <Property LongName="if_recv.then" Type="3"><![CDATA[]]></Property>
-      <Property LongName="if_recv.else" Type="3"><![CDATA[]]></Property>
       <Property LongName="if_recv.preFormat" Type="0">false</Property>
-      <Property LongName="if_recv.name" Type="3"><![CDATA[]]></Property>
-      <Property LongName="if_recv.unit" Type="3"><![CDATA[]]></Property>
       <Property LongName="if_recv.period" Type="1">100000</Property>
       <Property LongName="if_recv.async_commands" Type="0">true</Property>
       <Property LongName="if_recv.synchroTolerance" Type="1">-1</Property>
@@ -1857,11 +1805,7 @@
       <Property LongName="maximum_deceleration.expression" Type="3"><![CDATA[torque ]]></Property>
       <Property LongName="maximum_deceleration.expression_false" Type="3"><![CDATA[max]]></Property>
       <Property LongName="maximum_deceleration.autoConnect" Type="0">false</Property>
-      <Property LongName="maximum_deceleration.then" Type="3"><![CDATA[]]></Property>
-      <Property LongName="maximum_deceleration.else" Type="3"><![CDATA[]]></Property>
       <Property LongName="maximum_deceleration.preFormat" Type="0">false</Property>
-      <Property LongName="maximum_deceleration.name" Type="3"><![CDATA[]]></Property>
-      <Property LongName="maximum_deceleration.unit" Type="3"><![CDATA[]]></Property>
       <Property LongName="maximum_deceleration.period" Type="1">100000</Property>
       <Property LongName="maximum_deceleration.async_commands" Type="0">true</Property>
       <Property LongName="maximum_deceleration.synchroTolerance" Type="1">-1</Property>
@@ -1916,11 +1860,7 @@
       <Property LongName="minimum_deceleration.expression" Type="3"><![CDATA[torque ]]></Property>
       <Property LongName="minimum_deceleration.expression_false" Type="3"><![CDATA[min]]></Property>
       <Property LongName="minimum_deceleration.autoConnect" Type="0">false</Property>
-      <Property LongName="minimum_deceleration.then" Type="3"><![CDATA[]]></Property>
-      <Property LongName="minimum_deceleration.else" Type="3"><![CDATA[]]></Property>
       <Property LongName="minimum_deceleration.preFormat" Type="0">false</Property>
-      <Property LongName="minimum_deceleration.name" Type="3"><![CDATA[]]></Property>
-      <Property LongName="minimum_deceleration.unit" Type="3"><![CDATA[]]></Property>
       <Property LongName="minimum_deceleration.period" Type="1">100000</Property>
       <Property LongName="minimum_deceleration.async_commands" Type="0">true</Property>
       <Property LongName="minimum_deceleration.synchroTolerance" Type="1">-1</Property>
@@ -1989,38 +1929,6 @@
       <Property LongName="PCSM_to_Prtctd_Ratio.threaded" Type="0">true</Property>
       <Property LongName="PCSM_to_Prtctd_Ratio.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="socketcan2_1" Model="socketcan2" Version="2.2.1" x="1496" y="104" z="0">
-      <Input Name="i_frame" LongName="socketcan2_1.i_frame">
-        <Property LongName="socketcan2_1.i_frame.readerType" Type="1">0</Property>
-        <Property LongName="socketcan2_1.i_frame.subsampling" Type="1">1</Property>
-      </Input>
-      <Output Name="o_frame" LongName="socketcan2_1.o_frame">
-        <Property LongName="socketcan2_1.o_frame.fifosize" Type="1">16</Property>
-        <Property LongName="socketcan2_1.o_frame.periodic" Type="0">false</Property>
-        <Property LongName="socketcan2_1.o_frame.subsampling" Type="1">1</Property>
-      </Output>
-      <Property LongName="socketcan2_1.p_bus_type" Type="4"><![CDATA[2|1|CAN|CAN FD]]></Property>
-      <Property LongName="socketcan2_1.p_frame_type" Type="4"><![CDATA[2|1|MAPSCANUniFrame|MAPSCANFDFrame (Legacy)]]></Property>
-      <Property LongName="socketcan2_1.can_bridge_package" Type="3" SubType="80"><![CDATA[]]></Property>
-      <Property LongName="socketcan2_1.can_bridge_channel" Type="3"><![CDATA[]]></Property>
-      <Property LongName="socketcan2_1.p_interface" Type="3"><![CDATA[can0]]></Property>
-      <ReadOnlyProperty LongName="socketcan2_1.p_interface_index" Type="3"><![CDATA[10]]></ReadOnlyProperty>
-      <ReadOnlyProperty LongName="socketcan2_1.p_subsection_begin_rx" Type="3" SubType="256"><![CDATA[RX]]></ReadOnlyProperty>
-      <Property LongName="socketcan2_1.p_enable_rx" Type="0">true</Property>
-      <Property LongName="socketcan2_1.p_rx_mode" Type="4"><![CDATA[2|0|Polling|Event-Based]]></Property>
-      <Property LongName="socketcan2_1.p_rx_polling_period_us" Type="1" SubType="1">5000</Property>
-      <Property LongName="socketcan2_1.p_rx_queue_size" Type="1">256</Property>
-      <Property LongName="socketcan2_1.p_rx_id_filter" Type="3"><![CDATA[]]></Property>
-      <Property LongName="socketcan2_1.p_vectorize_rx_frames" Type="0">true</Property>
-      <Property LongName="socketcan2_1.p_use_hardware_ts" Type="0">false</Property>
-      <ReadOnlyProperty LongName="socketcan2_1.p_subsection_end_rx" Type="0" SubType="512">true</ReadOnlyProperty>
-      <ReadOnlyProperty LongName="socketcan2_1.p_subsection_begin_tx" Type="3" SubType="256"><![CDATA[TX]]></ReadOnlyProperty>
-      <Property LongName="socketcan2_1.p_enable_tx" Type="0">true</Property>
-      <Property LongName="socketcan2_1.p_canfd_tx_enable_brs" Type="0">true</Property>
-      <ReadOnlyProperty LongName="socketcan2_1.p_subsection_end_tx" Type="0" SubType="512">true</ReadOnlyProperty>
-      <Property LongName="socketcan2_1.threaded" Type="0">true</Property>
-      <Property LongName="socketcan2_1.priority" Type="1">128</Property>
-    </Component>
     <Component InstanceName="starting_request" Model="number_generator" Version="1.0.3" x="496" y="760" z="0">
       <Output Name="o_float64" LongName="starting_request.o_float64">
         <Property LongName="starting_request.o_float64.fifosize" Type="1">16</Property>
@@ -2066,11 +1974,7 @@
       <Property LongName="StrqReqAFtr.expression" Type="3"><![CDATA[6]]></Property>
       <Property LongName="StrqReqAFtr.expression_false" Type="3"><![CDATA[0]]></Property>
       <Property LongName="StrqReqAFtr.autoConnect" Type="0">false</Property>
-      <Property LongName="StrqReqAFtr.then" Type="3"><![CDATA[]]></Property>
-      <Property LongName="StrqReqAFtr.else" Type="3"><![CDATA[]]></Property>
       <Property LongName="StrqReqAFtr.preFormat" Type="0">false</Property>
-      <Property LongName="StrqReqAFtr.name" Type="3"><![CDATA[]]></Property>
-      <Property LongName="StrqReqAFtr.unit" Type="3"><![CDATA[]]></Property>
       <Property LongName="StrqReqAFtr.period" Type="1">100000</Property>
       <Property LongName="StrqReqAFtr.async_commands" Type="0">true</Property>
       <Property LongName="StrqReqAFtr.synchroTolerance" Type="1">-1</Property>
@@ -2107,11 +2011,7 @@
       <Property LongName="StrqReqSts.expression" Type="3"><![CDATA[1]]></Property>
       <Property LongName="StrqReqSts.expression_false" Type="3"><![CDATA[2]]></Property>
       <Property LongName="StrqReqSts.autoConnect" Type="0">false</Property>
-      <Property LongName="StrqReqSts.then" Type="3"><![CDATA[]]></Property>
-      <Property LongName="StrqReqSts.else" Type="3"><![CDATA[]]></Property>
       <Property LongName="StrqReqSts.preFormat" Type="0">false</Property>
-      <Property LongName="StrqReqSts.name" Type="3"><![CDATA[]]></Property>
-      <Property LongName="StrqReqSts.unit" Type="3"><![CDATA[]]></Property>
       <Property LongName="StrqReqSts.period" Type="1">100000</Property>
       <Property LongName="StrqReqSts.async_commands" Type="0">true</Property>
       <Property LongName="StrqReqSts.synchroTolerance" Type="1">-1</Property>
@@ -2174,13 +2074,8 @@
       <Property LongName="TriggerPCSM.condition" Type="3"><![CDATA[Count>PCSM_to_Prtctd_Ratio]]></Property>
       <Property LongName="TriggerPCSM.when" Type="4"><![CDATA[4|1|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
       <Property LongName="TriggerPCSM.expression" Type="3"><![CDATA[1000]]></Property>
-      <Property LongName="TriggerPCSM.expression_false" Type="3"><![CDATA[]]></Property>
       <Property LongName="TriggerPCSM.autoConnect" Type="0">false</Property>
-      <Property LongName="TriggerPCSM.then" Type="3"><![CDATA[]]></Property>
-      <Property LongName="TriggerPCSM.else" Type="3"><![CDATA[]]></Property>
       <Property LongName="TriggerPCSM.preFormat" Type="0">false</Property>
-      <Property LongName="TriggerPCSM.name" Type="3"><![CDATA[]]></Property>
-      <Property LongName="TriggerPCSM.unit" Type="3"><![CDATA[]]></Property>
       <Property LongName="TriggerPCSM.period" Type="1">1</Property>
       <Property LongName="TriggerPCSM.async_commands" Type="0">true</Property>
       <Property LongName="TriggerPCSM.synchroTolerance" Type="1">-1</Property>
@@ -2256,13 +2151,13 @@
     <Connection Output="convert_to_int32.output" Input="multiplexer_2.input_2"/>
     <Connection Output="constant_0.o_float64" Input="numbers_converter.input"/>
     <Connection Output="DIDDecoder.count_284" Input="numbers_converter_1.input"/>
-    <Connection Output="CANFDMux.oCANFD" Input="socketcan2_1.i_frame"/>
     <Connection Output="multiplexer_2.output" Input="switcher_1.index"/>
     <Connection Output="starting_request.o_float64" Input="switcher_1.input_1"/>
     <Connection Output="counter.count" Input="TriggerPCSM.Count"/>
     <Connection Output="PCSM_to_Prtctd_Ratio.o_int64" Input="TriggerPCSM.PCSM_to_Prtctd_Ratio"/>
     <Input Name="enable" Target="StrqReqSts.enable"/>
     <Input Name="torque" Target="bypass.input_1"/>
+    <Output Name="CANFDMessage" Target="CANFDMux.oCANFD"/>
     <Property Name="PCSM_to_Prtctd_Ratio" Target="PCSM_to_Prtctd_Ratio.p_value_0"/>
     <Property Name="TriggerName" Target="DIDRequest.TriggerName"/>
     <Property Name="max" Target="max.p_value_0"/>
@@ -2302,7 +2197,6 @@
       <ConnectionShape InstanceName="multiplexer_2.input_2" color="0"/>
       <ConnectionShape InstanceName="numbers_converter.input" color="0"/>
       <ConnectionShape InstanceName="numbers_converter_1.input" color="0"/>
-      <ConnectionShape InstanceName="socketcan2_1.i_frame" color="0"/>
       <ConnectionShape InstanceName="switcher_1.index" color="0"/>
       <ConnectionShape InstanceName="switcher_1.input_1" color="0"/>
       <ConnectionShape InstanceName="TriggerPCSM.Count" color="0"/>
@@ -2313,6 +2207,9 @@
       <InputBox InstanceName="torque" x="232" y="328" z="-1" reversed="false">
         <Description/>
       </InputBox>
+      <OutputBox InstanceName="CANFDMessage" x="1464" y="168" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
     </RTBoardView>
   </MacroComponentModel>
 </MacroPackage>

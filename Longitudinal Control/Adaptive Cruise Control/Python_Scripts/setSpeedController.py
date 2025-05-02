@@ -3,6 +3,8 @@ import rtmaps.types
 from rtmaps.base_component import BaseComponent
 import numpy as np
 import time
+from stateController import AdaptiveCruiseControlMachine
+
 
 class rtmaps_python(BaseComponent):
     def __init__(self):
@@ -14,7 +16,7 @@ class rtmaps_python(BaseComponent):
         self.add_input("set_speed_mps", rtmaps.types.FLOAT64)
         self.add_input("target_distance_m", rtmaps.types.FLOAT64)
         self.add_input("leading_distance_m", rtmaps.types.FLOAT64)
-        self.add_input("leading_speed_mps", rtmaps.types.FLOAT64)
+        self.add_input("relative_speed_mps", rtmaps.types.FLOAT64)
         self.add_input("current_speed_mps", rtmaps.types.FLOAT64)
         
         # Define outputs
@@ -46,14 +48,15 @@ class rtmaps_python(BaseComponent):
         current_speed = self.inputs["current_speed_mps"].ioelt.data
         leading_distance = self.inputs["leading_distance_m"].ioelt.data
         target_distance = self.inputs["target_distance_m"].ioelt.data
-        leading_speed = self.inputs["leading_speed_mps"].ioelt.data
+        relative_speed = self.inputs["relative_speed_mps"].ioelt.data
         set_speed = self.inputs["set_speed_mps"].ioelt.data
         state = self.inputs["state"].ioelt.data
         
-        if state == "off" or state == "acc_standby":
+        if state == AdaptiveCruiseControlMachine.off.value or state == AdaptiveCruiseControlMachine.acc_standby.value:
             self.previous_error = None
             self.integral = 0
             self.last_timestamp = None
+            self.outputs["target_speed_mps"].write(current_speed)
             return
         
         
@@ -71,7 +74,7 @@ class rtmaps_python(BaseComponent):
         self.integral += error * dt
         I = Ki * self.integral
         if self.previous_error:
-            D = Kd * (leading_speed - current_speed) #(error - self.previous_error) / dt # 
+            D = Kd * (relative_speed) #(error - self.previous_error) / dt # 
         else:
             D = 0
 

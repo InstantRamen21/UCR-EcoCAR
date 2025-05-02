@@ -2,6 +2,7 @@ import rtmaps.core as rt
 import rtmaps.types
 from rtmaps.base_component import BaseComponent
 
+    
 class rtmaps_python(BaseComponent):
     def __init__(self):
         BaseComponent.__init__(self)
@@ -17,7 +18,7 @@ class rtmaps_python(BaseComponent):
     
         # Define outputs
         self.add_output("state", rtmaps.types.ANY)
-        self.add_output("set_speed_mph", rtmaps.types.ANY)
+        self.add_output("driver_set_speed_mph", rtmaps.types.ANY)
         self.add_output("gap_selection", rtmaps.types.ANY)
         
         # Add PID parameters as properties
@@ -46,13 +47,14 @@ class rtmaps_python(BaseComponent):
             cruise_control_switch_bank2_status=self.inputs["cruise_control_switch_bank2_status"].ioelt.data if self.inputs["cruise_control_switch_bank2_status"].ioelt is not None else None
         )
         self.ACC_machine.update(inputs)
-        print(self.ACC_machine.is_cruise_onoff_pressed())
-        # print(self.ACC_machine.current_state.id)
+        #print(self.ACC_machine.is_cruise_onoff_pressed())
+        #print(self.ACC_machine.current_state.id)
         # Write outputs
+        
         if self.ACC_machine.current_state.id is not None:
-            self.outputs["state"].write(self.ACC_machine.current_state.id)
+            self.outputs["state"].write(self.ACC_machine.current_state.value)
         if self.ACC_machine.set_speed is not None:
-            self.outputs["set_speed_mph"].write(self.ACC_machine.set_speed)
+            self.outputs["driver_set_speed_mph"].write(self.ACC_machine.set_speed)
         if self.ACC_machine.gap_selection is not None:
             self.outputs["gap_selection"].write(self.ACC_machine.gap_selection)
 
@@ -78,13 +80,13 @@ class StateMachineInputs:
 class AdaptiveCruiseControlMachine(StateMachine):
     """Adaptive Cruise Control state machine"""
     
-    off = State(initial=True)
-    acc_standby = State()
-    acc_active = State()
-    acc_accelerator_override = State()
+    off = State(initial=True, value=0)
+    acc_standby = State(value=1)
+    acc_active = State(value=2)
+    acc_accelerator_override = State(value=3)
 
     transitions = (
-          off.to(acc_standby, cond="is_cruise_onoff_pressed and is_longitudinal_switch_on")
+          off.to(acc_standby, cond="is_longitudinal_switch_on and is_cruise_onoff_pressed")
         | off.to(off, cond="is_gap_pressed", on="change_gap_selection")   
         | acc_standby.to(off, cond="is_cruise_onoff_pressed or not is_longitudinal_switch_on")
         | acc_standby.to(acc_active, cond="not is_brake_overrided and is_set_pressed and is_active_speed_satisfied", \
@@ -117,14 +119,17 @@ class AdaptiveCruiseControlMachine(StateMachine):
         self.min_set_speed = min_set_speed
         self.gap_settings = ["NEAR", "MEDIUM", "FAR"]
         self.current_gap_index = 0
-        self.gap_selection = "NEAR"
+        self.gap_selection = "FAR"
         super().__init__(*args, **kwargs, allow_event_without_transition=True)
 
     def update(self, inputs: StateMachineInputs):
         self.inputs = inputs
+
         self.transitions()
+ 
         self.last_cruise_control_switch_bank1_status = self.inputs.cruise_control_switch_bank1_status
         self.last_cruise_control_switch_bank2_status = self.inputs.cruise_control_switch_bank2_status
+
         
     def on_enter_off(self):
         self.set_speed = None
@@ -188,7 +193,7 @@ class AdaptiveCruiseControlMachine(StateMachine):
     def is_active_speed_satisfied(self):
         if self.inputs.vehicle_speed is None:
             return False
-        return self.inputs.vehicle_speed > self.active_speed_threshold
+        return self.inputs.vehicle_speed >= self.active_speed_threshold
     
     def is_resume_pressed(self):
         if self.inputs.cruise_control_switch_bank2_status is None:

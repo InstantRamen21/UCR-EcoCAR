@@ -3,7 +3,9 @@ import rtmaps.types
 from rtmaps.base_component import BaseComponent
 import numpy as np
 import time
+from stateController import AdaptiveCruiseControlMachine
 
+    
 class rtmaps_python(BaseComponent):
     def __init__(self):
         BaseComponent.__init__(self)
@@ -20,11 +22,11 @@ class rtmaps_python(BaseComponent):
         
         # Add PID parameters as properties
         self.add_property("Kp_acc", 0.5, rtmaps.types.FLOAT64)
-        self.add_property("Ki_acc", 0.1, rtmaps.types.FLOAT64)
-        self.add_property("Kd_acc", 0.2, rtmaps.types.FLOAT64)
+        self.add_property("Ki_acc", 0.0, rtmaps.types.FLOAT64)
+        self.add_property("Kd_acc", 0.0, rtmaps.types.FLOAT64)
         self.add_property("Kp_dec", 0.4, rtmaps.types.FLOAT64)
-        self.add_property("Ki_dec", 0.05, rtmaps.types.FLOAT64)
-        self.add_property("Kd_dec", 0.15, rtmaps.types.FLOAT64)
+        self.add_property("Ki_dec", 0.0, rtmaps.types.FLOAT64)
+        self.add_property("Kd_dec", 0.0, rtmaps.types.FLOAT64)
         self.add_property("max_accelaration", 2.0, rtmaps.types.FLOAT64)  # m/s^2
         self.add_property("min_accelaration", -2.0, rtmaps.types.FLOAT64)  # m/s^2
         self.add_property("gradual_reduction_factor", 0.125, rtmaps.types.FLOAT64)
@@ -64,12 +66,15 @@ class rtmaps_python(BaseComponent):
             self.outputs["fault_message"].write("setAccController Error: Invalid or missing target_speed input.")
             return
         state = self.inputs["state"].ioelt.data
-        if state == "off" or state == "acc_standby":
+        if state == AdaptiveCruiseControlMachine.off.value or state == AdaptiveCruiseControlMachine.acc_standby.value:
             self.previous_error = None
             self.integral = 0
             self.last_timestamp = None
+            self.outputs["acceleration_mps2"].write(0.0)
             return
-
+        if state == AdaptiveCruiseControlMachine.acc_accelerator_override.value:
+            self.outputs["acceleration_mps2"].write(0.0)
+            return
         # Calculate error
         error = target_speed - current_speed
 
@@ -94,6 +99,8 @@ class rtmaps_python(BaseComponent):
 
         # Calculate control action
         control = P + I + D
+        print(control)
+        print(target_speed)
 
 
         # Apply gradual reduction

@@ -2,8 +2,8 @@
 <RTMapsDiagram version="4.8.0" EngineVersion="4.11" xmlns="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram.xsd">
   <RequiredPackages/>
   <RequiredMacroPackages>
-    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno/hil/dyno_msgs.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/dyno_msgs.rtmc]]></Relative></File>
-    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno/hil/longitudinal_control.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/longitudinal_control.rtmc]]></Relative></File>
+    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/Macro-Packages/dyno_msgs.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Macro-Packages/dyno_msgs.rtmc]]></Relative></File>
+    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/Macro-Packages/longitudinal_control.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Macro-Packages/longitudinal_control.rtmc]]></Relative></File>
   </RequiredMacroPackages>
   <EngineProperties>
     <Property LongName="Engine.startTimespeed" Type="1">1000</Property>
@@ -27,22 +27,25 @@
   <ClocksManagement>
     <Property LongName="ClocksManagement.activeClock" Type="4"><![CDATA[1|0|RTMaps_standard_clock]]></Property>
   </ClocksManagement>
-  <MacroComponent InstanceName="adaptive_cruise_control_1" Model="adaptive_cruise_control" x="416" y="360" z="0">
+  <MacroComponent InstanceName="adaptive_cruise_control_1" Model="adaptive_cruise_control" x="424" y="368" z="0">
     <PropertyOverload LongName="autoStart" Type="0">true</PropertyOverload>
-    <InputPropertyOverload LongName="rel_distance_m.readerType" Type="1">4</InputPropertyOverload>
-    <InputPropertyOverload LongName="rel_distance_m.subsampling" Type="1">1</InputPropertyOverload>
+    <InputPropertyOverload LongName="leading_distance.readerType" Type="1">0</InputPropertyOverload>
+    <InputPropertyOverload LongName="leading_distance.subsampling" Type="1">1</InputPropertyOverload>
     <InputPropertyOverload LongName="rel_speed_mps.readerType" Type="1">0</InputPropertyOverload>
     <InputPropertyOverload LongName="rel_speed_mps.subsampling" Type="1">1</InputPropertyOverload>
-    <InputPropertyOverload LongName="sim_ego_speed_mps.readerType" Type="1">0</InputPropertyOverload>
-    <InputPropertyOverload LongName="sim_ego_speed_mps.subsampling" Type="1">1</InputPropertyOverload>
-    <InputPropertyOverload LongName="sim_state.readerType" Type="1">0</InputPropertyOverload>
-    <InputPropertyOverload LongName="sim_state.subsampling" Type="1">1</InputPropertyOverload>
-    <OutputPropertyOverload LongName="acc_state.subsampling" Type="1">1</OutputPropertyOverload>
-    <OutputPropertyOverload LongName="acc_state.fifosize" Type="1">16</OutputPropertyOverload>
-    <OutputPropertyOverload LongName="acc_state.periodic" Type="0">false</OutputPropertyOverload>
-    <OutputPropertyOverload LongName="acceleration.subsampling" Type="1">1</OutputPropertyOverload>
-    <OutputPropertyOverload LongName="acceleration.fifosize" Type="1">16</OutputPropertyOverload>
-    <OutputPropertyOverload LongName="acceleration.periodic" Type="0">false</OutputPropertyOverload>
+    <InputPropertyOverload LongName="current_speed_mps.readerType" Type="1">0</InputPropertyOverload>
+    <InputPropertyOverload LongName="current_speed_mps.subsampling" Type="1">1</InputPropertyOverload>
+    <InputPropertyOverload LongName="acc_state.readerType" Type="1">0</InputPropertyOverload>
+    <InputPropertyOverload LongName="acc_state.subsampling" Type="1">1</InputPropertyOverload>
+    <InputPropertyOverload LongName="set_speed_mph.readerType" Type="1">0</InputPropertyOverload>
+    <InputPropertyOverload LongName="set_speed_mph.subsampling" Type="1">1</InputPropertyOverload>
+    <InputPropertyOverload LongName="gap_selection.readerType" Type="1">4</InputPropertyOverload>
+    <InputPropertyOverload LongName="gap_selection.subsampling" Type="1">1</InputPropertyOverload>
+    <InputPropertyOverload LongName="AIN_target_speed_mps.readerType" Type="1">0</InputPropertyOverload>
+    <InputPropertyOverload LongName="AIN_target_speed_mps.subsampling" Type="1">1</InputPropertyOverload>
+    <OutputPropertyOverload LongName="acceleration_mps2.subsampling" Type="1">1</OutputPropertyOverload>
+    <OutputPropertyOverload LongName="acceleration_mps2.fifosize" Type="1">16</OutputPropertyOverload>
+    <OutputPropertyOverload LongName="acceleration_mps2.periodic" Type="0">false</OutputPropertyOverload>
   </MacroComponent>
   <MacroComponent InstanceName="msg1_receiver_1" Model="msg1_receiver" x="96" y="168" z="0">
     <PropertyOverload LongName="Port" Type="1">16535</PropertyOverload>
@@ -69,6 +72,9 @@
     <OutputPropertyOverload LongName="sim_time.subsampling" Type="1">1</OutputPropertyOverload>
     <OutputPropertyOverload LongName="sim_time.fifosize" Type="1">16</OutputPropertyOverload>
     <OutputPropertyOverload LongName="sim_time.periodic" Type="0">false</OutputPropertyOverload>
+    <OutputPropertyOverload LongName="veh_dist_m.subsampling" Type="1">1</OutputPropertyOverload>
+    <OutputPropertyOverload LongName="veh_dist_m.fifosize" Type="1">16</OutputPropertyOverload>
+    <OutputPropertyOverload LongName="veh_dist_m.periodic" Type="0">false</OutputPropertyOverload>
   </MacroComponent>
   <MacroComponent InstanceName="msg2_transmitter_1" Model="msg2_transmitter" x="1320" y="312" z="0">
     <PropertyOverload LongName="IP" Type="3"><![CDATA[192.168.140.11]]></PropertyOverload>
@@ -271,7 +277,7 @@
     <Property LongName="DataViewer_1.hidden" Type="0">false</Property>
     <Property LongName="DataViewer_1.title" Type="3"><![CDATA[]]></Property>
     <Property LongName="DataViewer_1.x" Type="1">486</Property>
-    <Property LongName="DataViewer_1.y" Type="1">583</Property>
+    <Property LongName="DataViewer_1.y" Type="1">480</Property>
     <Property LongName="DataViewer_1.width" Type="1">530</Property>
     <Property LongName="DataViewer_1.height" Type="1">420</Property>
     <Property LongName="DataViewer_1.end_guard" Type="0" SubType="128">true</Property>
@@ -534,151 +540,6 @@
       <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::kmph_to_mps_1::Calc_1.outputFloat.manualHeader" Type="3"><![CDATA[Channel A; Channel B; Channel C;]]></Property>
       <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::kmph_to_mps_1::Calc_1.outputFloat.force_float_format" Type="3"><![CDATA[]]></Property>
     </Input>
-    <Input LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.input" Name="input">
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.input.readerType" Type="1">0</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.input.subsampling" Type="1">1</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.trigger" Type="0">true</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.triggerAtStart" Type="4"><![CDATA[3|0|Do not change|True|False]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.triggerBufferTime" Type="1" SubType="1">0</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.triggerBufferSize" Type="1">0</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.triggerReleaseTime" Type="1" SubType="1">0</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.triggerReleaseSize" Type="1">0</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.recordPath" Type="3" SubType="32"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.fastRecordPath" Type="3" SubType="32"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.alias" Type="3"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.record_to_subfolder" Type="0">false</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.subfolder_relative_path" Type="3"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.useTimestamp" Type="0">false</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.threaded" Type="0">true</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.priority" Type="1">128</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.timestamp" Type="0">true</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.timeOfIssue" Type="0">false</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.timeFormat" Type="4"><![CDATA[4|3|YYYY/MM/DD hh:mm:ss.etc UTC|YYYY/MM/DD hh:mm:ss.etc Local Time|hh:mm:ss.etc|no format]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.append_utc_local_suffix" Type="0">true</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.separatorChar" Type="4"><![CDATA[4|0|;|,|Tab|.]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.timestampingPrecision" Type="4"><![CDATA[2|1|Milliseconds|Microseconds]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.doubles_precision" Type="1">12</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.depacketize" Type="0">false</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.headerType" Type="4"><![CDATA[3|0|None|Manual|Auto (based on upstream graph)]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.manualHeader" Type="3"><![CDATA[Channel A; Channel B; Channel C;]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.force_float_format" Type="3"><![CDATA[]]></Property>
-    </Input>
-    <Input LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.input" Name="input">
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.input.readerType" Type="1">0</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.input.subsampling" Type="1">1</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.trigger" Type="0">true</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.triggerAtStart" Type="4"><![CDATA[3|0|Do not change|True|False]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.triggerBufferTime" Type="1" SubType="1">0</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.triggerBufferSize" Type="1">0</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.triggerReleaseTime" Type="1" SubType="1">0</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.triggerReleaseSize" Type="1">0</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.recordPath" Type="3" SubType="32"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.fastRecordPath" Type="3" SubType="32"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.alias" Type="3"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.record_to_subfolder" Type="0">false</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.subfolder_relative_path" Type="3"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.useTimestamp" Type="0">false</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.threaded" Type="0">true</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.priority" Type="1">128</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.timestamp" Type="0">true</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.timeOfIssue" Type="0">false</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.timeFormat" Type="4"><![CDATA[4|3|YYYY/MM/DD hh:mm:ss.etc UTC|YYYY/MM/DD hh:mm:ss.etc Local Time|hh:mm:ss.etc|no format]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.append_utc_local_suffix" Type="0">true</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.separatorChar" Type="4"><![CDATA[4|0|;|,|Tab|.]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.timestampingPrecision" Type="4"><![CDATA[2|1|Milliseconds|Microseconds]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.doubles_precision" Type="1">12</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.depacketize" Type="0">false</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.headerType" Type="4"><![CDATA[3|0|None|Manual|Auto (based on upstream graph)]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.manualHeader" Type="3"><![CDATA[Channel A; Channel B; Channel C;]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.force_float_format" Type="3"><![CDATA[]]></Property>
-    </Input>
-    <Input LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.input" Name="input">
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.input.readerType" Type="1">0</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.input.subsampling" Type="1">1</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.trigger" Type="0">true</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.triggerAtStart" Type="4"><![CDATA[3|0|Do not change|True|False]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.triggerBufferTime" Type="1" SubType="1">0</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.triggerBufferSize" Type="1">0</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.triggerReleaseTime" Type="1" SubType="1">0</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.triggerReleaseSize" Type="1">0</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.recordPath" Type="3" SubType="32"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.fastRecordPath" Type="3" SubType="32"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.alias" Type="3"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.record_to_subfolder" Type="0">false</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.subfolder_relative_path" Type="3"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.useTimestamp" Type="0">false</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.threaded" Type="0">true</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.priority" Type="1">128</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.timestamp" Type="0">true</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.timeOfIssue" Type="0">false</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.timeFormat" Type="4"><![CDATA[4|3|YYYY/MM/DD hh:mm:ss.etc UTC|YYYY/MM/DD hh:mm:ss.etc Local Time|hh:mm:ss.etc|no format]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.append_utc_local_suffix" Type="0">true</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.separatorChar" Type="4"><![CDATA[4|0|;|,|Tab|.]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.timestampingPrecision" Type="4"><![CDATA[2|1|Milliseconds|Microseconds]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.doubles_precision" Type="1">12</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.depacketize" Type="0">false</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.headerType" Type="4"><![CDATA[3|0|None|Manual|Auto (based on upstream graph)]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.manualHeader" Type="3"><![CDATA[Channel A; Channel B; Channel C;]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.force_float_format" Type="3"><![CDATA[]]></Property>
-    </Input>
-    <Input LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.input" Name="input">
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.input.readerType" Type="1">0</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.input.subsampling" Type="1">1</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.trigger" Type="0">true</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.triggerAtStart" Type="4"><![CDATA[3|0|Do not change|True|False]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.triggerBufferTime" Type="1" SubType="1">0</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.triggerBufferSize" Type="1">0</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.triggerReleaseTime" Type="1" SubType="1">0</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.triggerReleaseSize" Type="1">0</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.recordPath" Type="3" SubType="32"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.fastRecordPath" Type="3" SubType="32"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.alias" Type="3"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.record_to_subfolder" Type="0">false</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.subfolder_relative_path" Type="3"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.useTimestamp" Type="0">false</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.threaded" Type="0">true</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.priority" Type="1">128</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.timestamp" Type="0">true</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.timeOfIssue" Type="0">false</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.timeFormat" Type="4"><![CDATA[4|3|YYYY/MM/DD hh:mm:ss.etc UTC|YYYY/MM/DD hh:mm:ss.etc Local Time|hh:mm:ss.etc|no format]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.append_utc_local_suffix" Type="0">true</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.separatorChar" Type="4"><![CDATA[4|0|;|,|Tab|.]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.timestampingPrecision" Type="4"><![CDATA[2|1|Milliseconds|Microseconds]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.doubles_precision" Type="1">12</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.depacketize" Type="0">false</Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.headerType" Type="4"><![CDATA[3|0|None|Manual|Auto (based on upstream graph)]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.manualHeader" Type="3"><![CDATA[Channel A; Channel B; Channel C;]]></Property>
-      <Property LongName="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.force_float_format" Type="3"><![CDATA[]]></Property>
-    </Input>
-    <Input LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.input" Name="input">
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.input.readerType" Type="1">0</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.input.subsampling" Type="1">1</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.trigger" Type="0">true</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.triggerAtStart" Type="4"><![CDATA[3|0|Do not change|True|False]]></Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.triggerBufferTime" Type="1" SubType="1">0</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.triggerBufferSize" Type="1">0</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.triggerReleaseTime" Type="1" SubType="1">0</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.triggerReleaseSize" Type="1">0</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.recordPath" Type="3" SubType="32"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.fastRecordPath" Type="3" SubType="32"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.alias" Type="3"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.record_to_subfolder" Type="0">false</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.subfolder_relative_path" Type="3"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.useTimestamp" Type="0">false</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.threaded" Type="0">true</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.priority" Type="1">128</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.timestamp" Type="0">true</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.timeOfIssue" Type="0">false</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.timeFormat" Type="4"><![CDATA[4|3|YYYY/MM/DD hh:mm:ss.etc UTC|YYYY/MM/DD hh:mm:ss.etc Local Time|hh:mm:ss.etc|no format]]></Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.append_utc_local_suffix" Type="0">true</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.separatorChar" Type="4"><![CDATA[4|0|;|,|Tab|.]]></Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.timestampingPrecision" Type="4"><![CDATA[2|1|Milliseconds|Microseconds]]></Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.doubles_precision" Type="1">12</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.depacketize" Type="0">false</Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.headerType" Type="4"><![CDATA[3|0|None|Manual|Auto (based on upstream graph)]]></Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.manualHeader" Type="3"><![CDATA[Channel A; Channel B; Channel C;]]></Property>
-      <Property LongName="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.force_float_format" Type="3"><![CDATA[]]></Property>
-    </Input>
     <Property LongName="RecFile_1.path" Type="3" SubType="32"><![CDATA[/home/autera-admin/hil_results/]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../hil_results]]></Relative></Property>
     <ReadOnlyProperty LongName="RecFile_1.recordPath" Type="3"><![CDATA[]]></ReadOnlyProperty>
     <Property LongName="RecFile_1.fastRecordPath" Type="3" SubType="32"><![CDATA[]]></Property>
@@ -690,8 +551,8 @@
     <Property LongName="RecFile_1.record_to_subfolders" Type="0">false</Property>
     <Property LongName="RecFile_1.add_record_start_time_to_folder_and_file_names" Type="0">false</Property>
     <Property LongName="RecFile_1.allow_record_overwrite" Type="0">false</Property>
-    <ReadOnlyProperty LongName="RecFile_1.record_start_time" Type="3"><![CDATA[20250407_150919717346]]></ReadOnlyProperty>
-    <ReadOnlyProperty LongName="RecFile_1.triggered_record_methods" Type="3"><![CDATA[msg1_receiver_1::rel_distance.element0 msg1_receiver_1::time.element0 msg1_receiver_1::rel_speed.element0 data_vectorizer_1.o_data speedgoat_performance_acc_model_1::Calc_1_1.outputFloat speedgoat_performance_acc_model_1::kmph_to_mps_1::Calc_1.outputFloat speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth adaptive_cruise_control_1::setAccController.acceleration_mps2]]></ReadOnlyProperty>
+    <ReadOnlyProperty LongName="RecFile_1.record_start_time" Type="3"><![CDATA[]]></ReadOnlyProperty>
+    <ReadOnlyProperty LongName="RecFile_1.triggered_record_methods" Type="3"><![CDATA[msg1_receiver_1::rel_distance.element0 msg1_receiver_1::time.element0 msg1_receiver_1::rel_speed.element0 data_vectorizer_1.o_data speedgoat_performance_acc_model_1::Calc_1_1.outputFloat speedgoat_performance_acc_model_1::kmph_to_mps_1::Calc_1.outputFloat]]></ReadOnlyProperty>
     <Property LongName="RecFile_1.threaded" Type="0">false</Property>
     <Property LongName="RecFile_1.priority" Type="1">128</Property>
     <Property LongName="RecFile_1.autoStart" Type="0">true</Property>
@@ -733,7 +594,7 @@
     <Property LongName="ViewDecoded.moveable" Type="0">true</Property>
     <Property LongName="ViewDecoded.hidden" Type="0">false</Property>
     <Property LongName="ViewDecoded.title" Type="3"><![CDATA[]]></Property>
-    <Property LongName="ViewDecoded.x" Type="1">1055</Property>
+    <Property LongName="ViewDecoded.x" Type="1">987</Property>
     <Property LongName="ViewDecoded.y" Type="1">163</Property>
     <Property LongName="ViewDecoded.width" Type="1">613</Property>
     <Property LongName="ViewDecoded.height" Type="1">432</Property>
@@ -764,26 +625,17 @@
     <Property LongName="ViewDecoded.autoStart" Type="0">true</Property>
   </Component>
   <Connection Output="msg1_receiver_1.sim_mode" Input="Condition_1.sim_mode"/>
-  <Connection Output="adaptive_cruise_control_1.acceleration" Input="Condition_1.accel"/>
   <Connection Output="speedgoat_performance_acc_model_1.speed" Input="Condition_1.speed"/>
   <Connection Output="msg1_receiver_1.sim_mode" Input="Condition_1_1.sim_mode"/>
   <Connection Output="msg1_receiver_1.sim_ego_speed_mps" Input="Condition_1_1.anl_speed"/>
   <Connection Output="speedgoat_performance_acc_model_1.speed" Input="Condition_1_1.speedgoat_speed"/>
   <Connection Output="msg1_receiver_1.sim_time" Input="data_vectorizer_1.i_data_1"/>
   <Connection Output="speedgoat_performance_acc_model_1.speed" Input="data_vectorizer_1.i_data_2"/>
-  <Connection Output="speedgoat_performance_acc_model_1.SoC" Input="data_vectorizer_1.i_data_3"/>
-  <Connection Output="speedgoat_performance_acc_model_1.voltage" Input="data_vectorizer_1.i_data_4"/>
-  <Connection Output="speedgoat_performance_acc_model_1.current" Input="data_vectorizer_1.i_data_5"/>
   <Connection Output="msg1_receiver_1.rel_distance_m" Input="data_vectorizer_1.i_data_6"/>
-  <Connection Output="adaptive_cruise_control_1.acceleration" Input="DataViewer_1.input_0"/>
   <Connection Output="msg1_receiver_1.dyno_mode_request" Input="DataViewer_1.input_1"/>
-  <Connection Output="adaptive_cruise_control_1.acc_state" Input="DataViewer_1.input_2"/>
   <Connection Output="msg1_receiver_1.sim_time" Input="DataViewer_1.input_3"/>
   <Connection Output="speedgoat_performance_acc_model_1.speed" Input="DataViewer_2.input_0"/>
   <Connection Output="speedgoat_performance_acc_model_1.avg_speed" Input="DataViewer_2.input_1"/>
-  <Connection Output="speedgoat_performance_acc_model_1.SoC" Input="DataViewer_2.input_2"/>
-  <Connection Output="speedgoat_performance_acc_model_1.voltage" Input="DataViewer_2.input_3"/>
-  <Connection Output="speedgoat_performance_acc_model_1.current" Input="DataViewer_2.input_4"/>
   <Connection Output="msg1_receiver_1.rel_distance_m" Input="ViewDecoded.input_0"/>
   <Connection Output="msg1_receiver_1.rel_speed_mps" Input="ViewDecoded.input_1"/>
   <Connection Output="msg1_receiver_1.sim_ego_speed_mps" Input="ViewDecoded.input_2"/>
@@ -791,15 +643,12 @@
   <Connection Output="msg1_receiver_1.sim_mode" Input="ViewDecoded.input_4"/>
   <Connection Output="msg1_receiver_1.dyno_mode_request" Input="ViewDecoded.input_5"/>
   <Connection Output="msg1_receiver_1.sim_time" Input="ViewDecoded.input_6"/>
-  <Connection Output="msg1_receiver_1.rel_distance_m" Input="adaptive_cruise_control_1.rel_distance_m"/>
+  <Connection Output="msg1_receiver_1.rel_distance_m" Input="adaptive_cruise_control_1.leading_distance"/>
   <Connection Output="msg1_receiver_1.rel_speed_mps" Input="adaptive_cruise_control_1.rel_speed_mps"/>
-  <Connection Output="msg1_receiver_1.sim_ego_speed_mps" Input="adaptive_cruise_control_1.sim_ego_speed_mps"/>
-  <Connection Output="msg1_receiver_1.sim_mode" Input="adaptive_cruise_control_1.sim_state"/>
-  <Connection Output="adaptive_cruise_control_1.acc_state" Input="msg2_transmitter_1.acc_state"/>
+  <Connection Output="Condition_1_1.output" Input="adaptive_cruise_control_1.current_speed_mps"/>
   <Connection Output="msg1_receiver_1.dyno_mode_request" Input="msg2_transmitter_1.dyno_mode_state"/>
-  <Connection Output="adaptive_cruise_control_1.acceleration" Input="msg2_transmitter_1.cosim_feedback"/>
   <Connection Output="msg1_receiver_1.sim_time" Input="msg2_transmitter_1.sim_time"/>
-  <Connection Output="adaptive_cruise_control_1.acceleration" Input="speedgoat_performance_acc_model_1.accel"/>
+  <Connection Output="adaptive_cruise_control_1.acceleration_mps2" Input="speedgoat_performance_acc_model_1.accel"/>
   <Connection Input="RecFile_1.msg1_receiver_1::rel_distance.element0.input" Output="msg1_receiver_1.rel_distance_m">
     <Record Method="tabbed_text" neverskipping="false" useTimestamp="false"/>
   </Connection>
@@ -818,26 +667,26 @@
   <Connection Input="RecFile_1.speedgoat_performance_acc_model_1::kmph_to_mps_1::Calc_1.outputFloat.input" Output="speedgoat_performance_acc_model_1.avg_speed">
     <Record Method="tabbed_text" neverskipping="false" useTimestamp="false"/>
   </Connection>
-  <Connection Input="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2006_HVBSOC_BatSOC.input" Output="speedgoat_performance_acc_model_1.SoC">
-    <Record Method="tabbed_text" neverskipping="false" useTimestamp="false"/>
-  </Connection>
-  <Connection Input="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HVBI_BatPackPrcdVltg.input" Output="speedgoat_performance_acc_model_1.voltage">
-    <Record Method="tabbed_text" neverskipping="false" useTimestamp="false"/>
-  </Connection>
-  <Connection Input="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.PDU_2005_HiVltgBatPrcdCurr.input" Output="speedgoat_performance_acc_model_1.current">
-    <Record Method="tabbed_text" neverskipping="false" useTimestamp="false"/>
-  </Connection>
-  <Connection Input="RecFile_1.speedgoat_performance_acc_model_1::CANFDDecoder_1_1.SrlDat46_Prtctd_PDU_LongAccelAuth.input" Output="speedgoat_performance_acc_model_1.measured_accel">
-    <Record Method="tabbed_text" neverskipping="false" useTimestamp="false"/>
-  </Connection>
-  <Connection Input="RecFile_1.adaptive_cruise_control_1::setAccController.acceleration_mps2.input" Output="adaptive_cruise_control_1.acceleration">
-    <Record Method="tabbed_text" neverskipping="false" useTimestamp="false"/>
-  </Connection>
   <RTBoardView ID="JavaStudio1.0">
+    <ComponentBox InstanceName="acc_state_1" reversed="false">
+      <Description/>
+    </ComponentBox>
     <ComponentBox InstanceName="APACtlAngFrameViewer_1" reversed="false">
       <Description/>
     </ComponentBox>
     <ComponentBox InstanceName="APAStsFrameViewer_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="CANEncoder_1_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="CANFDDecoder_CAN2_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="CANFDDecoder_EVC_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="CANFDEncoder_1_1" reversed="false">
       <Description/>
     </ComponentBox>
     <ComponentBox InstanceName="CANFDMux_1_1" reversed="false">
@@ -861,6 +710,21 @@
     <ComponentBox InstanceName="Condition_1_1" reversed="false">
       <Description/>
     </ComponentBox>
+    <ComponentBox InstanceName="CruzCtlSwBank2Sts_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="DataViewer_3_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="DataViewer_Node_1_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="default_dyno_mode_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="default_SIL_acc_state_1" reversed="false">
+      <Description/>
+    </ComponentBox>
     <ComponentBox InstanceName="DIDRequest_2_1" reversed="false">
       <Description/>
     </ComponentBox>
@@ -870,7 +734,61 @@
     <ComponentBox InstanceName="DTCRequestFramesGenerator_1" reversed="false">
       <Description/>
     </ComponentBox>
+    <ComponentBox InstanceName="gap_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="IEEE1609dot2Decoder_1_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="ifDynoModeEnabled_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="ifDynoRequested_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="ifUDPconnects_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="J2735_SPaTData_Decoder_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="J2735Decoder_1_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="kmph_to_mph_1_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="MessageDispatcher_1_1" reversed="false">
+      <Description/>
+    </ComponentBox>
     <ComponentBox InstanceName="number_generator_3_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="pcap_player_1_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="PCAPSplitter_1_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="PythonBridge_1_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="resume_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="resume_2" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="resume_3" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="send_brake_acceleration_command_1_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="set_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="SIL_set_speed_1" reversed="false">
       <Description/>
     </ComponentBox>
     <ComponentBox InstanceName="socketcan2_1_1" reversed="false">
@@ -879,7 +797,16 @@
     <ComponentBox InstanceName="socketcan2_1_2" reversed="false">
       <Description/>
     </ComponentBox>
+    <ComponentBox InstanceName="socketcan2_CAN2_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="socketcan2_EVCCAN_1" reversed="false">
+      <Description/>
+    </ComponentBox>
     <ComponentBox InstanceName="speed_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="stateController_1" reversed="false">
       <Description/>
     </ComponentBox>
     <ComponentBox InstanceName="StrgReq_Status_1" reversed="false">
@@ -888,9 +815,145 @@
     <ComponentBox InstanceName="StrgReqAngVal_1" reversed="false">
       <Description/>
     </ComponentBox>
+    <ComponentBox InstanceName="String_constant_generator_2_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="switcher_1_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="TextViewer_1_1" reversed="false">
+      <Description/>
+    </ComponentBox>
     <ComponentBox InstanceName="ViewDecoded_1" reversed="false">
       <Description/>
     </ComponentBox>
+    <ComponentBox InstanceName="when_acc_larger_than_0_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="when_acc_less_than_0_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1.dyno_mode_state" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1.leading_distance" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1.rel_speed_mps" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1.SIL_acc_state" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1.SIL_gap_selection" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1.SIL_set_speed_mph" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1.SIL_speed_mps" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1.sim_mode" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1.sim_time" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::adaptive_cruise_control_1_1.acc_state" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::adaptive_cruise_control_1_1.current_speed_mph" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::adaptive_cruise_control_1_1.current_speed_mps" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::adaptive_cruise_control_1_1.gap_selection" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::adaptive_cruise_control_1_1.leading_distance" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::adaptive_cruise_control_1_1.rel_speed_mps" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::adaptive_cruise_control_1_1.set_speed_mph" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::adaptive_cruise_control_1_1::Oscilloscope_1.inputD" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::adaptive_cruise_control_1_1::set_speed_mph_to_mps.mph" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::adaptive_cruise_control_1_1::setSpeedController.set_speed_mps" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::input1_accel_input2_speed.input_1" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::input1_accel_input2_speed.input_2" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::input1_SIL_speed_mps_input2_speed_mps.input_2" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::kmph_to_mph_1_1.kmph" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::kmph_to_mps_1.kmph" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::mph_to_mps_1_1.mph" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::mps_to_mph_1.mps" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::msg2_transmitter_1_1.acc_state" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::msg2_transmitter_1_1.cosim_feedback" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::msg2_transmitter_1_1.dyno_mode_state" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::msg2_transmitter_1_1.sim_time" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake.deceleration_mps2" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake.enable" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake.speed_mph" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake::AuthSrlDat35.ACCActvAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake::AuthSrlDat35.ARCTrigger" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake::AuthSrlDat35.ClsnImntBrkgAxlTrqRqActvAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake::AuthSrlDat35.ClsnImntBrkgAxlTrqRqAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake::AuthSrlDat35.Filler" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake::AuthSrlDat35.LnCntrCtlAclPedLimRqAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake::AuthSrlDat35.LnCntrCtlActvAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake::AuthSrlDat35.ReqActvAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake::AuthSrlDat35.ReqMagAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake::AuthSrlDat35.ReqTypAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake::AuthSrlDat35.SetAntireplayCount" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake::AuthSrlDat35.TriggerPCSM" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake::AuthSrlDat35.TrqActvAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake::AuthSrlDat35.TrqDrvAstGoStatAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake::AuthSrlDat35.TrqMagAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake::AuthSrlDat35.TrqTypAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake::DIDRequest.ContRequest" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake::DIDRequest.TriggerRequest" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command.deceleration_mps2" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command.enable" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command.speed_mph" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command::AuthSrlDat35.ACCActvAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command::AuthSrlDat35.ARCTrigger" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command::AuthSrlDat35.ClsnImntBrkgAxlTrqRqActvAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command::AuthSrlDat35.ClsnImntBrkgAxlTrqRqAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command::AuthSrlDat35.Filler" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command::AuthSrlDat35.LnCntrCtlAclPedLimRqAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command::AuthSrlDat35.LnCntrCtlActvAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command::AuthSrlDat35.ReqActvAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command::AuthSrlDat35.ReqMagAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command::AuthSrlDat35.ReqTypAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command::AuthSrlDat35.SetAntireplayCount" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command::AuthSrlDat35.TriggerPCSM" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command::AuthSrlDat35.TrqActvAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command::AuthSrlDat35.TrqDrvAstGoStatAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command::AuthSrlDat35.TrqMagAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command::AuthSrlDat35.TrqTypAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command::CANFDMux.oCANFD0" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command::CANFDMux.oCANFD1" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command::DIDDecoder.ReponseFrames" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command::DIDRequest.ContRequest" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command::DIDRequest.TriggerRequest" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1.deceleration_mps2" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1.enable" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1.speed_mph" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1::AuthSrlDat35.ACCActvAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1::AuthSrlDat35.ARCTrigger" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1::AuthSrlDat35.ClsnImntBrkgAxlTrqRqActvAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1::AuthSrlDat35.ClsnImntBrkgAxlTrqRqAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1::AuthSrlDat35.Filler" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1::AuthSrlDat35.LnCntrCtlAclPedLimRqAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1::AuthSrlDat35.LnCntrCtlActvAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1::AuthSrlDat35.ReqActvAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1::AuthSrlDat35.ReqMagAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1::AuthSrlDat35.ReqTypAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1::AuthSrlDat35.SetAntireplayCount" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1::AuthSrlDat35.TriggerPCSM" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1::AuthSrlDat35.TrqActvAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1::AuthSrlDat35.TrqDrvAstGoStatAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1::AuthSrlDat35.TrqMagAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1::AuthSrlDat35.TrqTypAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1::DIDRequest.ContRequest" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1::DIDRequest.TriggerRequest" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1_1.deceleration_mps2" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1_1.enable" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1_1.speed_mph" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1_1::AuthSrlDat35.ACCActvAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1_1::AuthSrlDat35.ARCTrigger" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1_1::AuthSrlDat35.ClsnImntBrkgAxlTrqRqActvAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1_1::AuthSrlDat35.ClsnImntBrkgAxlTrqRqAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1_1::AuthSrlDat35.Filler" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1_1::AuthSrlDat35.LnCntrCtlAclPedLimRqAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1_1::AuthSrlDat35.LnCntrCtlActvAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1_1::AuthSrlDat35.ReqActvAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1_1::AuthSrlDat35.ReqMagAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1_1::AuthSrlDat35.ReqTypAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1_1::AuthSrlDat35.SetAntireplayCount" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1_1::AuthSrlDat35.TriggerPCSM" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1_1::AuthSrlDat35.TrqActvAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1_1::AuthSrlDat35.TrqDrvAstGoStatAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1_1::AuthSrlDat35.TrqMagAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1_1::AuthSrlDat35.TrqTypAuth" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1_1::DIDRequest.ContRequest" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::send_brake_acceleration_command_1_1::DIDRequest.TriggerRequest" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::socketcan2_CAN2.i_frame" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::stateController_1.current_speed_mph" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::when_acc_larger_than_0_1.acceleration" color="0"/>
+    <ConnectionShape InstanceName="acc_sil_hil_dyno_vil_1::when_acc_less_than_0_1.acceleration" color="0"/>
     <ConnectionShape InstanceName="ActvSftyOprtrCrtclNtfns_1.ARCTrigger" color="0"/>
     <ConnectionShape InstanceName="ActvSftyOprtrCrtclNtfns_1.Filler" color="0"/>
     <ConnectionShape InstanceName="ActvSftyOprtrCrtclNtfns_1.LKATakeStrgIndOnAuth" color="0"/>
@@ -898,16 +961,48 @@
     <ConnectionShape InstanceName="ActvSftyOprtrCrtclNtfns_1.SuprRmtPrkDrLckReq" color="0"/>
     <ConnectionShape InstanceName="ActvSftyOprtrCrtclNtfns_1.SuprRmtPrkPwrModeReq" color="0"/>
     <ConnectionShape InstanceName="ActvSftyOprtrCrtclNtfns_1.TriggerPCSM" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1.acc_state" color="0"/>
     <ConnectionShape InstanceName="adaptive_cruise_control_1.CAN2" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1.current_speed_mph" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1.current_speed_mps" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1.EVCCAN" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1.gap_selection" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1.leading_distance" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1.leading_speed" color="0"/>
     <ConnectionShape InstanceName="adaptive_cruise_control_1.rel_distance_m" color="0"/>
     <ConnectionShape InstanceName="adaptive_cruise_control_1.rel_speed_mps" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1.set_speed_mph" color="0"/>
     <ConnectionShape InstanceName="adaptive_cruise_control_1.sim_ego_speed_mps" color="0"/>
     <ConnectionShape InstanceName="adaptive_cruise_control_1.sim_state" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1.simulation_time_step" color="0"/>
     <ConnectionShape InstanceName="adaptive_cruise_control_1::current_speed_mph_to_mps.mph" color="0"/>
     <ConnectionShape InstanceName="adaptive_cruise_control_1::kmph_to_mph_1.kmph" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::mph_to_mps_1.mph" color="0"/>
     <ConnectionShape InstanceName="adaptive_cruise_control_1::mps_to_mph_1.mps" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::Oscilloscope_1.inputD" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1.deceleration_mps2" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1.speed_mph" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.ACCActvAuth" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.ARCTrigger" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.ClsnImntBrkgAxlTrqRqActvAuth" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.ClsnImntBrkgAxlTrqRqAuth" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.Filler" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.LnCntrCtlAclPedLimRqAuth" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.LnCntrCtlActvAuth" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.ReqActvAuth" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.ReqMagAuth" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.ReqTypAuth" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.SetAntireplayCount" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.TriggerPCSM" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.TrqActvAuth" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.TrqDrvAstGoStatAuth" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.TrqMagAuth" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::AuthSrlDat35.TrqTypAuth" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::DIDRequest.ContRequest" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::send_brake_acceleration_command_1::DIDRequest.TriggerRequest" color="0"/>
     <ConnectionShape InstanceName="adaptive_cruise_control_1::set_speed_mph_to_mps.mph" color="0"/>
     <ConnectionShape InstanceName="adaptive_cruise_control_1::setDistanceController.current_speed_mph" color="0"/>
+    <ConnectionShape InstanceName="adaptive_cruise_control_1::setSpeedController.set_speed_mps" color="0"/>
     <ConnectionShape InstanceName="Add_MAC_FCnt_1.antireplayCnt" color="0"/>
     <ConnectionShape InstanceName="Add_MAC_FCnt_1.FCnt" color="0"/>
     <ConnectionShape InstanceName="Add_MAC_FCnt_1.InputFrame" color="0"/>
@@ -1013,6 +1108,16 @@
     <ConnectionShape InstanceName="AuthSrlDat35_1.TrqTypAuth" color="0"/>
     <ConnectionShape InstanceName="AuthSrlDat35FrameViewer.input0" color="0"/>
     <ConnectionShape InstanceName="AuthSrlDat35FrameViewer_1.input0" color="0"/>
+    <ConnectionShape InstanceName="automated_intersection_navigation_1.gps_latitude" color="0"/>
+    <ConnectionShape InstanceName="automated_intersection_navigation_1.gps_longitude" color="0"/>
+    <ConnectionShape InstanceName="automated_intersection_navigation_1.input_1" color="0"/>
+    <ConnectionShape InstanceName="automated_intersection_navigation_1.latitude_gps_1" color="0"/>
+    <ConnectionShape InstanceName="automated_intersection_navigation_1.longitude_gps_1" color="0"/>
+    <ConnectionShape InstanceName="automated_intersection_navigation_1.SPaT_message" color="0"/>
+    <ConnectionShape InstanceName="automated_intersection_navigation_1.v_c_1" color="0"/>
+    <ConnectionShape InstanceName="automated_intersection_navigation_1.vehicle_speed_kmph" color="0"/>
+    <ConnectionShape InstanceName="automated_intersection_navigation_1::Condition_1.speed_mps" color="0"/>
+    <ConnectionShape InstanceName="automated_intersection_navigation_1::kmph_to_mps_1.kmph" color="0"/>
     <ConnectionShape InstanceName="autosar_pdu_encoder_1.i_pdu_struct" color="0"/>
     <ConnectionShape InstanceName="autosar_pdu_struct_merger_1.i_AECU44SP_AECU44MaxVelAuth" color="0"/>
     <ConnectionShape InstanceName="autosar_pdu_struct_merger_1.i_AECU44SP_AECU44StopDistAuth" color="0"/>
@@ -1032,6 +1137,10 @@
     <ConnectionShape InstanceName="CANEncoder_2_1.DOORSW_BCM_C_DRSWDR" color="0"/>
     <ConnectionShape InstanceName="CANEncoder_2_1.MVCPA_DISP_C_MVCPA_ALIVE_COUNTER" color="0"/>
     <ConnectionShape InstanceName="CANEncoder_2_1.TRUNKSW_BCM_C_TRUNKSW" color="0"/>
+    <ConnectionShape InstanceName="CANEncoder_dyno.Dyno_Status_Dyno_Mode_Request" color="0"/>
+    <ConnectionShape InstanceName="CANEncoder_dyno.Dyno_Status_Dyno_Mode_State" color="0"/>
+    <ConnectionShape InstanceName="CANEncoder_dyno.Dyno_Status_Sim_State" color="0"/>
+    <ConnectionShape InstanceName="CANEncoder_dyno.Dyno_Status_UDP_State" color="0"/>
     <ConnectionShape InstanceName="canfd_filter_1.canfd_frames_in" color="0"/>
     <ConnectionShape InstanceName="CANFDDecoder_1.input" color="0"/>
     <ConnectionShape InstanceName="CANFDDecoder_1_1.input" color="0"/>
@@ -1070,6 +1179,7 @@
     <ConnectionShape InstanceName="CANMux_1.oCAN3" color="0"/>
     <ConnectionShape InstanceName="CANMux_1.oCAN4" color="0"/>
     <ConnectionShape InstanceName="CANMux_1.oCAN5" color="0"/>
+    <ConnectionShape InstanceName="closestFollowDistance.speedOfOurCar" color="0"/>
     <ConnectionShape InstanceName="Condition_1.a" color="0"/>
     <ConnectionShape InstanceName="Condition_1.accel" color="0"/>
     <ConnectionShape InstanceName="Condition_1.button" color="0"/>
@@ -1083,6 +1193,7 @@
     <ConnectionShape InstanceName="Condition_1_1.speedgoat_speed" color="0"/>
     <ConnectionShape InstanceName="Condition_3.speed" color="0"/>
     <ConnectionShape InstanceName="Condition_3.speed_limit" color="0"/>
+    <ConnectionShape InstanceName="ControllerComponent_1.Error" color="0"/>
     <ConnectionShape InstanceName="data_vectorizer_1.i_data_1" color="0"/>
     <ConnectionShape InstanceName="data_vectorizer_1.i_data_2" color="0"/>
     <ConnectionShape InstanceName="data_vectorizer_1.i_data_3" color="0"/>
@@ -1111,7 +1222,25 @@
     <ConnectionShape InstanceName="DataViewer_2.input_2" color="0"/>
     <ConnectionShape InstanceName="DataViewer_2.input_3" color="0"/>
     <ConnectionShape InstanceName="DataViewer_2.input_4" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_2.input_5" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_2.input_6" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_2.input_7" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_2.input_8" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_2.input_9" color="0"/>
     <ConnectionShape InstanceName="DataViewer_3.input_0" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_3.input_1" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_3.input_2" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_3.input_3" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_5.input_0" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_5.input_1" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_5.input_2" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_5.input_3" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_6.input_0" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_7.input_0" color="0"/>
+    <ConnectionShape InstanceName="DecoderActivAdpCrsCntrl.input" color="0"/>
+    <ConnectionShape InstanceName="DecoderCustomBrkOverride.input" color="0"/>
+    <ConnectionShape InstanceName="DecoderCustomThrottleOverride.input" color="0"/>
+    <ConnectionShape InstanceName="DecoderForResPosAndSetNeg.input" color="0"/>
     <ConnectionShape InstanceName="Devectorizer_1_1.iVector" color="0"/>
     <ConnectionShape InstanceName="Devectorizer_2_1.iVector" color="0"/>
     <ConnectionShape InstanceName="Devectorizer_3_1.iVector" color="0"/>
@@ -1128,25 +1257,126 @@
     <ConnectionShape InstanceName="DIDRequest_3.ContRequest" color="0"/>
     <ConnectionShape InstanceName="DIDRequest_3.TriggerRequest" color="0"/>
     <ConnectionShape InstanceName="DIDRequest_ucr_1.ContRequest" color="0"/>
+    <ConnectionShape InstanceName="DMSI.d_0" color="0"/>
+    <ConnectionShape InstanceName="DMSI.gamma" color="0"/>
+    <ConnectionShape InstanceName="DMSI.t_0" color="0"/>
+    <ConnectionShape InstanceName="DMSI.v_c" color="0"/>
+    <ConnectionShape InstanceName="DMTG.a_max" color="0"/>
+    <ConnectionShape InstanceName="DMTG.d_0" color="0"/>
+    <ConnectionShape InstanceName="DMTG.d_max" color="0"/>
+    <ConnectionShape InstanceName="DMTG.gamma" color="0"/>
+    <ConnectionShape InstanceName="DMTG.jerk_max" color="0"/>
+    <ConnectionShape InstanceName="DMTG.scenario" color="0"/>
+    <ConnectionShape InstanceName="DMTG.t" color="0"/>
+    <ConnectionShape InstanceName="DMTG.v_c" color="0"/>
     <ConnectionShape InstanceName="DTC_request_1.TriggerRequest" color="0"/>
+    <ConnectionShape InstanceName="dyno_button_state.index" color="0"/>
+    <ConnectionShape InstanceName="dyno_button_state.input_1" color="0"/>
+    <ConnectionShape InstanceName="dyno_button_state.input_2" color="0"/>
+    <ConnectionShape InstanceName="dyno_leading_distance.dyno_mode_state" color="0"/>
+    <ConnectionShape InstanceName="dyno_rel_speed.dyno_mode_state" color="0"/>
+    <ConnectionShape InstanceName="EncoderAccReqOutput.CAV_CC_AccReq" color="0"/>
+    <ConnectionShape InstanceName="errorComponent.setSpeed" color="0"/>
+    <ConnectionShape InstanceName="errorComponent.speed" color="0"/>
+    <ConnectionShape InstanceName="farthestFollowDistance.speedOfOurCar" color="0"/>
     <ConnectionShape InstanceName="FCM_Track3_1.GM_CAN8" color="0"/>
     <ConnectionShape InstanceName="FCODP_FVVO_1.CAN8" color="0"/>
+    <ConnectionShape InstanceName="FilterController.controllerForce" color="0"/>
+    <ConnectionShape InstanceName="FilterController.state" color="0"/>
     <ConnectionShape InstanceName="Gauge_1.input" color="0"/>
     <ConnectionShape InstanceName="Gauge_6.input" color="0"/>
+    <ConnectionShape InstanceName="GreenWindowEstimator.current_state" color="0"/>
+    <ConnectionShape InstanceName="GreenWindowEstimator.g_e_curr" color="0"/>
+    <ConnectionShape InstanceName="GreenWindowEstimator.g_e_next" color="0"/>
+    <ConnectionShape InstanceName="GreenWindowEstimator.g_s_next" color="0"/>
+    <ConnectionShape InstanceName="GreenWindowEstimator.t0" color="0"/>
+    <ConnectionShape InstanceName="GWE.countdown" color="0"/>
+    <ConnectionShape InstanceName="GWE.current_state" color="0"/>
+    <ConnectionShape InstanceName="GWE.dsecond" color="0"/>
+    <ConnectionShape InstanceName="GWE.moy" color="0"/>
+    <ConnectionShape InstanceName="IEEE1609dot2Decoder_1.i_data" color="0"/>
+    <ConnectionShape InstanceName="ifDynoModeEnabled.dyno_button_state" color="0"/>
+    <ConnectionShape InstanceName="ifDynoModeEnabled.previous_conditon" color="0"/>
+    <ConnectionShape InstanceName="ifDynoRequested.dyno_mode_request" color="0"/>
+    <ConnectionShape InstanceName="ifDynoRequested.previous_conditon" color="0"/>
+    <ConnectionShape InstanceName="ifSimulationRunning.previous_conditon" color="0"/>
+    <ConnectionShape InstanceName="ifSimulationRunning.sim_state" color="0"/>
+    <ConnectionShape InstanceName="ifUDPconnects.sim_state" color="0"/>
     <ConnectionShape InstanceName="ImageViewer_1.input" color="0"/>
     <ConnectionShape InstanceName="ImageViewer_1_2.input" color="0"/>
     <ConnectionShape InstanceName="ImageViewer_1_3.input" color="0"/>
     <ConnectionShape InstanceName="ImageViewer_1_4.input" color="0"/>
+    <ConnectionShape InstanceName="input1_sim_leading_dist_input2_leading_dist.index" color="0"/>
+    <ConnectionShape InstanceName="input1_sim_leading_dist_input2_leading_dist.input_1" color="0"/>
+    <ConnectionShape InstanceName="input1_sim_rel_speed_mps_input2_rel_speed_mps.index" color="0"/>
+    <ConnectionShape InstanceName="input1_sim_rel_speed_mps_input2_rel_speed_mps.input_1" color="0"/>
+    <ConnectionShape InstanceName="J2735_MAP_Decoder.data" color="0"/>
+    <ConnectionShape InstanceName="J2735_SPAT_Decoder.data" color="0"/>
+    <ConnectionShape InstanceName="J2735Decoder_1.data" color="0"/>
+    <ConnectionShape InstanceName="J2735Decoder_4.data" color="0"/>
+    <ConnectionShape InstanceName="kmph_to_mph_1.kmph" color="0"/>
     <ConnectionShape InstanceName="Led_7.input0" color="0"/>
     <ConnectionShape InstanceName="Led_7_4.input0" color="0"/>
     <ConnectionShape InstanceName="MACAuth_1.data" color="0"/>
     <ConnectionShape InstanceName="MACAuth_1.expMACBytes" color="0"/>
     <ConnectionShape InstanceName="Map_bird_view.input" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.end_delta_x" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.end_delta_y" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_1_directionalUse" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_1_ID" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_1_Node_1_delta_lat" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_1_Node_1_delta_lon" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_1_Node_1_delta_x" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_1_Node_1_delta_y" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_1_Node_2_delta_lat" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_1_Node_2_delta_lon" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_1_Node_2_delta_x" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_1_Node_2_delta_y" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_1_Node_3_delta_lat" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_1_Node_3_delta_lon" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_1_Node_4_delta_lat" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_1_Node_4_delta_lon" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_2_directionalUse" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_2_ID" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_2_Node_1_delta_lat" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_2_Node_1_delta_lon" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_2_Node_1_delta_x" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_2_Node_1_delta_y" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_2_Node_2_delta_lat" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_2_Node_2_delta_lon" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_2_Node_2_delta_x" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_2_Node_2_delta_y" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_2_Node_3_delta_lat" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_2_Node_3_delta_lon" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_2_Node_4_delta_lat" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_2_Node_4_delta_lon" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_3_directionalUse" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_3_Node_1_delta_x" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_3_Node_1_delta_y" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_3_Node_2_delta_x" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.Intersection_1_Lane_3_Node_2_delta_y" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.latitude" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.latitude_gps" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.latitude_refPoint" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.longitude" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.longitude_gps" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.longitude_refPoint" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.start_delta_x" color="0"/>
+    <ConnectionShape InstanceName="MapMatcher.start_delta_y" color="0"/>
+    <ConnectionShape InstanceName="MD_viewer.MAP_i" color="0"/>
+    <ConnectionShape InstanceName="MessageDispatcher_1.messageId" color="0"/>
+    <ConnectionShape InstanceName="MessageDispatcher_1.value" color="0"/>
     <ConnectionShape InstanceName="mph_to_mps_1.mph" color="0"/>
+    <ConnectionShape InstanceName="mps_to_kmph_1.mps" color="0"/>
     <ConnectionShape InstanceName="msg2_transmitter_1.acc_state" color="0"/>
     <ConnectionShape InstanceName="msg2_transmitter_1.cosim_feedback" color="0"/>
     <ConnectionShape InstanceName="msg2_transmitter_1.dyno_mode_state" color="0"/>
     <ConnectionShape InstanceName="msg2_transmitter_1.sim_time" color="0"/>
+    <ConnectionShape InstanceName="multiplexer_1.input_1" color="0"/>
+    <ConnectionShape InstanceName="multiplexer_1.input_2" color="0"/>
+    <ConnectionShape InstanceName="multiplexer_1.input_3" color="0"/>
+    <ConnectionShape InstanceName="multiplexer_2.input_1" color="0"/>
+    <ConnectionShape InstanceName="multiplexer_2.input_2" color="0"/>
     <ConnectionShape InstanceName="NMEA_GPGGA_frame_decoder_6.iStream8" color="0"/>
     <ConnectionShape InstanceName="NMEA_GPRMC_frame_decoder_15.iStream8" color="0"/>
     <ConnectionShape InstanceName="numbers_converter_1.input" color="0"/>
@@ -1161,6 +1391,7 @@
     <ConnectionShape InstanceName="Oscilloscope_1_1.inputD" color="0"/>
     <ConnectionShape InstanceName="Oscilloscope_5.inputA" color="0"/>
     <ConnectionShape InstanceName="Oscilloscope_5.inputB" color="0"/>
+    <ConnectionShape InstanceName="PCAPSplitter_1.input" color="0"/>
     <ConnectionShape InstanceName="PCSM.input" color="0"/>
     <ConnectionShape InstanceName="PCSM_1.input" color="0"/>
     <ConnectionShape InstanceName="PCSM_2.input" color="0"/>
@@ -1168,6 +1399,7 @@
     <ConnectionShape InstanceName="Prtctd_1.input" color="0"/>
     <ConnectionShape InstanceName="Prtctd_2.input" color="0"/>
     <ConnectionShape InstanceName="PythonBridge_1.in" color="0"/>
+    <ConnectionShape InstanceName="PythonBridge_1.MAP_i" color="0"/>
     <ConnectionShape InstanceName="RecFile_1.can_filter_1.can_frames_out.input" color="0"/>
     <ConnectionShape InstanceName="RecFile_1.CANMux_1.oCAN.input" color="0"/>
     <ConnectionShape InstanceName="RecFile_1.data_vectorizer_1.o_data.input" color="0"/>
@@ -1206,6 +1438,7 @@
     <ConnectionShape InstanceName="send_APA_steering_angle_command_1::DIDRequest_1_1.ContRequest" color="0"/>
     <ConnectionShape InstanceName="send_APA_steering_angle_command_1::DIDRequest_1_1.TriggerRequest" color="0"/>
     <ConnectionShape InstanceName="send_brake_acceleration_command_1.deceleration" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1.deceleration_mps2" color="0"/>
     <ConnectionShape InstanceName="send_brake_acceleration_command_1.enable" color="0"/>
     <ConnectionShape InstanceName="send_brake_acceleration_command_1.speed" color="0"/>
     <ConnectionShape InstanceName="send_brake_acceleration_command_1::AuthSrlDat35.ACCActvAuth" color="0"/>
@@ -1247,6 +1480,27 @@
     <ConnectionShape InstanceName="send_brake_acceleration_command_1::DIDDecoder.ReponseFrames" color="0"/>
     <ConnectionShape InstanceName="send_brake_acceleration_command_1::DIDRequest.ContRequest" color="0"/>
     <ConnectionShape InstanceName="send_brake_acceleration_command_1::DIDRequest.TriggerRequest" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.ACCActvAuth" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.ARCTrigger" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.ClsnImntBrkgAxlTrqRqActvAuth" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.ClsnImntBrkgAxlTrqRqAuth" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.Filler" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.LnCntrCtlAclPedLimRqAuth" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.LnCntrCtlActvAuth" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.ReqActvAuth" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.ReqMagAuth" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.ReqTypAuth" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.SetAntireplayCount" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.TriggerPCSM" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.TrqActvAuth" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.TrqDrvAstGoStatAuth" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.TrqMagAuth" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::AuthSrlDat35.TrqTypAuth" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::CANFDMux.oCANFD0" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::CANFDMux.oCANFD1" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::DIDDecoder.ReponseFrames" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::DIDRequest.ContRequest" color="0"/>
+    <ConnectionShape InstanceName="send_brake_acceleration_command_1_1::DIDRequest.TriggerRequest" color="0"/>
     <ConnectionShape InstanceName="send_steering_torque_command_1.count_trigger" color="0"/>
     <ConnectionShape InstanceName="send_steering_torque_command_1.enable" color="0"/>
     <ConnectionShape InstanceName="send_steering_torque_command_1.torque" color="0"/>
@@ -1275,16 +1529,33 @@
     <ConnectionShape InstanceName="send_steering_torque_command_1::DIDRequest.ContRequest" color="0"/>
     <ConnectionShape InstanceName="send_steering_torque_command_1::DIDRequest.TriggerRequest" color="0"/>
     <ConnectionShape InstanceName="send_steering_torque_command_1::DIDRequest_1.ContRequest" color="0"/>
+    <ConnectionShape InstanceName="setSpeedControllerComponent.clstFlwDist" color="0"/>
+    <ConnectionShape InstanceName="setSpeedControllerComponent.cruiseSpeedIncAndDec" color="0"/>
+    <ConnectionShape InstanceName="setSpeedControllerComponent.farFlwDist" color="0"/>
+    <ConnectionShape InstanceName="setSpeedControllerComponent.speed" color="0"/>
+    <ConnectionShape InstanceName="setSpeedControllerComponent.state" color="0"/>
     <ConnectionShape InstanceName="socketcan2_1.i_frame" color="0"/>
     <ConnectionShape InstanceName="socketcan2_1_1.i_frame" color="0"/>
     <ConnectionShape InstanceName="socketcan2_1_2.i_frame" color="0"/>
     <ConnectionShape InstanceName="socketcan2_1_2_1.i_frame" color="0"/>
+    <ConnectionShape InstanceName="socketcan2_EVCCAN.i_frame" color="0"/>
     <ConnectionShape InstanceName="socketcan2_fd.i_frame" color="0"/>
     <ConnectionShape InstanceName="speedgoat_performance_acc_model_1.accel" color="0"/>
     <ConnectionShape InstanceName="speedgoat_performance_acc_model_1.sim_mode" color="0"/>
     <ConnectionShape InstanceName="speedgoat_performance_acc_model_1::kmph_to_mps_1.kmph" color="0"/>
     <ConnectionShape InstanceName="Splitter_1.input" color="0"/>
     <ConnectionShape InstanceName="Splitter_2.input" color="0"/>
+    <ConnectionShape InstanceName="stateControllerComponent.brake" color="0"/>
+    <ConnectionShape InstanceName="stateControllerComponent.cruiseSpeedIncAndDec" color="0"/>
+    <ConnectionShape InstanceName="stateControllerComponent.enable" color="0"/>
+    <ConnectionShape InstanceName="stateControllerComponent.speed" color="0"/>
+    <ConnectionShape InstanceName="stateControllerComponent.stateIn" color="0"/>
+    <ConnectionShape InstanceName="stateControllerComponent.throttlePercentage" color="0"/>
+    <ConnectionShape InstanceName="switcher_1.index" color="0"/>
+    <ConnectionShape InstanceName="switcher_1.input_1" color="0"/>
+    <ConnectionShape InstanceName="switcher_1.input_2" color="0"/>
+    <ConnectionShape InstanceName="UDP_viewer.input_1" color="0"/>
+    <ConnectionShape InstanceName="veh_dist_to_latlon.x_meters" color="0"/>
     <ConnectionShape InstanceName="ViewDecoded.input_0" color="0"/>
     <ConnectionShape InstanceName="ViewDecoded.input_1" color="0"/>
     <ConnectionShape InstanceName="ViewDecoded.input_2" color="0"/>

@@ -1,0 +1,2089 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MacroPackage version="4.8.0" PackageVersion="" xmlns="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram.xsd http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram_RTBoardView.xsd">
+  <RequiredPackages>
+    <File><![CDATA[/opt/rtmaps/packages/rtmaps_canfd_processing.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_canfd_processing.pck]]></Relative></File>
+    <File><![CDATA[/opt/rtmaps/packages/RTMaps_MAC/Ubuntu 22.04/RTMaps_MAC.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/RTMaps_MAC/Ubuntu 22.04/RTMaps_MAC.pck]]></Relative></File>
+  </RequiredPackages>
+  <RequiredMacroPackages/>
+  <MacroComponentModel Model="ActvSftyOprtrCrtclNtfns" Version="">
+    <Component InstanceName="Add_MAC_FCnt" Model="Add_MAC_FCnt" Version="1.0.0" x="1008" y="16" z="0">
+      <Input Name="InputFrame" LongName="Add_MAC_FCnt.InputFrame">
+        <Property LongName="Add_MAC_FCnt.InputFrame.readerType" Type="1">0</Property>
+        <Property LongName="Add_MAC_FCnt.InputFrame.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="antireplayCnt" LongName="Add_MAC_FCnt.antireplayCnt">
+        <Property LongName="Add_MAC_FCnt.antireplayCnt.readerType" Type="1">0</Property>
+        <Property LongName="Add_MAC_FCnt.antireplayCnt.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="OutputFrame" LongName="Add_MAC_FCnt.OutputFrame">
+        <Property LongName="Add_MAC_FCnt.OutputFrame.fifosize" Type="1">16</Property>
+        <Property LongName="Add_MAC_FCnt.OutputFrame.periodic" Type="0">false</Property>
+        <Property LongName="Add_MAC_FCnt.OutputFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Add_MAC_FCnt.keyVal" Type="3"><![CDATA[00000000000000000000000000000000]]></Property>
+      <Property LongName="Add_MAC_FCnt.MACLength" Type="1">27</Property>
+      <Property LongName="Add_MAC_FCnt.FCntLength" Type="1">5</Property>
+      <Property LongName="Add_MAC_FCnt.threaded" Type="0">true</Property>
+      <Property LongName="Add_MAC_FCnt.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="AliveRollingCounter" Model="AliveRollingCounter" Version="1.0.0" x="232" y="96" z="0">
+      <Input Name="Trigger" LongName="AliveRollingCounter.Trigger">
+        <Property LongName="AliveRollingCounter.Trigger.readerType" Type="1">0</Property>
+        <Property LongName="AliveRollingCounter.Trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="ARC" LongName="AliveRollingCounter.ARC">
+        <Property LongName="AliveRollingCounter.ARC.fifosize" Type="1">16</Property>
+        <Property LongName="AliveRollingCounter.ARC.periodic" Type="0">false</Property>
+        <Property LongName="AliveRollingCounter.ARC.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="AliveRollingCounter.threaded" Type="0">true</Property>
+      <Property LongName="AliveRollingCounter.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="AntireplayCounter" Model="AntireplayCounter" Version="1.0.0" x="768" y="312" z="0">
+      <Input Name="Trigger" LongName="AntireplayCounter.Trigger">
+        <Property LongName="AntireplayCounter.Trigger.readerType" Type="1">0</Property>
+        <Property LongName="AntireplayCounter.Trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="TriggerPCSM" LongName="AntireplayCounter.TriggerPCSM">
+        <Property LongName="AntireplayCounter.TriggerPCSM.readerType" Type="1">0</Property>
+        <Property LongName="AntireplayCounter.TriggerPCSM.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SetCount" LongName="AntireplayCounter.SetCount">
+        <Property LongName="AntireplayCounter.SetCount.readerType" Type="1">0</Property>
+        <Property LongName="AntireplayCounter.SetCount.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="Count" LongName="AntireplayCounter.Count">
+        <Property LongName="AntireplayCounter.Count.fifosize" Type="1">16</Property>
+        <Property LongName="AntireplayCounter.Count.periodic" Type="0">false</Property>
+        <Property LongName="AntireplayCounter.Count.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="CountPCSM" LongName="AntireplayCounter.CountPCSM">
+        <Property LongName="AntireplayCounter.CountPCSM.fifosize" Type="1">16</Property>
+        <Property LongName="AntireplayCounter.CountPCSM.periodic" Type="0">false</Property>
+        <Property LongName="AntireplayCounter.CountPCSM.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="AntireplayCounter.Counter_Value_File" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="AntireplayCounter.threaded" Type="0">true</Property>
+      <Property LongName="AntireplayCounter.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="ByteFlip" Model="ByteFlip" Version="1.0.0" x="936" y="368" z="0">
+      <Input Name="In" LongName="ByteFlip.In">
+        <Property LongName="ByteFlip.In.readerType" Type="1">0</Property>
+        <Property LongName="ByteFlip.In.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="Out" LongName="ByteFlip.Out">
+        <Property LongName="ByteFlip.Out.fifosize" Type="1">16</Property>
+        <Property LongName="ByteFlip.Out.periodic" Type="0">false</Property>
+        <Property LongName="ByteFlip.Out.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="ByteFlip.threaded" Type="0">true</Property>
+      <Property LongName="ByteFlip.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="CANFDEncoder" Model="CANFDEncoder" Version="3.1.0" x="680" y="16" z="1">
+      <Input Name="ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_MAC" LongName="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_MAC">
+        <Property LongName="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_MAC.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_MAC.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_FCnt" LongName="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_FCnt">
+        <Property LongName="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_FCnt.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_FCnt.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_Filler" LongName="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_Filler">
+        <Property LongName="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_Filler.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_Filler.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="ActvSftyOprtrCrtclNtfns_Prtctd_P_SuprRmtPrkPwrModeReq" LongName="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_SuprRmtPrkPwrModeReq">
+        <Property LongName="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_SuprRmtPrkPwrModeReq.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_SuprRmtPrkPwrModeReq.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="ActvSftyOprtrCrtclNtfns_Prtctd_P_SuprRmtPrkDrLckReq" LongName="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_SuprRmtPrkDrLckReq">
+        <Property LongName="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_SuprRmtPrkDrLckReq.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_SuprRmtPrkDrLckReq.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_ARC" LongName="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_ARC">
+        <Property LongName="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_ARC.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_ARC.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_LKATakeStrgIndOnAuth" LongName="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_LKATakeStrgIndOnAuth">
+        <Property LongName="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_LKATakeStrgIndOnAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_LKATakeStrgIndOnAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="oCANFDFrame" LongName="CANFDEncoder.oCANFDFrame">
+        <Property LongName="CANFDEncoder.oCANFDFrame.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDEncoder.oCANFDFrame.periodic" Type="0">false</Property>
+        <Property LongName="CANFDEncoder.oCANFDFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="CANFDEncoder.output_as_uniframe" Type="0">false</Property>
+      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder.waitForMessageCompletion" Type="0">true</Property>
+      <Property LongName="CANFDEncoder.show_available" Type="0">false</Property>
+      <Property LongName="CANFDEncoder.selection" Type="3"><![CDATA[ActvSftyOprtrCrtclNtfns_Prtctd]]></Property>
+      <Property LongName="CANFDEncoder.maxNbOfInputs" Type="1">30</Property>
+      <Property LongName="CANFDEncoder.readersMode" Type="4"><![CDATA[2|0|fifoReader|samplingReader]]></Property>
+      <Property LongName="CANFDEncoder.verbose" Type="0">false</Property>
+      <Property LongName="CANFDEncoder.threaded" Type="0">true</Property>
+      <Property LongName="CANFDEncoder.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="CANFDEncoder_PCSM" Model="CANFDEncoder" Version="3.1.0" x="1144" y="264" z="1">
+      <Input Name="ActvSftyOprtrCrtclNtfns_PCSM_PDU_ActvSftyOprtrCrtclNtfns_PCSM" LongName="CANFDEncoder_PCSM.ActvSftyOprtrCrtclNtfns_PCSM_PDU_ActvSftyOprtrCrtclNtfns_PCSM">
+        <Property LongName="CANFDEncoder_PCSM.ActvSftyOprtrCrtclNtfns_PCSM_PDU_ActvSftyOprtrCrtclNtfns_PCSM.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder_PCSM.ActvSftyOprtrCrtclNtfns_PCSM_PDU_ActvSftyOprtrCrtclNtfns_PCSM.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="oCANFDFrame" LongName="CANFDEncoder_PCSM.oCANFDFrame">
+        <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.periodic" Type="0">false</Property>
+        <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="CANFDEncoder_PCSM.output_as_uniframe" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_PCSM.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder_PCSM.waitForMessageCompletion" Type="0">true</Property>
+      <Property LongName="CANFDEncoder_PCSM.show_available" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_PCSM.selection" Type="3"><![CDATA[ActvSftyOprtrCrtclNtfns_PCSM]]></Property>
+      <Property LongName="CANFDEncoder_PCSM.maxNbOfInputs" Type="1">30</Property>
+      <Property LongName="CANFDEncoder_PCSM.readersMode" Type="4"><![CDATA[2|0|fifoReader|samplingReader]]></Property>
+      <Property LongName="CANFDEncoder_PCSM.verbose" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_PCSM.threaded" Type="0">true</Property>
+      <Property LongName="CANFDEncoder_PCSM.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="number_generator" Model="number_generator" Version="1.0.3" x="232" y="16" z="0">
+      <Input Name="i_trigger" LongName="number_generator.i_trigger">
+        <Property LongName="number_generator.i_trigger.readerType" Type="1">0</Property>
+        <Property LongName="number_generator.i_trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="o_int64" LongName="number_generator.o_int64">
+        <Property LongName="number_generator.o_int64.fifosize" Type="1">16</Property>
+        <Property LongName="number_generator.o_int64.periodic" Type="0">false</Property>
+        <Property LongName="number_generator.o_int64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="number_generator.p_output_type" Type="4"><![CDATA[10|5|Float32|Float64|Integer8|Integer16|Integer32|Integer64|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="number_generator.p_output_mode" Type="4"><![CDATA[3|2|Once at Start|Periodic|Triggered]]></Property>
+      <Property LongName="number_generator.p_output_on_value_change" Type="0">true</Property>
+      <Property LongName="number_generator.p_vector_size" Type="1">1</Property>
+      <Property LongName="number_generator.p_value_0" Type="3"><![CDATA[0]]></Property>
+      <Property LongName="number_generator.threaded" Type="0">true</Property>
+      <Property LongName="number_generator.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="numbers_converter" Model="numbers_converter" Version="1.1.3" x="1064" y="368" z="0">
+      <Input Name="input" LongName="numbers_converter.input">
+        <Property LongName="numbers_converter.input.readerType" Type="1">0</Property>
+        <Property LongName="numbers_converter.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="numbers_converter.output">
+        <Property LongName="numbers_converter.output.fifosize" Type="1">16</Property>
+        <Property LongName="numbers_converter.output.periodic" Type="0">false</Property>
+        <Property LongName="numbers_converter.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="numbers_converter.outputType" Type="4"><![CDATA[10|1|Integer32|Integer64|Float32|Float64|Integer8|Integer16|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="numbers_converter.threaded" Type="0">false</Property>
+      <Property LongName="numbers_converter.priority" Type="1">128</Property>
+    </Component>
+    <Connection Output="AntireplayCounter.Count" Input="Add_MAC_FCnt.antireplayCnt"/>
+    <Connection Output="CANFDEncoder.oCANFDFrame" Input="Add_MAC_FCnt.InputFrame"/>
+    <Connection Output="CANFDEncoder.oCANFDFrame" Input="AntireplayCounter.Trigger"/>
+    <Connection Output="AntireplayCounter.CountPCSM" Input="ByteFlip.In"/>
+    <Connection Output="AliveRollingCounter.ARC" Input="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_ARC"/>
+    <Connection Output="number_generator.o_int64" Input="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_FCnt"/>
+    <Connection Output="number_generator.o_int64" Input="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_MAC"/>
+    <Connection Output="numbers_converter.output" Input="CANFDEncoder_PCSM.ActvSftyOprtrCrtclNtfns_PCSM_PDU_ActvSftyOprtrCrtclNtfns_PCSM"/>
+    <Connection Output="AliveRollingCounter.ARC" Input="number_generator.i_trigger"/>
+    <Connection Output="ByteFlip.Out" Input="numbers_converter.input"/>
+    <Input Name="Filler" Target="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_Filler"/>
+    <Input Name="SuprRmtPrkPwrModeReq" Target="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_SuprRmtPrkPwrModeReq"/>
+    <Input Name="SuprRmtPrkDrLckReq" Target="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_SuprRmtPrkDrLckReq"/>
+    <Input Name="ARCTrigger" Target="AliveRollingCounter.Trigger"/>
+    <Input Name="LKATakeStrgIndOnAuth" Target="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_LKATakeStrgIndOnAuth"/>
+    <Input Name="TriggerPCSM" Target="AntireplayCounter.TriggerPCSM"/>
+    <Input Name="SetAntireplayCount" Target="AntireplayCounter.SetCount"/>
+    <Output Name="PrtctdFrame" Target="Add_MAC_FCnt.OutputFrame"/>
+    <Output Name="PCSMFrame" Target="CANFDEncoder_PCSM.oCANFDFrame"/>
+    <Property Name="counter_value_file" Target="AntireplayCounter.Counter_Value_File"/>
+    <RTBoardView ID="JavaStudio1.0">
+      <CommentBox x="6" y="13" z="-1" w="169" h="462" align="5" bgcolor="d2d2d2" fgcolor="0">Inputs</CommentBox>
+      <CommentBox x="351" y="13" z="-1" w="909" h="462" align="5" bgcolor="d2d2d2" fgcolor="0">Message Encoding</CommentBox>
+      <CommentBox x="178" y="13" z="-1" w="168" h="462" align="5" bgcolor="d2d2d2" fgcolor="0">Generators</CommentBox>
+      <CommentBox x="177" y="481" z="-1" w="169" h="73" align="5" bgcolor="d2d2d2" fgcolor="0">MAC and FCnt values don't matter because they are replaced</CommentBox>
+      <CommentBox x="1264" y="13" z="-1" w="121" h="462" align="5" bgcolor="d2d2d2" fgcolor="0">Outputs</CommentBox>
+      <ConnectionShape InstanceName="Add_MAC_FCnt.antireplayCnt" color="0"/>
+      <ConnectionShape InstanceName="Add_MAC_FCnt.InputFrame" color="0"/>
+      <ConnectionShape InstanceName="AntireplayCounter.Trigger" color="0"/>
+      <ConnectionShape InstanceName="ByteFlip.In" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_ARC" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_FCnt" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder.ActvSftyOprtrCrtclNtfns_Prtctd_P_ASOCNP_MAC" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder_PCSM.ActvSftyOprtrCrtclNtfns_PCSM_PDU_ActvSftyOprtrCrtclNtfns_PCSM" color="0"/>
+      <ConnectionShape InstanceName="number_generator.i_trigger" color="0"/>
+      <ConnectionShape InstanceName="numbers_converter.input" color="0"/>
+      <InputBox InstanceName="Filler" x="152" y="72" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="SuprRmtPrkPwrModeReq" x="152" y="88" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="SuprRmtPrkDrLckReq" x="152" y="104" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="ARCTrigger" x="152" y="120" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="LKATakeStrgIndOnAuth" x="152" y="136" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="TriggerPCSM" x="152" y="352" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="SetAntireplayCount" x="152" y="368" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <OutputBox InstanceName="PrtctdFrame" x="1280" y="40" z="0" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="PCSMFrame" x="1280" y="392" z="1" reversed="false">
+        <Description/>
+      </OutputBox>
+    </RTBoardView>
+  </MacroComponentModel>
+  <MacroComponentModel Model="AuthAPACtlAng" Version="">
+    <Component InstanceName="Add_MAC_FCnt" Model="Add_MAC_FCnt" Version="1.0.0" x="1008" y="16" z="0">
+      <Input Name="InputFrame" LongName="Add_MAC_FCnt.InputFrame">
+        <Property LongName="Add_MAC_FCnt.InputFrame.readerType" Type="1">0</Property>
+        <Property LongName="Add_MAC_FCnt.InputFrame.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="antireplayCnt" LongName="Add_MAC_FCnt.antireplayCnt">
+        <Property LongName="Add_MAC_FCnt.antireplayCnt.readerType" Type="1">0</Property>
+        <Property LongName="Add_MAC_FCnt.antireplayCnt.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="OutputFrame" LongName="Add_MAC_FCnt.OutputFrame">
+        <Property LongName="Add_MAC_FCnt.OutputFrame.fifosize" Type="1">16</Property>
+        <Property LongName="Add_MAC_FCnt.OutputFrame.periodic" Type="0">false</Property>
+        <Property LongName="Add_MAC_FCnt.OutputFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Add_MAC_FCnt.keyVal" Type="3"><![CDATA[00000000000000000000000000000000]]></Property>
+      <Property LongName="Add_MAC_FCnt.MACLength" Type="1">27</Property>
+      <Property LongName="Add_MAC_FCnt.FCntLength" Type="1">5</Property>
+      <Property LongName="Add_MAC_FCnt.threaded" Type="0">true</Property>
+      <Property LongName="Add_MAC_FCnt.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="AliveRollingCounter" Model="AliveRollingCounter" Version="1.0.0" x="232" y="152" z="0">
+      <Input Name="Trigger" LongName="AliveRollingCounter.Trigger">
+        <Property LongName="AliveRollingCounter.Trigger.readerType" Type="1">0</Property>
+        <Property LongName="AliveRollingCounter.Trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="ARC" LongName="AliveRollingCounter.ARC">
+        <Property LongName="AliveRollingCounter.ARC.fifosize" Type="1">16</Property>
+        <Property LongName="AliveRollingCounter.ARC.periodic" Type="0">false</Property>
+        <Property LongName="AliveRollingCounter.ARC.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="AliveRollingCounter.threaded" Type="0">true</Property>
+      <Property LongName="AliveRollingCounter.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="AntireplayCounter" Model="AntireplayCounter" Version="1.0.0" x="768" y="216" z="0">
+      <Input Name="Trigger" LongName="AntireplayCounter.Trigger">
+        <Property LongName="AntireplayCounter.Trigger.readerType" Type="1">0</Property>
+        <Property LongName="AntireplayCounter.Trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="TriggerPCSM" LongName="AntireplayCounter.TriggerPCSM">
+        <Property LongName="AntireplayCounter.TriggerPCSM.readerType" Type="1">0</Property>
+        <Property LongName="AntireplayCounter.TriggerPCSM.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SetCount" LongName="AntireplayCounter.SetCount">
+        <Property LongName="AntireplayCounter.SetCount.readerType" Type="1">0</Property>
+        <Property LongName="AntireplayCounter.SetCount.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="Count" LongName="AntireplayCounter.Count">
+        <Property LongName="AntireplayCounter.Count.fifosize" Type="1">16</Property>
+        <Property LongName="AntireplayCounter.Count.periodic" Type="0">false</Property>
+        <Property LongName="AntireplayCounter.Count.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="CountPCSM" LongName="AntireplayCounter.CountPCSM">
+        <Property LongName="AntireplayCounter.CountPCSM.fifosize" Type="1">16</Property>
+        <Property LongName="AntireplayCounter.CountPCSM.periodic" Type="0">false</Property>
+        <Property LongName="AntireplayCounter.CountPCSM.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="AntireplayCounter.Counter_Value_File" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="AntireplayCounter.threaded" Type="0">true</Property>
+      <Property LongName="AntireplayCounter.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="ByteFlip" Model="ByteFlip" Version="1.0.0" x="936" y="272" z="0">
+      <Input Name="In" LongName="ByteFlip.In">
+        <Property LongName="ByteFlip.In.readerType" Type="1">0</Property>
+        <Property LongName="ByteFlip.In.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="Out" LongName="ByteFlip.Out">
+        <Property LongName="ByteFlip.Out.fifosize" Type="1">16</Property>
+        <Property LongName="ByteFlip.Out.periodic" Type="0">false</Property>
+        <Property LongName="ByteFlip.Out.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="ByteFlip.threaded" Type="0">true</Property>
+      <Property LongName="ByteFlip.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="CANFDEncoder" Model="CANFDEncoder" Version="3.1.0" x="680" y="16" z="1">
+      <Input Name="APACtlAng_Prtctd_PDU_AE44CAP_MAC" LongName="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_MAC">
+        <Property LongName="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_MAC.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_MAC.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="APACtlAng_Prtctd_PDU_AE44CAP_FCnt" LongName="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_FCnt">
+        <Property LongName="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_FCnt.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_FCnt.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="APACtlAng_Prtctd_PDU_AE44CAP_AE44CtlAngReqValAuth" LongName="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_AE44CtlAngReqValAuth">
+        <Property LongName="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_AE44CtlAngReqValAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_AE44CtlAngReqValAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="APACtlAng_Prtctd_PDU_AE44CAP_AE44CtlAngReqActvAuth" LongName="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_AE44CtlAngReqActvAuth">
+        <Property LongName="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_AE44CtlAngReqActvAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_AE44CtlAngReqActvAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="APACtlAng_Prtctd_PDU_AE44CAP_ARC" LongName="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_ARC">
+        <Property LongName="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_ARC.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_ARC.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="oCANFDFrame" LongName="CANFDEncoder.oCANFDFrame">
+        <Property LongName="CANFDEncoder.oCANFDFrame.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDEncoder.oCANFDFrame.periodic" Type="0">false</Property>
+        <Property LongName="CANFDEncoder.oCANFDFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="CANFDEncoder.output_as_uniframe" Type="0">false</Property>
+      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder.waitForMessageCompletion" Type="0">true</Property>
+      <Property LongName="CANFDEncoder.show_available" Type="0">false</Property>
+      <Property LongName="CANFDEncoder.selection" Type="3"><![CDATA[APACtlAng_Prtctd_PDU]]></Property>
+      <Property LongName="CANFDEncoder.maxNbOfInputs" Type="1">30</Property>
+      <Property LongName="CANFDEncoder.readersMode" Type="4"><![CDATA[2|0|fifoReader|samplingReader]]></Property>
+      <Property LongName="CANFDEncoder.verbose" Type="0">false</Property>
+      <Property LongName="CANFDEncoder.threaded" Type="0">true</Property>
+      <Property LongName="CANFDEncoder.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="CANFDEncoder_PCSM" Model="CANFDEncoder" Version="3.1.0" x="1144" y="168" z="1">
+      <Input Name="APACtlAng_PCSM_PDU_AE44CtlAng_PCSM" LongName="CANFDEncoder_PCSM.APACtlAng_PCSM_PDU_AE44CtlAng_PCSM">
+        <Property LongName="CANFDEncoder_PCSM.APACtlAng_PCSM_PDU_AE44CtlAng_PCSM.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder_PCSM.APACtlAng_PCSM_PDU_AE44CtlAng_PCSM.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="oCANFDFrame" LongName="CANFDEncoder_PCSM.oCANFDFrame">
+        <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.periodic" Type="0">false</Property>
+        <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="CANFDEncoder_PCSM.output_as_uniframe" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_PCSM.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder_PCSM.waitForMessageCompletion" Type="0">true</Property>
+      <Property LongName="CANFDEncoder_PCSM.show_available" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_PCSM.selection" Type="3"><![CDATA[APACtlAng_PCSM]]></Property>
+      <Property LongName="CANFDEncoder_PCSM.maxNbOfInputs" Type="1">30</Property>
+      <Property LongName="CANFDEncoder_PCSM.readersMode" Type="4"><![CDATA[2|0|fifoReader|samplingReader]]></Property>
+      <Property LongName="CANFDEncoder_PCSM.verbose" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_PCSM.threaded" Type="0">true</Property>
+      <Property LongName="CANFDEncoder_PCSM.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="number_generator" Model="number_generator" Version="1.0.3" x="232" y="16" z="0">
+      <Input Name="i_trigger" LongName="number_generator.i_trigger">
+        <Property LongName="number_generator.i_trigger.readerType" Type="1">0</Property>
+        <Property LongName="number_generator.i_trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="o_int64" LongName="number_generator.o_int64">
+        <Property LongName="number_generator.o_int64.fifosize" Type="1">16</Property>
+        <Property LongName="number_generator.o_int64.periodic" Type="0">false</Property>
+        <Property LongName="number_generator.o_int64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="number_generator.p_output_type" Type="4"><![CDATA[10|5|Float32|Float64|Integer8|Integer16|Integer32|Integer64|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="number_generator.p_output_mode" Type="4"><![CDATA[3|2|Once at Start|Periodic|Triggered]]></Property>
+      <Property LongName="number_generator.p_output_on_value_change" Type="0">true</Property>
+      <Property LongName="number_generator.p_vector_size" Type="1">1</Property>
+      <Property LongName="number_generator.p_value_0" Type="3"><![CDATA[0]]></Property>
+      <Property LongName="number_generator.threaded" Type="0">true</Property>
+      <Property LongName="number_generator.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="numbers_converter" Model="numbers_converter" Version="1.1.3" x="1064" y="272" z="0">
+      <Input Name="input" LongName="numbers_converter.input">
+        <Property LongName="numbers_converter.input.readerType" Type="1">0</Property>
+        <Property LongName="numbers_converter.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="numbers_converter.output">
+        <Property LongName="numbers_converter.output.fifosize" Type="1">16</Property>
+        <Property LongName="numbers_converter.output.periodic" Type="0">false</Property>
+        <Property LongName="numbers_converter.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="numbers_converter.outputType" Type="4"><![CDATA[10|1|Integer32|Integer64|Float32|Float64|Integer8|Integer16|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="numbers_converter.threaded" Type="0">false</Property>
+      <Property LongName="numbers_converter.priority" Type="1">128</Property>
+    </Component>
+    <Connection Output="AntireplayCounter.Count" Input="Add_MAC_FCnt.antireplayCnt"/>
+    <Connection Output="CANFDEncoder.oCANFDFrame" Input="Add_MAC_FCnt.InputFrame"/>
+    <Connection Output="CANFDEncoder.oCANFDFrame" Input="AntireplayCounter.Trigger"/>
+    <Connection Output="AntireplayCounter.CountPCSM" Input="ByteFlip.In"/>
+    <Connection Output="AliveRollingCounter.ARC" Input="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_ARC"/>
+    <Connection Output="number_generator.o_int64" Input="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_FCnt"/>
+    <Connection Output="number_generator.o_int64" Input="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_MAC"/>
+    <Connection Output="numbers_converter.output" Input="CANFDEncoder_PCSM.APACtlAng_PCSM_PDU_AE44CtlAng_PCSM"/>
+    <Connection Output="AliveRollingCounter.ARC" Input="number_generator.i_trigger"/>
+    <Connection Output="ByteFlip.Out" Input="numbers_converter.input"/>
+    <Input Name="CtlAngReqValAuth" Target="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_AE44CtlAngReqValAuth"/>
+    <Input Name="CtlAngReqActvAuth" Target="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_AE44CtlAngReqActvAuth"/>
+    <Input Name="ARCTrigger" Target="AliveRollingCounter.Trigger"/>
+    <Input Name="TriggerPCSM" Target="AntireplayCounter.TriggerPCSM"/>
+    <Input Name="SetAntireplayCount" Target="AntireplayCounter.SetCount"/>
+    <Output Name="PrtctdFrame" Target="Add_MAC_FCnt.OutputFrame"/>
+    <Output Name="PCSMFrame" Target="CANFDEncoder_PCSM.oCANFDFrame"/>
+    <Property Name="counter_value_file" Target="AntireplayCounter.Counter_Value_File"/>
+    <RTBoardView ID="JavaStudio1.0">
+      <CommentBox x="5" y="13" z="-1" w="169" h="364" align="5" bgcolor="d2d2d2" fgcolor="0">Inputs</CommentBox>
+      <CommentBox x="351" y="13" z="-1" w="909" h="364" align="5" bgcolor="d2d2d2" fgcolor="0">Message Encoding</CommentBox>
+      <CommentBox x="178" y="13" z="-1" w="168" h="364" align="5" bgcolor="d2d2d2" fgcolor="0">Generators</CommentBox>
+      <CommentBox x="177" y="385" z="-1" w="169" h="73" align="5" bgcolor="d2d2d2" fgcolor="0">MAC and FCnt values don't matter because they are replaced</CommentBox>
+      <CommentBox x="1264" y="13" z="-1" w="121" h="364" align="5" bgcolor="d2d2d2" fgcolor="0">Outputs</CommentBox>
+      <ConnectionShape InstanceName="Add_MAC_FCnt.antireplayCnt" color="0"/>
+      <ConnectionShape InstanceName="Add_MAC_FCnt.InputFrame" color="0"/>
+      <ConnectionShape InstanceName="AntireplayCounter.Trigger" color="0"/>
+      <ConnectionShape InstanceName="ByteFlip.In" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_ARC" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_FCnt" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_MAC" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder_PCSM.APACtlAng_PCSM_PDU_AE44CtlAng_PCSM" color="0"/>
+      <ConnectionShape InstanceName="number_generator.i_trigger" color="0"/>
+      <ConnectionShape InstanceName="numbers_converter.input" color="0"/>
+      <InputBox InstanceName="CtlAngReqValAuth" x="152" y="72" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="CtlAngReqActvAuth" x="152" y="88" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="ARCTrigger" x="152" y="176" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="TriggerPCSM" x="152" y="256" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="SetAntireplayCount" x="152" y="272" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <OutputBox InstanceName="PrtctdFrame" x="1280" y="40" z="0" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="PCSMFrame" x="1280" y="296" z="1" reversed="false">
+        <Description/>
+      </OutputBox>
+    </RTBoardView>
+  </MacroComponentModel>
+  <MacroComponentModel Model="AuthAPASts" Version="">
+    <Component InstanceName="Add_MAC_FCnt" Model="Add_MAC_FCnt" Version="1.0.0" x="1008" y="16" z="0">
+      <Input Name="InputFrame" LongName="Add_MAC_FCnt.InputFrame">
+        <Property LongName="Add_MAC_FCnt.InputFrame.readerType" Type="1">0</Property>
+        <Property LongName="Add_MAC_FCnt.InputFrame.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="antireplayCnt" LongName="Add_MAC_FCnt.antireplayCnt">
+        <Property LongName="Add_MAC_FCnt.antireplayCnt.readerType" Type="1">0</Property>
+        <Property LongName="Add_MAC_FCnt.antireplayCnt.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="OutputFrame" LongName="Add_MAC_FCnt.OutputFrame">
+        <Property LongName="Add_MAC_FCnt.OutputFrame.fifosize" Type="1">16</Property>
+        <Property LongName="Add_MAC_FCnt.OutputFrame.periodic" Type="0">false</Property>
+        <Property LongName="Add_MAC_FCnt.OutputFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Add_MAC_FCnt.keyVal" Type="3"><![CDATA[00000000000000000000000000000000]]></Property>
+      <Property LongName="Add_MAC_FCnt.MACLength" Type="1">27</Property>
+      <Property LongName="Add_MAC_FCnt.FCntLength" Type="1">5</Property>
+      <Property LongName="Add_MAC_FCnt.threaded" Type="0">true</Property>
+      <Property LongName="Add_MAC_FCnt.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="AliveRollingCounter" Model="AliveRollingCounter" Version="1.0.0" x="232" y="96" z="0">
+      <Input Name="Trigger" LongName="AliveRollingCounter.Trigger">
+        <Property LongName="AliveRollingCounter.Trigger.readerType" Type="1">0</Property>
+        <Property LongName="AliveRollingCounter.Trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="ARC" LongName="AliveRollingCounter.ARC">
+        <Property LongName="AliveRollingCounter.ARC.fifosize" Type="1">16</Property>
+        <Property LongName="AliveRollingCounter.ARC.periodic" Type="0">false</Property>
+        <Property LongName="AliveRollingCounter.ARC.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="AliveRollingCounter.threaded" Type="0">true</Property>
+      <Property LongName="AliveRollingCounter.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="AntireplayCounter" Model="AntireplayCounter" Version="1.0.0" x="768" y="216" z="0">
+      <Input Name="Trigger" LongName="AntireplayCounter.Trigger">
+        <Property LongName="AntireplayCounter.Trigger.readerType" Type="1">0</Property>
+        <Property LongName="AntireplayCounter.Trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="TriggerPCSM" LongName="AntireplayCounter.TriggerPCSM">
+        <Property LongName="AntireplayCounter.TriggerPCSM.readerType" Type="1">0</Property>
+        <Property LongName="AntireplayCounter.TriggerPCSM.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SetCount" LongName="AntireplayCounter.SetCount">
+        <Property LongName="AntireplayCounter.SetCount.readerType" Type="1">0</Property>
+        <Property LongName="AntireplayCounter.SetCount.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="Count" LongName="AntireplayCounter.Count">
+        <Property LongName="AntireplayCounter.Count.fifosize" Type="1">16</Property>
+        <Property LongName="AntireplayCounter.Count.periodic" Type="0">false</Property>
+        <Property LongName="AntireplayCounter.Count.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="CountPCSM" LongName="AntireplayCounter.CountPCSM">
+        <Property LongName="AntireplayCounter.CountPCSM.fifosize" Type="1">16</Property>
+        <Property LongName="AntireplayCounter.CountPCSM.periodic" Type="0">false</Property>
+        <Property LongName="AntireplayCounter.CountPCSM.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="AntireplayCounter.Counter_Value_File" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="AntireplayCounter.threaded" Type="0">true</Property>
+      <Property LongName="AntireplayCounter.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="ByteFlip" Model="ByteFlip" Version="1.0.0" x="936" y="272" z="0">
+      <Input Name="In" LongName="ByteFlip.In">
+        <Property LongName="ByteFlip.In.readerType" Type="1">0</Property>
+        <Property LongName="ByteFlip.In.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="Out" LongName="ByteFlip.Out">
+        <Property LongName="ByteFlip.Out.fifosize" Type="1">16</Property>
+        <Property LongName="ByteFlip.Out.periodic" Type="0">false</Property>
+        <Property LongName="ByteFlip.Out.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="ByteFlip.threaded" Type="0">true</Property>
+      <Property LongName="ByteFlip.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="CANFDEncoder" Model="CANFDEncoder" Version="3.1.0" x="680" y="16" z="1">
+      <Input Name="APASts_Prtctd_PDU_AE44SP_MAC" LongName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_MAC">
+        <Property LongName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_MAC.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_MAC.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="APASts_Prtctd_PDU_AE44SP_FCnt" LongName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_FCnt">
+        <Property LongName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_FCnt.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_FCnt.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="APASts_Prtctd_PDU_AE44SP_AE44StopDistAuth" LongName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_AE44StopDistAuth">
+        <Property LongName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_AE44StopDistAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_AE44StopDistAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="APASts_Prtctd_PDU_AE44SP_AE44MaxVelAuth" LongName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_AE44MaxVelAuth">
+        <Property LongName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_AE44MaxVelAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_AE44MaxVelAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="APASts_Prtctd_PDU_AE44SP_AE44StsAuth" LongName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_AE44StsAuth">
+        <Property LongName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_AE44StsAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_AE44StsAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="APASts_Prtctd_PDU_AE44SP_ARC" LongName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_ARC">
+        <Property LongName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_ARC.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_ARC.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="APASts_Prtctd_PDU_AE44SP_AE44TransRngReqAuth" LongName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_AE44TransRngReqAuth">
+        <Property LongName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_AE44TransRngReqAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_AE44TransRngReqAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="APASts_Prtctd_PDU_AE44SP_AE44TransRngActvnReqdAuth" LongName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_AE44TransRngActvnReqdAuth">
+        <Property LongName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_AE44TransRngActvnReqdAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_AE44TransRngActvnReqdAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="oCANFDFrame" LongName="CANFDEncoder.oCANFDFrame">
+        <Property LongName="CANFDEncoder.oCANFDFrame.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDEncoder.oCANFDFrame.periodic" Type="0">false</Property>
+        <Property LongName="CANFDEncoder.oCANFDFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="CANFDEncoder.output_as_uniframe" Type="0">false</Property>
+      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder.waitForMessageCompletion" Type="0">true</Property>
+      <Property LongName="CANFDEncoder.show_available" Type="0">false</Property>
+      <Property LongName="CANFDEncoder.selection" Type="3"><![CDATA[APASts_Prtctd_PDU]]></Property>
+      <Property LongName="CANFDEncoder.maxNbOfInputs" Type="1">30</Property>
+      <Property LongName="CANFDEncoder.readersMode" Type="4"><![CDATA[2|0|fifoReader|samplingReader]]></Property>
+      <Property LongName="CANFDEncoder.verbose" Type="0">false</Property>
+      <Property LongName="CANFDEncoder.threaded" Type="0">true</Property>
+      <Property LongName="CANFDEncoder.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="CANFDEncoder_PCSM" Model="CANFDEncoder" Version="3.1.0" x="1144" y="168" z="1">
+      <Input Name="APASts_PCSM_PDU_AE44Sts_PCSM" LongName="CANFDEncoder_PCSM.APASts_PCSM_PDU_AE44Sts_PCSM">
+        <Property LongName="CANFDEncoder_PCSM.APASts_PCSM_PDU_AE44Sts_PCSM.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder_PCSM.APASts_PCSM_PDU_AE44Sts_PCSM.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="oCANFDFrame" LongName="CANFDEncoder_PCSM.oCANFDFrame">
+        <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.periodic" Type="0">false</Property>
+        <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="CANFDEncoder_PCSM.output_as_uniframe" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_PCSM.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder_PCSM.waitForMessageCompletion" Type="0">true</Property>
+      <Property LongName="CANFDEncoder_PCSM.show_available" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_PCSM.selection" Type="3"><![CDATA[APASts_PCSM]]></Property>
+      <Property LongName="CANFDEncoder_PCSM.maxNbOfInputs" Type="1">30</Property>
+      <Property LongName="CANFDEncoder_PCSM.readersMode" Type="4"><![CDATA[2|0|fifoReader|samplingReader]]></Property>
+      <Property LongName="CANFDEncoder_PCSM.verbose" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_PCSM.threaded" Type="0">true</Property>
+      <Property LongName="CANFDEncoder_PCSM.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="number_generator" Model="number_generator" Version="1.0.3" x="232" y="16" z="0">
+      <Input Name="i_trigger" LongName="number_generator.i_trigger">
+        <Property LongName="number_generator.i_trigger.readerType" Type="1">0</Property>
+        <Property LongName="number_generator.i_trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="o_int64" LongName="number_generator.o_int64">
+        <Property LongName="number_generator.o_int64.fifosize" Type="1">16</Property>
+        <Property LongName="number_generator.o_int64.periodic" Type="0">false</Property>
+        <Property LongName="number_generator.o_int64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="number_generator.p_output_type" Type="4"><![CDATA[10|5|Float32|Float64|Integer8|Integer16|Integer32|Integer64|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="number_generator.p_output_mode" Type="4"><![CDATA[3|2|Once at Start|Periodic|Triggered]]></Property>
+      <Property LongName="number_generator.p_output_on_value_change" Type="0">true</Property>
+      <Property LongName="number_generator.p_vector_size" Type="1">1</Property>
+      <Property LongName="number_generator.p_value_0" Type="3"><![CDATA[0]]></Property>
+      <Property LongName="number_generator.threaded" Type="0">true</Property>
+      <Property LongName="number_generator.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="numbers_converter" Model="numbers_converter" Version="1.1.3" x="1064" y="272" z="0">
+      <Input Name="input" LongName="numbers_converter.input">
+        <Property LongName="numbers_converter.input.readerType" Type="1">0</Property>
+        <Property LongName="numbers_converter.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="numbers_converter.output">
+        <Property LongName="numbers_converter.output.fifosize" Type="1">16</Property>
+        <Property LongName="numbers_converter.output.periodic" Type="0">false</Property>
+        <Property LongName="numbers_converter.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="numbers_converter.outputType" Type="4"><![CDATA[10|1|Integer32|Integer64|Float32|Float64|Integer8|Integer16|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="numbers_converter.threaded" Type="0">false</Property>
+      <Property LongName="numbers_converter.priority" Type="1">128</Property>
+    </Component>
+    <Connection Output="AntireplayCounter.Count" Input="Add_MAC_FCnt.antireplayCnt"/>
+    <Connection Output="CANFDEncoder.oCANFDFrame" Input="Add_MAC_FCnt.InputFrame"/>
+    <Connection Output="CANFDEncoder.oCANFDFrame" Input="AntireplayCounter.Trigger"/>
+    <Connection Output="AntireplayCounter.CountPCSM" Input="ByteFlip.In"/>
+    <Connection Output="AliveRollingCounter.ARC" Input="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_ARC"/>
+    <Connection Output="number_generator.o_int64" Input="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_FCnt"/>
+    <Connection Output="number_generator.o_int64" Input="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_MAC"/>
+    <Connection Output="numbers_converter.output" Input="CANFDEncoder_PCSM.APASts_PCSM_PDU_AE44Sts_PCSM"/>
+    <Connection Output="AliveRollingCounter.ARC" Input="number_generator.i_trigger"/>
+    <Connection Output="ByteFlip.Out" Input="numbers_converter.input"/>
+    <Input Name="StopDistAuth" Target="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_AE44StopDistAuth"/>
+    <Input Name="MaxVelAuth" Target="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_AE44MaxVelAuth"/>
+    <Input Name="StsAuth" Target="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_AE44StsAuth"/>
+    <Input Name="TransRngReqAuth" Target="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_AE44TransRngReqAuth"/>
+    <Input Name="TransRngActvnReqdAuth" Target="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_AE44TransRngActvnReqdAuth"/>
+    <Input Name="ARCTrigger" Target="AliveRollingCounter.Trigger"/>
+    <Input Name="TriggerPCSM" Target="AntireplayCounter.TriggerPCSM"/>
+    <Input Name="SetAntireplayCount" Target="AntireplayCounter.SetCount"/>
+    <Output Name="PrtctdFrame" Target="Add_MAC_FCnt.OutputFrame"/>
+    <Output Name="PCSMFrame" Target="CANFDEncoder_PCSM.oCANFDFrame"/>
+    <Property Name="counter_value_file" Target="AntireplayCounter.Counter_Value_File"/>
+    <RTBoardView ID="JavaStudio1.0">
+      <CommentBox x="5" y="13" z="-1" w="169" h="364" align="5" bgcolor="d2d2d2" fgcolor="0">Inputs</CommentBox>
+      <CommentBox x="351" y="13" z="-1" w="909" h="364" align="5" bgcolor="d2d2d2" fgcolor="0">Message Encoding</CommentBox>
+      <CommentBox x="178" y="13" z="-1" w="168" h="364" align="5" bgcolor="d2d2d2" fgcolor="0">Generators</CommentBox>
+      <CommentBox x="177" y="385" z="-1" w="169" h="73" align="5" bgcolor="d2d2d2" fgcolor="0">MAC and FCnt values don't matter because they are replaced</CommentBox>
+      <CommentBox x="1264" y="13" z="-1" w="121" h="364" align="5" bgcolor="d2d2d2" fgcolor="0">Outputs</CommentBox>
+      <ConnectionShape InstanceName="Add_MAC_FCnt.antireplayCnt" color="0"/>
+      <ConnectionShape InstanceName="Add_MAC_FCnt.InputFrame" color="0"/>
+      <ConnectionShape InstanceName="AntireplayCounter.Trigger" color="0"/>
+      <ConnectionShape InstanceName="ByteFlip.In" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_ARC" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_FCnt" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder.APASts_Prtctd_PDU_AE44SP_MAC" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder_PCSM.APASts_PCSM_PDU_AE44Sts_PCSM" color="0"/>
+      <ConnectionShape InstanceName="number_generator.i_trigger" color="0"/>
+      <ConnectionShape InstanceName="numbers_converter.input" color="0"/>
+      <InputBox InstanceName="StopDistAuth" x="152" y="72" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="MaxVelAuth" x="152" y="88" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="StsAuth" x="152" y="104" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="TransRngReqAuth" x="152" y="136" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="TransRngActvnReqdAuth" x="152" y="152" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="ARCTrigger" x="152" y="120" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="TriggerPCSM" x="152" y="256" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="SetAntireplayCount" x="152" y="272" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <OutputBox InstanceName="PrtctdFrame" x="1280" y="40" z="0" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="PCSMFrame" x="1280" y="296" z="1" reversed="false">
+        <Description/>
+      </OutputBox>
+    </RTBoardView>
+  </MacroComponentModel>
+  <MacroComponentModel Model="AuthLnFllwgHptcStReqs" Version="">
+    <Component InstanceName="Add_MAC_FCnt" Model="Add_MAC_FCnt" Version="1.0.0" x="1008" y="16" z="0">
+      <Input Name="InputFrame" LongName="Add_MAC_FCnt.InputFrame">
+        <Property LongName="Add_MAC_FCnt.InputFrame.readerType" Type="1">0</Property>
+        <Property LongName="Add_MAC_FCnt.InputFrame.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="antireplayCnt" LongName="Add_MAC_FCnt.antireplayCnt">
+        <Property LongName="Add_MAC_FCnt.antireplayCnt.readerType" Type="1">0</Property>
+        <Property LongName="Add_MAC_FCnt.antireplayCnt.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="OutputFrame" LongName="Add_MAC_FCnt.OutputFrame">
+        <Property LongName="Add_MAC_FCnt.OutputFrame.fifosize" Type="1">16</Property>
+        <Property LongName="Add_MAC_FCnt.OutputFrame.periodic" Type="0">false</Property>
+        <Property LongName="Add_MAC_FCnt.OutputFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Add_MAC_FCnt.keyVal" Type="3"><![CDATA[00000000000000000000000000000000]]></Property>
+      <Property LongName="Add_MAC_FCnt.MACLength" Type="1">27</Property>
+      <Property LongName="Add_MAC_FCnt.FCntLength" Type="1">5</Property>
+      <Property LongName="Add_MAC_FCnt.threaded" Type="0">true</Property>
+      <Property LongName="Add_MAC_FCnt.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="AliveRollingCounter" Model="AliveRollingCounter" Version="1.0.0" x="232" y="160" z="0">
+      <Input Name="Trigger" LongName="AliveRollingCounter.Trigger">
+        <Property LongName="AliveRollingCounter.Trigger.readerType" Type="1">0</Property>
+        <Property LongName="AliveRollingCounter.Trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="ARC" LongName="AliveRollingCounter.ARC">
+        <Property LongName="AliveRollingCounter.ARC.fifosize" Type="1">16</Property>
+        <Property LongName="AliveRollingCounter.ARC.periodic" Type="0">false</Property>
+        <Property LongName="AliveRollingCounter.ARC.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="AliveRollingCounter.threaded" Type="0">true</Property>
+      <Property LongName="AliveRollingCounter.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="AntireplayCounter" Model="AntireplayCounter" Version="1.0.0" x="768" y="312" z="0">
+      <Input Name="Trigger" LongName="AntireplayCounter.Trigger">
+        <Property LongName="AntireplayCounter.Trigger.readerType" Type="1">0</Property>
+        <Property LongName="AntireplayCounter.Trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="TriggerPCSM" LongName="AntireplayCounter.TriggerPCSM">
+        <Property LongName="AntireplayCounter.TriggerPCSM.readerType" Type="1">0</Property>
+        <Property LongName="AntireplayCounter.TriggerPCSM.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SetCount" LongName="AntireplayCounter.SetCount">
+        <Property LongName="AntireplayCounter.SetCount.readerType" Type="1">0</Property>
+        <Property LongName="AntireplayCounter.SetCount.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="Count" LongName="AntireplayCounter.Count">
+        <Property LongName="AntireplayCounter.Count.fifosize" Type="1">16</Property>
+        <Property LongName="AntireplayCounter.Count.periodic" Type="0">false</Property>
+        <Property LongName="AntireplayCounter.Count.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="CountPCSM" LongName="AntireplayCounter.CountPCSM">
+        <Property LongName="AntireplayCounter.CountPCSM.fifosize" Type="1">16</Property>
+        <Property LongName="AntireplayCounter.CountPCSM.periodic" Type="0">false</Property>
+        <Property LongName="AntireplayCounter.CountPCSM.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="AntireplayCounter.Counter_Value_File" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="AntireplayCounter.threaded" Type="0">true</Property>
+      <Property LongName="AntireplayCounter.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="ByteFlip" Model="ByteFlip" Version="1.0.0" x="936" y="368" z="0">
+      <Input Name="In" LongName="ByteFlip.In">
+        <Property LongName="ByteFlip.In.readerType" Type="1">0</Property>
+        <Property LongName="ByteFlip.In.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="Out" LongName="ByteFlip.Out">
+        <Property LongName="ByteFlip.Out.fifosize" Type="1">16</Property>
+        <Property LongName="ByteFlip.Out.periodic" Type="0">false</Property>
+        <Property LongName="ByteFlip.Out.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="ByteFlip.threaded" Type="0">true</Property>
+      <Property LongName="ByteFlip.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="CANFDEncoder" Model="CANFDEncoder" Version="3.1.0" x="680" y="16" z="1">
+      <Input Name="LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_MAC" LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_MAC">
+        <Property LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_MAC.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_MAC.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_FCnt" LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_FCnt">
+        <Property LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_FCnt.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_FCnt.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_GnrcHptcStReqSeqNum" LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_GnrcHptcStReqSeqNum">
+        <Property LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_GnrcHptcStReqSeqNum.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_GnrcHptcStReqSeqNum.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_GnrcHptcStReqPuls" LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_GnrcHptcStReqPuls">
+        <Property LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_GnrcHptcStReqPuls.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_GnrcHptcStReqPuls.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_LtHndSdHptcStReqSeqNum" LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_LtHndSdHptcStReqSeqNum">
+        <Property LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_LtHndSdHptcStReqSeqNum.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_LtHndSdHptcStReqSeqNum.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_LtHndSdHptcStReqPuls" LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_LtHndSdHptcStReqPuls">
+        <Property LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_LtHndSdHptcStReqPuls.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_LtHndSdHptcStReqPuls.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_RtHndSdHptcStReqSeqNum" LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_RtHndSdHptcStReqSeqNum">
+        <Property LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_RtHndSdHptcStReqSeqNum.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_RtHndSdHptcStReqSeqNum.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_RtHndSdHptcStReqPuls" LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_RtHndSdHptcStReqPuls">
+        <Property LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_RtHndSdHptcStReqPuls.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_RtHndSdHptcStReqPuls.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_Filler" LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_Filler">
+        <Property LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_Filler.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_Filler.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_ARC" LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_ARC">
+        <Property LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_ARC.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_ARC.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="oCANFDFrame" LongName="CANFDEncoder.oCANFDFrame">
+        <Property LongName="CANFDEncoder.oCANFDFrame.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDEncoder.oCANFDFrame.periodic" Type="0">false</Property>
+        <Property LongName="CANFDEncoder.oCANFDFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="CANFDEncoder.output_as_uniframe" Type="0">false</Property>
+      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder.waitForMessageCompletion" Type="0">true</Property>
+      <Property LongName="CANFDEncoder.show_available" Type="0">false</Property>
+      <Property LongName="CANFDEncoder.selection" Type="3"><![CDATA[LnFllwgHptcStReqs_Prtctd_PDU]]></Property>
+      <Property LongName="CANFDEncoder.maxNbOfInputs" Type="1">30</Property>
+      <Property LongName="CANFDEncoder.readersMode" Type="4"><![CDATA[2|0|fifoReader|samplingReader]]></Property>
+      <Property LongName="CANFDEncoder.verbose" Type="0">false</Property>
+      <Property LongName="CANFDEncoder.threaded" Type="0">true</Property>
+      <Property LongName="CANFDEncoder.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="CANFDEncoder_PCSM" Model="CANFDEncoder" Version="3.1.0" x="1144" y="264" z="1">
+      <Input Name="LnFllwgHptcStReqs_PCSM_PDU_LnFllwgHptcStReqs_PCSM" LongName="CANFDEncoder_PCSM.LnFllwgHptcStReqs_PCSM_PDU_LnFllwgHptcStReqs_PCSM">
+        <Property LongName="CANFDEncoder_PCSM.LnFllwgHptcStReqs_PCSM_PDU_LnFllwgHptcStReqs_PCSM.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder_PCSM.LnFllwgHptcStReqs_PCSM_PDU_LnFllwgHptcStReqs_PCSM.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="oCANFDFrame" LongName="CANFDEncoder_PCSM.oCANFDFrame">
+        <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.periodic" Type="0">false</Property>
+        <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="CANFDEncoder_PCSM.output_as_uniframe" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_PCSM.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder_PCSM.waitForMessageCompletion" Type="0">true</Property>
+      <Property LongName="CANFDEncoder_PCSM.show_available" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_PCSM.selection" Type="3"><![CDATA[LnFllwgHptcStReqs_PCSM]]></Property>
+      <Property LongName="CANFDEncoder_PCSM.maxNbOfInputs" Type="1">30</Property>
+      <Property LongName="CANFDEncoder_PCSM.readersMode" Type="4"><![CDATA[2|0|fifoReader|samplingReader]]></Property>
+      <Property LongName="CANFDEncoder_PCSM.verbose" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_PCSM.threaded" Type="0">true</Property>
+      <Property LongName="CANFDEncoder_PCSM.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="number_generator" Model="number_generator" Version="1.0.3" x="232" y="16" z="0">
+      <Input Name="i_trigger" LongName="number_generator.i_trigger">
+        <Property LongName="number_generator.i_trigger.readerType" Type="1">0</Property>
+        <Property LongName="number_generator.i_trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="o_int64" LongName="number_generator.o_int64">
+        <Property LongName="number_generator.o_int64.fifosize" Type="1">16</Property>
+        <Property LongName="number_generator.o_int64.periodic" Type="0">false</Property>
+        <Property LongName="number_generator.o_int64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="number_generator.p_output_type" Type="4"><![CDATA[10|5|Float32|Float64|Integer8|Integer16|Integer32|Integer64|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="number_generator.p_output_mode" Type="4"><![CDATA[3|2|Once at Start|Periodic|Triggered]]></Property>
+      <Property LongName="number_generator.p_output_on_value_change" Type="0">true</Property>
+      <Property LongName="number_generator.p_vector_size" Type="1">1</Property>
+      <Property LongName="number_generator.p_value_0" Type="3"><![CDATA[0]]></Property>
+      <Property LongName="number_generator.threaded" Type="0">true</Property>
+      <Property LongName="number_generator.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="numbers_converter" Model="numbers_converter" Version="1.1.3" x="1064" y="368" z="0">
+      <Input Name="input" LongName="numbers_converter.input">
+        <Property LongName="numbers_converter.input.readerType" Type="1">0</Property>
+        <Property LongName="numbers_converter.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="numbers_converter.output">
+        <Property LongName="numbers_converter.output.fifosize" Type="1">16</Property>
+        <Property LongName="numbers_converter.output.periodic" Type="0">false</Property>
+        <Property LongName="numbers_converter.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="numbers_converter.outputType" Type="4"><![CDATA[10|1|Integer32|Integer64|Float32|Float64|Integer8|Integer16|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="numbers_converter.threaded" Type="0">false</Property>
+      <Property LongName="numbers_converter.priority" Type="1">128</Property>
+    </Component>
+    <Connection Output="AntireplayCounter.Count" Input="Add_MAC_FCnt.antireplayCnt"/>
+    <Connection Output="CANFDEncoder.oCANFDFrame" Input="Add_MAC_FCnt.InputFrame"/>
+    <Connection Output="CANFDEncoder.oCANFDFrame" Input="AntireplayCounter.Trigger"/>
+    <Connection Output="AntireplayCounter.CountPCSM" Input="ByteFlip.In"/>
+    <Connection Output="AliveRollingCounter.ARC" Input="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_ARC"/>
+    <Connection Output="number_generator.o_int64" Input="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_FCnt"/>
+    <Connection Output="number_generator.o_int64" Input="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_MAC"/>
+    <Connection Output="numbers_converter.output" Input="CANFDEncoder_PCSM.LnFllwgHptcStReqs_PCSM_PDU_LnFllwgHptcStReqs_PCSM"/>
+    <Connection Output="AliveRollingCounter.ARC" Input="number_generator.i_trigger"/>
+    <Connection Output="ByteFlip.Out" Input="numbers_converter.input"/>
+    <Input Name="GnrcHptcStReqSeqNum" Target="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_GnrcHptcStReqSeqNum"/>
+    <Input Name="GnrcHptcStReqPuls" Target="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_GnrcHptcStReqPuls"/>
+    <Input Name="LtHndSdHptcStReqSeqNum" Target="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_LtHndSdHptcStReqSeqNum"/>
+    <Input Name="LtHndSdHptcStReqPuls" Target="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_LtHndSdHptcStReqPuls"/>
+    <Input Name="RtHndSdHptcStReqSeqNum" Target="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_RtHndSdHptcStReqSeqNum"/>
+    <Input Name="RtHndSdHptcStReqPuls" Target="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_RtHndSdHptcStReqPuls"/>
+    <Input Name="Filler" Target="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_Filler"/>
+    <Input Name="ARCTrigger" Target="AliveRollingCounter.Trigger"/>
+    <Input Name="TriggerPCSM" Target="AntireplayCounter.TriggerPCSM"/>
+    <Input Name="SetAntireplayCount" Target="AntireplayCounter.SetCount"/>
+    <Output Name="PrtctdFrame" Target="Add_MAC_FCnt.OutputFrame"/>
+    <Output Name="PCSMFrame" Target="CANFDEncoder_PCSM.oCANFDFrame"/>
+    <Property Name="counter_value_file" Target="AntireplayCounter.Counter_Value_File"/>
+    <RTBoardView ID="JavaStudio1.0">
+      <CommentBox x="6" y="13" z="-1" w="169" h="462" align="5" bgcolor="d2d2d2" fgcolor="0">Inputs</CommentBox>
+      <CommentBox x="351" y="13" z="-1" w="909" h="462" align="5" bgcolor="d2d2d2" fgcolor="0">Message Encoding</CommentBox>
+      <CommentBox x="178" y="13" z="-1" w="168" h="462" align="5" bgcolor="d2d2d2" fgcolor="0">Generators</CommentBox>
+      <CommentBox x="177" y="481" z="-1" w="169" h="73" align="5" bgcolor="d2d2d2" fgcolor="0">MAC and FCnt values don't matter because they are replaced</CommentBox>
+      <CommentBox x="1264" y="13" z="-1" w="121" h="462" align="5" bgcolor="d2d2d2" fgcolor="0">Outputs</CommentBox>
+      <ConnectionShape InstanceName="Add_MAC_FCnt.antireplayCnt" color="0"/>
+      <ConnectionShape InstanceName="Add_MAC_FCnt.InputFrame" color="0"/>
+      <ConnectionShape InstanceName="AntireplayCounter.Trigger" color="0"/>
+      <ConnectionShape InstanceName="ByteFlip.In" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_ARC" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_FCnt" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder.LnFllwgHptcStReqs_Prtctd_PDU_LFHSRP_MAC" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder_PCSM.LnFllwgHptcStReqs_PCSM_PDU_LnFllwgHptcStReqs_PCSM" color="0"/>
+      <ConnectionShape InstanceName="number_generator.i_trigger" color="0"/>
+      <ConnectionShape InstanceName="numbers_converter.input" color="0"/>
+      <InputBox InstanceName="GnrcHptcStReqSeqNum" x="152" y="72" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="GnrcHptcStReqPuls" x="152" y="88" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="LtHndSdHptcStReqSeqNum" x="152" y="104" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="LtHndSdHptcStReqPuls" x="152" y="120" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="RtHndSdHptcStReqSeqNum" x="152" y="136" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="RtHndSdHptcStReqPuls" x="152" y="152" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="Filler" x="152" y="168" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="ARCTrigger" x="152" y="184" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="TriggerPCSM" x="152" y="352" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="SetAntireplayCount" x="152" y="368" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <OutputBox InstanceName="PrtctdFrame" x="1280" y="40" z="0" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="PCSMFrame" x="1280" y="392" z="1" reversed="false">
+        <Description/>
+      </OutputBox>
+    </RTBoardView>
+  </MacroComponentModel>
+  <MacroComponentModel Model="AuthSrlDat141" Version="">
+    <Component InstanceName="Add_MAC_FCnt" Model="Add_MAC_FCnt" Version="1.0.0" x="1008" y="16" z="0">
+      <Input Name="InputFrame" LongName="Add_MAC_FCnt.InputFrame">
+        <Property LongName="Add_MAC_FCnt.InputFrame.readerType" Type="1">0</Property>
+        <Property LongName="Add_MAC_FCnt.InputFrame.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="antireplayCnt" LongName="Add_MAC_FCnt.antireplayCnt">
+        <Property LongName="Add_MAC_FCnt.antireplayCnt.readerType" Type="1">0</Property>
+        <Property LongName="Add_MAC_FCnt.antireplayCnt.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="OutputFrame" LongName="Add_MAC_FCnt.OutputFrame">
+        <Property LongName="Add_MAC_FCnt.OutputFrame.fifosize" Type="1">16</Property>
+        <Property LongName="Add_MAC_FCnt.OutputFrame.periodic" Type="0">false</Property>
+        <Property LongName="Add_MAC_FCnt.OutputFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Add_MAC_FCnt.keyVal" Type="3"><![CDATA[00000000000000000000000000000000]]></Property>
+      <Property LongName="Add_MAC_FCnt.MACLength" Type="1">32</Property>
+      <Property LongName="Add_MAC_FCnt.FCntLength" Type="1">5</Property>
+      <Property LongName="Add_MAC_FCnt.threaded" Type="0">true</Property>
+      <Property LongName="Add_MAC_FCnt.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="AliveRollingCounter" Model="AliveRollingCounter" Version="1.0.0" x="232" y="144" z="0">
+      <Input Name="Trigger" LongName="AliveRollingCounter.Trigger">
+        <Property LongName="AliveRollingCounter.Trigger.readerType" Type="1">0</Property>
+        <Property LongName="AliveRollingCounter.Trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="ARC" LongName="AliveRollingCounter.ARC">
+        <Property LongName="AliveRollingCounter.ARC.fifosize" Type="1">16</Property>
+        <Property LongName="AliveRollingCounter.ARC.periodic" Type="0">false</Property>
+        <Property LongName="AliveRollingCounter.ARC.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="AliveRollingCounter.threaded" Type="0">true</Property>
+      <Property LongName="AliveRollingCounter.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="AntireplayCounter" Model="AntireplayCounter" Version="1.0.0" x="768" y="216" z="0">
+      <Input Name="Trigger" LongName="AntireplayCounter.Trigger">
+        <Property LongName="AntireplayCounter.Trigger.readerType" Type="1">0</Property>
+        <Property LongName="AntireplayCounter.Trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="TriggerPCSM" LongName="AntireplayCounter.TriggerPCSM">
+        <Property LongName="AntireplayCounter.TriggerPCSM.readerType" Type="1">0</Property>
+        <Property LongName="AntireplayCounter.TriggerPCSM.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SetCount" LongName="AntireplayCounter.SetCount">
+        <Property LongName="AntireplayCounter.SetCount.readerType" Type="1">0</Property>
+        <Property LongName="AntireplayCounter.SetCount.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="Count" LongName="AntireplayCounter.Count">
+        <Property LongName="AntireplayCounter.Count.fifosize" Type="1">16</Property>
+        <Property LongName="AntireplayCounter.Count.periodic" Type="0">false</Property>
+        <Property LongName="AntireplayCounter.Count.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="CountPCSM" LongName="AntireplayCounter.CountPCSM">
+        <Property LongName="AntireplayCounter.CountPCSM.fifosize" Type="1">16</Property>
+        <Property LongName="AntireplayCounter.CountPCSM.periodic" Type="0">false</Property>
+        <Property LongName="AntireplayCounter.CountPCSM.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="AntireplayCounter.Counter_Value_File" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="AntireplayCounter.threaded" Type="0">true</Property>
+      <Property LongName="AntireplayCounter.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="ByteFlip" Model="ByteFlip" Version="1.0.0" x="936" y="272" z="0">
+      <Input Name="In" LongName="ByteFlip.In">
+        <Property LongName="ByteFlip.In.readerType" Type="1">0</Property>
+        <Property LongName="ByteFlip.In.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="Out" LongName="ByteFlip.Out">
+        <Property LongName="ByteFlip.Out.fifosize" Type="1">16</Property>
+        <Property LongName="ByteFlip.Out.periodic" Type="0">false</Property>
+        <Property LongName="ByteFlip.Out.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="ByteFlip.threaded" Type="0">true</Property>
+      <Property LongName="ByteFlip.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="CANFDEncoder" Model="CANFDEncoder" Version="3.1.0" x="680" y="16" z="1">
+      <Input Name="SrlDat141_Prtctd_PDU_SD141P_MAC" LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SD141P_MAC">
+        <Property LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SD141P_MAC.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SD141P_MAC.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat141_Prtctd_PDU_SD141P_FCnt" LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SD141P_FCnt">
+        <Property LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SD141P_FCnt.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SD141P_FCnt.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat141_Prtctd_PDU_SuprRmtPrkPrplSysTrqReq" LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SuprRmtPrkPrplSysTrqReq">
+        <Property LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SuprRmtPrkPrplSysTrqReq.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SuprRmtPrkPrplSysTrqReq.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat141_Prtctd_PDU_SuprRmtPrkBrkTrqReq" LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SuprRmtPrkBrkTrqReq">
+        <Property LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SuprRmtPrkBrkTrqReq.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SuprRmtPrkBrkTrqReq.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat141_Prtctd_PDU_SuprRmtPrkFricBrkTrqReqTyp" LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SuprRmtPrkFricBrkTrqReqTyp">
+        <Property LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SuprRmtPrkFricBrkTrqReqTyp.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SuprRmtPrkFricBrkTrqReqTyp.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat141_Prtctd_PDU_SuprRmtPrkElecPrkBrkReq" LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SuprRmtPrkElecPrkBrkReq">
+        <Property LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SuprRmtPrkElecPrkBrkReq.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SuprRmtPrkElecPrkBrkReq.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat141_Prtctd_PDU_SD141P_Filler" LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SD141P_Filler">
+        <Property LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SD141P_Filler.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SD141P_Filler.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat141_Prtctd_PDU_SuprRmtPrkPrplSysActvnReqd" LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SuprRmtPrkPrplSysActvnReqd">
+        <Property LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SuprRmtPrkPrplSysActvnReqd.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SuprRmtPrkPrplSysActvnReqd.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat141_Prtctd_PDU_SD141P_ARC" LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SD141P_ARC">
+        <Property LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SD141P_ARC.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat141_Prtctd_PDU_SD141P_ARC.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="oCANFDFrame" LongName="CANFDEncoder.oCANFDFrame">
+        <Property LongName="CANFDEncoder.oCANFDFrame.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDEncoder.oCANFDFrame.periodic" Type="0">false</Property>
+        <Property LongName="CANFDEncoder.oCANFDFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="CANFDEncoder.output_as_uniframe" Type="0">false</Property>
+      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder.waitForMessageCompletion" Type="0">true</Property>
+      <Property LongName="CANFDEncoder.show_available" Type="0">false</Property>
+      <Property LongName="CANFDEncoder.selection" Type="3"><![CDATA[SrlDat141_Prtctd_PDU]]></Property>
+      <Property LongName="CANFDEncoder.maxNbOfInputs" Type="1">30</Property>
+      <Property LongName="CANFDEncoder.readersMode" Type="4"><![CDATA[2|0|fifoReader|samplingReader]]></Property>
+      <Property LongName="CANFDEncoder.verbose" Type="0">false</Property>
+      <Property LongName="CANFDEncoder.threaded" Type="0">true</Property>
+      <Property LongName="CANFDEncoder.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="CANFDEncoder_PCSM" Model="CANFDEncoder" Version="3.1.0" x="1144" y="168" z="1">
+      <Input Name="SrlDat141_PCSM_PDU_SrlDat141_PCSM" LongName="CANFDEncoder_PCSM.SrlDat141_PCSM_PDU_SrlDat141_PCSM">
+        <Property LongName="CANFDEncoder_PCSM.SrlDat141_PCSM_PDU_SrlDat141_PCSM.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder_PCSM.SrlDat141_PCSM_PDU_SrlDat141_PCSM.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="oCANFDFrame" LongName="CANFDEncoder_PCSM.oCANFDFrame">
+        <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.periodic" Type="0">false</Property>
+        <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="CANFDEncoder_PCSM.output_as_uniframe" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_PCSM.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder_PCSM.waitForMessageCompletion" Type="0">true</Property>
+      <Property LongName="CANFDEncoder_PCSM.show_available" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_PCSM.selection" Type="3"><![CDATA[SrlDat141_PCSM]]></Property>
+      <Property LongName="CANFDEncoder_PCSM.maxNbOfInputs" Type="1">30</Property>
+      <Property LongName="CANFDEncoder_PCSM.readersMode" Type="4"><![CDATA[2|0|fifoReader|samplingReader]]></Property>
+      <Property LongName="CANFDEncoder_PCSM.verbose" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_PCSM.threaded" Type="0">true</Property>
+      <Property LongName="CANFDEncoder_PCSM.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="number_generator" Model="number_generator" Version="1.0.3" x="232" y="16" z="0">
+      <Input Name="i_trigger" LongName="number_generator.i_trigger">
+        <Property LongName="number_generator.i_trigger.readerType" Type="1">0</Property>
+        <Property LongName="number_generator.i_trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="o_int64" LongName="number_generator.o_int64">
+        <Property LongName="number_generator.o_int64.fifosize" Type="1">16</Property>
+        <Property LongName="number_generator.o_int64.periodic" Type="0">false</Property>
+        <Property LongName="number_generator.o_int64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="number_generator.p_output_type" Type="4"><![CDATA[10|5|Float32|Float64|Integer8|Integer16|Integer32|Integer64|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="number_generator.p_output_mode" Type="4"><![CDATA[3|2|Once at Start|Periodic|Triggered]]></Property>
+      <Property LongName="number_generator.p_output_on_value_change" Type="0">true</Property>
+      <Property LongName="number_generator.p_vector_size" Type="1">1</Property>
+      <Property LongName="number_generator.p_value_0" Type="3"><![CDATA[0]]></Property>
+      <Property LongName="number_generator.threaded" Type="0">true</Property>
+      <Property LongName="number_generator.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="numbers_converter" Model="numbers_converter" Version="1.1.3" x="1064" y="272" z="0">
+      <Input Name="input" LongName="numbers_converter.input">
+        <Property LongName="numbers_converter.input.readerType" Type="1">0</Property>
+        <Property LongName="numbers_converter.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="numbers_converter.output">
+        <Property LongName="numbers_converter.output.fifosize" Type="1">16</Property>
+        <Property LongName="numbers_converter.output.periodic" Type="0">false</Property>
+        <Property LongName="numbers_converter.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="numbers_converter.outputType" Type="4"><![CDATA[10|1|Integer32|Integer64|Float32|Float64|Integer8|Integer16|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="numbers_converter.threaded" Type="0">false</Property>
+      <Property LongName="numbers_converter.priority" Type="1">128</Property>
+    </Component>
+    <Connection Output="AntireplayCounter.Count" Input="Add_MAC_FCnt.antireplayCnt"/>
+    <Connection Output="CANFDEncoder.oCANFDFrame" Input="Add_MAC_FCnt.InputFrame"/>
+    <Connection Output="CANFDEncoder.oCANFDFrame" Input="AntireplayCounter.Trigger"/>
+    <Connection Output="AntireplayCounter.CountPCSM" Input="ByteFlip.In"/>
+    <Connection Output="AliveRollingCounter.ARC" Input="CANFDEncoder.SrlDat141_Prtctd_PDU_SD141P_ARC"/>
+    <Connection Output="number_generator.o_int64" Input="CANFDEncoder.SrlDat141_Prtctd_PDU_SD141P_FCnt"/>
+    <Connection Output="number_generator.o_int64" Input="CANFDEncoder.SrlDat141_Prtctd_PDU_SD141P_MAC"/>
+    <Connection Output="numbers_converter.output" Input="CANFDEncoder_PCSM.SrlDat141_PCSM_PDU_SrlDat141_PCSM"/>
+    <Connection Output="AliveRollingCounter.ARC" Input="number_generator.i_trigger"/>
+    <Connection Output="ByteFlip.Out" Input="numbers_converter.input"/>
+    <Input Name="SuprRmtPrkPrplSysTrqReq" Target="CANFDEncoder.SrlDat141_Prtctd_PDU_SuprRmtPrkPrplSysTrqReq"/>
+    <Input Name="SuprRmtPrkBrkTrqReq" Target="CANFDEncoder.SrlDat141_Prtctd_PDU_SuprRmtPrkBrkTrqReq"/>
+    <Input Name="SuprRmtPrkFricBrkTrqReqTyp" Target="CANFDEncoder.SrlDat141_Prtctd_PDU_SuprRmtPrkFricBrkTrqReqTyp"/>
+    <Input Name="SuprRmtPrkElecPrkBrkReq" Target="CANFDEncoder.SrlDat141_Prtctd_PDU_SuprRmtPrkElecPrkBrkReq"/>
+    <Input Name="Filler" Target="CANFDEncoder.SrlDat141_Prtctd_PDU_SD141P_Filler"/>
+    <Input Name="SuprRmtPrkPrplSysActvnReqd" Target="CANFDEncoder.SrlDat141_Prtctd_PDU_SuprRmtPrkPrplSysActvnReqd"/>
+    <Input Name="ARCTrigger" Target="AliveRollingCounter.Trigger"/>
+    <Input Name="TriggerPCSM" Target="AntireplayCounter.TriggerPCSM"/>
+    <Input Name="SetAntireplayCount" Target="AntireplayCounter.SetCount"/>
+    <Output Name="PrtctdFrame" Target="Add_MAC_FCnt.OutputFrame"/>
+    <Output Name="PCSMFrame" Target="CANFDEncoder_PCSM.oCANFDFrame"/>
+    <Property Name="counter_value_file" Target="AntireplayCounter.Counter_Value_File"/>
+    <RTBoardView ID="JavaStudio1.0">
+      <CommentBox x="5" y="13" z="-1" w="169" h="364" align="5" bgcolor="d2d2d2" fgcolor="0">Inputs</CommentBox>
+      <CommentBox x="351" y="13" z="-1" w="909" h="364" align="5" bgcolor="d2d2d2" fgcolor="0">Message Encoding</CommentBox>
+      <CommentBox x="178" y="13" z="-1" w="168" h="364" align="5" bgcolor="d2d2d2" fgcolor="0">Generators</CommentBox>
+      <CommentBox x="177" y="385" z="-1" w="169" h="73" align="5" bgcolor="d2d2d2" fgcolor="0">MAC and FCnt values don't matter because they are replaced</CommentBox>
+      <CommentBox x="1264" y="13" z="-1" w="121" h="364" align="5" bgcolor="d2d2d2" fgcolor="0">Outputs</CommentBox>
+      <ConnectionShape InstanceName="Add_MAC_FCnt.antireplayCnt" color="0"/>
+      <ConnectionShape InstanceName="Add_MAC_FCnt.InputFrame" color="0"/>
+      <ConnectionShape InstanceName="AntireplayCounter.Trigger" color="0"/>
+      <ConnectionShape InstanceName="ByteFlip.In" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder.SrlDat141_Prtctd_PDU_SD141P_ARC" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder.SrlDat141_Prtctd_PDU_SD141P_FCnt" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder.SrlDat141_Prtctd_PDU_SD141P_MAC" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder_PCSM.SrlDat141_PCSM_PDU_SrlDat141_PCSM" color="0"/>
+      <ConnectionShape InstanceName="number_generator.i_trigger" color="0"/>
+      <ConnectionShape InstanceName="numbers_converter.input" color="0"/>
+      <InputBox InstanceName="SuprRmtPrkPrplSysTrqReq" x="152" y="72" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="SuprRmtPrkBrkTrqReq" x="152" y="88" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="SuprRmtPrkFricBrkTrqReqTyp" x="152" y="104" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="SuprRmtPrkElecPrkBrkReq" x="152" y="120" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="Filler" x="152" y="136" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="SuprRmtPrkPrplSysActvnReqd" x="152" y="152" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="ARCTrigger" x="152" y="168" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="TriggerPCSM" x="152" y="256" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="SetAntireplayCount" x="152" y="272" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <OutputBox InstanceName="PrtctdFrame" x="1280" y="40" z="0" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="PCSMFrame" x="1280" y="296" z="1" reversed="false">
+        <Description/>
+      </OutputBox>
+    </RTBoardView>
+  </MacroComponentModel>
+  <MacroComponentModel Model="AuthSrlDat160" Version="">
+    <Component InstanceName="Add_MAC_FCnt" Model="Add_MAC_FCnt" Version="1.0.0" x="1008" y="16" z="0">
+      <Input Name="InputFrame" LongName="Add_MAC_FCnt.InputFrame">
+        <Property LongName="Add_MAC_FCnt.InputFrame.readerType" Type="1">0</Property>
+        <Property LongName="Add_MAC_FCnt.InputFrame.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="antireplayCnt" LongName="Add_MAC_FCnt.antireplayCnt">
+        <Property LongName="Add_MAC_FCnt.antireplayCnt.readerType" Type="1">0</Property>
+        <Property LongName="Add_MAC_FCnt.antireplayCnt.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="OutputFrame" LongName="Add_MAC_FCnt.OutputFrame">
+        <Property LongName="Add_MAC_FCnt.OutputFrame.fifosize" Type="1">16</Property>
+        <Property LongName="Add_MAC_FCnt.OutputFrame.periodic" Type="0">false</Property>
+        <Property LongName="Add_MAC_FCnt.OutputFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Add_MAC_FCnt.keyVal" Type="3"><![CDATA[00000000000000000000000000000000]]></Property>
+      <Property LongName="Add_MAC_FCnt.MACLength" Type="1">32</Property>
+      <Property LongName="Add_MAC_FCnt.FCntLength" Type="1">5</Property>
+      <Property LongName="Add_MAC_FCnt.threaded" Type="0">true</Property>
+      <Property LongName="Add_MAC_FCnt.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="AliveRollingCounter" Model="AliveRollingCounter" Version="1.0.0" x="232" y="160" z="0">
+      <Input Name="Trigger" LongName="AliveRollingCounter.Trigger">
+        <Property LongName="AliveRollingCounter.Trigger.readerType" Type="1">0</Property>
+        <Property LongName="AliveRollingCounter.Trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="ARC" LongName="AliveRollingCounter.ARC">
+        <Property LongName="AliveRollingCounter.ARC.fifosize" Type="1">16</Property>
+        <Property LongName="AliveRollingCounter.ARC.periodic" Type="0">false</Property>
+        <Property LongName="AliveRollingCounter.ARC.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="AliveRollingCounter.threaded" Type="0">true</Property>
+      <Property LongName="AliveRollingCounter.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="AntireplayCounter" Model="AntireplayCounter" Version="1.0.0" x="768" y="216" z="0">
+      <Input Name="Trigger" LongName="AntireplayCounter.Trigger">
+        <Property LongName="AntireplayCounter.Trigger.readerType" Type="1">0</Property>
+        <Property LongName="AntireplayCounter.Trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="TriggerPCSM" LongName="AntireplayCounter.TriggerPCSM">
+        <Property LongName="AntireplayCounter.TriggerPCSM.readerType" Type="1">0</Property>
+        <Property LongName="AntireplayCounter.TriggerPCSM.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SetCount" LongName="AntireplayCounter.SetCount">
+        <Property LongName="AntireplayCounter.SetCount.readerType" Type="1">0</Property>
+        <Property LongName="AntireplayCounter.SetCount.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="Count" LongName="AntireplayCounter.Count">
+        <Property LongName="AntireplayCounter.Count.fifosize" Type="1">16</Property>
+        <Property LongName="AntireplayCounter.Count.periodic" Type="0">false</Property>
+        <Property LongName="AntireplayCounter.Count.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="CountPCSM" LongName="AntireplayCounter.CountPCSM">
+        <Property LongName="AntireplayCounter.CountPCSM.fifosize" Type="1">16</Property>
+        <Property LongName="AntireplayCounter.CountPCSM.periodic" Type="0">false</Property>
+        <Property LongName="AntireplayCounter.CountPCSM.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="AntireplayCounter.Counter_Value_File" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="AntireplayCounter.threaded" Type="0">true</Property>
+      <Property LongName="AntireplayCounter.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="ByteFlip" Model="ByteFlip" Version="1.0.0" x="936" y="272" z="0">
+      <Input Name="In" LongName="ByteFlip.In">
+        <Property LongName="ByteFlip.In.readerType" Type="1">0</Property>
+        <Property LongName="ByteFlip.In.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="Out" LongName="ByteFlip.Out">
+        <Property LongName="ByteFlip.Out.fifosize" Type="1">16</Property>
+        <Property LongName="ByteFlip.Out.periodic" Type="0">false</Property>
+        <Property LongName="ByteFlip.Out.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="ByteFlip.threaded" Type="0">true</Property>
+      <Property LongName="ByteFlip.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="CANFDEncoder" Model="CANFDEncoder" Version="3.1.0" x="680" y="16" z="1">
+      <Input Name="SrlDat160_Prtctd_PDU_SD160P_MAC" LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_MAC">
+        <Property LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_MAC.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_MAC.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat160_Prtctd_PDU_SD160P_FCnt" LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_FCnt">
+        <Property LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_FCnt.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_FCnt.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat160_Prtctd_PDU_AASILASStrgReqAngVal" LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_AASILASStrgReqAngVal">
+        <Property LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_AASILASStrgReqAngVal.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_AASILASStrgReqAngVal.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat160_Prtctd_PDU_AASILASStrgReqHiResTrqVal" LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_AASILASStrgReqHiResTrqVal">
+        <Property LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_AASILASStrgReqHiResTrqVal.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_AASILASStrgReqHiResTrqVal.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat160_Prtctd_PDU_AASILASStrgReqLnFllwgRrStrgInhb" LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_AASILASStrgReqLnFllwgRrStrgInhb">
+        <Property LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_AASILASStrgReqLnFllwgRrStrgInhb.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_AASILASStrgReqLnFllwgRrStrgInhb.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat160_Prtctd_PDU_AASILASStrgReqSts" LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_AASILASStrgReqSts">
+        <Property LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_AASILASStrgReqSts.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_AASILASStrgReqSts.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat160_Prtctd_PDU_AASILASStrgReqAFtr" LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_AASILASStrgReqAFtr">
+        <Property LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_AASILASStrgReqAFtr.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_AASILASStrgReqAFtr.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat160_Prtctd_PDU_SD160P_Filler" LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_Filler">
+        <Property LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_Filler.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_Filler.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat160_Prtctd_PDU_AASILASStrgReqTyp" LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_AASILASStrgReqTyp">
+        <Property LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_AASILASStrgReqTyp.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_AASILASStrgReqTyp.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat160_Prtctd_PDU_SD160P_ARC" LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_ARC">
+        <Property LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_ARC.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_ARC.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="oCANFDFrame" LongName="CANFDEncoder.oCANFDFrame">
+        <Property LongName="CANFDEncoder.oCANFDFrame.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDEncoder.oCANFDFrame.periodic" Type="0">false</Property>
+        <Property LongName="CANFDEncoder.oCANFDFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="CANFDEncoder.output_as_uniframe" Type="0">false</Property>
+      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder.waitForMessageCompletion" Type="0">true</Property>
+      <Property LongName="CANFDEncoder.show_available" Type="0">false</Property>
+      <Property LongName="CANFDEncoder.selection" Type="3"><![CDATA[SrlDat160_Prtctd_PDU]]></Property>
+      <Property LongName="CANFDEncoder.maxNbOfInputs" Type="1">30</Property>
+      <Property LongName="CANFDEncoder.readersMode" Type="4"><![CDATA[2|0|fifoReader|samplingReader]]></Property>
+      <Property LongName="CANFDEncoder.verbose" Type="0">false</Property>
+      <Property LongName="CANFDEncoder.threaded" Type="0">true</Property>
+      <Property LongName="CANFDEncoder.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="CANFDEncoder_PCSM" Model="CANFDEncoder" Version="3.1.0" x="1144" y="168" z="1">
+      <Input Name="SrlDat160_PCSM_PDU_SrlDat160_PCSM" LongName="CANFDEncoder_PCSM.SrlDat160_PCSM_PDU_SrlDat160_PCSM">
+        <Property LongName="CANFDEncoder_PCSM.SrlDat160_PCSM_PDU_SrlDat160_PCSM.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder_PCSM.SrlDat160_PCSM_PDU_SrlDat160_PCSM.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="oCANFDFrame" LongName="CANFDEncoder_PCSM.oCANFDFrame">
+        <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.periodic" Type="0">false</Property>
+        <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="CANFDEncoder_PCSM.output_as_uniframe" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_PCSM.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder_PCSM.waitForMessageCompletion" Type="0">true</Property>
+      <Property LongName="CANFDEncoder_PCSM.show_available" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_PCSM.selection" Type="3"><![CDATA[SrlDat160_PCSM]]></Property>
+      <Property LongName="CANFDEncoder_PCSM.maxNbOfInputs" Type="1">30</Property>
+      <Property LongName="CANFDEncoder_PCSM.readersMode" Type="4"><![CDATA[2|0|fifoReader|samplingReader]]></Property>
+      <Property LongName="CANFDEncoder_PCSM.verbose" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_PCSM.threaded" Type="0">true</Property>
+      <Property LongName="CANFDEncoder_PCSM.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="CANFrameViewer_1" Model="CANFrameViewer" Version="1.6.0" x="848" y="80" z="0">
+      <Input Name="input0" LongName="CANFrameViewer_1.input0">
+        <Property LongName="CANFrameViewer_1.input0.readerType" Type="1">0</Property>
+        <Property LongName="CANFrameViewer_1.input0.subsampling" Type="1">1</Property>
+      </Input>
+      <Property LongName="CANFrameViewer_1.nbInputs" Type="1">1</Property>
+      <Property LongName="CANFrameViewer_1.nbMaxFrames" Type="1">0</Property>
+      <ReadOnlyProperty LongName="CANFrameViewer_1.resize" Type="0">true</ReadOnlyProperty>
+      <Property LongName="CANFrameViewer_1.title" Type="3"><![CDATA[CAN frame viewer]]></Property>
+      <Property LongName="CANFrameViewer_1.x" Type="1">0</Property>
+      <Property LongName="CANFrameViewer_1.y" Type="1">0</Property>
+      <Property LongName="CANFrameViewer_1.width" Type="1">320</Property>
+      <Property LongName="CANFrameViewer_1.height" Type="1">120</Property>
+      <Property LongName="CANFrameViewer_1.alwaysOnTop" Type="0">true</Property>
+      <Property LongName="CANFrameViewer_1.threaded" Type="0">true</Property>
+      <Property LongName="CANFrameViewer_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="number_generator" Model="number_generator" Version="1.0.3" x="232" y="16" z="0">
+      <Input Name="i_trigger" LongName="number_generator.i_trigger">
+        <Property LongName="number_generator.i_trigger.readerType" Type="1">0</Property>
+        <Property LongName="number_generator.i_trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="o_int64" LongName="number_generator.o_int64">
+        <Property LongName="number_generator.o_int64.fifosize" Type="1">16</Property>
+        <Property LongName="number_generator.o_int64.periodic" Type="0">false</Property>
+        <Property LongName="number_generator.o_int64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="number_generator.p_output_type" Type="4"><![CDATA[10|5|Float32|Float64|Integer8|Integer16|Integer32|Integer64|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="number_generator.p_output_mode" Type="4"><![CDATA[3|2|Once at Start|Periodic|Triggered]]></Property>
+      <Property LongName="number_generator.p_output_on_value_change" Type="0">true</Property>
+      <Property LongName="number_generator.p_vector_size" Type="1">1</Property>
+      <Property LongName="number_generator.p_value_0" Type="3"><![CDATA[0]]></Property>
+      <Property LongName="number_generator.threaded" Type="0">true</Property>
+      <Property LongName="number_generator.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="numbers_converter" Model="numbers_converter" Version="1.1.3" x="1064" y="272" z="0">
+      <Input Name="input" LongName="numbers_converter.input">
+        <Property LongName="numbers_converter.input.readerType" Type="1">0</Property>
+        <Property LongName="numbers_converter.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="numbers_converter.output">
+        <Property LongName="numbers_converter.output.fifosize" Type="1">16</Property>
+        <Property LongName="numbers_converter.output.periodic" Type="0">false</Property>
+        <Property LongName="numbers_converter.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="numbers_converter.outputType" Type="4"><![CDATA[10|1|Integer32|Integer64|Float32|Float64|Integer8|Integer16|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="numbers_converter.threaded" Type="0">false</Property>
+      <Property LongName="numbers_converter.priority" Type="1">128</Property>
+    </Component>
+    <Connection Output="AntireplayCounter.Count" Input="Add_MAC_FCnt.antireplayCnt"/>
+    <Connection Output="CANFDEncoder.oCANFDFrame" Input="Add_MAC_FCnt.InputFrame"/>
+    <Connection Output="CANFDEncoder.oCANFDFrame" Input="AntireplayCounter.Trigger"/>
+    <Connection Output="AntireplayCounter.CountPCSM" Input="ByteFlip.In"/>
+    <Connection Output="AliveRollingCounter.ARC" Input="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_ARC"/>
+    <Connection Output="number_generator.o_int64" Input="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_FCnt"/>
+    <Connection Output="number_generator.o_int64" Input="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_MAC"/>
+    <Connection Output="numbers_converter.output" Input="CANFDEncoder_PCSM.SrlDat160_PCSM_PDU_SrlDat160_PCSM"/>
+    <Connection Output="CANFDEncoder.oCANFDFrame" Input="CANFrameViewer_1.input0"/>
+    <Connection Output="AliveRollingCounter.ARC" Input="number_generator.i_trigger"/>
+    <Connection Output="ByteFlip.Out" Input="numbers_converter.input"/>
+    <Input Name="AASILASStrgReqAngVal" Target="CANFDEncoder.SrlDat160_Prtctd_PDU_AASILASStrgReqAngVal"/>
+    <Input Name="AASILASStrgReqHiResTrqVal" Target="CANFDEncoder.SrlDat160_Prtctd_PDU_AASILASStrgReqHiResTrqVal"/>
+    <Input Name="AASILASStrgReqLnFllwgRrStrgInhb" Target="CANFDEncoder.SrlDat160_Prtctd_PDU_AASILASStrgReqLnFllwgRrStrgInhb"/>
+    <Input Name="AASILASStrgReqSts" Target="CANFDEncoder.SrlDat160_Prtctd_PDU_AASILASStrgReqSts"/>
+    <Input Name="AASILASStrgReqAFtr" Target="CANFDEncoder.SrlDat160_Prtctd_PDU_AASILASStrgReqAFtr"/>
+    <Input Name="Filler" Target="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_Filler"/>
+    <Input Name="AASILASStrgReqTyp" Target="CANFDEncoder.SrlDat160_Prtctd_PDU_AASILASStrgReqTyp"/>
+    <Input Name="ARCTrigger" Target="AliveRollingCounter.Trigger"/>
+    <Input Name="TriggerPCSM" Target="AntireplayCounter.TriggerPCSM"/>
+    <Input Name="SetAntireplayCount" Target="AntireplayCounter.SetCount"/>
+    <Output Name="PrtctdFrame" Target="Add_MAC_FCnt.OutputFrame"/>
+    <Output Name="PCSMFrame" Target="CANFDEncoder_PCSM.oCANFDFrame"/>
+    <Property Name="counter_value_file" Target="AntireplayCounter.Counter_Value_File"/>
+    <RTBoardView ID="JavaStudio1.0">
+      <CommentBox x="5" y="13" z="-1" w="169" h="364" align="5" bgcolor="d2d2d2" fgcolor="0">Inputs</CommentBox>
+      <CommentBox x="351" y="13" z="-1" w="909" h="364" align="5" bgcolor="d2d2d2" fgcolor="0">Message Encoding</CommentBox>
+      <CommentBox x="178" y="13" z="-1" w="168" h="364" align="5" bgcolor="d2d2d2" fgcolor="0">Generators</CommentBox>
+      <CommentBox x="177" y="385" z="-1" w="169" h="73" align="5" bgcolor="d2d2d2" fgcolor="0">MAC and FCnt values don't matter because they are replaced</CommentBox>
+      <CommentBox x="1264" y="13" z="-1" w="121" h="364" align="5" bgcolor="d2d2d2" fgcolor="0">Outputs</CommentBox>
+      <ConnectionShape InstanceName="Add_MAC_FCnt.antireplayCnt" color="0"/>
+      <ConnectionShape InstanceName="Add_MAC_FCnt.InputFrame" color="0"/>
+      <ConnectionShape InstanceName="AntireplayCounter.Trigger" color="0"/>
+      <ConnectionShape InstanceName="ByteFlip.In" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_ARC" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_FCnt" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_MAC" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder_PCSM.SrlDat160_PCSM_PDU_SrlDat160_PCSM" color="0"/>
+      <ConnectionShape InstanceName="CANFrameViewer_1.input0" color="0"/>
+      <ConnectionShape InstanceName="number_generator.i_trigger" color="0"/>
+      <ConnectionShape InstanceName="numbers_converter.input" color="0"/>
+      <InputBox InstanceName="AASILASStrgReqAngVal" x="152" y="72" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="AASILASStrgReqHiResTrqVal" x="152" y="88" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="AASILASStrgReqLnFllwgRrStrgInhb" x="152" y="104" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="AASILASStrgReqSts" x="152" y="120" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="AASILASStrgReqAFtr" x="152" y="136" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="Filler" x="152" y="152" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="AASILASStrgReqTyp" x="152" y="168" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="ARCTrigger" x="152" y="184" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="TriggerPCSM" x="152" y="256" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="SetAntireplayCount" x="152" y="272" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <OutputBox InstanceName="PrtctdFrame" x="1280" y="40" z="0" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="PCSMFrame" x="1280" y="296" z="1" reversed="false">
+        <Description/>
+      </OutputBox>
+    </RTBoardView>
+  </MacroComponentModel>
+  <MacroComponentModel Model="AuthSrlDat34" Version="">
+    <Component InstanceName="Add_MAC_FCnt" Model="Add_MAC_FCnt" Version="1.0.0" x="1008" y="16" z="0">
+      <Input Name="InputFrame" LongName="Add_MAC_FCnt.InputFrame">
+        <Property LongName="Add_MAC_FCnt.InputFrame.readerType" Type="1">0</Property>
+        <Property LongName="Add_MAC_FCnt.InputFrame.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="antireplayCnt" LongName="Add_MAC_FCnt.antireplayCnt">
+        <Property LongName="Add_MAC_FCnt.antireplayCnt.readerType" Type="1">0</Property>
+        <Property LongName="Add_MAC_FCnt.antireplayCnt.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="OutputFrame" LongName="Add_MAC_FCnt.OutputFrame">
+        <Property LongName="Add_MAC_FCnt.OutputFrame.fifosize" Type="1">16</Property>
+        <Property LongName="Add_MAC_FCnt.OutputFrame.periodic" Type="0">false</Property>
+        <Property LongName="Add_MAC_FCnt.OutputFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Add_MAC_FCnt.keyVal" Type="3"><![CDATA[00000000000000000000000000000000]]></Property>
+      <Property LongName="Add_MAC_FCnt.MACLength" Type="1">27</Property>
+      <Property LongName="Add_MAC_FCnt.FCntLength" Type="1">5</Property>
+      <Property LongName="Add_MAC_FCnt.threaded" Type="0">true</Property>
+      <Property LongName="Add_MAC_FCnt.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="AliveRollingCounter" Model="AliveRollingCounter" Version="1.0.0" x="232" y="176" z="0">
+      <Input Name="Trigger" LongName="AliveRollingCounter.Trigger">
+        <Property LongName="AliveRollingCounter.Trigger.readerType" Type="1">0</Property>
+        <Property LongName="AliveRollingCounter.Trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="ARC" LongName="AliveRollingCounter.ARC">
+        <Property LongName="AliveRollingCounter.ARC.fifosize" Type="1">16</Property>
+        <Property LongName="AliveRollingCounter.ARC.periodic" Type="0">false</Property>
+        <Property LongName="AliveRollingCounter.ARC.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="AliveRollingCounter.threaded" Type="0">true</Property>
+      <Property LongName="AliveRollingCounter.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="AntireplayCounter" Model="AntireplayCounter" Version="1.0.0" x="768" y="312" z="0">
+      <Input Name="Trigger" LongName="AntireplayCounter.Trigger">
+        <Property LongName="AntireplayCounter.Trigger.readerType" Type="1">0</Property>
+        <Property LongName="AntireplayCounter.Trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="TriggerPCSM" LongName="AntireplayCounter.TriggerPCSM">
+        <Property LongName="AntireplayCounter.TriggerPCSM.readerType" Type="1">0</Property>
+        <Property LongName="AntireplayCounter.TriggerPCSM.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SetCount" LongName="AntireplayCounter.SetCount">
+        <Property LongName="AntireplayCounter.SetCount.readerType" Type="1">0</Property>
+        <Property LongName="AntireplayCounter.SetCount.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="Count" LongName="AntireplayCounter.Count">
+        <Property LongName="AntireplayCounter.Count.fifosize" Type="1">16</Property>
+        <Property LongName="AntireplayCounter.Count.periodic" Type="0">false</Property>
+        <Property LongName="AntireplayCounter.Count.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="CountPCSM" LongName="AntireplayCounter.CountPCSM">
+        <Property LongName="AntireplayCounter.CountPCSM.fifosize" Type="1">16</Property>
+        <Property LongName="AntireplayCounter.CountPCSM.periodic" Type="0">false</Property>
+        <Property LongName="AntireplayCounter.CountPCSM.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="AntireplayCounter.Counter_Value_File" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="AntireplayCounter.threaded" Type="0">true</Property>
+      <Property LongName="AntireplayCounter.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="ByteFlip" Model="ByteFlip" Version="1.0.0" x="936" y="368" z="0">
+      <Input Name="In" LongName="ByteFlip.In">
+        <Property LongName="ByteFlip.In.readerType" Type="1">0</Property>
+        <Property LongName="ByteFlip.In.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="Out" LongName="ByteFlip.Out">
+        <Property LongName="ByteFlip.Out.fifosize" Type="1">16</Property>
+        <Property LongName="ByteFlip.Out.periodic" Type="0">false</Property>
+        <Property LongName="ByteFlip.Out.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="ByteFlip.threaded" Type="0">true</Property>
+      <Property LongName="ByteFlip.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="CANFDEncoder" Model="CANFDEncoder" Version="3.1.0" x="680" y="16" z="1">
+      <Input Name="SrlDat34_Prtctd_PDU_SD34P_MAC" LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_MAC">
+        <Property LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_MAC.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_MAC.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat34_Prtctd_PDU_SD34P_FCnt" LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_FCnt">
+        <Property LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_FCnt.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_FCnt.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat34_Prtctd_PDU_ASDRP_LnCntrWrnExtdIndReqAuth" LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_ASDRP_LnCntrWrnExtdIndReqAuth">
+        <Property LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_ASDRP_LnCntrWrnExtdIndReqAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_ASDRP_LnCntrWrnExtdIndReqAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat34_Prtctd_PDU_ASDRP_LnCntrCtlIndReqAuth" LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_ASDRP_LnCntrCtlIndReqAuth">
+        <Property LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_ASDRP_LnCntrCtlIndReqAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_ASDRP_LnCntrCtlIndReqAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat34_Prtctd_PDU_ACGIP_SrrndVsnRLSModeCmdAuth" LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_ACGIP_SrrndVsnRLSModeCmdAuth">
+        <Property LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_ACGIP_SrrndVsnRLSModeCmdAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_ACGIP_SrrndVsnRLSModeCmdAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat34_Prtctd_PDU_ACGIP_LnFllwFltIndcdAtBrkEnAuth" LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_ACGIP_LnFllwFltIndcdAtBrkEnAuth">
+        <Property LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_ACGIP_LnFllwFltIndcdAtBrkEnAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_ACGIP_LnFllwFltIndcdAtBrkEnAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat34_Prtctd_PDU_HMIR1P_LnFllwgLHSChEvntStatAuth" LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_HMIR1P_LnFllwgLHSChEvntStatAuth">
+        <Property LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_HMIR1P_LnFllwgLHSChEvntStatAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_HMIR1P_LnFllwgLHSChEvntStatAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat34_Prtctd_PDU_HMIR1P_LnFllwgGenChEvntStatAuth" LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_HMIR1P_LnFllwgGenChEvntStatAuth">
+        <Property LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_HMIR1P_LnFllwgGenChEvntStatAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_HMIR1P_LnFllwgGenChEvntStatAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat34_Prtctd_PDU_ASTIP_LnCntrVehStopdAuth" LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_ASTIP_LnCntrVehStopdAuth">
+        <Property LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_ASTIP_LnCntrVehStopdAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_ASTIP_LnCntrVehStopdAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat34_Prtctd_PDU_SD34P_Filler" LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_Filler">
+        <Property LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_Filler.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_Filler.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat34_Prtctd_PDU_SD34P_ARC" LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_ARC">
+        <Property LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_ARC.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_ARC.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat34_Prtctd_PDU_HMIR1P_LnFllwgRHSChEvntStatAuth" LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_HMIR1P_LnFllwgRHSChEvntStatAuth">
+        <Property LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_HMIR1P_LnFllwgRHSChEvntStatAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat34_Prtctd_PDU_HMIR1P_LnFllwgRHSChEvntStatAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="oCANFDFrame" LongName="CANFDEncoder.oCANFDFrame">
+        <Property LongName="CANFDEncoder.oCANFDFrame.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDEncoder.oCANFDFrame.periodic" Type="0">false</Property>
+        <Property LongName="CANFDEncoder.oCANFDFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="CANFDEncoder.output_as_uniframe" Type="0">false</Property>
+      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder.waitForMessageCompletion" Type="0">true</Property>
+      <Property LongName="CANFDEncoder.show_available" Type="0">false</Property>
+      <Property LongName="CANFDEncoder.selection" Type="3"><![CDATA[SrlDat34_Prtctd_PDU]]></Property>
+      <Property LongName="CANFDEncoder.maxNbOfInputs" Type="1">30</Property>
+      <Property LongName="CANFDEncoder.readersMode" Type="4"><![CDATA[2|0|fifoReader|samplingReader]]></Property>
+      <Property LongName="CANFDEncoder.verbose" Type="0">false</Property>
+      <Property LongName="CANFDEncoder.threaded" Type="0">true</Property>
+      <Property LongName="CANFDEncoder.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="CANFDEncoder_PCSM" Model="CANFDEncoder" Version="3.1.0" x="1144" y="264" z="1">
+      <Input Name="SrlDat34_PCSM_PDU_SrlDat34_PCSM" LongName="CANFDEncoder_PCSM.SrlDat34_PCSM_PDU_SrlDat34_PCSM">
+        <Property LongName="CANFDEncoder_PCSM.SrlDat34_PCSM_PDU_SrlDat34_PCSM.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder_PCSM.SrlDat34_PCSM_PDU_SrlDat34_PCSM.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="oCANFDFrame" LongName="CANFDEncoder_PCSM.oCANFDFrame">
+        <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.periodic" Type="0">false</Property>
+        <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="CANFDEncoder_PCSM.output_as_uniframe" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_PCSM.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder_PCSM.waitForMessageCompletion" Type="0">true</Property>
+      <Property LongName="CANFDEncoder_PCSM.show_available" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_PCSM.selection" Type="3"><![CDATA[SrlDat34_PCSM]]></Property>
+      <Property LongName="CANFDEncoder_PCSM.maxNbOfInputs" Type="1">30</Property>
+      <Property LongName="CANFDEncoder_PCSM.readersMode" Type="4"><![CDATA[2|0|fifoReader|samplingReader]]></Property>
+      <Property LongName="CANFDEncoder_PCSM.verbose" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_PCSM.threaded" Type="0">true</Property>
+      <Property LongName="CANFDEncoder_PCSM.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="number_generator" Model="number_generator" Version="1.0.3" x="232" y="16" z="0">
+      <Input Name="i_trigger" LongName="number_generator.i_trigger">
+        <Property LongName="number_generator.i_trigger.readerType" Type="1">0</Property>
+        <Property LongName="number_generator.i_trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="o_int64" LongName="number_generator.o_int64">
+        <Property LongName="number_generator.o_int64.fifosize" Type="1">16</Property>
+        <Property LongName="number_generator.o_int64.periodic" Type="0">false</Property>
+        <Property LongName="number_generator.o_int64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="number_generator.p_output_type" Type="4"><![CDATA[10|5|Float32|Float64|Integer8|Integer16|Integer32|Integer64|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="number_generator.p_output_mode" Type="4"><![CDATA[3|2|Once at Start|Periodic|Triggered]]></Property>
+      <Property LongName="number_generator.p_output_on_value_change" Type="0">true</Property>
+      <Property LongName="number_generator.p_vector_size" Type="1">1</Property>
+      <Property LongName="number_generator.p_value_0" Type="3"><![CDATA[0]]></Property>
+      <Property LongName="number_generator.threaded" Type="0">true</Property>
+      <Property LongName="number_generator.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="numbers_converter" Model="numbers_converter" Version="1.1.3" x="1064" y="368" z="0">
+      <Input Name="input" LongName="numbers_converter.input">
+        <Property LongName="numbers_converter.input.readerType" Type="1">0</Property>
+        <Property LongName="numbers_converter.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="numbers_converter.output">
+        <Property LongName="numbers_converter.output.fifosize" Type="1">16</Property>
+        <Property LongName="numbers_converter.output.periodic" Type="0">false</Property>
+        <Property LongName="numbers_converter.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="numbers_converter.outputType" Type="4"><![CDATA[10|1|Integer32|Integer64|Float32|Float64|Integer8|Integer16|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="numbers_converter.threaded" Type="0">false</Property>
+      <Property LongName="numbers_converter.priority" Type="1">128</Property>
+    </Component>
+    <Connection Output="AntireplayCounter.Count" Input="Add_MAC_FCnt.antireplayCnt"/>
+    <Connection Output="CANFDEncoder.oCANFDFrame" Input="Add_MAC_FCnt.InputFrame"/>
+    <Connection Output="CANFDEncoder.oCANFDFrame" Input="AntireplayCounter.Trigger"/>
+    <Connection Output="AntireplayCounter.CountPCSM" Input="ByteFlip.In"/>
+    <Connection Output="AliveRollingCounter.ARC" Input="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_ARC"/>
+    <Connection Output="number_generator.o_int64" Input="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_FCnt"/>
+    <Connection Output="number_generator.o_int64" Input="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_MAC"/>
+    <Connection Output="numbers_converter.output" Input="CANFDEncoder_PCSM.SrlDat34_PCSM_PDU_SrlDat34_PCSM"/>
+    <Connection Output="AliveRollingCounter.ARC" Input="number_generator.i_trigger"/>
+    <Connection Output="ByteFlip.Out" Input="numbers_converter.input"/>
+    <Input Name="LnCntrWrnExtdIndReqAuth" Target="CANFDEncoder.SrlDat34_Prtctd_PDU_ASDRP_LnCntrWrnExtdIndReqAuth"/>
+    <Input Name="LnCntrCtlIndReqAuth" Target="CANFDEncoder.SrlDat34_Prtctd_PDU_ASDRP_LnCntrCtlIndReqAuth"/>
+    <Input Name="SrrndVsnRLSModeCmdAuth" Target="CANFDEncoder.SrlDat34_Prtctd_PDU_ACGIP_SrrndVsnRLSModeCmdAuth"/>
+    <Input Name="LnFllwFltIndcdAtBrkEnAuth" Target="CANFDEncoder.SrlDat34_Prtctd_PDU_ACGIP_LnFllwFltIndcdAtBrkEnAuth"/>
+    <Input Name="LnFllwgLHSChEvntStatAuth" Target="CANFDEncoder.SrlDat34_Prtctd_PDU_HMIR1P_LnFllwgLHSChEvntStatAuth"/>
+    <Input Name="LnFllwgGenChEvntStatAuth" Target="CANFDEncoder.SrlDat34_Prtctd_PDU_HMIR1P_LnFllwgGenChEvntStatAuth"/>
+    <Input Name="LnCntrVehStopdAuth" Target="CANFDEncoder.SrlDat34_Prtctd_PDU_ASTIP_LnCntrVehStopdAuth"/>
+    <Input Name="Filler" Target="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_Filler"/>
+    <Input Name="ARCTrigger" Target="AliveRollingCounter.Trigger"/>
+    <Input Name="LnFllwgRHSChEvntStatAuth" Target="CANFDEncoder.SrlDat34_Prtctd_PDU_HMIR1P_LnFllwgRHSChEvntStatAuth"/>
+    <Input Name="TriggerPCSM" Target="AntireplayCounter.TriggerPCSM"/>
+    <Input Name="SetAntireplayCount" Target="AntireplayCounter.SetCount"/>
+    <Output Name="PrtctdFrame" Target="Add_MAC_FCnt.OutputFrame"/>
+    <Output Name="PCSMFrame" Target="CANFDEncoder_PCSM.oCANFDFrame"/>
+    <Property Name="counter_value_file" Target="AntireplayCounter.Counter_Value_File"/>
+    <RTBoardView ID="JavaStudio1.0">
+      <CommentBox x="5" y="13" z="-1" w="169" h="462" align="5" bgcolor="d2d2d2" fgcolor="0">Inputs</CommentBox>
+      <CommentBox x="351" y="13" z="-1" w="909" h="462" align="5" bgcolor="d2d2d2" fgcolor="0">Message Encoding</CommentBox>
+      <CommentBox x="178" y="13" z="-1" w="168" h="462" align="5" bgcolor="d2d2d2" fgcolor="0">Generators</CommentBox>
+      <CommentBox x="177" y="481" z="-1" w="169" h="73" align="5" bgcolor="d2d2d2" fgcolor="0">MAC and FCnt values don't matter because they are replaced</CommentBox>
+      <CommentBox x="1264" y="13" z="-1" w="121" h="462" align="5" bgcolor="d2d2d2" fgcolor="0">Outputs</CommentBox>
+      <ConnectionShape InstanceName="Add_MAC_FCnt.antireplayCnt" color="0"/>
+      <ConnectionShape InstanceName="Add_MAC_FCnt.InputFrame" color="0"/>
+      <ConnectionShape InstanceName="AntireplayCounter.Trigger" color="0"/>
+      <ConnectionShape InstanceName="ByteFlip.In" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_ARC" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_FCnt" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_MAC" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder_PCSM.SrlDat34_PCSM_PDU_SrlDat34_PCSM" color="0"/>
+      <ConnectionShape InstanceName="number_generator.i_trigger" color="0"/>
+      <ConnectionShape InstanceName="numbers_converter.input" color="0"/>
+      <InputBox InstanceName="LnCntrWrnExtdIndReqAuth" x="152" y="72" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="LnCntrCtlIndReqAuth" x="152" y="88" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="SrrndVsnRLSModeCmdAuth" x="152" y="104" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="LnFllwFltIndcdAtBrkEnAuth" x="152" y="120" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="LnFllwgLHSChEvntStatAuth" x="152" y="136" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="LnFllwgGenChEvntStatAuth" x="152" y="152" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="LnCntrVehStopdAuth" x="152" y="168" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="Filler" x="152" y="184" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="ARCTrigger" x="152" y="200" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="LnFllwgRHSChEvntStatAuth" x="152" y="216" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="TriggerPCSM" x="152" y="352" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="SetAntireplayCount" x="152" y="368" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <OutputBox InstanceName="PrtctdFrame" x="1280" y="40" z="0" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="PCSMFrame" x="1280" y="392" z="1" reversed="false">
+        <Description/>
+      </OutputBox>
+    </RTBoardView>
+  </MacroComponentModel>
+  <MacroComponentModel Model="AuthSrlDat35" Version="">
+    <Component InstanceName="Add_MAC_FCnt" Model="Add_MAC_FCnt" Version="1.0.0" x="1008" y="16" z="0">
+      <Input Name="InputFrame" LongName="Add_MAC_FCnt.InputFrame">
+        <Property LongName="Add_MAC_FCnt.InputFrame.readerType" Type="1">0</Property>
+        <Property LongName="Add_MAC_FCnt.InputFrame.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="antireplayCnt" LongName="Add_MAC_FCnt.antireplayCnt">
+        <Property LongName="Add_MAC_FCnt.antireplayCnt.readerType" Type="1">0</Property>
+        <Property LongName="Add_MAC_FCnt.antireplayCnt.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="OutputFrame" LongName="Add_MAC_FCnt.OutputFrame">
+        <Property LongName="Add_MAC_FCnt.OutputFrame.fifosize" Type="1">16</Property>
+        <Property LongName="Add_MAC_FCnt.OutputFrame.periodic" Type="0">false</Property>
+        <Property LongName="Add_MAC_FCnt.OutputFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Add_MAC_FCnt.keyVal" Type="3"><![CDATA[00000000000000000000000000000000]]></Property>
+      <Property LongName="Add_MAC_FCnt.MACLength" Type="1">32</Property>
+      <Property LongName="Add_MAC_FCnt.FCntLength" Type="1">5</Property>
+      <Property LongName="Add_MAC_FCnt.threaded" Type="0">true</Property>
+      <Property LongName="Add_MAC_FCnt.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="AliveRollingCounter" Model="AliveRollingCounter" Version="1.0.0" x="232" y="224" z="0">
+      <Input Name="Trigger" LongName="AliveRollingCounter.Trigger">
+        <Property LongName="AliveRollingCounter.Trigger.readerType" Type="1">0</Property>
+        <Property LongName="AliveRollingCounter.Trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="ARC" LongName="AliveRollingCounter.ARC">
+        <Property LongName="AliveRollingCounter.ARC.fifosize" Type="1">16</Property>
+        <Property LongName="AliveRollingCounter.ARC.periodic" Type="0">false</Property>
+        <Property LongName="AliveRollingCounter.ARC.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="AliveRollingCounter.threaded" Type="0">true</Property>
+      <Property LongName="AliveRollingCounter.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="AntireplayCounter" Model="AntireplayCounter" Version="1.0.0" x="768" y="312" z="0">
+      <Input Name="Trigger" LongName="AntireplayCounter.Trigger">
+        <Property LongName="AntireplayCounter.Trigger.readerType" Type="1">0</Property>
+        <Property LongName="AntireplayCounter.Trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="TriggerPCSM" LongName="AntireplayCounter.TriggerPCSM">
+        <Property LongName="AntireplayCounter.TriggerPCSM.readerType" Type="1">0</Property>
+        <Property LongName="AntireplayCounter.TriggerPCSM.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SetCount" LongName="AntireplayCounter.SetCount">
+        <Property LongName="AntireplayCounter.SetCount.readerType" Type="1">0</Property>
+        <Property LongName="AntireplayCounter.SetCount.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="Count" LongName="AntireplayCounter.Count">
+        <Property LongName="AntireplayCounter.Count.fifosize" Type="1">16</Property>
+        <Property LongName="AntireplayCounter.Count.periodic" Type="0">false</Property>
+        <Property LongName="AntireplayCounter.Count.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="CountPCSM" LongName="AntireplayCounter.CountPCSM">
+        <Property LongName="AntireplayCounter.CountPCSM.fifosize" Type="1">16</Property>
+        <Property LongName="AntireplayCounter.CountPCSM.periodic" Type="0">false</Property>
+        <Property LongName="AntireplayCounter.CountPCSM.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="AntireplayCounter.Counter_Value_File" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="AntireplayCounter.threaded" Type="0">true</Property>
+      <Property LongName="AntireplayCounter.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="ByteFlip" Model="ByteFlip" Version="1.0.0" x="936" y="368" z="0">
+      <Input Name="In" LongName="ByteFlip.In">
+        <Property LongName="ByteFlip.In.readerType" Type="1">0</Property>
+        <Property LongName="ByteFlip.In.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="Out" LongName="ByteFlip.Out">
+        <Property LongName="ByteFlip.Out.fifosize" Type="1">16</Property>
+        <Property LongName="ByteFlip.Out.periodic" Type="0">false</Property>
+        <Property LongName="ByteFlip.Out.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="ByteFlip.threaded" Type="0">true</Property>
+      <Property LongName="ByteFlip.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="CANFDEncoder" Model="CANFDEncoder" Version="3.1.0" x="680" y="16" z="1">
+      <Input Name="SrlDat35_Prtctd_PDU_SD35P_MAC" LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_MAC">
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_MAC.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_MAC.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat35_Prtctd_PDU_SD35P_FCnt" LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_FCnt">
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_FCnt.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_FCnt.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat35_Prtctd_PDU_ACCATRIP_TrqMagAuth" LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCATRIP_TrqMagAuth">
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCATRIP_TrqMagAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCATRIP_TrqMagAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat35_Prtctd_PDU_ACCATRIP_TrqDrvAstGoStatAuth" LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCATRIP_TrqDrvAstGoStatAuth">
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCATRIP_TrqDrvAstGoStatAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCATRIP_TrqDrvAstGoStatAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat35_Prtctd_PDU_ACCATRIP_TrqActvAuth" LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCATRIP_TrqActvAuth">
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCATRIP_TrqActvAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCATRIP_TrqActvAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat35_Prtctd_PDU_ACCATRIP_TrqTypAuth" LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCATRIP_TrqTypAuth">
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCATRIP_TrqTypAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCATRIP_TrqTypAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat35_Prtctd_PDU_ACCBRP_ReqMagAuth" LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCBRP_ReqMagAuth">
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCBRP_ReqMagAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCBRP_ReqMagAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat35_Prtctd_PDU_ACCBRP_ReqActvAuth" LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCBRP_ReqActvAuth">
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCBRP_ReqActvAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCBRP_ReqActvAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat35_Prtctd_PDU_ACCBRP_ACCActvAuth" LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCBRP_ACCActvAuth">
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCBRP_ACCActvAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCBRP_ACCActvAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat35_Prtctd_PDU_ACCBRP_ReqTypAuth" LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCBRP_ReqTypAuth">
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCBRP_ReqTypAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCBRP_ReqTypAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat35_Prtctd_PDU_ClsnImntBrkgAxlTrqRqAuth" LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ClsnImntBrkgAxlTrqRqAuth">
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ClsnImntBrkgAxlTrqRqAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ClsnImntBrkgAxlTrqRqAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat35_Prtctd_PDU_ClsnImntBrkgAxlTrqRqActvAuth" LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ClsnImntBrkgAxlTrqRqActvAuth">
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ClsnImntBrkgAxlTrqRqActvAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_ClsnImntBrkgAxlTrqRqActvAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat35_Prtctd_PDU_SD35P_Filler" LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_Filler">
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_Filler.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_Filler.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat35_Prtctd_PDU_SD35P_ARC" LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_ARC">
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_ARC.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_ARC.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat35_Prtctd_PDU_LCCPIP_LnCntrCtlActvAuth" LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_LCCPIP_LnCntrCtlActvAuth">
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_LCCPIP_LnCntrCtlActvAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_LCCPIP_LnCntrCtlActvAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="SrlDat35_Prtctd_PDU_LCCPIP_LnCntrCtlAclPedLimRqAuth" LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_LCCPIP_LnCntrCtlAclPedLimRqAuth">
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_LCCPIP_LnCntrCtlAclPedLimRqAuth.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder.SrlDat35_Prtctd_PDU_LCCPIP_LnCntrCtlAclPedLimRqAuth.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="oCANFDFrame" LongName="CANFDEncoder.oCANFDFrame">
+        <Property LongName="CANFDEncoder.oCANFDFrame.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDEncoder.oCANFDFrame.periodic" Type="0">false</Property>
+        <Property LongName="CANFDEncoder.oCANFDFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="CANFDEncoder.output_as_uniframe" Type="0">false</Property>
+      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder.waitForMessageCompletion" Type="0">true</Property>
+      <Property LongName="CANFDEncoder.show_available" Type="0">false</Property>
+      <Property LongName="CANFDEncoder.selection" Type="3"><![CDATA[SrlDat35_Prtctd_PDU]]></Property>
+      <Property LongName="CANFDEncoder.maxNbOfInputs" Type="1">30</Property>
+      <Property LongName="CANFDEncoder.readersMode" Type="4"><![CDATA[2|0|fifoReader|samplingReader]]></Property>
+      <Property LongName="CANFDEncoder.verbose" Type="0">false</Property>
+      <Property LongName="CANFDEncoder.threaded" Type="0">true</Property>
+      <Property LongName="CANFDEncoder.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="CANFDEncoder_PCSM" Model="CANFDEncoder" Version="3.1.0" x="1144" y="264" z="1">
+      <Input Name="SrlDat35_PCSM_PDU_SrlDat35_PCSM" LongName="CANFDEncoder_PCSM.SrlDat35_PCSM_PDU_SrlDat35_PCSM">
+        <Property LongName="CANFDEncoder_PCSM.SrlDat35_PCSM_PDU_SrlDat35_PCSM.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder_PCSM.SrlDat35_PCSM_PDU_SrlDat35_PCSM.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="oCANFDFrame" LongName="CANFDEncoder_PCSM.oCANFDFrame">
+        <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.periodic" Type="0">false</Property>
+        <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="CANFDEncoder_PCSM.output_as_uniframe" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_PCSM.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder_PCSM.waitForMessageCompletion" Type="0">true</Property>
+      <Property LongName="CANFDEncoder_PCSM.show_available" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_PCSM.selection" Type="3"><![CDATA[SrlDat35_PCSM]]></Property>
+      <Property LongName="CANFDEncoder_PCSM.maxNbOfInputs" Type="1">30</Property>
+      <Property LongName="CANFDEncoder_PCSM.readersMode" Type="4"><![CDATA[2|0|fifoReader|samplingReader]]></Property>
+      <Property LongName="CANFDEncoder_PCSM.verbose" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_PCSM.threaded" Type="0">true</Property>
+      <Property LongName="CANFDEncoder_PCSM.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="number_generator" Model="number_generator" Version="1.0.3" x="232" y="16" z="0">
+      <Input Name="i_trigger" LongName="number_generator.i_trigger">
+        <Property LongName="number_generator.i_trigger.readerType" Type="1">0</Property>
+        <Property LongName="number_generator.i_trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="o_int64" LongName="number_generator.o_int64">
+        <Property LongName="number_generator.o_int64.fifosize" Type="1">16</Property>
+        <Property LongName="number_generator.o_int64.periodic" Type="0">false</Property>
+        <Property LongName="number_generator.o_int64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="number_generator.p_output_type" Type="4"><![CDATA[10|5|Float32|Float64|Integer8|Integer16|Integer32|Integer64|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="number_generator.p_output_mode" Type="4"><![CDATA[3|2|Once at Start|Periodic|Triggered]]></Property>
+      <Property LongName="number_generator.p_output_on_value_change" Type="0">true</Property>
+      <Property LongName="number_generator.p_vector_size" Type="1">1</Property>
+      <Property LongName="number_generator.p_value_0" Type="3"><![CDATA[0]]></Property>
+      <Property LongName="number_generator.threaded" Type="0">true</Property>
+      <Property LongName="number_generator.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="numbers_converter" Model="numbers_converter" Version="1.1.3" x="1064" y="368" z="0">
+      <Input Name="input" LongName="numbers_converter.input">
+        <Property LongName="numbers_converter.input.readerType" Type="1">0</Property>
+        <Property LongName="numbers_converter.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="numbers_converter.output">
+        <Property LongName="numbers_converter.output.fifosize" Type="1">16</Property>
+        <Property LongName="numbers_converter.output.periodic" Type="0">false</Property>
+        <Property LongName="numbers_converter.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="numbers_converter.outputType" Type="4"><![CDATA[10|1|Integer32|Integer64|Float32|Float64|Integer8|Integer16|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="numbers_converter.threaded" Type="0">false</Property>
+      <Property LongName="numbers_converter.priority" Type="1">128</Property>
+    </Component>
+    <Connection Output="AntireplayCounter.Count" Input="Add_MAC_FCnt.antireplayCnt"/>
+    <Connection Output="CANFDEncoder.oCANFDFrame" Input="Add_MAC_FCnt.InputFrame"/>
+    <Connection Output="CANFDEncoder.oCANFDFrame" Input="AntireplayCounter.Trigger"/>
+    <Connection Output="AntireplayCounter.CountPCSM" Input="ByteFlip.In"/>
+    <Connection Output="number_generator.o_int64" Input="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_FCnt"/>
+    <Connection Output="number_generator.o_int64" Input="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_MAC"/>
+    <Connection Output="numbers_converter.output" Input="CANFDEncoder_PCSM.SrlDat35_PCSM_PDU_SrlDat35_PCSM"/>
+    <Connection Output="AliveRollingCounter.ARC" Input="number_generator.i_trigger"/>
+    <Connection Output="ByteFlip.Out" Input="numbers_converter.input"/>
+    <Input Name="TrqMagAuth" Target="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCATRIP_TrqMagAuth"/>
+    <Input Name="TrqDrvAstGoStatAuth" Target="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCATRIP_TrqDrvAstGoStatAuth"/>
+    <Input Name="TrqActvAuth" Target="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCATRIP_TrqActvAuth"/>
+    <Input Name="TrqTypAuth" Target="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCATRIP_TrqTypAuth"/>
+    <Input Name="ReqMagAuth" Target="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCBRP_ReqMagAuth"/>
+    <Input Name="ReqActvAuth" Target="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCBRP_ReqActvAuth"/>
+    <Input Name="ACCActvAuth" Target="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCBRP_ACCActvAuth"/>
+    <Input Name="ReqTypAuth" Target="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCBRP_ReqTypAuth"/>
+    <Input Name="ClsnImntBrkgAxlTrqRqAuth" Target="CANFDEncoder.SrlDat35_Prtctd_PDU_ClsnImntBrkgAxlTrqRqAuth"/>
+    <Input Name="ClsnImntBrkgAxlTrqRqActvAuth" Target="CANFDEncoder.SrlDat35_Prtctd_PDU_ClsnImntBrkgAxlTrqRqActvAuth"/>
+    <Input Name="Filler" Target="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_Filler"/>
+    <Input Name="ARCTrigger" Target="AliveRollingCounter.Trigger"/>
+    <Input Name="LnCntrCtlActvAuth" Target="CANFDEncoder.SrlDat35_Prtctd_PDU_LCCPIP_LnCntrCtlActvAuth"/>
+    <Input Name="LnCntrCtlAclPedLimRqAuth" Target="CANFDEncoder.SrlDat35_Prtctd_PDU_LCCPIP_LnCntrCtlAclPedLimRqAuth"/>
+    <Input Name="TriggerPCSM" Target="AntireplayCounter.TriggerPCSM"/>
+    <Input Name="SetAntireplayCount" Target="AntireplayCounter.SetCount"/>
+    <Output Name="PrtctdFrame" Target="Add_MAC_FCnt.OutputFrame"/>
+    <Output Name="PCSMFrame" Target="CANFDEncoder_PCSM.oCANFDFrame"/>
+    <Property Name="counter_value_file" Target="AntireplayCounter.Counter_Value_File"/>
+    <RTBoardView ID="JavaStudio1.0">
+      <CommentBox x="6" y="13" z="-1" w="169" h="462" align="5" bgcolor="d2d2d2" fgcolor="0">Inputs</CommentBox>
+      <CommentBox x="351" y="13" z="-1" w="909" h="462" align="5" bgcolor="d2d2d2" fgcolor="0">Message Encoding</CommentBox>
+      <CommentBox x="178" y="13" z="-1" w="168" h="462" align="5" bgcolor="d2d2d2" fgcolor="0">Generators</CommentBox>
+      <CommentBox x="177" y="481" z="-1" w="169" h="73" align="5" bgcolor="d2d2d2" fgcolor="0">MAC and FCnt values don't matter because they are replaced</CommentBox>
+      <CommentBox x="1264" y="13" z="-1" w="121" h="462" align="5" bgcolor="d2d2d2" fgcolor="0">Outputs</CommentBox>
+      <ConnectionShape InstanceName="Add_MAC_FCnt.antireplayCnt" color="0"/>
+      <ConnectionShape InstanceName="Add_MAC_FCnt.InputFrame" color="0"/>
+      <ConnectionShape InstanceName="AntireplayCounter.Trigger" color="0"/>
+      <ConnectionShape InstanceName="ByteFlip.In" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_FCnt" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_MAC" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder_PCSM.SrlDat35_PCSM_PDU_SrlDat35_PCSM" color="0"/>
+      <ConnectionShape InstanceName="number_generator.i_trigger" color="0"/>
+      <ConnectionShape InstanceName="numbers_converter.input" color="0"/>
+      <InputBox InstanceName="TrqMagAuth" x="152" y="72" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="TrqDrvAstGoStatAuth" x="152" y="88" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="TrqActvAuth" x="152" y="104" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="TrqTypAuth" x="152" y="120" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="ReqMagAuth" x="152" y="136" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="ReqActvAuth" x="152" y="152" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="ACCActvAuth" x="152" y="168" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="ReqTypAuth" x="152" y="184" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="ClsnImntBrkgAxlTrqRqAuth" x="152" y="200" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="ClsnImntBrkgAxlTrqRqActvAuth" x="152" y="216" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="Filler" x="152" y="232" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="ARCTrigger" x="152" y="248" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="LnCntrCtlActvAuth" x="152" y="264" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="LnCntrCtlAclPedLimRqAuth" x="152" y="280" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="TriggerPCSM" x="152" y="352" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="SetAntireplayCount" x="152" y="368" z="1" reversed="false">
+        <Description/>
+      </InputBox>
+      <OutputBox InstanceName="PrtctdFrame" x="1280" y="40" z="0" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="PCSMFrame" x="1280" y="392" z="1" reversed="false">
+        <Description/>
+      </OutputBox>
+    </RTBoardView>
+  </MacroComponentModel>
+</MacroPackage>

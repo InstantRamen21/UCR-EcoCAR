@@ -6,7 +6,7 @@
     <File><![CDATA[/opt/rtmaps/packages/rtmaps_custom_data/rtmaps_custom_data.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_custom_data/rtmaps_custom_data.pck]]></Relative></File>
   </RequiredPackages>
   <RequiredMacroPackages>
-    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno/Longitudinal Control/rtmaps_constants_ucr.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Longitudinal Control/rtmaps_constants_ucr.rtmc]]></Relative></File>
+    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/Macro-Packages/ucr_constants.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/ucr_constants.rtmc]]></Relative></File>
   </RequiredMacroPackages>
   <MacroComponentModel Model="msg1_receiver" Version="">
     <Component InstanceName="dyno_req" Model="Devectorizer" Version="1.3.2" x="616" y="504" z="0">
@@ -408,12 +408,6 @@
     <Property Name="Port" Target="UDPSocket_1_1.RemotePort"/>
     <Property Name="IP" Target="UDPSocket_1_1.RemoteIP"/>
     <RTBoardView ID="JavaStudio1.0">
-      <ComponentBox InstanceName="MAPS_TypeCast_1_1_2_1_1_1_1" reversed="false">
-        <Description/>
-      </ComponentBox>
-      <ComponentBox InstanceName="vectors_manipulator_1_1_1_2_1_1_1_1" reversed="false">
-        <Description/>
-      </ComponentBox>
       <ConnectionShape InstanceName="dyno_req.iVector" color="0"/>
       <ConnectionShape InstanceName="ego_speed.iVector" color="0"/>
       <ConnectionShape InstanceName="MAPS_TypeCast_1_1.i_data" color="0"/>
@@ -701,7 +695,7 @@
         <Property LongName="CANFDDecoder_1_1.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth_Inv.periodic" Type="0">false</Property>
         <Property LongName="CANFDDecoder_1_1.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth_Inv.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="CANFDDecoder_1_1.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
+      <Property LongName="CANFDDecoder_1_1.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
       <Property LongName="CANFDDecoder_1_1.show_available" Type="0">false</Property>
       <Property LongName="CANFDDecoder_1_1.selection" Type="3"><![CDATA[WhlAngVel(?:R|L)RrAuth|.*VehSpdAvgDrvnAuth|BatPackPrcd|BatPrcd|SOC_BatSOC|LongAccelAuth]]></Property>
       <Property LongName="CANFDDecoder_1_1.maxNbOfOutputs" Type="1">30</Property>
@@ -722,7 +716,7 @@
         <Property LongName="CANFDEncoder_1.oCANFDFrame.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="CANFDEncoder_1.output_as_uniframe" Type="0">false</Property>
-      <Property LongName="CANFDEncoder_1.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno/DBC/EVC_DataLogging_Rev3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/EVC_DataLogging_Rev3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder_1.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/DBC/EVC_DataLogging_Rev3_ucr_v2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/EVC_DataLogging_Rev3_ucr_v2.dbc]]></Relative></Property>
       <Property LongName="CANFDEncoder_1.waitForMessageCompletion" Type="0">true</Property>
       <Property LongName="CANFDEncoder_1.show_available" Type="0">false</Property>
       <Property LongName="CANFDEncoder_1.selection" Type="3"><![CDATA[Lngaccel]]></Property>
@@ -743,7 +737,7 @@
         <Property LongName="CANFDEncoder_1_1.oCANFDFrame.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="CANFDEncoder_1_1.output_as_uniframe" Type="0">false</Property>
-      <Property LongName="CANFDEncoder_1_1.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder_1_1.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
       <Property LongName="CANFDEncoder_1_1.waitForMessageCompletion" Type="0">true</Property>
       <Property LongName="CANFDEncoder_1_1.show_available" Type="0">false</Property>
       <Property LongName="CANFDEncoder_1_1.selection" Type="3"><![CDATA[ACCBRP_ReqMagAuth]]></Property>
@@ -906,14 +900,13 @@
       <OutputPropertyOverload LongName="mps.periodic" Type="0">false</OutputPropertyOverload>
       <OutputPropertyOverload LongName="mps.subsampling" Type="1">1</OutputPropertyOverload>
     </MacroComponent>
-    <Connection Output="CANFDDecoder_1_1.SrlDat16_Prtctd_PDU_WhlAngVelLRrAuth" Input="Calc_1_1.l"/>
-    <Connection Output="CANFDDecoder_1_1.SrlDat16_Prtctd_PDU_WhlAngVelRRrAuth" Input="Calc_1_1.r"/>
+    <Connection Output="CANFDDecoder_1_1.SrlDat16_Prtctd_PDU_WhlAngVelRRrAuth" Input="Calc_1_1.l"/>
+    <Connection Output="CANFDDecoder_1_1.SrlDat16_Prtctd_PDU_WhlAngVelLRrAuth" Input="Calc_1_1.r"/>
     <Connection Output="socketcan2_can2.o_frame" Input="CANFDDecoder_1_1.input"/>
     <Connection Output="Condition_Accel.output" Input="CANFDEncoder_1.VehicleLevelData_LngAccel"/>
     <Connection Output="Condition_Brake.output" Input="CANFDEncoder_1_1.SrlDat35_Prtctd_PDU_ACCBRP_ReqMagAuth"/>
     <Connection Output="bypass_1.output_1" Input="Condition_Accel.accel"/>
     <Connection Output="bypass_1.output_1" Input="Condition_Brake.accel"/>
-    <Connection Output="CANFDDecoder_1_1.VehSpdAvgDrvn_Prtctd_PDU_VSADP_VehSpdAvgDrvnAuth" Input="kmph_to_mps_1.kmph"/>
     <Connection Output="CANFDEncoder_1_1.oCANFDFrame" Input="socketcan2_can2.i_frame"/>
     <Connection Output="CANFDEncoder_1.oCANFDFrame" Input="socketcan2_evc.i_frame"/>
     <Input Name="accel" Target="bypass_1.input_1"/>
@@ -931,7 +924,6 @@
       <ConnectionShape InstanceName="CANFDEncoder_1_1.SrlDat35_Prtctd_PDU_ACCBRP_ReqMagAuth" color="0"/>
       <ConnectionShape InstanceName="Condition_Accel.accel" color="0"/>
       <ConnectionShape InstanceName="Condition_Brake.accel" color="0"/>
-      <ConnectionShape InstanceName="kmph_to_mps_1.kmph" color="0"/>
       <ConnectionShape InstanceName="socketcan2_can2.i_frame" color="0"/>
       <ConnectionShape InstanceName="socketcan2_evc.i_frame" color="0"/>
       <InputBox InstanceName="accel" x="32" y="144" z="-1" reversed="false">

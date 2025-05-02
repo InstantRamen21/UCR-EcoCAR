@@ -6,9 +6,9 @@
     <File Version="4.4.7"><![CDATA[/opt/rtmaps/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]></Relative></File>
   </RequiredPackages>
   <RequiredMacroPackages>
-    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/Macro-Packages/dyno_msgs.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Macro-Packages/dyno_msgs.rtmc]]></Relative></File>
-    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/Macro-Packages/longitudinal_control.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Macro-Packages/longitudinal_control.rtmc]]></Relative></File>
-    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/Macro-Packages/ucr_constants.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Macro-Packages/ucr_constants.rtmc]]></Relative></File>
+    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/Macro-Packages/dyno_msgs.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../EcoCAR-CAV-dyno2/Macro-Packages/dyno_msgs.rtmc]]></Relative></File>
+    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/Macro-Packages/longitudinal_control.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../EcoCAR-CAV-dyno2/Macro-Packages/longitudinal_control.rtmc]]></Relative></File>
+    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/Macro-Packages/ucr_constants.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../EcoCAR-CAV-dyno2/Macro-Packages/ucr_constants.rtmc]]></Relative></File>
   </RequiredMacroPackages>
   <EngineProperties>
     <Property LongName="Engine.startTimespeed" Type="1">1000</Property>
@@ -130,7 +130,7 @@
     </Output>
     <Property LongName="CANDecoder_1.selection" Type="3"><![CDATA[dyno_bu]]></Property>
     <Property LongName="CANDecoder_1.maxNbOfOutputs" Type="1">30</Property>
-    <Property LongName="CANDecoder_1.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/DBC/EVC_DataLogging_Rev3_ucr_v2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/EVC_DataLogging_Rev3_ucr_v2.dbc]]></Relative></Property>
+    <Property LongName="CANDecoder_1.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/EVC_DataLogging_Rev3_ucr_v2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/EVC_DataLogging_Rev3_ucr_v2.dbc]]></Relative></Property>
     <Property LongName="CANDecoder_1.show_available" Type="0">false</Property>
     <Property LongName="CANDecoder_1.create_val_outputs" Type="0">true</Property>
     <Property LongName="CANDecoder_1.output_scalars_only" Type="0">true</Property>
@@ -166,7 +166,7 @@
     <Property LongName="CANEncoder_dyno.output_as_uniframe" Type="0">false</Property>
     <Property LongName="CANEncoder_dyno.selection" Type="3"><![CDATA[udp_state|dyno_mode_request|dyno_mode_state|sim_state]]></Property>
     <Property LongName="CANEncoder_dyno.maxNbOfInputs" Type="1">30</Property>
-    <Property LongName="CANEncoder_dyno.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/DBC/EVC_DataLogging_Rev3_ucr_v2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/EVC_DataLogging_Rev3_ucr_v2.dbc]]></Relative></Property>
+    <Property LongName="CANEncoder_dyno.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/EVC_DataLogging_Rev3_ucr_v2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/EVC_DataLogging_Rev3_ucr_v2.dbc]]></Relative></Property>
     <Property LongName="CANEncoder_dyno.waitForMessageCompletion" Type="0">true</Property>
     <Property LongName="CANEncoder_dyno.show_available" Type="0">false</Property>
     <Property LongName="CANEncoder_dyno.readersMode" Type="4"><![CDATA[2|0|fifoReader|samplingReader]]></Property>
@@ -1189,14 +1189,14 @@
     <Property LongName="veh_dist_to_latlon.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
     <Property LongName="veh_dist_to_latlon.capturePythonPrint" Type="0">true</Property>
     <Property LongName="veh_dist_to_latlon.useTCPOnly" Type="0">false</Property>
-    <ReadOnlyProperty LongName="veh_dist_to_latlon.pythonPID" Type="1">69385</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="veh_dist_to_latlon.pythonPID" Type="1">113277</ReadOnlyProperty>
     <Property LongName="veh_dist_to_latlon.FileSHMSize" Type="1">15000000</Property>
     <Property LongName="veh_dist_to_latlon.useNuitka" Type="0">false</Property>
     <ReadOnlyProperty LongName="veh_dist_to_latlon.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
     <ReadOnlyProperty LongName="veh_dist_to_latlon.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
     <Property LongName="veh_dist_to_latlon.className" Type="3"><![CDATA[rtmaps_python]]></Property>
     <Property LongName="veh_dist_to_latlon.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-    <Property LongName="veh_dist_to_latlon.pythonFilename" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/Longitudinal Control/Automated Intersection Navigation/Python_Scripts/test.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Longitudinal Control/Automated Intersection Navigation/Python_Scripts/test.py]]></Relative></Property>
+    <Property LongName="veh_dist_to_latlon.pythonFilename" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/Longitudinal Control/Automated Intersection Navigation/Python_Scripts/test.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Longitudinal Control/Automated Intersection Navigation/Python_Scripts/test.py]]></Relative></Property>
     <Property LongName="veh_dist_to_latlon.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
     <Property LongName="veh_dist_to_latlon.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
     <ReadOnlyProperty LongName="veh_dist_to_latlon.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>

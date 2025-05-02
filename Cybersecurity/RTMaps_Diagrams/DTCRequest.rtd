@@ -1,9 +1,15 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<RTMapsDiagram version="4.8.0" EngineVersion="4.11" xmlns="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram.xsd">
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<RTMapsDiagram xmlns="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" EngineVersion="4.11" version="4.8.0" xsi:schemaLocation="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram.xsd">
   <RequiredPackages>
-    <File Version="4.3.0"><![CDATA[/opt/rtmaps/packages/rtmaps_can_processing.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_can_processing.pck]]></Relative></File>
-    <File Version="2.2.2"><![CDATA[/opt/rtmaps/packages/rtmaps_can_SocketCAN.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_can_SocketCAN.pck]]></Relative></File>
-    <File Version="4.4.7"><![CDATA[/opt/rtmaps/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]></Relative></File>
+    <File Version="4.3.0"><![CDATA[/opt/rtmaps/packages/rtmaps_can_processing.pck]]>
+<Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_can_processing.pck]]></Relative>
+</File>
+    <File Version="2.2.2"><![CDATA[/opt/rtmaps/packages/rtmaps_can_SocketCAN.pck]]>
+<Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_can_SocketCAN.pck]]></Relative>
+</File>
+    <File Version="4.4.7"><![CDATA[/opt/rtmaps/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]>
+<Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]></Relative>
+</File>
   </RequiredPackages>
   <EngineProperties>
     <Property LongName="Engine.startTimespeed" Type="1">1000</Property>
@@ -88,14 +94,14 @@
     </Output>
     <Property LongName="Condition_1.condition" Type="3"><![CDATA[button > 0]]></Property>
     <Property LongName="Condition_1.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
-    <Property LongName="Condition_1.expression" Type="3"><![CDATA[]]></Property>
-    <Property LongName="Condition_1.expression_false" Type="3"><![CDATA[]]></Property>
+    <Property LongName="Condition_1.expression" Type="3"/>
+    <Property LongName="Condition_1.expression_false" Type="3"/>
     <Property LongName="Condition_1.autoConnect" Type="0">false</Property>
     <Property LongName="Condition_1.then" Type="3"><![CDATA[DTCRequestFrameGenerator.generateCANFrame]]></Property>
-    <Property LongName="Condition_1.else" Type="3"><![CDATA[]]></Property>
+    <Property LongName="Condition_1.else" Type="3"/>
     <Property LongName="Condition_1.preFormat" Type="0">false</Property>
-    <Property LongName="Condition_1.name" Type="3"><![CDATA[]]></Property>
-    <Property LongName="Condition_1.unit" Type="3"><![CDATA[]]></Property>
+    <Property LongName="Condition_1.name" Type="3"/>
+    <Property LongName="Condition_1.unit" Type="3"/>
     <Property LongName="Condition_1.period" Type="1">100000</Property>
     <Property LongName="Condition_1.async_commands" Type="0">true</Property>
     <Property LongName="Condition_1.synchroTolerance" Type="1">-1</Property>
@@ -130,14 +136,14 @@
     </Output>
     <Property LongName="Condition_1_1.condition" Type="3"><![CDATA[button > 0]]></Property>
     <Property LongName="Condition_1_1.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
-    <Property LongName="Condition_1_1.expression" Type="3"><![CDATA[]]></Property>
-    <Property LongName="Condition_1_1.expression_false" Type="3"><![CDATA[]]></Property>
+    <Property LongName="Condition_1_1.expression" Type="3"/>
+    <Property LongName="Condition_1_1.expression_false" Type="3"/>
     <Property LongName="Condition_1_1.autoConnect" Type="0">false</Property>
     <Property LongName="Condition_1_1.then" Type="3"><![CDATA[DTCClear.generateCANFrame]]></Property>
-    <Property LongName="Condition_1_1.else" Type="3"><![CDATA[]]></Property>
+    <Property LongName="Condition_1_1.else" Type="3"/>
     <Property LongName="Condition_1_1.preFormat" Type="0">false</Property>
-    <Property LongName="Condition_1_1.name" Type="3"><![CDATA[]]></Property>
-    <Property LongName="Condition_1_1.unit" Type="3"><![CDATA[]]></Property>
+    <Property LongName="Condition_1_1.name" Type="3"/>
+    <Property LongName="Condition_1_1.unit" Type="3"/>
     <Property LongName="Condition_1_1.period" Type="1">100000</Property>
     <Property LongName="Condition_1_1.async_commands" Type="0">true</Property>
     <Property LongName="Condition_1_1.synchroTolerance" Type="1">-1</Property>
@@ -151,29 +157,29 @@
       <Property LongName="DTC_clear.clicked0.fifosize" Type="1">16</Property>
       <Property LongName="DTC_clear.clicked0.periodic" Type="0">false</Property>
     </Output>
-    <Property LongName="DTC_clear.begin_guard" Type="0" SubType="128">true</Property>
-    <ReadOnlyProperty LongName="DTC_clear.widget_begin_config" Type="3" SubType="256"><![CDATA[General Configuration]]></ReadOnlyProperty>
+    <Property LongName="DTC_clear.begin_guard" SubType="128" Type="0">true</Property>
+    <ReadOnlyProperty LongName="DTC_clear.widget_begin_config" SubType="256" Type="3"><![CDATA[General Configuration]]></ReadOnlyProperty>
     <Property LongName="DTC_clear.autoDirty" Type="0">false</Property>
     <Property LongName="DTC_clear.run" Type="0">true</Property>
     <Property LongName="DTC_clear.alwaysOnTop" Type="4"><![CDATA[4|0|Only at run time|Only at design time|No|Both at run time and design time]]></Property>
     <Property LongName="DTC_clear.moveable" Type="0">true</Property>
     <Property LongName="DTC_clear.hidden" Type="0">false</Property>
-    <Property LongName="DTC_clear.title" Type="3"><![CDATA[]]></Property>
+    <Property LongName="DTC_clear.title" Type="3"/>
     <Property LongName="DTC_clear.x" Type="1">107</Property>
     <Property LongName="DTC_clear.y" Type="1">708</Property>
     <Property LongName="DTC_clear.width" Type="1">90</Property>
     <Property LongName="DTC_clear.height" Type="1">60</Property>
-    <Property LongName="DTC_clear.end_guard" Type="0" SubType="128">true</Property>
-    <ReadOnlyProperty LongName="DTC_clear.widget_end_config" Type="0" SubType="512">false</ReadOnlyProperty>
-    <ReadOnlyProperty LongName="DTC_clear.vector_begin_config" Type="3" SubType="256"><![CDATA[Multiple Widgets Configuration]]></ReadOnlyProperty>
+    <Property LongName="DTC_clear.end_guard" SubType="128" Type="0">true</Property>
+    <ReadOnlyProperty LongName="DTC_clear.widget_end_config" SubType="512" Type="0">false</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="DTC_clear.vector_begin_config" SubType="256" Type="3"><![CDATA[Multiple Widgets Configuration]]></ReadOnlyProperty>
     <Property LongName="DTC_clear.numberOfWidgets" Type="1">1</Property>
     <Property LongName="DTC_clear.widgetLayout" Type="4"><![CDATA[2|0|Horizontal|Vertical]]></Property>
     <Property LongName="DTC_clear.showAdditionalTitles" Type="0">false</Property>
-    <Property LongName="DTC_clear.guard_vector" Type="0" SubType="128">false</Property>
-    <ReadOnlyProperty LongName="DTC_clear.vector_end_config" Type="0" SubType="512">true</ReadOnlyProperty>
-    <ReadOnlyProperty LongName="DTC_clear.specific_begin_config" Type="3" SubType="256"><![CDATA[Specific Configuration]]></ReadOnlyProperty>
+    <Property LongName="DTC_clear.guard_vector" SubType="128" Type="0">false</Property>
+    <ReadOnlyProperty LongName="DTC_clear.vector_end_config" SubType="512" Type="0">true</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="DTC_clear.specific_begin_config" SubType="256" Type="3"><![CDATA[Specific Configuration]]></ReadOnlyProperty>
     <Property LongName="DTC_clear.text0" Type="3"><![CDATA[Push!]]></Property>
-    <ReadOnlyProperty LongName="DTC_clear.specific_end_config" Type="0" SubType="512">true</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="DTC_clear.specific_end_config" SubType="512" Type="0">true</ReadOnlyProperty>
     <Property LongName="DTC_clear.threaded" Type="0">true</Property>
     <Property LongName="DTC_clear.priority" Type="1">128</Property>
     <Property LongName="DTC_clear.autoStart" Type="0">true</Property>
@@ -184,29 +190,29 @@
       <Property LongName="DTC_request.clicked0.fifosize" Type="1">16</Property>
       <Property LongName="DTC_request.clicked0.periodic" Type="0">false</Property>
     </Output>
-    <Property LongName="DTC_request.begin_guard" Type="0" SubType="128">true</Property>
-    <ReadOnlyProperty LongName="DTC_request.widget_begin_config" Type="3" SubType="256"><![CDATA[General Configuration]]></ReadOnlyProperty>
+    <Property LongName="DTC_request.begin_guard" SubType="128" Type="0">true</Property>
+    <ReadOnlyProperty LongName="DTC_request.widget_begin_config" SubType="256" Type="3"><![CDATA[General Configuration]]></ReadOnlyProperty>
     <Property LongName="DTC_request.autoDirty" Type="0">false</Property>
     <Property LongName="DTC_request.run" Type="0">true</Property>
     <Property LongName="DTC_request.alwaysOnTop" Type="4"><![CDATA[4|0|Only at run time|Only at design time|No|Both at run time and design time]]></Property>
     <Property LongName="DTC_request.moveable" Type="0">true</Property>
     <Property LongName="DTC_request.hidden" Type="0">false</Property>
-    <Property LongName="DTC_request.title" Type="3"><![CDATA[]]></Property>
+    <Property LongName="DTC_request.title" Type="3"/>
     <Property LongName="DTC_request.x" Type="1">135</Property>
     <Property LongName="DTC_request.y" Type="1">167</Property>
     <Property LongName="DTC_request.width" Type="1">90</Property>
     <Property LongName="DTC_request.height" Type="1">60</Property>
-    <Property LongName="DTC_request.end_guard" Type="0" SubType="128">true</Property>
-    <ReadOnlyProperty LongName="DTC_request.widget_end_config" Type="0" SubType="512">false</ReadOnlyProperty>
-    <ReadOnlyProperty LongName="DTC_request.vector_begin_config" Type="3" SubType="256"><![CDATA[Multiple Widgets Configuration]]></ReadOnlyProperty>
+    <Property LongName="DTC_request.end_guard" SubType="128" Type="0">true</Property>
+    <ReadOnlyProperty LongName="DTC_request.widget_end_config" SubType="512" Type="0">false</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="DTC_request.vector_begin_config" SubType="256" Type="3"><![CDATA[Multiple Widgets Configuration]]></ReadOnlyProperty>
     <Property LongName="DTC_request.numberOfWidgets" Type="1">1</Property>
     <Property LongName="DTC_request.widgetLayout" Type="4"><![CDATA[2|0|Horizontal|Vertical]]></Property>
     <Property LongName="DTC_request.showAdditionalTitles" Type="0">false</Property>
-    <Property LongName="DTC_request.guard_vector" Type="0" SubType="128">false</Property>
-    <ReadOnlyProperty LongName="DTC_request.vector_end_config" Type="0" SubType="512">true</ReadOnlyProperty>
-    <ReadOnlyProperty LongName="DTC_request.specific_begin_config" Type="3" SubType="256"><![CDATA[Specific Configuration]]></ReadOnlyProperty>
+    <Property LongName="DTC_request.guard_vector" SubType="128" Type="0">false</Property>
+    <ReadOnlyProperty LongName="DTC_request.vector_end_config" SubType="512" Type="0">true</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="DTC_request.specific_begin_config" SubType="256" Type="3"><![CDATA[Specific Configuration]]></ReadOnlyProperty>
     <Property LongName="DTC_request.text0" Type="3"><![CDATA[Push!]]></Property>
-    <ReadOnlyProperty LongName="DTC_request.specific_end_config" Type="0" SubType="512">true</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="DTC_request.specific_end_config" SubType="512" Type="0">true</ReadOnlyProperty>
     <Property LongName="DTC_request.threaded" Type="0">true</Property>
     <Property LongName="DTC_request.priority" Type="1">128</Property>
     <Property LongName="DTC_request.autoStart" Type="0">true</Property>
@@ -218,7 +224,7 @@
       <Property LongName="DTCClear.output.periodic" Type="0">false</Property>
     </Output>
     <Property LongName="DTCClear.output_as_uniframe" Type="0">false</Property>
-    <Property LongName="DTCClear.identifier" Type="1" SubType="8">0x14da31f1</Property>
+    <Property LongName="DTCClear.identifier" SubType="8" Type="1">0x14da31f1</Property>
     <Property LongName="DTCClear.extended" Type="0">true</Property>
     <Property LongName="DTCClear.remote" Type="0">false</Property>
     <Property LongName="DTCClear.dataLength" Type="1">8</Property>
@@ -244,7 +250,7 @@
       <Property LongName="DTCRequestFrameGenerator.output.periodic" Type="0">false</Property>
     </Output>
     <Property LongName="DTCRequestFrameGenerator.output_as_uniframe" Type="0">false</Property>
-    <Property LongName="DTCRequestFrameGenerator.identifier" Type="1" SubType="8">0x10dbfef1</Property>
+    <Property LongName="DTCRequestFrameGenerator.identifier" SubType="8" Type="1">0x10dbfef1</Property>
     <Property LongName="DTCRequestFrameGenerator.extended" Type="0">true</Property>
     <Property LongName="DTCRequestFrameGenerator.remote" Type="0">false</Property>
     <Property LongName="DTCRequestFrameGenerator.dataLength" Type="1">8</Property>
@@ -273,28 +279,30 @@
       <Property LongName="PythonBridge_1.DTCs.fifosize" Type="1">16</Property>
       <Property LongName="PythonBridge_1.DTCs.periodic" Type="0">false</Property>
     </Output>
-    <Property LongName="PythonBridge_1.guard_begin" Type="0" SubType="128">true</Property>
-    <Property LongName="PythonBridge_1.internalInputs" Type="3" SubType="128"><![CDATA[in;16==]]></Property>
-    <Property LongName="PythonBridge_1.internalOutputs" Type="3" SubType="128"><![CDATA[DTCs;0==;100000]]></Property>
-    <Property LongName="PythonBridge_1.internalProperties" Type="3" SubType="128"><![CDATA[]]></Property>
-    <ReadOnlyProperty LongName="PythonBridge_1.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
+    <Property LongName="PythonBridge_1.guard_begin" SubType="128" Type="0">true</Property>
+    <Property LongName="PythonBridge_1.internalInputs" SubType="128" Type="3"><![CDATA[in;16==]]></Property>
+    <Property LongName="PythonBridge_1.internalOutputs" SubType="128" Type="3"><![CDATA[DTCs;0==;100000]]></Property>
+    <Property LongName="PythonBridge_1.internalProperties" SubType="128" Type="3"/>
+    <ReadOnlyProperty LongName="PythonBridge_1.advance_begin_configuration" SubType="256" Type="3"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
     <Property LongName="PythonBridge_1.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
     <Property LongName="PythonBridge_1.capturePythonPrint" Type="0">true</Property>
     <Property LongName="PythonBridge_1.useTCPOnly" Type="0">false</Property>
     <ReadOnlyProperty LongName="PythonBridge_1.pythonPID" Type="1">22494</ReadOnlyProperty>
     <Property LongName="PythonBridge_1.FileSHMSize" Type="1">15000000</Property>
     <Property LongName="PythonBridge_1.useNuitka" Type="0">false</Property>
-    <ReadOnlyProperty LongName="PythonBridge_1.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
-    <ReadOnlyProperty LongName="PythonBridge_1.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
+    <ReadOnlyProperty LongName="PythonBridge_1.advance_end_configuration" SubType="512" Type="0">false</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="PythonBridge_1.basic_begin_configuration" SubType="256" Type="3"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
     <Property LongName="PythonBridge_1.className" Type="3"><![CDATA[rtmaps_python]]></Property>
-    <Property LongName="PythonBridge_1.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-    <Property LongName="PythonBridge_1.pythonFilename" Type="3" SubType="80"><![CDATA[/home/autera-admin/RTMaps/DTC_decoder/rtmaps_LYRIQ_DTCDecoder.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/rtmaps_LYRIQ_DTCDecoder.py]]></Relative></Property>
+    <Property LongName="PythonBridge_1.pythonExecutable" SubType="16" Type="3"/>
+    <Property LongName="PythonBridge_1.pythonFilename" SubType="80" Type="3"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/Cybersecurity/Python_Scripts/rtmaps_LYRIQ_DTCDecoder.py]]>
+<Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Python_Scripts/rtmaps_LYRIQ_DTCDecoder.py]]></Relative>
+</Property>
     <Property LongName="PythonBridge_1.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
     <Property LongName="PythonBridge_1.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
-    <ReadOnlyProperty LongName="PythonBridge_1.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
-    <ReadOnlyProperty LongName="PythonBridge_1.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
-    <Property LongName="PythonBridge_1.guard_end" Type="0" SubType="128">true</Property>
-    <ReadOnlyProperty LongName="PythonBridge_1.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="PythonBridge_1.basic_end_configuration" SubType="512" Type="0">true</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="PythonBridge_1.userSubsection" SubType="256" Type="3"><![CDATA[User Properties]]></ReadOnlyProperty>
+    <Property LongName="PythonBridge_1.guard_end" SubType="128" Type="0">true</Property>
+    <ReadOnlyProperty LongName="PythonBridge_1.userSubsectionEnd" SubType="512" Type="0">true</ReadOnlyProperty>
     <Property LongName="PythonBridge_1.threaded" Type="0">true</Property>
     <Property LongName="PythonBridge_1.priority" Type="1">128</Property>
     <Property LongName="PythonBridge_1.autoStart" Type="0">true</Property>
@@ -305,33 +313,35 @@
       <Property LongName="RecFile_1.socketcan2_1.o_frame.input.subsampling" Type="1">1</Property>
       <Property LongName="RecFile_1.socketcan2_1.o_frame.trigger" Type="0">true</Property>
       <Property LongName="RecFile_1.socketcan2_1.o_frame.triggerAtStart" Type="4"><![CDATA[3|0|Do not change|True|False]]></Property>
-      <Property LongName="RecFile_1.socketcan2_1.o_frame.triggerBufferTime" Type="1" SubType="1">0</Property>
+      <Property LongName="RecFile_1.socketcan2_1.o_frame.triggerBufferTime" SubType="1" Type="1">0</Property>
       <Property LongName="RecFile_1.socketcan2_1.o_frame.triggerBufferSize" Type="1">0</Property>
-      <Property LongName="RecFile_1.socketcan2_1.o_frame.triggerReleaseTime" Type="1" SubType="1">0</Property>
+      <Property LongName="RecFile_1.socketcan2_1.o_frame.triggerReleaseTime" SubType="1" Type="1">0</Property>
       <Property LongName="RecFile_1.socketcan2_1.o_frame.triggerReleaseSize" Type="1">0</Property>
-      <Property LongName="RecFile_1.socketcan2_1.o_frame.recordPath" Type="3" SubType="32"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.socketcan2_1.o_frame.fastRecordPath" Type="3" SubType="32"><![CDATA[]]></Property>
-      <Property LongName="RecFile_1.socketcan2_1.o_frame.alias" Type="3"><![CDATA[]]></Property>
+      <Property LongName="RecFile_1.socketcan2_1.o_frame.recordPath" SubType="32" Type="3"/>
+      <Property LongName="RecFile_1.socketcan2_1.o_frame.fastRecordPath" SubType="32" Type="3"/>
+      <Property LongName="RecFile_1.socketcan2_1.o_frame.alias" Type="3"/>
       <Property LongName="RecFile_1.socketcan2_1.o_frame.record_to_subfolder" Type="0">false</Property>
-      <Property LongName="RecFile_1.socketcan2_1.o_frame.subfolder_relative_path" Type="3"><![CDATA[]]></Property>
+      <Property LongName="RecFile_1.socketcan2_1.o_frame.subfolder_relative_path" Type="3"/>
       <Property LongName="RecFile_1.socketcan2_1.o_frame.useTimestamp" Type="0">false</Property>
       <Property LongName="RecFile_1.socketcan2_1.o_frame.threaded" Type="0">true</Property>
       <Property LongName="RecFile_1.socketcan2_1.o_frame.priority" Type="1">128</Property>
       <Property LongName="RecFile_1.socketcan2_1.o_frame.fileType" Type="4"><![CDATA[3|0|.asc|.can|none]]></Property>
       <Property LongName="RecFile_1.socketcan2_1.o_frame.frameTimestamping" Type="4"><![CDATA[2|0|RTMaps Software Timestamp (RTMaps Rx time)|Hardware timestamp (CAN Adapter Rx time - not always in RTMaps time base)]]></Property>
     </Input>
-    <Property LongName="RecFile_1.path" Type="3" SubType="32"><![CDATA[/home/autera-admin/RTMaps/logs/dtc/]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../logs/dtc]]></Relative></Property>
-    <ReadOnlyProperty LongName="RecFile_1.recordPath" Type="3"><![CDATA[]]></ReadOnlyProperty>
-    <Property LongName="RecFile_1.fastRecordPath" Type="3" SubType="32"><![CDATA[]]></Property>
-    <Property LongName="RecFile_1.comments" Type="3"><![CDATA[]]></Property>
-    <Property LongName="RecFile_1.blackbox" Type="1" SubType="128">0</Property>
+    <Property LongName="RecFile_1.path" SubType="32" Type="3"><![CDATA[/home/autera-admin/RTMaps/logs/dtc]]>
+<Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../../RTMaps/logs/dtc]]></Relative>
+</Property>
+    <ReadOnlyProperty LongName="RecFile_1.recordPath" Type="3"/>
+    <Property LongName="RecFile_1.fastRecordPath" SubType="32" Type="3"/>
+    <Property LongName="RecFile_1.comments" Type="3"/>
+    <Property LongName="RecFile_1.blackbox" SubType="128" Type="1">0</Property>
     <Property LongName="RecFile_1.record_buffer_delay" Type="1">1000000</Property>
-    <Property LongName="RecFile_1.delay" Type="1" SubType="128">0</Property>
+    <Property LongName="RecFile_1.delay" SubType="128" Type="1">0</Property>
     <Property LongName="RecFile_1.createFolder" Type="0">true</Property>
     <Property LongName="RecFile_1.record_to_subfolders" Type="0">false</Property>
     <Property LongName="RecFile_1.add_record_start_time_to_folder_and_file_names" Type="0">false</Property>
     <Property LongName="RecFile_1.allow_record_overwrite" Type="0">false</Property>
-    <ReadOnlyProperty LongName="RecFile_1.record_start_time" Type="3"><![CDATA[]]></ReadOnlyProperty>
+    <ReadOnlyProperty LongName="RecFile_1.record_start_time" Type="3"/>
     <ReadOnlyProperty LongName="RecFile_1.triggered_record_methods" Type="3"><![CDATA[socketcan2_1.o_frame]]></ReadOnlyProperty>
     <Property LongName="RecFile_1.threaded" Type="0">false</Property>
     <Property LongName="RecFile_1.priority" Type="1">128</Property>
@@ -349,32 +359,32 @@
     </Output>
     <Property LongName="socketcan2_1.p_bus_type" Type="4"><![CDATA[2|0|CAN|CAN FD]]></Property>
     <Property LongName="socketcan2_1.p_frame_type" Type="4"><![CDATA[2|1|MAPSCANUniFrame|MAPSCANFrame (Legacy)]]></Property>
-    <Property LongName="socketcan2_1.can_bridge_package" Type="3" SubType="80"><![CDATA[]]></Property>
-    <Property LongName="socketcan2_1.can_bridge_channel" Type="3"><![CDATA[]]></Property>
+    <Property LongName="socketcan2_1.can_bridge_package" SubType="80" Type="3"/>
+    <Property LongName="socketcan2_1.can_bridge_channel" Type="3"/>
     <Property LongName="socketcan2_1.p_interface" Type="3"><![CDATA[can1]]></Property>
     <ReadOnlyProperty LongName="socketcan2_1.p_interface_index" Type="3"><![CDATA[12]]></ReadOnlyProperty>
-    <ReadOnlyProperty LongName="socketcan2_1.p_subsection_begin_rx" Type="3" SubType="256"><![CDATA[RX]]></ReadOnlyProperty>
+    <ReadOnlyProperty LongName="socketcan2_1.p_subsection_begin_rx" SubType="256" Type="3"><![CDATA[RX]]></ReadOnlyProperty>
     <Property LongName="socketcan2_1.p_enable_rx" Type="0">true</Property>
     <Property LongName="socketcan2_1.p_rx_mode" Type="4"><![CDATA[2|0|Polling|Event-Based]]></Property>
-    <Property LongName="socketcan2_1.p_rx_polling_period_us" Type="1" SubType="1">5000</Property>
+    <Property LongName="socketcan2_1.p_rx_polling_period_us" SubType="1" Type="1">5000</Property>
     <Property LongName="socketcan2_1.p_rx_queue_size" Type="1">256</Property>
-    <Property LongName="socketcan2_1.p_rx_id_filter" Type="3"><![CDATA[]]></Property>
+    <Property LongName="socketcan2_1.p_rx_id_filter" Type="3"/>
     <Property LongName="socketcan2_1.p_vectorize_rx_frames" Type="0">true</Property>
     <Property LongName="socketcan2_1.p_use_hardware_ts" Type="0">false</Property>
-    <ReadOnlyProperty LongName="socketcan2_1.p_subsection_end_rx" Type="0" SubType="512">true</ReadOnlyProperty>
-    <ReadOnlyProperty LongName="socketcan2_1.p_subsection_begin_tx" Type="3" SubType="256"><![CDATA[TX]]></ReadOnlyProperty>
+    <ReadOnlyProperty LongName="socketcan2_1.p_subsection_end_rx" SubType="512" Type="0">true</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="socketcan2_1.p_subsection_begin_tx" SubType="256" Type="3"><![CDATA[TX]]></ReadOnlyProperty>
     <Property LongName="socketcan2_1.p_enable_tx" Type="0">true</Property>
-    <ReadOnlyProperty LongName="socketcan2_1.p_subsection_end_tx" Type="0" SubType="512">true</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="socketcan2_1.p_subsection_end_tx" SubType="512" Type="0">true</ReadOnlyProperty>
     <Property LongName="socketcan2_1.threaded" Type="0">true</Property>
     <Property LongName="socketcan2_1.priority" Type="1">128</Property>
     <Property LongName="socketcan2_1.autoStart" Type="0">true</Property>
   </Component>
-  <Connection Output="socketcan2_1.o_frame" Input="can_filter_1.can_frames_in"/>
-  <Connection Output="socketcan2_1.o_frame" Input="CANFrameViewer_1.input0"/>
-  <Connection Output="DTC_request.clicked0" Input="Condition_1.button"/>
-  <Connection Output="DTC_clear.clicked0" Input="Condition_1_1.button"/>
-  <Connection Output="can_filter_1.can_frames_out" Input="PythonBridge_1.in"/>
-  <Connection Output="DTCRequestFrameGenerator.output" Input="socketcan2_1.i_frame"/>
+  <Connection Input="can_filter_1.can_frames_in" Output="socketcan2_1.o_frame"/>
+  <Connection Input="CANFrameViewer_1.input0" Output="socketcan2_1.o_frame"/>
+  <Connection Input="Condition_1.button" Output="DTC_request.clicked0"/>
+  <Connection Input="Condition_1_1.button" Output="DTC_clear.clicked0"/>
+  <Connection Input="PythonBridge_1.in" Output="can_filter_1.can_frames_out"/>
+  <Connection Input="socketcan2_1.i_frame" Output="DTCRequestFrameGenerator.output"/>
   <Connection Input="RecFile_1.socketcan2_1.o_frame.input" Output="socketcan2_1.o_frame">
     <Record Method="CANFile" neverskipping="false" useTimestamp="false"/>
   </Connection>

@@ -10,3 +10,7 @@ Sensor Fusion New/Cpp_Scripts/test_pkg.u/build
 BVE/UCR_20231101_142000_noADAS.blf
 BVE/UCR_20231116_093733_acc.blf 
 >>>>>>> cybersecurity
+
+__pycache__
+out
+build

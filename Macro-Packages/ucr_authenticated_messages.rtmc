@@ -5,8 +5,8 @@
     <File><![CDATA[/opt/rtmaps/packages/RTMaps_MAC/Ubuntu 22.04/RTMaps_MAC.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/RTMaps_MAC/Ubuntu 22.04/RTMaps_MAC.pck]]></Relative></File>
   </RequiredPackages>
   <RequiredMacroPackages>
-    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/Macro-Packages/AuthCAN_macros.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/AuthCAN_macros.rtmc]]></Relative></File>
-    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/Macro-Packages/DID_macros.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/DID_macros.rtmc]]></Relative></File>
+    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV/Macro-Packages/AuthCAN_macros.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/AuthCAN_macros.rtmc]]></Relative></File>
+    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV/Macro-Packages/DID_macros.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/DID_macros.rtmc]]></Relative></File>
   </RequiredMacroPackages>
   <MacroComponentModel Model="send_APA_steering_angle_command" Version="">
     <Component InstanceName="bypass_2_1_1" Model="bypass" Version="1.5.5" x="280" y="312" z="0">
@@ -1613,6 +1613,22 @@
       <Property LongName="bypass.threaded" Type="0">true</Property>
       <Property LongName="bypass.priority" Type="1">128</Property>
     </Component>
+    <Component InstanceName="bypass_1" Model="bypass" Version="1.5.5" x="328" y="160" z="0">
+      <Input Name="input_1" LongName="bypass_1.input_1">
+        <Property LongName="bypass_1.input_1.readerType" Type="1">0</Property>
+        <Property LongName="bypass_1.input_1.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output_1" LongName="bypass_1.output_1">
+        <Property LongName="bypass_1.output_1.fifosize" Type="1">16</Property>
+        <Property LongName="bypass_1.output_1.periodic" Type="0">false</Property>
+        <Property LongName="bypass_1.output_1.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="bypass_1.nb_channels" Type="1">1</Property>
+      <Property LongName="bypass_1.us_timestamp_offset_1" Type="1">0</Property>
+      <Property LongName="bypass_1.special_actions_1" Type="4"><![CDATA[4|0|None|Reset to zero after timeout|Hold max value until timeout|Hold min value until timeout]]></Property>
+      <Property LongName="bypass_1.threaded" Type="0">true</Property>
+      <Property LongName="bypass_1.priority" Type="1">128</Property>
+    </Component>
     <Component InstanceName="CANFDMux" Model="CANFDMux" Version="2.0.0" x="1328" y="101" z="0">
       <Input Name="oCANFD0" LongName="CANFDMux.oCANFD0">
         <Property LongName="CANFDMux.oCANFD0.readerType" Type="1">0</Property>
@@ -1749,8 +1765,13 @@
       <Property LongName="if_recv.condition" Type="3"><![CDATA[count!=0]]></Property>
       <Property LongName="if_recv.when" Type="4"><![CDATA[4|1|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
       <Property LongName="if_recv.expression" Type="3"><![CDATA[1]]></Property>
+      <Property LongName="if_recv.expression_false" Type="3"><![CDATA[]]></Property>
       <Property LongName="if_recv.autoConnect" Type="0">false</Property>
+      <Property LongName="if_recv.then" Type="3"><![CDATA[]]></Property>
+      <Property LongName="if_recv.else" Type="3"><![CDATA[]]></Property>
       <Property LongName="if_recv.preFormat" Type="0">false</Property>
+      <Property LongName="if_recv.name" Type="3"><![CDATA[]]></Property>
+      <Property LongName="if_recv.unit" Type="3"><![CDATA[]]></Property>
       <Property LongName="if_recv.period" Type="1">100000</Property>
       <Property LongName="if_recv.async_commands" Type="0">true</Property>
       <Property LongName="if_recv.synchroTolerance" Type="1">-1</Property>
@@ -1805,7 +1826,11 @@
       <Property LongName="maximum_deceleration.expression" Type="3"><![CDATA[torque ]]></Property>
       <Property LongName="maximum_deceleration.expression_false" Type="3"><![CDATA[max]]></Property>
       <Property LongName="maximum_deceleration.autoConnect" Type="0">false</Property>
+      <Property LongName="maximum_deceleration.then" Type="3"><![CDATA[]]></Property>
+      <Property LongName="maximum_deceleration.else" Type="3"><![CDATA[]]></Property>
       <Property LongName="maximum_deceleration.preFormat" Type="0">false</Property>
+      <Property LongName="maximum_deceleration.name" Type="3"><![CDATA[]]></Property>
+      <Property LongName="maximum_deceleration.unit" Type="3"><![CDATA[]]></Property>
       <Property LongName="maximum_deceleration.period" Type="1">100000</Property>
       <Property LongName="maximum_deceleration.async_commands" Type="0">true</Property>
       <Property LongName="maximum_deceleration.synchroTolerance" Type="1">-1</Property>
@@ -1860,7 +1885,11 @@
       <Property LongName="minimum_deceleration.expression" Type="3"><![CDATA[torque ]]></Property>
       <Property LongName="minimum_deceleration.expression_false" Type="3"><![CDATA[min]]></Property>
       <Property LongName="minimum_deceleration.autoConnect" Type="0">false</Property>
+      <Property LongName="minimum_deceleration.then" Type="3"><![CDATA[]]></Property>
+      <Property LongName="minimum_deceleration.else" Type="3"><![CDATA[]]></Property>
       <Property LongName="minimum_deceleration.preFormat" Type="0">false</Property>
+      <Property LongName="minimum_deceleration.name" Type="3"><![CDATA[]]></Property>
+      <Property LongName="minimum_deceleration.unit" Type="3"><![CDATA[]]></Property>
       <Property LongName="minimum_deceleration.period" Type="1">100000</Property>
       <Property LongName="minimum_deceleration.async_commands" Type="0">true</Property>
       <Property LongName="minimum_deceleration.synchroTolerance" Type="1">-1</Property>
@@ -1974,7 +2003,11 @@
       <Property LongName="StrqReqAFtr.expression" Type="3"><![CDATA[6]]></Property>
       <Property LongName="StrqReqAFtr.expression_false" Type="3"><![CDATA[0]]></Property>
       <Property LongName="StrqReqAFtr.autoConnect" Type="0">false</Property>
+      <Property LongName="StrqReqAFtr.then" Type="3"><![CDATA[]]></Property>
+      <Property LongName="StrqReqAFtr.else" Type="3"><![CDATA[]]></Property>
       <Property LongName="StrqReqAFtr.preFormat" Type="0">false</Property>
+      <Property LongName="StrqReqAFtr.name" Type="3"><![CDATA[]]></Property>
+      <Property LongName="StrqReqAFtr.unit" Type="3"><![CDATA[]]></Property>
       <Property LongName="StrqReqAFtr.period" Type="1">100000</Property>
       <Property LongName="StrqReqAFtr.async_commands" Type="0">true</Property>
       <Property LongName="StrqReqAFtr.synchroTolerance" Type="1">-1</Property>
@@ -2011,7 +2044,11 @@
       <Property LongName="StrqReqSts.expression" Type="3"><![CDATA[1]]></Property>
       <Property LongName="StrqReqSts.expression_false" Type="3"><![CDATA[2]]></Property>
       <Property LongName="StrqReqSts.autoConnect" Type="0">false</Property>
+      <Property LongName="StrqReqSts.then" Type="3"><![CDATA[]]></Property>
+      <Property LongName="StrqReqSts.else" Type="3"><![CDATA[]]></Property>
       <Property LongName="StrqReqSts.preFormat" Type="0">false</Property>
+      <Property LongName="StrqReqSts.name" Type="3"><![CDATA[]]></Property>
+      <Property LongName="StrqReqSts.unit" Type="3"><![CDATA[]]></Property>
       <Property LongName="StrqReqSts.period" Type="1">100000</Property>
       <Property LongName="StrqReqSts.async_commands" Type="0">true</Property>
       <Property LongName="StrqReqSts.synchroTolerance" Type="1">-1</Property>
@@ -2074,8 +2111,13 @@
       <Property LongName="TriggerPCSM.condition" Type="3"><![CDATA[Count>PCSM_to_Prtctd_Ratio]]></Property>
       <Property LongName="TriggerPCSM.when" Type="4"><![CDATA[4|1|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
       <Property LongName="TriggerPCSM.expression" Type="3"><![CDATA[1000]]></Property>
+      <Property LongName="TriggerPCSM.expression_false" Type="3"><![CDATA[]]></Property>
       <Property LongName="TriggerPCSM.autoConnect" Type="0">false</Property>
+      <Property LongName="TriggerPCSM.then" Type="3"><![CDATA[]]></Property>
+      <Property LongName="TriggerPCSM.else" Type="3"><![CDATA[]]></Property>
       <Property LongName="TriggerPCSM.preFormat" Type="0">false</Property>
+      <Property LongName="TriggerPCSM.name" Type="3"><![CDATA[]]></Property>
+      <Property LongName="TriggerPCSM.unit" Type="3"><![CDATA[]]></Property>
       <Property LongName="TriggerPCSM.period" Type="1">1</Property>
       <Property LongName="TriggerPCSM.async_commands" Type="0">true</Property>
       <Property LongName="TriggerPCSM.synchroTolerance" Type="1">-1</Property>
@@ -2115,6 +2157,7 @@
       <PropertyOverload LongName="DIDRequest.RequestFrameID" Type="1" SubType="8">0x14da31f1</PropertyOverload>
       <PropertyOverload LongName="DIDRequest.FilterResponseID" Type="3"><![CDATA[0x14daf131]]></PropertyOverload>
       <PropertyOverload LongName="DIDRequest.TriggerName" Type="3"><![CDATA[@send_steering_torque_command::DIDRequest::RequestFrameGenerator.generateCANFrame]]></PropertyOverload>
+      <PropertyOverload LongName="DIDRequest.interface" Type="3"><![CDATA[can1]]></PropertyOverload>
       <InputPropertyOverload LongName="TriggerRequest.readerType" Type="1">0</InputPropertyOverload>
       <InputPropertyOverload LongName="TriggerRequest.subsampling" Type="1">1</InputPropertyOverload>
       <InputPropertyOverload LongName="ContRequest.readerType" Type="1">0</InputPropertyOverload>
@@ -2151,11 +2194,13 @@
     <Connection Output="convert_to_int32.output" Input="multiplexer_2.input_2"/>
     <Connection Output="constant_0.o_float64" Input="numbers_converter.input"/>
     <Connection Output="DIDDecoder.count_284" Input="numbers_converter_1.input"/>
+    <Connection Output="bypass_1.output_1" Input="StrqReqAFtr.enable"/>
+    <Connection Output="bypass_1.output_1" Input="StrqReqSts.enable"/>
     <Connection Output="multiplexer_2.output" Input="switcher_1.index"/>
     <Connection Output="starting_request.o_float64" Input="switcher_1.input_1"/>
     <Connection Output="counter.count" Input="TriggerPCSM.Count"/>
     <Connection Output="PCSM_to_Prtctd_Ratio.o_int64" Input="TriggerPCSM.PCSM_to_Prtctd_Ratio"/>
-    <Input Name="enable" Target="StrqReqSts.enable"/>
+    <Input Name="enable" Target="bypass_1.input_1"/>
     <Input Name="torque" Target="bypass.input_1"/>
     <Output Name="CANFDMessage" Target="CANFDMux.oCANFD"/>
     <Property Name="PCSM_to_Prtctd_Ratio" Target="PCSM_to_Prtctd_Ratio.p_value_0"/>
@@ -2197,6 +2242,8 @@
       <ConnectionShape InstanceName="multiplexer_2.input_2" color="0"/>
       <ConnectionShape InstanceName="numbers_converter.input" color="0"/>
       <ConnectionShape InstanceName="numbers_converter_1.input" color="0"/>
+      <ConnectionShape InstanceName="StrqReqAFtr.enable" color="0"/>
+      <ConnectionShape InstanceName="StrqReqSts.enable" color="0"/>
       <ConnectionShape InstanceName="switcher_1.index" color="0"/>
       <ConnectionShape InstanceName="switcher_1.input_1" color="0"/>
       <ConnectionShape InstanceName="TriggerPCSM.Count" color="0"/>

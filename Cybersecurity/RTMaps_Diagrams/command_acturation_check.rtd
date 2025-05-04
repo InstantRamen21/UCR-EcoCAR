@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <RTMapsDiagram version="4.8.0" EngineVersion="4.11" xmlns="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram.xsd">
   <RequiredPackages>
-    <File Version="4.0.0"><![CDATA[/opt/rtmaps/packages/rtmaps_blf/rtmaps_blf.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_blf/rtmaps_blf.pck]]></Relative></File>
-    <File Version="2.2.2"><![CDATA[/opt/rtmaps/packages/rtmaps_can_SocketCAN.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_can_SocketCAN.pck]]></Relative></File>
-    <File Version="5.2.0"><![CDATA[/opt/rtmaps/packages/rtmaps_canfd_processing.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_canfd_processing.pck]]></Relative></File>
+    <File Version="5.1.0"><![CDATA[/opt/rtmaps/packages/rtmaps_blf/rtmaps_blf.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_blf/rtmaps_blf.pck]]></Relative></File>
+    <File Version="2.4.0"><![CDATA[/opt/rtmaps/packages/rtmaps_can_SocketCAN.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_can_SocketCAN.pck]]></Relative></File>
+    <File Version="6.0.3"><![CDATA[/opt/rtmaps/packages/rtmaps_canfd_processing.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_canfd_processing.pck]]></Relative></File>
   </RequiredPackages>
   <RequiredMacroPackages>
-    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV-acc/Cybersecurity/RTMaps_Diagrams/ucr_authenticated_messages.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../EcoCAR-CAV-acc/Cybersecurity/RTMaps_Diagrams/ucr_authenticated_messages.rtmc]]></Relative></File>
+    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV/Macro-Packages/ucr_authenticated_messages.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../Macro-Packages/ucr_authenticated_messages.rtmc]]></Relative></File>
   </RequiredMacroPackages>
   <EngineProperties>
     <Property LongName="Engine.startTimespeed" Type="1">1000</Property>
@@ -49,12 +49,11 @@
     <PropertyOverload LongName="TriggerName" Type="3"><![CDATA[send_brake_acceleration_command_1::DIDRequest::RequestFrameGenerator.generateCANFrame]]></PropertyOverload>
     <PropertyOverload LongName="max" Type="3"><![CDATA[0]]></PropertyOverload>
     <PropertyOverload LongName="min" Type="3"><![CDATA[-5]]></PropertyOverload>
-    <PropertyOverload LongName="interface" Type="3"><![CDATA[can3]]></PropertyOverload>
     <PropertyOverload LongName="autoStart" Type="0">false</PropertyOverload>
     <InputPropertyOverload LongName="enable.readerType" Type="1">0</InputPropertyOverload>
     <InputPropertyOverload LongName="enable.subsampling" Type="1">1</InputPropertyOverload>
-    <InputPropertyOverload LongName="deceleration_mps2.readerType" Type="1">0</InputPropertyOverload>
-    <InputPropertyOverload LongName="deceleration_mps2.subsampling" Type="1">1</InputPropertyOverload>
+    <InputPropertyOverload LongName="deceleration_Nm.readerType" Type="1">0</InputPropertyOverload>
+    <InputPropertyOverload LongName="deceleration_Nm.subsampling" Type="1">1</InputPropertyOverload>
     <InputPropertyOverload LongName="speed_mph.readerType" Type="1">0</InputPropertyOverload>
     <InputPropertyOverload LongName="speed_mph.subsampling" Type="1">1</InputPropertyOverload>
     <OutputPropertyOverload LongName="CANFDMessage.subsampling" Type="1">1</OutputPropertyOverload>
@@ -91,7 +90,7 @@
     <Property LongName="angle.priority" Type="1">128</Property>
     <Property LongName="angle.autoStart" Type="0">false</Property>
   </Component>
-  <Component InstanceName="BLFFileReader_1" Model="BLFFileReader" Version="2.2.2" x="-8" y="288" z="0">
+  <Component InstanceName="BLFFileReader_1" Model="BLFFileReader" Version="3.1.0" x="-8" y="288" z="0">
     <Output LongName="BLFFileReader_1.CanFdMessage64Rx_1" Name="CanFdMessage64Rx_1">
       <Property LongName="BLFFileReader_1.CanFdMessage64Rx_1.subsampling" Type="1">1</Property>
       <Property LongName="BLFFileReader_1.CanFdMessage64Rx_1.fifosize" Type="1">10000</Property>
@@ -114,7 +113,7 @@
     </Output>
     <Property LongName="BLFFileReader_1.logs" Type="0">true</Property>
     <Property LongName="BLFFileReader_1.samplesSearch" Type="1">20000</Property>
-    <Property LongName="BLFFileReader_1.fileName" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/BVE/UCR_20231102_131300_supercruise.blf]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../BVE/UCR_20231102_131300_supercruise.blf]]></Relative></Property>
+    <Property LongName="BLFFileReader_1.fileName" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/BVE/UCR_20231102_131300_supercruise.blf]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../BVE/UCR_20231102_131300_supercruise.blf]]></Relative></Property>
     <Property LongName="BLFFileReader_1.offset" Type="1">-1</Property>
     <ReadOnlyProperty LongName="BLFFileReader_1.nb_channels" Type="1">4</ReadOnlyProperty>
     <ReadOnlyProperty LongName="BLFFileReader_1.first_data_timestamp" Type="1" SubType="1">1698930709000000</ReadOnlyProperty>
@@ -122,27 +121,14 @@
     <Property LongName="BLFFileReader_1.replay_mode" Type="4"><![CDATA[3|0|BLF file timestamps|Immediate|Periodic]]></Property>
     <ReadOnlyProperty LongName="BLFFileReader_1.startTimestampUTC" Type="1" SubType="1">1698930709000000</ReadOnlyProperty>
     <ReadOnlyProperty LongName="BLFFileReader_1.endTimestampUTC" Type="1" SubType="1">1698931395999000</ReadOnlyProperty>
+    <Property LongName="BLFFileReader_1.period" Type="1">100000</Property>
+    <Property LongName="BLFFileReader_1.vectorize_max_size" Type="1">1</Property>
+    <Property LongName="BLFFileReader_1.vectorize_max_delay" Type="1" SubType="1">100000</Property>
     <Property LongName="BLFFileReader_1.threaded" Type="0">true</Property>
     <Property LongName="BLFFileReader_1.priority" Type="1">128</Property>
     <Property LongName="BLFFileReader_1.autoStart" Type="0">false</Property>
   </Component>
-  <Component InstanceName="canfd_filter_1" Model="canfd_filter" Version="2.0.1" x="568" y="464" z="0">
-    <Input LongName="canfd_filter_1.canfd_frames_in" Name="canfd_frames_in">
-      <Property LongName="canfd_filter_1.canfd_frames_in.readerType" Type="1">0</Property>
-      <Property LongName="canfd_filter_1.canfd_frames_in.subsampling" Type="1">1</Property>
-    </Input>
-    <Output LongName="canfd_filter_1.canfd_frames_out" Name="canfd_frames_out">
-      <Property LongName="canfd_filter_1.canfd_frames_out.subsampling" Type="1">1</Property>
-      <Property LongName="canfd_filter_1.canfd_frames_out.fifosize" Type="1">16</Property>
-      <Property LongName="canfd_filter_1.canfd_frames_out.periodic" Type="0">false</Property>
-    </Output>
-    <Property LongName="canfd_filter_1.output_as_uniframe" Type="0">false</Property>
-    <Property LongName="canfd_filter_1.filtered_IDs" Type="3"><![CDATA[0x284]]></Property>
-    <Property LongName="canfd_filter_1.threaded" Type="0">false</Property>
-    <Property LongName="canfd_filter_1.priority" Type="1">128</Property>
-    <Property LongName="canfd_filter_1.autoStart" Type="0">true</Property>
-  </Component>
-  <Component InstanceName="CANFDDecoder_1" Model="CANFDDecoder" Version="3.1.0" x="728" y="536" z="0">
+  <Component InstanceName="CANFDDecoder_1" Model="CANFDDecoder" Version="3.1.1" x="728" y="536" z="0">
     <Input LongName="CANFDDecoder_1.input" Name="input">
       <Property LongName="CANFDDecoder_1.input.readerType" Type="1">0</Property>
       <Property LongName="CANFDDecoder_1.input.subsampling" Type="1">1</Property>
@@ -157,7 +143,7 @@
       <Property LongName="CANFDDecoder_1.SrlDat36_Prtctd_PDU_EPSOP_ElecPwStrgTqOvlyStsAuth_val.fifosize" Type="1">16</Property>
       <Property LongName="CANFDDecoder_1.SrlDat36_Prtctd_PDU_EPSOP_ElecPwStrgTqOvlyStsAuth_val.periodic" Type="0">false</Property>
     </Output>
-    <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
+    <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
     <Property LongName="CANFDDecoder_1.show_available" Type="0">false</Property>
     <Property LongName="CANFDDecoder_1.selection" Type="3"><![CDATA[EPSOP_ElecPwStrgTqOvlyStsAuth]]></Property>
     <Property LongName="CANFDDecoder_1.maxNbOfOutputs" Type="1">30</Property>
@@ -168,7 +154,7 @@
     <Property LongName="CANFDDecoder_1.priority" Type="1">128</Property>
     <Property LongName="CANFDDecoder_1.autoStart" Type="0">true</Property>
   </Component>
-  <Component InstanceName="CANFDDecoder_2" Model="CANFDDecoder" Version="3.1.0" x="88" y="-224" z="0">
+  <Component InstanceName="CANFDDecoder_2" Model="CANFDDecoder" Version="3.1.1" x="88" y="-224" z="0">
     <Input LongName="CANFDDecoder_2.input" Name="input">
       <Property LongName="CANFDDecoder_2.input.readerType" Type="1">0</Property>
       <Property LongName="CANFDDecoder_2.input.subsampling" Type="1">1</Property>
@@ -248,7 +234,7 @@
       <Property LongName="CANFDDecoder_2.SrlDat160_Prtctd_PDU_SD160P_ARC.fifosize" Type="1">16</Property>
       <Property LongName="CANFDDecoder_2.SrlDat160_Prtctd_PDU_SD160P_ARC.periodic" Type="0">false</Property>
     </Output>
-    <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV-dyno2/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
+    <Property LongName="CANFDDecoder_2.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
     <Property LongName="CANFDDecoder_2.show_available" Type="0">false</Property>
     <Property LongName="CANFDDecoder_2.selection" Type="3"><![CDATA[srldat160]]></Property>
     <Property LongName="CANFDDecoder_2.maxNbOfOutputs" Type="1">30</Property>
@@ -268,8 +254,8 @@
     <Property LongName="CANFrameViewer_1.nbMaxFrames" Type="1">0</Property>
     <ReadOnlyProperty LongName="CANFrameViewer_1.resize" Type="0">true</ReadOnlyProperty>
     <Property LongName="CANFrameViewer_1.title" Type="3"><![CDATA[CAN frame viewer]]></Property>
-    <Property LongName="CANFrameViewer_1.x" Type="1">137</Property>
-    <Property LongName="CANFrameViewer_1.y" Type="1">401</Property>
+    <Property LongName="CANFrameViewer_1.x" Type="1">333</Property>
+    <Property LongName="CANFrameViewer_1.y" Type="1">487</Property>
     <Property LongName="CANFrameViewer_1.width" Type="1">837</Property>
     <Property LongName="CANFrameViewer_1.height" Type="1">45</Property>
     <Property LongName="CANFrameViewer_1.alwaysOnTop" Type="0">true</Property>
@@ -294,8 +280,8 @@
     <Property LongName="DataViewer_1.moveable" Type="0">true</Property>
     <Property LongName="DataViewer_1.hidden" Type="0">false</Property>
     <Property LongName="DataViewer_1.title" Type="3"><![CDATA[]]></Property>
-    <Property LongName="DataViewer_1.x" Type="1">84</Property>
-    <Property LongName="DataViewer_1.y" Type="1">127</Property>
+    <Property LongName="DataViewer_1.x" Type="1">1333</Property>
+    <Property LongName="DataViewer_1.y" Type="1">220</Property>
     <Property LongName="DataViewer_1.width" Type="1">406</Property>
     <Property LongName="DataViewer_1.height" Type="1">232</Property>
     <Property LongName="DataViewer_1.end_guard" Type="0" SubType="128">true</Property>
@@ -351,7 +337,7 @@
     <Property LongName="enable.p_output_on_value_change" Type="0">true</Property>
     <Property LongName="enable.p_vector_size" Type="1">1</Property>
     <Property LongName="enable.p_output_period_us" Type="1" SubType="1">10000</Property>
-    <Property LongName="enable.p_value_0" Type="3"><![CDATA[0]]></Property>
+    <Property LongName="enable.p_value_0" Type="3"><![CDATA[1]]></Property>
     <Property LongName="enable.threaded" Type="0">true</Property>
     <Property LongName="enable.priority" Type="1">128</Property>
     <Property LongName="enable.autoStart" Type="0">true</Property>
@@ -367,7 +353,7 @@
     <Property LongName="SampleRate_1.outputWarnings" Type="0">false</Property>
     <Property LongName="SampleRate_1.expectedSampleRate" Type="1">25</Property>
     <Property LongName="SampleRate_1.expectedSampleRateTolerance" Type="1">5</Property>
-    <ReadOnlyProperty LongName="SampleRate_1.sampleRate" Type="1">5</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="SampleRate_1.sampleRate" Type="1">0</ReadOnlyProperty>
     <Property LongName="SampleRate_1.threaded" Type="0">true</Property>
     <Property LongName="SampleRate_1.priority" Type="1">128</Property>
     <Property LongName="SampleRate_1.autoStart" Type="0">false</Property>
@@ -388,7 +374,7 @@
     <Property LongName="SampleRate_2.priority" Type="1">128</Property>
     <Property LongName="SampleRate_2.autoStart" Type="0">false</Property>
   </Component>
-  <Component InstanceName="socketcan2_1" Model="socketcan2" Version="2.2.1" x="832" y="368" z="0">
+  <Component InstanceName="socketcan2_1" Model="socketcan2" Version="2.4.0" x="832" y="368" z="0">
     <Input LongName="socketcan2_1.i_frame" Name="i_frame">
       <Property LongName="socketcan2_1.i_frame.readerType" Type="1">0</Property>
       <Property LongName="socketcan2_1.i_frame.subsampling" Type="1">1</Property>
@@ -408,10 +394,12 @@
     <Property LongName="socketcan2_1.p_enable_rx" Type="0">true</Property>
     <Property LongName="socketcan2_1.p_rx_mode" Type="4"><![CDATA[2|0|Polling|Event-Based]]></Property>
     <Property LongName="socketcan2_1.p_rx_polling_period_us" Type="1" SubType="1">5000</Property>
-    <Property LongName="socketcan2_1.p_rx_queue_size" Type="1">256</Property>
     <Property LongName="socketcan2_1.p_rx_id_filter" Type="3"><![CDATA[]]></Property>
     <Property LongName="socketcan2_1.p_vectorize_rx_frames" Type="0">true</Property>
-    <Property LongName="socketcan2_1.p_use_hardware_ts" Type="0">false</Property>
+    <Property LongName="socketcan2_1.p_rx_queue_size" Type="1">256</Property>
+    <Property LongName="socketcan2_1.p_rx_accumulation_duration" Type="1" SubType="1">10000</Property>
+    <Property LongName="socketcan2_1.p_use_hardware_ts" Type="0" SubType="128">false</Property>
+    <Property LongName="socketcan2_1.p_timestamping_mode" Type="4"><![CDATA[3|1|RTMaps software timestamps for the data sample + RTMaps software timestamps for individual frames|RTMaps software timestamps for the data sample + Hardware timestamps for individual frames|Hardware timestamps for the data sample + Hardware timestamps for individual frames]]></Property>
     <ReadOnlyProperty LongName="socketcan2_1.p_subsection_end_rx" Type="0" SubType="512">true</ReadOnlyProperty>
     <ReadOnlyProperty LongName="socketcan2_1.p_subsection_begin_tx" Type="3" SubType="256"><![CDATA[TX]]></ReadOnlyProperty>
     <Property LongName="socketcan2_1.p_enable_tx" Type="0">true</Property>
@@ -421,7 +409,7 @@
     <Property LongName="socketcan2_1.priority" Type="1">128</Property>
     <Property LongName="socketcan2_1.autoStart" Type="0">false</Property>
   </Component>
-  <Component InstanceName="socketcan2_1_1" Model="socketcan2" Version="2.2.1" x="1256" y="328" z="0">
+  <Component InstanceName="socketcan2_1_1" Model="socketcan2" Version="2.4.0" x="1256" y="328" z="0">
     <Input LongName="socketcan2_1_1.i_frame" Name="i_frame">
       <Property LongName="socketcan2_1_1.i_frame.readerType" Type="1">0</Property>
       <Property LongName="socketcan2_1_1.i_frame.subsampling" Type="1">1</Property>
@@ -441,10 +429,12 @@
     <Property LongName="socketcan2_1_1.p_enable_rx" Type="0">true</Property>
     <Property LongName="socketcan2_1_1.p_rx_mode" Type="4"><![CDATA[2|0|Polling|Event-Based]]></Property>
     <Property LongName="socketcan2_1_1.p_rx_polling_period_us" Type="1" SubType="1">5000</Property>
-    <Property LongName="socketcan2_1_1.p_rx_queue_size" Type="1">256</Property>
     <Property LongName="socketcan2_1_1.p_rx_id_filter" Type="3"><![CDATA[]]></Property>
     <Property LongName="socketcan2_1_1.p_vectorize_rx_frames" Type="0">true</Property>
-    <Property LongName="socketcan2_1_1.p_use_hardware_ts" Type="0">false</Property>
+    <Property LongName="socketcan2_1_1.p_rx_queue_size" Type="1">256</Property>
+    <Property LongName="socketcan2_1_1.p_rx_accumulation_duration" Type="1" SubType="1">10000</Property>
+    <Property LongName="socketcan2_1_1.p_use_hardware_ts" Type="0" SubType="128">false</Property>
+    <Property LongName="socketcan2_1_1.p_timestamping_mode" Type="4"><![CDATA[3|1|RTMaps software timestamps for the data sample + RTMaps software timestamps for individual frames|RTMaps software timestamps for the data sample + Hardware timestamps for individual frames|Hardware timestamps for the data sample + Hardware timestamps for individual frames]]></Property>
     <ReadOnlyProperty LongName="socketcan2_1_1.p_subsection_end_rx" Type="0" SubType="512">true</ReadOnlyProperty>
     <ReadOnlyProperty LongName="socketcan2_1_1.p_subsection_begin_tx" Type="3" SubType="256"><![CDATA[TX]]></ReadOnlyProperty>
     <Property LongName="socketcan2_1_1.p_enable_tx" Type="0">true</Property>
@@ -454,7 +444,7 @@
     <Property LongName="socketcan2_1_1.priority" Type="1">128</Property>
     <Property LongName="socketcan2_1_1.autoStart" Type="0">false</Property>
   </Component>
-  <Component InstanceName="socketcan2_1_2" Model="socketcan2" Version="2.2.1" x="536" y="336" z="0">
+  <Component InstanceName="socketcan2_1_2" Model="socketcan2" Version="2.4.0" x="536" y="336" z="0">
     <Input LongName="socketcan2_1_2.i_frame" Name="i_frame">
       <Property LongName="socketcan2_1_2.i_frame.readerType" Type="1">0</Property>
       <Property LongName="socketcan2_1_2.i_frame.subsampling" Type="1">1</Property>
@@ -474,14 +464,16 @@
     <Property LongName="socketcan2_1_2.p_enable_rx" Type="0">true</Property>
     <Property LongName="socketcan2_1_2.p_rx_mode" Type="4"><![CDATA[2|0|Polling|Event-Based]]></Property>
     <Property LongName="socketcan2_1_2.p_rx_polling_period_us" Type="1" SubType="1">5000</Property>
-    <Property LongName="socketcan2_1_2.p_rx_queue_size" Type="1">256</Property>
     <Property LongName="socketcan2_1_2.p_rx_id_filter" Type="3"><![CDATA[]]></Property>
     <Property LongName="socketcan2_1_2.p_vectorize_rx_frames" Type="0">true</Property>
-    <Property LongName="socketcan2_1_2.p_use_hardware_ts" Type="0">false</Property>
+    <Property LongName="socketcan2_1_2.p_rx_queue_size" Type="1">256</Property>
+    <Property LongName="socketcan2_1_2.p_rx_accumulation_duration" Type="1" SubType="1">10000</Property>
+    <Property LongName="socketcan2_1_2.p_use_hardware_ts" Type="0" SubType="128">false</Property>
+    <Property LongName="socketcan2_1_2.p_timestamping_mode" Type="4"><![CDATA[3|1|RTMaps software timestamps for the data sample + RTMaps software timestamps for individual frames|RTMaps software timestamps for the data sample + Hardware timestamps for individual frames|Hardware timestamps for the data sample + Hardware timestamps for individual frames]]></Property>
     <ReadOnlyProperty LongName="socketcan2_1_2.p_subsection_end_rx" Type="0" SubType="512">true</ReadOnlyProperty>
     <ReadOnlyProperty LongName="socketcan2_1_2.p_subsection_begin_tx" Type="3" SubType="256"><![CDATA[TX]]></ReadOnlyProperty>
     <Property LongName="socketcan2_1_2.p_enable_tx" Type="0">true</Property>
-    <Property LongName="socketcan2_1_2.p_canfd_tx_enable_brs" Type="0">true</Property>
+    <Property LongName="socketcan2_1_2.p_canfd_tx_enable_brs" Type="0">false</Property>
     <ReadOnlyProperty LongName="socketcan2_1_2.p_subsection_end_tx" Type="0" SubType="512">true</ReadOnlyProperty>
     <Property LongName="socketcan2_1_2.threaded" Type="0">true</Property>
     <Property LongName="socketcan2_1_2.priority" Type="1">128</Property>
@@ -519,7 +511,6 @@
     <Property LongName="torque.priority" Type="1">128</Property>
     <Property LongName="torque.autoStart" Type="0">true</Property>
   </Component>
-  <Connection Output="socketcan2_1_2.o_frame" Input="canfd_filter_1.canfd_frames_in"/>
   <Connection Output="socketcan2_1_2.o_frame" Input="CANFDDecoder_1.input"/>
   <Connection Output="BLFFileReader_1.CanFdMessage64Rx_1" Input="CANFDDecoder_2.input"/>
   <Connection Output="send_steering_torque_command_1.CANFDMessage" Input="CANFrameViewer_1.input0"/>
@@ -533,11 +524,13 @@
   <Connection Output="enable.o_float64" Input="send_APA_steering_angle_command_1.enable"/>
   <Connection Output="angle.o_float64" Input="send_APA_steering_angle_command_1.angle"/>
   <Connection Output="enable.o_float64" Input="send_brake_acceleration_command_1.enable"/>
-  <Connection Output="deceleration.o_float64" Input="send_brake_acceleration_command_1.deceleration_mps2"/>
   <Connection Output="speed.o_float64" Input="send_brake_acceleration_command_1.speed_mph"/>
   <Connection Output="enable.o_float64" Input="send_steering_torque_command_1.enable"/>
   <Connection Output="torque.o_float64" Input="send_steering_torque_command_1.torque"/>
   <RTBoardView ID="JavaStudio1.0">
+    <ComponentBox InstanceName="ACC_1" reversed="false">
+      <Description/>
+    </ComponentBox>
     <ComponentBox InstanceName="APACtlAngFrameViewer_1" reversed="false">
       <Description/>
     </ComponentBox>
@@ -569,6 +562,9 @@
       <Description/>
     </ComponentBox>
     <ComponentBox InstanceName="DTCRequestFramesGenerator_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="LCC_1" reversed="false">
       <Description/>
     </ComponentBox>
     <ComponentBox InstanceName="number_generator_3_1" reversed="false">
@@ -722,7 +718,6 @@
     <ConnectionShape InstanceName="CANEncoder_2_1.DOORSW_BCM_C_DRSWDR" color="0"/>
     <ConnectionShape InstanceName="CANEncoder_2_1.MVCPA_DISP_C_MVCPA_ALIVE_COUNTER" color="0"/>
     <ConnectionShape InstanceName="CANEncoder_2_1.TRUNKSW_BCM_C_TRUNKSW" color="0"/>
-    <ConnectionShape InstanceName="canfd_filter_1.canfd_frames_in" color="0"/>
     <ConnectionShape InstanceName="CANFDDecoder_1.input" color="0"/>
     <ConnectionShape InstanceName="CANFDDecoder_1_1.input" color="0"/>
     <ConnectionShape InstanceName="CANFDDecoder_2.input" color="0"/>
@@ -737,6 +732,9 @@
     <ConnectionShape InstanceName="CANFDEncoder_1.APASts_Prtctd_PDU_AE44SP_ARC" color="0"/>
     <ConnectionShape InstanceName="CANFDEncoder_1.APASts_Prtctd_PDU_AE44SP_FCnt" color="0"/>
     <ConnectionShape InstanceName="CANFDEncoder_1.APASts_Prtctd_PDU_AE44SP_MAC" color="0"/>
+    <ConnectionShape InstanceName="CANFDEncoder_1.PDU_2078_AdpAndCnvntlCruzCtlIndReq" color="0"/>
+    <ConnectionShape InstanceName="CANFDEncoder_1.PDU_2157_ACCDrSlctdSpd" color="0"/>
+    <ConnectionShape InstanceName="CANFDEncoder_1.PDU_2157_ACCDrSlctdSpdIndOn" color="0"/>
     <ConnectionShape InstanceName="CANFDEncoder_1_1.APASts_PCSM_PDU_AE44Sts_PCSM" color="0"/>
     <ConnectionShape InstanceName="CANFDMux_1.frame0" color="0"/>
     <ConnectionShape InstanceName="CANFDMux_1.frame1" color="0"/>
@@ -921,10 +919,12 @@
     <ConnectionShape InstanceName="send_steering_torque_command_1::DIDRequest.ContRequest" color="0"/>
     <ConnectionShape InstanceName="send_steering_torque_command_1::DIDRequest.TriggerRequest" color="0"/>
     <ConnectionShape InstanceName="send_steering_torque_command_1::DIDRequest_1.ContRequest" color="0"/>
+    <ConnectionShape InstanceName="SetSpeedOn.i_trigger" color="0"/>
     <ConnectionShape InstanceName="socketcan2_1.i_frame" color="0"/>
     <ConnectionShape InstanceName="socketcan2_1_1.i_frame" color="0"/>
     <ConnectionShape InstanceName="socketcan2_1_2.i_frame" color="0"/>
     <ConnectionShape InstanceName="socketcan2_1_2_1.i_frame" color="0"/>
+    <ConnectionShape InstanceName="socketcan2_2.i_frame" color="0"/>
     <ConnectionShape InstanceName="socketcan2_fd.i_frame" color="0"/>
     <ConnectionShape InstanceName="Splitter_1.input" color="0"/>
     <ConnectionShape InstanceName="Splitter_2.input" color="0"/>

@@ -33,7 +33,15 @@ NS_ :
 
 BS_:
 
-BU_: Logger Team_ADAS Team_PSC iPDS_Master iPDS_Slave1 iPDS_Slave2 iPDS_Slave3 iPDSC iPDS_HMI
+BU_: Team_NavQ Logger Team_ADAS Team_PSC iPDS_Master iPDS_Slave1 iPDS_Slave2 iPDS_Slave3 iPDSC iPDS_HMI
+VAL_TABLE_ DMS_Button_State 1 "On" 0 "Off" ;
+VAL_TABLE_ AIN_Button_State 1 "On" 0 "Off" ;
+VAL_TABLE_ Dyno_Button_State 1 "On" 0 "Off" ;
+VAL_TABLE_ ACC_State 2 "Active" 1 "Standby" 0 "Off" ;
+VAL_TABLE_ Sim_State 2 "On/Active" 1 "Standby" 0 "Off" ;
+VAL_TABLE_ Dyno_Mode_State 1 "Dyno Mode ON" 0 "Dyno Mode OFF" ;
+VAL_TABLE_ Dyno_Mode_Request 1 "Request Sent" 0 "No Request Sent" ;
+VAL_TABLE_ UDP_State 1 "True" 0 "False" ;
 VAL_TABLE_ CAVFeatureStates 3 "Unavalible (Faulted)" 2 "Active/In control" 1 "Standby" 0 "Not active" ;
 VAL_TABLE_ SwitchStatus 1 "Switch On" 0 "Switch Off" ;
 VAL_TABLE_ ClutchStateValTable 1 "Clutch Closed" 0 "Clutch Open" ;
@@ -112,6 +120,31 @@ BO_ 3221225472 VECTOR__INDEPENDENT_SIG_MSG: 0 Vector__XXX
  SG_ TrkObj_LongVelocity : 0|11@1- (0.125,0) [-128|127.875] "m/s" Vector__XXX
  SG_ TrkObj_LatVelocity : 0|9@1- (0.125,0) [-32|31.875] "m/s" Vector__XXX
  SG_ TrkObj_LatOffset : 0|9@1- (0.125,0) [-32|31.875] "m" Vector__XXX
+
+BO_ 1840 CAV_to_PCM: 8 Team_ADAS
+ SG_ ACC_torque : 0|8@1- (1,0) [-100|5000] "Nm"  Team_PSC
+
+BO_ 1824 Driver_Button_Status: 1 Team_NavQ
+ SG_ DMS_Button_State : 2|1@1- (1,0) [0|1] ""  Team_ADAS
+ SG_ AIN_Button_State : 1|1@1- (1,0) [0|1] ""  Team_ADAS
+ SG_ Dyno_Button_State : 0|1@1+ (1,0) [0|1] ""  Team_ADAS
+
+BO_ 1792 ACC_Data: 8 Team_ADAS
+ SG_ ACC_State : 8|8@1+ (1,0) [0|2] ""  Team_NavQ
+ SG_ ACC_Dyno_Driver_Set_Speed : 0|7@1+ (1,0) [0|127] "mph"  Team_NavQ
+
+BO_ 1808 Dyno_Status: 8 Team_ADAS
+ SG_ Sim_State : 24|8@1+ (1,0) [0|2] ""  Team_NavQ
+ SG_ Dyno_Mode_State : 16|8@1+ (1,0) [0|1] ""  Team_NavQ
+ SG_ Dyno_Mode_Request : 8|8@1+ (1,0) [0|1] ""  Team_NavQ
+ SG_ UDP_State : 0|1@1+ (1,0) [0|1] ""  Team_NavQ
+
+BO_ 1793 ACC_Override: 2 Team_PSC
+ SG_ BrakeOverride : 8|8@1+ (1,0) [0|1] ""  Team_ADAS
+ SG_ AccOverride : 0|8@1+ (1,0) [0|1] ""  Team_ADAS
+
+BO_ 1841 CAV_AccReq: 1 Team_ADAS
+ SG_ ACC_AccReq : 0|8@1+ (1,0) [-128|127] ""  Team_PSC
 
 BO_ 1576 TrackedObject_8: 8 Vector__XXX
  SG_ TrkObj_Heading : 48|9@1- (1,0) [-256|255] "deg" Vector__XXX
@@ -231,7 +264,7 @@ BO_ 1569 TrackedObject_1: 8 Team_ADAS
  SG_ TrkObj_LatOffset : 0|8@1- (0.125,0) [-16|15.875] "m"  Logger
 
 BO_ 1299 V2X_SystemData: 4 Team_ADAS
- SG_ V2XDistToSignal : 16|14@1- (0.1,0) [-819.2|819.1] "m"  Logger
+ SG_ V2X_DistToSignal : 16|14@1- (0.1,0) [-819.2|819.1] "m"  Logger
  SG_ V2X_TimeToNextPhase : 8|8@1+ (0.5,0) [0|127.5] "s"  Logger
  SG_ V2X_NextPhase : 0|2@1+ (1,0) [0|3] ""  Logger
 
@@ -251,14 +284,14 @@ BO_ 1297 ACC_PerformanceData: 7 Team_ADAS
  SG_ ACC_TargetRangeRate : 0|16@1- (0.01,0) [-327.68|327.67] "m/s"  Logger
 
 BO_ 1296 CAVSwitchStatus: 4 Team_ADAS
- SG_ CAVDynoModeActive : 7|1@1+ (1,0) [0|1] "" Vector__XXX
- SG_ AutoParkSystemStatus : 10|2@1+ (1,0) [0|3] ""  Logger
- SG_ LCC_SystemStatus : 8|2@1+ (1,0) [0|3] ""  Logger
- SG_ AINSystemStatus : 5|2@1+ (1,0) [0|3] ""  Logger
- SG_ ACC_SystemStatus : 3|2@1+ (1,0) [0|3] ""  Logger
- SG_ V2XSwitchStatus : 2|1@1+ (1,0) [0|1] ""  Logger
- SG_ LongCtrlSwitch : 1|1@1+ (1,0) [0|1] ""  Logger
- SG_ LatCtrlSwitch : 0|1@1+ (1,0) [0|1] ""  Logger
+ SG_ CAVDynoModeActive : 7|1@1+ (1,0) [0|1] ""  Team_PSC
+ SG_ AutoParkSystemStatus : 10|2@1+ (1,0) [0|3] ""  Team_PSC,Logger
+ SG_ LCC_SystemStatus : 8|2@1+ (1,0) [0|3] ""  Team_PSC,Logger
+ SG_ AINSystemStatus : 5|2@1+ (1,0) [0|3] ""  Team_PSC,Logger
+ SG_ ACC_SystemStatus : 3|2@1+ (1,0) [0|3] ""  Team_PSC,Logger
+ SG_ V2XSwitchStatus : 2|1@1+ (1,0) [0|1] ""  Team_PSC,Logger
+ SG_ LongCtrlSwitch : 1|1@1+ (1,0) [0|1] ""  Team_PSC,Logger
+ SG_ LatCtrlSwitch : 0|1@1+ (1,0) [0|1] ""  Team_PSC,Logger
 
 BO_ 1284 RESSData: 8 Team_PSC
  SG_ RESS_Voltage : 48|14@1+ (0.05,0) [0|819.15] "V"  Logger
@@ -754,54 +787,62 @@ BA_ "GenMsgSendType" BO_ 1040 1;
 BA_ "GenMsgSendType" BO_ 1041 1;
 BA_ "GenMsgSendType" BO_ 1042 1;
 BA_ "GenMsgSendType" BO_ 1043 1;
-BA_ "GenMsgCycleTime" BO_ 1056 50;
 BA_ "GenMsgSendType" BO_ 1056 0;
-BA_ "GenMsgCycleTime" BO_ 1057 50;
+BA_ "GenMsgCycleTime" BO_ 1056 50;
 BA_ "GenMsgSendType" BO_ 1057 0;
-BA_ "GenMsgCycleTime" BO_ 1058 50;
+BA_ "GenMsgCycleTime" BO_ 1057 50;
 BA_ "GenMsgSendType" BO_ 1058 0;
-BA_ "GenMsgCycleTime" BO_ 1059 50;
+BA_ "GenMsgCycleTime" BO_ 1058 50;
 BA_ "GenMsgSendType" BO_ 1059 0;
-BA_ "GenMsgCycleTime" BO_ 1060 50;
+BA_ "GenMsgCycleTime" BO_ 1059 50;
 BA_ "GenMsgSendType" BO_ 1060 0;
-BA_ "GenMsgCycleTime" BO_ 1061 50;
+BA_ "GenMsgCycleTime" BO_ 1060 50;
 BA_ "GenMsgSendType" BO_ 1061 0;
-BA_ "GenMsgCycleTime" BO_ 1062 50;
+BA_ "GenMsgCycleTime" BO_ 1061 50;
 BA_ "GenMsgSendType" BO_ 1062 0;
-BA_ "GenMsgCycleTime" BO_ 1063 50;
+BA_ "GenMsgCycleTime" BO_ 1062 50;
 BA_ "GenMsgSendType" BO_ 1063 0;
-BA_ "GenMsgCycleTime" BO_ 1064 50;
+BA_ "GenMsgCycleTime" BO_ 1063 50;
 BA_ "GenMsgSendType" BO_ 1064 0;
-BA_ "GenMsgCycleTime" BO_ 1065 50;
+BA_ "GenMsgCycleTime" BO_ 1064 50;
 BA_ "GenMsgSendType" BO_ 1065 0;
-BA_ "GenMsgCycleTime" BO_ 1066 50;
+BA_ "GenMsgCycleTime" BO_ 1065 50;
 BA_ "GenMsgSendType" BO_ 1066 0;
-BA_ "GenMsgCycleTime" BO_ 1067 50;
+BA_ "GenMsgCycleTime" BO_ 1066 50;
 BA_ "GenMsgSendType" BO_ 1067 0;
-BA_ "GenMsgCycleTime" BO_ 1068 50;
+BA_ "GenMsgCycleTime" BO_ 1067 50;
 BA_ "GenMsgSendType" BO_ 1068 0;
-BA_ "GenMsgCycleTime" BO_ 1069 50;
+BA_ "GenMsgCycleTime" BO_ 1068 50;
 BA_ "GenMsgSendType" BO_ 1069 0;
-BA_ "GenMsgCycleTime" BO_ 1070 50;
+BA_ "GenMsgCycleTime" BO_ 1069 50;
 BA_ "GenMsgSendType" BO_ 1070 0;
-BA_ "GenMsgCycleTime" BO_ 1071 50;
+BA_ "GenMsgCycleTime" BO_ 1070 50;
 BA_ "GenMsgSendType" BO_ 1071 0;
-BA_ "GenMsgCycleTime" BO_ 1072 200;
+BA_ "GenMsgCycleTime" BO_ 1071 50;
 BA_ "GenMsgSendType" BO_ 1072 0;
+BA_ "GenMsgCycleTime" BO_ 1072 200;
 BA_ "GenMsgSendType" BO_ 1073 1;
-BA_ "GenMsgCycleTime" BO_ 1074 200;
 BA_ "GenMsgSendType" BO_ 1074 0;
-BA_ "GenMsgCycleTime" BO_ 1084 50;
+BA_ "GenMsgCycleTime" BO_ 1074 200;
 BA_ "GenMsgSendType" BO_ 1084 0;
-BA_ "GenMsgCycleTime" BO_ 1085 50;
+BA_ "GenMsgCycleTime" BO_ 1084 50;
 BA_ "GenMsgSendType" BO_ 1085 0;
-BA_ "GenMsgCycleTime" BO_ 1086 50;
+BA_ "GenMsgCycleTime" BO_ 1085 50;
 BA_ "GenMsgSendType" BO_ 1086 0;
-BA_ "GenMsgCycleTime" BO_ 1087 50;
+BA_ "GenMsgCycleTime" BO_ 1086 50;
 BA_ "GenMsgSendType" BO_ 1087 0;
+BA_ "GenMsgCycleTime" BO_ 1087 50;
 VAL_ 3221225472 TrkObj_Status 1 "active" 0 "inactive" ;
 VAL_ 3221225472 TrkObj_LaneAssignment 3 "right lane" 2 "left lane" 1 "host lane / in path" 0 "unknown" ;
 VAL_ 3221225472 TrkObj_Classification 2 "pedestrian" 1 "vehicle" 0 "unknown" ;
+VAL_ 1824 DMS_Button_State 1 "On" 0 "Off" ;
+VAL_ 1824 AIN_Button_State 1 "On" 0 "Off" ;
+VAL_ 1824 Dyno_Button_State 1 "On" 0 "Off" ;
+VAL_ 1792 ACC_State 2 "Active" 1 "Standby" 0 "Off" ;
+VAL_ 1808 Sim_State 2 "On/Active" 1 "Standby" 0 "Off" ;
+VAL_ 1808 Dyno_Mode_State 1 "Dyno Mode ON" 0 "Dyno Mode OFF" ;
+VAL_ 1808 Dyno_Mode_Request 1 "Request Sent" 0 "No Request Sent" ;
+VAL_ 1808 UDP_State 1 "True" 0 "False" ;
 VAL_ 1576 TrkObj_Status 1 "active" 0 "inactive" ;
 VAL_ 1576 TrkObj_LaneAssignment 3 "right lane" 2 "left lane" 1 "host lane / in path" 0 "unknown" ;
 VAL_ 1576 TrkObj_Classification 2 "pedestrian" 1 "vehicle" 0 "unknown" ;

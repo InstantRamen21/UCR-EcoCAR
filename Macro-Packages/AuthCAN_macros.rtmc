@@ -343,7 +343,7 @@
         <Property LongName="CANFDEncoder.oCANFDFrame.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="CANFDEncoder.output_as_uniframe" Type="0">false</Property>
-      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
       <Property LongName="CANFDEncoder.waitForMessageCompletion" Type="0">true</Property>
       <Property LongName="CANFDEncoder.show_available" Type="0">false</Property>
       <Property LongName="CANFDEncoder.selection" Type="3"><![CDATA[APACtlAng_Prtctd_PDU]]></Property>
@@ -354,10 +354,6 @@
       <Property LongName="CANFDEncoder.priority" Type="1">128</Property>
     </Component>
     <Component InstanceName="CANFDEncoder_PCSM" Model="CANFDEncoder" Version="3.1.1" x="1144" y="168" z="1">
-      <Input Name="APACtlAng_PCSM_PDU_AE44CtlAng_PCSM" LongName="CANFDEncoder_PCSM.APACtlAng_PCSM_PDU_AE44CtlAng_PCSM">
-        <Property LongName="CANFDEncoder_PCSM.APACtlAng_PCSM_PDU_AE44CtlAng_PCSM.readerType" Type="1">0</Property>
-        <Property LongName="CANFDEncoder_PCSM.APACtlAng_PCSM_PDU_AE44CtlAng_PCSM.subsampling" Type="1">1</Property>
-      </Input>
       <Output Name="oCANFDFrame" LongName="CANFDEncoder_PCSM.oCANFDFrame">
         <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.fifosize" Type="1">16</Property>
         <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.periodic" Type="0">false</Property>
@@ -413,7 +409,6 @@
     <Connection Output="AliveRollingCounter.ARC" Input="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_ARC"/>
     <Connection Output="number_generator.o_int64" Input="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_FCnt"/>
     <Connection Output="number_generator.o_int64" Input="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_MAC"/>
-    <Connection Output="numbers_converter.output" Input="CANFDEncoder_PCSM.APACtlAng_PCSM_PDU_AE44CtlAng_PCSM"/>
     <Connection Output="AliveRollingCounter.ARC" Input="number_generator.i_trigger"/>
     <Connection Output="ByteFlip.Out" Input="numbers_converter.input"/>
     <Input Name="CtlAngReqValAuth" Target="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_AE44CtlAngReqValAuth"/>
@@ -437,7 +432,6 @@
       <ConnectionShape InstanceName="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_ARC" color="0"/>
       <ConnectionShape InstanceName="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_FCnt" color="0"/>
       <ConnectionShape InstanceName="CANFDEncoder.APACtlAng_Prtctd_PDU_AE44CAP_MAC" color="0"/>
-      <ConnectionShape InstanceName="CANFDEncoder_PCSM.APACtlAng_PCSM_PDU_AE44CtlAng_PCSM" color="0"/>
       <ConnectionShape InstanceName="number_generator.i_trigger" color="0"/>
       <ConnectionShape InstanceName="numbers_converter.input" color="0"/>
       <InputBox InstanceName="CtlAngReqValAuth" x="152" y="72" z="-1" reversed="false">
@@ -1991,6 +1985,7 @@
     <Connection Output="CANFDEncoder.oCANFDFrame" Input="Add_MAC_FCnt.InputFrame"/>
     <Connection Output="CANFDEncoder.oCANFDFrame" Input="AntireplayCounter.Trigger"/>
     <Connection Output="AntireplayCounter.CountPCSM" Input="ByteFlip.In"/>
+    <Connection Output="AliveRollingCounter.ARC" Input="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_ARC"/>
     <Connection Output="number_generator.o_int64" Input="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_FCnt"/>
     <Connection Output="number_generator.o_int64" Input="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_MAC"/>
     <Connection Output="numbers_converter.output" Input="CANFDEncoder_PCSM.SrlDat35_PCSM_PDU_SrlDat35_PCSM"/>
@@ -2025,6 +2020,7 @@
       <ConnectionShape InstanceName="Add_MAC_FCnt.InputFrame" color="0"/>
       <ConnectionShape InstanceName="AntireplayCounter.Trigger" color="0"/>
       <ConnectionShape InstanceName="ByteFlip.In" color="0"/>
+      <ConnectionShape InstanceName="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_ARC" color="0"/>
       <ConnectionShape InstanceName="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_FCnt" color="0"/>
       <ConnectionShape InstanceName="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_MAC" color="0"/>
       <ConnectionShape InstanceName="CANFDEncoder_PCSM.SrlDat35_PCSM_PDU_SrlDat35_PCSM" color="0"/>

@@ -9,6 +9,23 @@
     <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV/Macro-Packages/DID_macros.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/DID_macros.rtmc]]></Relative></File>
   </RequiredMacroPackages>
   <MacroComponentModel Model="send_APA_steering_angle_command" Version="">
+    <Component InstanceName="bypass_1" Model="bypass" Version="1.5.5" x="696" y="80" z="0">
+      <Input Name="input_1" LongName="bypass_1.input_1">
+        <Property LongName="bypass_1.input_1.readerType" Type="1">0</Property>
+        <Property LongName="bypass_1.input_1.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output_1" LongName="bypass_1.output_1">
+        <Property LongName="bypass_1.output_1.fifosize" Type="1">16</Property>
+        <Property LongName="bypass_1.output_1.periodic" Type="0">false</Property>
+        <Property LongName="bypass_1.output_1.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="bypass_1.nb_channels" Type="1">1</Property>
+      <Property LongName="bypass_1.us_timestamp_offset_1" Type="1">0</Property>
+      <Property LongName="bypass_1.special_actions_1" Type="4"><![CDATA[4|1|None|Reset to zero after timeout|Hold max value until timeout|Hold min value until timeout]]></Property>
+      <Property LongName="bypass_1.timeout_1" Type="1" SubType="1">200000</Property>
+      <Property LongName="bypass_1.threaded" Type="0">true</Property>
+      <Property LongName="bypass_1.priority" Type="1">128</Property>
+    </Component>
     <Component InstanceName="bypass_2_1_1" Model="bypass" Version="1.5.5" x="280" y="312" z="0">
       <Input Name="input_1" LongName="bypass_2_1_1.input_1">
         <Property LongName="bypass_2_1_1.input_1.readerType" Type="1">0</Property>
@@ -25,6 +42,27 @@
       <Property LongName="bypass_2_1_1.threaded" Type="0">true</Property>
       <Property LongName="bypass_2_1_1.priority" Type="1">128</Property>
     </Component>
+    <Component InstanceName="CANFDEncoder_1" Model="CANFDEncoder" Version="3.1.1" x="1064" y="272" z="0">
+      <Input Name="PDU_2001_AE44CtrlTctlFdbk" LongName="CANFDEncoder_1.PDU_2001_AE44CtrlTctlFdbk">
+        <Property LongName="CANFDEncoder_1.PDU_2001_AE44CtrlTctlFdbk.readerType" Type="1">0</Property>
+        <Property LongName="CANFDEncoder_1.PDU_2001_AE44CtrlTctlFdbk.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="oCANFDFrame" LongName="CANFDEncoder_1.oCANFDFrame">
+        <Property LongName="CANFDEncoder_1.oCANFDFrame.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDEncoder_1.oCANFDFrame.periodic" Type="0">false</Property>
+        <Property LongName="CANFDEncoder_1.oCANFDFrame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="CANFDEncoder_1.output_as_uniframe" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_1.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder_1.waitForMessageCompletion" Type="0">true</Property>
+      <Property LongName="CANFDEncoder_1.show_available" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_1.selection" Type="3"><![CDATA[CtrlTctlFd]]></Property>
+      <Property LongName="CANFDEncoder_1.maxNbOfInputs" Type="1">30</Property>
+      <Property LongName="CANFDEncoder_1.readersMode" Type="4"><![CDATA[2|0|fifoReader|samplingReader]]></Property>
+      <Property LongName="CANFDEncoder_1.verbose" Type="0">false</Property>
+      <Property LongName="CANFDEncoder_1.threaded" Type="0">true</Property>
+      <Property LongName="CANFDEncoder_1.priority" Type="1">128</Property>
+    </Component>
     <Component InstanceName="CANFDMux" Model="CANFDMux" Version="2.0.0" x="1288" y="96" z="0">
       <Input Name="oCANFD0" LongName="CANFDMux.oCANFD0">
         <Property LongName="CANFDMux.oCANFD0.readerType" Type="1">0</Property>
@@ -34,18 +72,63 @@
         <Property LongName="CANFDMux.oCANFD1.readerType" Type="1">0</Property>
         <Property LongName="CANFDMux.oCANFD1.subsampling" Type="1">1</Property>
       </Input>
+      <Input Name="oCANFD2" LongName="CANFDMux.oCANFD2">
+        <Property LongName="CANFDMux.oCANFD2.readerType" Type="1">0</Property>
+        <Property LongName="CANFDMux.oCANFD2.subsampling" Type="1">1</Property>
+      </Input>
       <Output Name="oCANFD" LongName="CANFDMux.oCANFD">
         <Property LongName="CANFDMux.oCANFD.fifosize" Type="1">16</Property>
         <Property LongName="CANFDMux.oCANFD.periodic" Type="0">false</Property>
         <Property LongName="CANFDMux.oCANFD.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="CANFDMux.output_as_uniframe" Type="0">false</Property>
-      <Property LongName="CANFDMux.pNumberOfInputs" Type="1">2</Property>
+      <Property LongName="CANFDMux.pNumberOfInputs" Type="1">3</Property>
       <Property LongName="CANFDMux.pOutputCANFDFrameVectorSize" Type="1">16</Property>
       <Property LongName="CANFDMux.threaded" Type="0">false</Property>
       <Property LongName="CANFDMux.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="constant_0" Model="number_generator" Version="1.0.3" x="728" y="80" z="0">
+    <Component InstanceName="Condition_1" Model="Condition" Version="9.0.0" x="296" y="152" z="0">
+      <Input Name="pulse" LongName="Condition_1.pulse">
+        <Property LongName="Condition_1.pulse.readerType" Type="1">0</Property>
+        <Property LongName="Condition_1.pulse.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="Condition_1.output">
+        <Property LongName="Condition_1.output.fifosize" Type="1">16</Property>
+        <Property LongName="Condition_1.output.periodic" Type="0">false</Property>
+        <Property LongName="Condition_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputInteger" LongName="Condition_1.outputInteger">
+        <Property LongName="Condition_1.outputInteger.fifosize" Type="1">16</Property>
+        <Property LongName="Condition_1.outputInteger.periodic" Type="0">false</Property>
+        <Property LongName="Condition_1.outputInteger.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputInteger64" LongName="Condition_1.outputInteger64">
+        <Property LongName="Condition_1.outputInteger64.fifosize" Type="1">16</Property>
+        <Property LongName="Condition_1.outputInteger64.periodic" Type="0">false</Property>
+        <Property LongName="Condition_1.outputInteger64.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputFloat32" LongName="Condition_1.outputFloat32">
+        <Property LongName="Condition_1.outputFloat32.fifosize" Type="1">16</Property>
+        <Property LongName="Condition_1.outputFloat32.periodic" Type="0">false</Property>
+        <Property LongName="Condition_1.outputFloat32.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Condition_1.condition" Type="3"><![CDATA[pulse]]></Property>
+      <Property LongName="Condition_1.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <Property LongName="Condition_1.expression" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Condition_1.expression_false" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Condition_1.autoConnect" Type="0">false</Property>
+      <Property LongName="Condition_1.then" Type="3"><![CDATA[@send_APA_steering_angle_command::number_generator_1]]></Property>
+      <Property LongName="Condition_1.else" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Condition_1.preFormat" Type="0">false</Property>
+      <Property LongName="Condition_1.name" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Condition_1.unit" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Condition_1.period" Type="1">100000</Property>
+      <Property LongName="Condition_1.async_commands" Type="0">true</Property>
+      <Property LongName="Condition_1.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="Condition_1.threaded" Type="0">true</Property>
+      <Property LongName="Condition_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="constant_0" Model="number_generator" Version="1.0.3" x="744" y="-128" z="0">
       <Input Name="i_trigger" LongName="constant_0.i_trigger">
         <Property LongName="constant_0.i_trigger.readerType" Type="1">0</Property>
         <Property LongName="constant_0.i_trigger.subsampling" Type="1">1</Property>
@@ -95,7 +178,7 @@
       <Property LongName="counter_1_1_1.threaded" Type="0">false</Property>
       <Property LongName="counter_1_1_1.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="CtlAngReqActv" Model="Condition" Version="9.0.0" x="488" y="48" z="0">
+    <Component InstanceName="CtlAngReqActv" Model="Condition" Version="9.0.0" x="488" y="-112" z="0">
       <Input Name="enable" LongName="CtlAngReqActv.enable">
         <Property LongName="CtlAngReqActv.enable.readerType" Type="1">0</Property>
         <Property LongName="CtlAngReqActv.enable.subsampling" Type="1">1</Property>
@@ -125,7 +208,11 @@
       <Property LongName="CtlAngReqActv.expression" Type="3"><![CDATA[1]]></Property>
       <Property LongName="CtlAngReqActv.expression_false" Type="3"><![CDATA[0]]></Property>
       <Property LongName="CtlAngReqActv.autoConnect" Type="0">false</Property>
+      <Property LongName="CtlAngReqActv.then" Type="3"><![CDATA[]]></Property>
+      <Property LongName="CtlAngReqActv.else" Type="3"><![CDATA[]]></Property>
       <Property LongName="CtlAngReqActv.preFormat" Type="0">false</Property>
+      <Property LongName="CtlAngReqActv.name" Type="3"><![CDATA[]]></Property>
+      <Property LongName="CtlAngReqActv.unit" Type="3"><![CDATA[]]></Property>
       <Property LongName="CtlAngReqActv.period" Type="1">100000</Property>
       <Property LongName="CtlAngReqActv.async_commands" Type="0">true</Property>
       <Property LongName="CtlAngReqActv.synchroTolerance" Type="1">-1</Property>
@@ -198,8 +285,13 @@
       <Property LongName="if_recv_1_1.condition" Type="3"><![CDATA[count!=0]]></Property>
       <Property LongName="if_recv_1_1.when" Type="4"><![CDATA[4|1|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
       <Property LongName="if_recv_1_1.expression" Type="3"><![CDATA[1]]></Property>
+      <Property LongName="if_recv_1_1.expression_false" Type="3"><![CDATA[]]></Property>
       <Property LongName="if_recv_1_1.autoConnect" Type="0">false</Property>
+      <Property LongName="if_recv_1_1.then" Type="3"><![CDATA[]]></Property>
+      <Property LongName="if_recv_1_1.else" Type="3"><![CDATA[]]></Property>
       <Property LongName="if_recv_1_1.preFormat" Type="0">false</Property>
+      <Property LongName="if_recv_1_1.name" Type="3"><![CDATA[]]></Property>
+      <Property LongName="if_recv_1_1.unit" Type="3"><![CDATA[]]></Property>
       <Property LongName="if_recv_1_1.period" Type="1">100000</Property>
       <Property LongName="if_recv_1_1.async_commands" Type="0">true</Property>
       <Property LongName="if_recv_1_1.synchroTolerance" Type="1">-1</Property>
@@ -254,7 +346,11 @@
       <Property LongName="maximum_deceleration.expression" Type="3"><![CDATA[angle]]></Property>
       <Property LongName="maximum_deceleration.expression_false" Type="3"><![CDATA[max]]></Property>
       <Property LongName="maximum_deceleration.autoConnect" Type="0">false</Property>
+      <Property LongName="maximum_deceleration.then" Type="3"><![CDATA[]]></Property>
+      <Property LongName="maximum_deceleration.else" Type="3"><![CDATA[]]></Property>
       <Property LongName="maximum_deceleration.preFormat" Type="0">false</Property>
+      <Property LongName="maximum_deceleration.name" Type="3"><![CDATA[]]></Property>
+      <Property LongName="maximum_deceleration.unit" Type="3"><![CDATA[]]></Property>
       <Property LongName="maximum_deceleration.period" Type="1">100000</Property>
       <Property LongName="maximum_deceleration.async_commands" Type="0">true</Property>
       <Property LongName="maximum_deceleration.synchroTolerance" Type="1">-1</Property>
@@ -309,7 +405,11 @@
       <Property LongName="minimum_deceleration.expression" Type="3"><![CDATA[angle]]></Property>
       <Property LongName="minimum_deceleration.expression_false" Type="3"><![CDATA[min]]></Property>
       <Property LongName="minimum_deceleration.autoConnect" Type="0">false</Property>
+      <Property LongName="minimum_deceleration.then" Type="3"><![CDATA[]]></Property>
+      <Property LongName="minimum_deceleration.else" Type="3"><![CDATA[]]></Property>
       <Property LongName="minimum_deceleration.preFormat" Type="0">false</Property>
+      <Property LongName="minimum_deceleration.name" Type="3"><![CDATA[]]></Property>
+      <Property LongName="minimum_deceleration.unit" Type="3"><![CDATA[]]></Property>
       <Property LongName="minimum_deceleration.period" Type="1">100000</Property>
       <Property LongName="minimum_deceleration.async_commands" Type="0">true</Property>
       <Property LongName="minimum_deceleration.synchroTolerance" Type="1">-1</Property>
@@ -336,6 +436,24 @@
       <Property LongName="multiplexer_2_1_1.threaded" Type="0">true</Property>
       <Property LongName="multiplexer_2_1_1.priority" Type="1">128</Property>
     </Component>
+    <Component InstanceName="number_generator_1" Model="number_generator" Version="1.0.3" x="528" y="80" z="0">
+      <Input Name="i_trigger" LongName="number_generator_1.i_trigger">
+        <Property LongName="number_generator_1.i_trigger.readerType" Type="1">0</Property>
+        <Property LongName="number_generator_1.i_trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="o_float64" LongName="number_generator_1.o_float64">
+        <Property LongName="number_generator_1.o_float64.fifosize" Type="1">16</Property>
+        <Property LongName="number_generator_1.o_float64.periodic" Type="0">false</Property>
+        <Property LongName="number_generator_1.o_float64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="number_generator_1.p_output_type" Type="4"><![CDATA[10|1|Float32|Float64|Integer8|Integer16|Integer32|Integer64|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="number_generator_1.p_output_mode" Type="4"><![CDATA[3|2|Once at Start|Periodic|Triggered]]></Property>
+      <Property LongName="number_generator_1.p_output_on_value_change" Type="0">true</Property>
+      <Property LongName="number_generator_1.p_vector_size" Type="1">1</Property>
+      <Property LongName="number_generator_1.p_value_0" Type="3"><![CDATA[1]]></Property>
+      <Property LongName="number_generator_1.threaded" Type="0">true</Property>
+      <Property LongName="number_generator_1.priority" Type="1">128</Property>
+    </Component>
     <Component InstanceName="numbers_converter_1_1_1" Model="numbers_converter" Version="1.1.3" x="770" y="1179" z="0">
       <Input Name="input" LongName="numbers_converter_1_1_1.input">
         <Property LongName="numbers_converter_1_1_1.input.readerType" Type="1">0</Property>
@@ -350,6 +468,60 @@
       <Property LongName="numbers_converter_1_1_1.threaded" Type="0">false</Property>
       <Property LongName="numbers_converter_1_1_1.priority" Type="1">128</Property>
     </Component>
+    <Component InstanceName="Oscilloscope_1" Model="Oscilloscope" Version="5.0.9" x="1400" y="296" z="0">
+      <Input Name="inputA" LongName="Oscilloscope_1.inputA">
+        <Property LongName="Oscilloscope_1.inputA.readerType" Type="1">0</Property>
+        <Property LongName="Oscilloscope_1.inputA.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="inputB" LongName="Oscilloscope_1.inputB">
+        <Property LongName="Oscilloscope_1.inputB.readerType" Type="1">0</Property>
+        <Property LongName="Oscilloscope_1.inputB.subsampling" Type="1">1</Property>
+      </Input>
+      <Property LongName="Oscilloscope_1.begin_guard" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="Oscilloscope_1.widget_begin_config" Type="3" SubType="256"><![CDATA[General Configuration]]></ReadOnlyProperty>
+      <Property LongName="Oscilloscope_1.autoDirty" Type="0">true</Property>
+      <Property LongName="Oscilloscope_1.run" Type="0">true</Property>
+      <Property LongName="Oscilloscope_1.alwaysOnTop" Type="4"><![CDATA[4|0|Only at run time|Only at design time|No|Both at run time and design time]]></Property>
+      <Property LongName="Oscilloscope_1.moveable" Type="0">true</Property>
+      <Property LongName="Oscilloscope_1.hidden" Type="0">false</Property>
+      <Property LongName="Oscilloscope_1.title" Type="3"><![CDATA[]]></Property>
+      <Property LongName="Oscilloscope_1.x" Type="1">70</Property>
+      <Property LongName="Oscilloscope_1.y" Type="1">27</Property>
+      <Property LongName="Oscilloscope_1.width" Type="1">400</Property>
+      <Property LongName="Oscilloscope_1.height" Type="1">350</Property>
+      <Property LongName="Oscilloscope_1.end_guard" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="Oscilloscope_1.widget_end_config" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="Oscilloscope_1.specific_begin_config" Type="3" SubType="256"><![CDATA[Specific Configuration]]></ReadOnlyProperty>
+      <Property LongName="Oscilloscope_1.nbInputs" Type="1">2</Property>
+      <Property LongName="Oscilloscope_1.timeScale" Type="2">1</Property>
+      <Property LongName="Oscilloscope_1.timeOffset" Type="2">0</Property>
+      <Property LongName="Oscilloscope_1.scroll" Type="0">true</Property>
+      <Property LongName="Oscilloscope_1.showCommonPanel" Type="0">true</Property>
+      <Property LongName="Oscilloscope_1.showChannelPanel" Type="0">true</Property>
+      <Property LongName="Oscilloscope_1.triggerChannel" Type="4"><![CDATA[2|0|A|B]]></Property>
+      <Property LongName="Oscilloscope_1.triggerLevel" Type="2">0</Property>
+      <Property LongName="Oscilloscope_1.triggerSlope" Type="4"><![CDATA[3|1|any|positive|negative]]></Property>
+      <Property LongName="Oscilloscope_1.memory" Type="1">500000</Property>
+      <Property LongName="Oscilloscope_1.pensWidth" Type="2">1</Property>
+      <Property LongName="Oscilloscope_1.refreshPeriod" Type="1">40000</Property>
+      <Property LongName="Oscilloscope_1.inputA_name" Type="3"><![CDATA[Channel]]></Property>
+      <Property LongName="Oscilloscope_1.inputA_scale" Type="2">1</Property>
+      <Property LongName="Oscilloscope_1.inputA_offset" Type="2">0</Property>
+      <Property LongName="Oscilloscope_1.inputA_isSigned" Type="0">false</Property>
+      <Property LongName="Oscilloscope_1.inputA_mode" Type="4"><![CDATA[3|0|Interpolated|Steps|Vertical bars]]></Property>
+      <Property LongName="Oscilloscope_1.inputA_color" Type="1" SubType="4">0</Property>
+      <Property LongName="Oscilloscope_1.inputA_showScale" Type="0">false</Property>
+      <Property LongName="Oscilloscope_1.inputB_name" Type="3"><![CDATA[Channel]]></Property>
+      <Property LongName="Oscilloscope_1.inputB_scale" Type="2">1</Property>
+      <Property LongName="Oscilloscope_1.inputB_offset" Type="2">0</Property>
+      <Property LongName="Oscilloscope_1.inputB_isSigned" Type="0">false</Property>
+      <Property LongName="Oscilloscope_1.inputB_mode" Type="4"><![CDATA[3|0|Interpolated|Steps|Vertical bars]]></Property>
+      <Property LongName="Oscilloscope_1.inputB_color" Type="1" SubType="4">0</Property>
+      <Property LongName="Oscilloscope_1.inputB_showScale" Type="0">false</Property>
+      <ReadOnlyProperty LongName="Oscilloscope_1.specific_end_config" Type="0" SubType="512">true</ReadOnlyProperty>
+      <Property LongName="Oscilloscope_1.threaded" Type="0">true</Property>
+      <Property LongName="Oscilloscope_1.priority" Type="1">128</Property>
+    </Component>
     <Component InstanceName="PCSM_to_Prtctd_Ratio" Model="number_generator" Version="1.0.3" x="464" y="600" z="0">
       <Output Name="o_int64" LongName="PCSM_to_Prtctd_Ratio.o_int64">
         <Property LongName="PCSM_to_Prtctd_Ratio.o_int64.fifosize" Type="1">16</Property>
@@ -363,6 +535,38 @@
       <Property LongName="PCSM_to_Prtctd_Ratio.p_value_0" Type="3"><![CDATA[15]]></Property>
       <Property LongName="PCSM_to_Prtctd_Ratio.threaded" Type="0">true</Property>
       <Property LongName="PCSM_to_Prtctd_Ratio.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="simple_button_1" Model="simple_button" Version="1.0.4" x="152" y="160" z="0">
+      <Output Name="clicked0" LongName="simple_button_1.clicked0">
+        <Property LongName="simple_button_1.clicked0.fifosize" Type="1">16</Property>
+        <Property LongName="simple_button_1.clicked0.periodic" Type="0">false</Property>
+        <Property LongName="simple_button_1.clicked0.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="simple_button_1.begin_guard" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="simple_button_1.widget_begin_config" Type="3" SubType="256"><![CDATA[General Configuration]]></ReadOnlyProperty>
+      <Property LongName="simple_button_1.autoDirty" Type="0">true</Property>
+      <Property LongName="simple_button_1.run" Type="0">true</Property>
+      <Property LongName="simple_button_1.alwaysOnTop" Type="4"><![CDATA[4|0|Only at run time|Only at design time|No|Both at run time and design time]]></Property>
+      <Property LongName="simple_button_1.moveable" Type="0">true</Property>
+      <Property LongName="simple_button_1.hidden" Type="0">false</Property>
+      <Property LongName="simple_button_1.title" Type="3"><![CDATA[]]></Property>
+      <Property LongName="simple_button_1.x" Type="1">70</Property>
+      <Property LongName="simple_button_1.y" Type="1">27</Property>
+      <Property LongName="simple_button_1.width" Type="1">90</Property>
+      <Property LongName="simple_button_1.height" Type="1">60</Property>
+      <Property LongName="simple_button_1.end_guard" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="simple_button_1.widget_end_config" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="simple_button_1.vector_begin_config" Type="3" SubType="256"><![CDATA[Multiple Widgets Configuration]]></ReadOnlyProperty>
+      <Property LongName="simple_button_1.numberOfWidgets" Type="1">1</Property>
+      <Property LongName="simple_button_1.widgetLayout" Type="4"><![CDATA[2|0|Horizontal|Vertical]]></Property>
+      <Property LongName="simple_button_1.showAdditionalTitles" Type="0">false</Property>
+      <Property LongName="simple_button_1.guard_vector" Type="0" SubType="128">false</Property>
+      <ReadOnlyProperty LongName="simple_button_1.vector_end_config" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="simple_button_1.specific_begin_config" Type="3" SubType="256"><![CDATA[Specific Configuration]]></ReadOnlyProperty>
+      <Property LongName="simple_button_1.text0" Type="3"><![CDATA[Push me!]]></Property>
+      <ReadOnlyProperty LongName="simple_button_1.specific_end_config" Type="0" SubType="512">true</ReadOnlyProperty>
+      <Property LongName="simple_button_1.threaded" Type="0">true</Property>
+      <Property LongName="simple_button_1.priority" Type="1">128</Property>
     </Component>
     <Component InstanceName="starting_request_1_1" Model="number_generator" Version="1.0.3" x="458" y="763" z="0">
       <Output Name="o_float64" LongName="starting_request_1_1.o_float64">
@@ -435,8 +639,13 @@
       <Property LongName="TriggerPCSM_1_1.condition" Type="3"><![CDATA[Count>PCSM_to_Prtctd_Ratio]]></Property>
       <Property LongName="TriggerPCSM_1_1.when" Type="4"><![CDATA[4|1|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
       <Property LongName="TriggerPCSM_1_1.expression" Type="3"><![CDATA[1000]]></Property>
+      <Property LongName="TriggerPCSM_1_1.expression_false" Type="3"><![CDATA[]]></Property>
       <Property LongName="TriggerPCSM_1_1.autoConnect" Type="0">false</Property>
+      <Property LongName="TriggerPCSM_1_1.then" Type="3"><![CDATA[]]></Property>
+      <Property LongName="TriggerPCSM_1_1.else" Type="3"><![CDATA[]]></Property>
       <Property LongName="TriggerPCSM_1_1.preFormat" Type="0">false</Property>
+      <Property LongName="TriggerPCSM_1_1.name" Type="3"><![CDATA[]]></Property>
+      <Property LongName="TriggerPCSM_1_1.unit" Type="3"><![CDATA[]]></Property>
       <Property LongName="TriggerPCSM_1_1.period" Type="1">1</Property>
       <Property LongName="TriggerPCSM_1_1.async_commands" Type="0">true</Property>
       <Property LongName="TriggerPCSM_1_1.synchroTolerance" Type="1">-1</Property>
@@ -466,6 +675,7 @@
       <PropertyOverload LongName="DIDRequest.RequestFrameID" Type="1" SubType="8">0x14da31f1</PropertyOverload>
       <PropertyOverload LongName="DIDRequest.FilterResponseID" Type="3"><![CDATA[0x14daf131]]></PropertyOverload>
       <PropertyOverload LongName="DIDRequest.TriggerName" Type="3"><![CDATA[@send_APA_steering_angle_command::DIDRequest::RequestFrameGenerator.generateCANFrame]]></PropertyOverload>
+      <PropertyOverload LongName="DIDRequest.interface" Type="3"><![CDATA[can1]]></PropertyOverload>
       <InputPropertyOverload LongName="TriggerRequest.readerType" Type="1">0</InputPropertyOverload>
       <InputPropertyOverload LongName="TriggerRequest.subsampling" Type="1">1</InputPropertyOverload>
       <InputPropertyOverload LongName="ContRequest.readerType" Type="1">0</InputPropertyOverload>
@@ -475,12 +685,15 @@
       <OutputPropertyOverload LongName="ResponseFrames.subsampling" Type="1">1</OutputPropertyOverload>
     </MacroComponent>
     <Connection Output="constant_0.o_int64" Input="AuthAPACtlAng.ARCTrigger"/>
-    <Connection Output="CtlAngReqActv.outputInteger64" Input="AuthAPACtlAng.CtlAngReqActvAuth"/>
+    <Connection Output="constant_0.o_int64" Input="AuthAPACtlAng.CtlAngReqActvAuth"/>
     <Connection Output="minimum_deceleration.output" Input="AuthAPACtlAng.CtlAngReqValAuth"/>
     <Connection Output="DIDDecoder_1_1.count_BB" Input="AuthAPACtlAng.SetAntireplayCount"/>
     <Connection Output="TriggerPCSM_1_1.outputInteger" Input="AuthAPACtlAng.TriggerPCSM"/>
+    <Connection Output="number_generator_1.o_float64" Input="bypass_1.input_1"/>
     <Connection Output="AuthAPACtlAng.PrtctdFrame" Input="CANFDMux.oCANFD0"/>
     <Connection Output="AuthAPACtlAng.PCSMFrame" Input="CANFDMux.oCANFD1"/>
+    <Connection Output="CANFDEncoder_1.oCANFDFrame" Input="CANFDMux.oCANFD2"/>
+    <Connection Output="simple_button_1.clicked0" Input="Condition_1.pulse"/>
     <Connection Output="CtlAngReqActv.outputInteger64" Input="constant_0.i_trigger"/>
     <Connection Output="if_recv_1_1.output" Input="convert_to_int32_1_1.input"/>
     <Connection Output="TriggerPCSM_1_1.outputInteger" Input="counter_1_1_1.reset_trigger"/>
@@ -496,6 +709,7 @@
     <Connection Output="default_0_1_1.o_int32" Input="multiplexer_2_1_1.input_1"/>
     <Connection Output="convert_to_int32_1_1.output" Input="multiplexer_2_1_1.input_2"/>
     <Connection Output="DIDDecoder_1_1.count_BB" Input="numbers_converter_1_1_1.input"/>
+    <Connection Output="bypass_1.output_1" Input="Oscilloscope_1.inputA"/>
     <Connection Output="multiplexer_2_1_1.output" Input="switcher_1_1_1.index"/>
     <Connection Output="starting_request_1_1.o_float64" Input="switcher_1_1_1.input_1"/>
     <Connection Output="counter_1_1_1.count" Input="TriggerPCSM_1_1.Count"/>
@@ -510,7 +724,7 @@
     <RTBoardView ID="JavaStudio1.0">
       <CommentBox x="428" y="731" z="-1" w="472" h="580" align="5" bgcolor="82d7ff" fgcolor="0">Auto anti-replay counter retrieve</CommentBox>
       <CommentBox x="128" y="19" z="-1" w="291" h="418" align="5" bgcolor="c0c0c0" fgcolor="0">Input</CommentBox>
-      <CommentBox x="427" y="18" z="-1" w="473" h="420" align="5" bgcolor="82d7ff" fgcolor="0">Config inputs signals</CommentBox>
+      <CommentBox x="427" y="-123" z="-1" w="473" h="561" align="5" bgcolor="82d7ff" fgcolor="0">Config inputs signals</CommentBox>
       <CommentBox x="427" y="448" z="-1" w="472" h="276" align="5" bgcolor="82d7ff" fgcolor="0">Config Prtctd message and PCSM message Ratio</CommentBox>
       <CommentBox x="907" y="16" z="-1" w="336" h="422" align="5" bgcolor="82d7ff" fgcolor="0">Macro component AuthX for each CAN message that needs to be authenticated</CommentBox>
       <CommentBox x="1249" y="16" z="-1" w="323" h="420" align="5" bgcolor="c0c0c0" fgcolor="0">Output</CommentBox>
@@ -519,8 +733,11 @@
       <ConnectionShape InstanceName="AuthAPACtlAng.CtlAngReqValAuth" color="0"/>
       <ConnectionShape InstanceName="AuthAPACtlAng.SetAntireplayCount" color="0"/>
       <ConnectionShape InstanceName="AuthAPACtlAng.TriggerPCSM" color="0"/>
+      <ConnectionShape InstanceName="bypass_1.input_1" color="0"/>
       <ConnectionShape InstanceName="CANFDMux.oCANFD0" color="0"/>
       <ConnectionShape InstanceName="CANFDMux.oCANFD1" color="0"/>
+      <ConnectionShape InstanceName="CANFDMux.oCANFD2" color="0"/>
+      <ConnectionShape InstanceName="Condition_1.pulse" color="0"/>
       <ConnectionShape InstanceName="constant_0.i_trigger" color="0"/>
       <ConnectionShape InstanceName="convert_to_int32_1_1.input" color="0"/>
       <ConnectionShape InstanceName="counter_1_1_1.reset_trigger" color="0"/>
@@ -536,6 +753,7 @@
       <ConnectionShape InstanceName="multiplexer_2_1_1.input_1" color="0"/>
       <ConnectionShape InstanceName="multiplexer_2_1_1.input_2" color="0"/>
       <ConnectionShape InstanceName="numbers_converter_1_1_1.input" color="0"/>
+      <ConnectionShape InstanceName="Oscilloscope_1.inputA" color="0"/>
       <ConnectionShape InstanceName="switcher_1_1_1.index" color="0"/>
       <ConnectionShape InstanceName="switcher_1_1_1.input_1" color="0"/>
       <ConnectionShape InstanceName="TriggerPCSM_1_1.Count" color="0"/>
@@ -652,6 +870,27 @@
       <Property LongName="CANFDMux.pOutputCANFDFrameVectorSize" Type="1">16</Property>
       <Property LongName="CANFDMux.threaded" Type="0">false</Property>
       <Property LongName="CANFDMux.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="CANFrameViewer_1" Model="CANFrameViewer" Version="1.6.0" x="1632" y="208" z="0">
+      <Input Name="input0" LongName="CANFrameViewer_1.input0">
+        <Property LongName="CANFrameViewer_1.input0.readerType" Type="1">0</Property>
+        <Property LongName="CANFrameViewer_1.input0.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="input1" LongName="CANFrameViewer_1.input1">
+        <Property LongName="CANFrameViewer_1.input1.readerType" Type="1">0</Property>
+        <Property LongName="CANFrameViewer_1.input1.subsampling" Type="1">1</Property>
+      </Input>
+      <Property LongName="CANFrameViewer_1.nbInputs" Type="1">2</Property>
+      <Property LongName="CANFrameViewer_1.nbMaxFrames" Type="1">0</Property>
+      <ReadOnlyProperty LongName="CANFrameViewer_1.resize" Type="0">true</ReadOnlyProperty>
+      <Property LongName="CANFrameViewer_1.title" Type="3"><![CDATA[CAN frame viewer]]></Property>
+      <Property LongName="CANFrameViewer_1.x" Type="1">0</Property>
+      <Property LongName="CANFrameViewer_1.y" Type="1">0</Property>
+      <Property LongName="CANFrameViewer_1.width" Type="1">320</Property>
+      <Property LongName="CANFrameViewer_1.height" Type="1">120</Property>
+      <Property LongName="CANFrameViewer_1.alwaysOnTop" Type="0">true</Property>
+      <Property LongName="CANFrameViewer_1.threaded" Type="0">true</Property>
+      <Property LongName="CANFrameViewer_1.priority" Type="1">128</Property>
     </Component>
     <Component InstanceName="constant_0" Model="number_generator" Version="1.0.3" x="1104" y="32" z="0">
       <Input Name="i_trigger" LongName="constant_0.i_trigger">
@@ -770,6 +1009,52 @@
       <Property LongName="counter.use_reset_input" Type="0">true</Property>
       <Property LongName="counter.threaded" Type="0">false</Property>
       <Property LongName="counter.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="DataViewer_1" Model="DataViewer" Version="2.0.17" x="1400" y="528" z="0">
+      <Input Name="input_0" LongName="DataViewer_1.input_0">
+        <Property LongName="DataViewer_1.input_0.readerType" Type="1">4</Property>
+        <Property LongName="DataViewer_1.input_0.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="input_1" LongName="DataViewer_1.input_1">
+        <Property LongName="DataViewer_1.input_1.readerType" Type="1">4</Property>
+        <Property LongName="DataViewer_1.input_1.subsampling" Type="1">1</Property>
+      </Input>
+      <Property LongName="DataViewer_1.begin_guard" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="DataViewer_1.widget_begin_config" Type="3" SubType="256"><![CDATA[General Configuration]]></ReadOnlyProperty>
+      <Property LongName="DataViewer_1.autoDirty" Type="0">true</Property>
+      <Property LongName="DataViewer_1.run" Type="0">true</Property>
+      <Property LongName="DataViewer_1.alwaysOnTop" Type="4"><![CDATA[4|0|Only at run time|Only at design time|No|Both at run time and design time]]></Property>
+      <Property LongName="DataViewer_1.moveable" Type="0">true</Property>
+      <Property LongName="DataViewer_1.hidden" Type="0">false</Property>
+      <Property LongName="DataViewer_1.title" Type="3"><![CDATA[]]></Property>
+      <Property LongName="DataViewer_1.x" Type="1">70</Property>
+      <Property LongName="DataViewer_1.y" Type="1">27</Property>
+      <Property LongName="DataViewer_1.width" Type="1">530</Property>
+      <Property LongName="DataViewer_1.height" Type="1">420</Property>
+      <Property LongName="DataViewer_1.end_guard" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="DataViewer_1.widget_end_config" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="DataViewer_1.specific_begin_config" Type="3" SubType="256"><![CDATA[Specific Configuration]]></ReadOnlyProperty>
+      <Property LongName="DataViewer_1.nbInputs" Type="1">2</Property>
+      <Property LongName="DataViewer_1.compactMode" Type="0">false</Property>
+      <Property LongName="DataViewer_1.showInfo" Type="0">true</Property>
+      <Property LongName="DataViewer_1.showData" Type="0">true</Property>
+      <Property LongName="DataViewer_1.showPrettyTimestamp" Type="0">true</Property>
+      <Property LongName="DataViewer_1.float32Format" Type="3"><![CDATA[%9g]]></Property>
+      <Property LongName="DataViewer_1.float64Format" Type="3"><![CDATA[%9g]]></Property>
+      <Property LongName="DataViewer_1.integer8Format" Type="3"><![CDATA[%d]]></Property>
+      <Property LongName="DataViewer_1.integer16Format" Type="3"><![CDATA[%d]]></Property>
+      <Property LongName="DataViewer_1.integer32Format" Type="3"><![CDATA[%d]]></Property>
+      <Property LongName="DataViewer_1.integer64Format" Type="3"><![CDATA[%ld]]></Property>
+      <Property LongName="DataViewer_1.unsignedInteger8Format" Type="3"><![CDATA[%u]]></Property>
+      <Property LongName="DataViewer_1.unsignedInteger16Format" Type="3"><![CDATA[%u]]></Property>
+      <Property LongName="DataViewer_1.unsignedInteger32Format" Type="3"><![CDATA[%u]]></Property>
+      <Property LongName="DataViewer_1.unsignedInteger64Format" Type="3"><![CDATA[%lu]]></Property>
+      <Property LongName="DataViewer_1.hexDisplay" Type="0">false</Property>
+      <Property LongName="DataViewer_1.internalState" Type="3" SubType="128"><![CDATA[]]></Property>
+      <Property LongName="DataViewer_1.expandedState" Type="3" SubType="128"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="DataViewer_1.specific_end_config" Type="0" SubType="512">true</ReadOnlyProperty>
+      <Property LongName="DataViewer_1.threaded" Type="0">true</Property>
+      <Property LongName="DataViewer_1.priority" Type="1">128</Property>
     </Component>
     <Component InstanceName="default_0" Model="number_generator" Version="1.0.3" x="528" y="1248" z="0">
       <Output Name="o_int32" LongName="default_0.o_int32">
@@ -902,28 +1187,10 @@
       <Property LongName="InputToProperty_5.threaded" Type="0">true</Property>
       <Property LongName="InputToProperty_5.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="max" Model="number_generator" Version="1.0.3" x="600" y="192" z="0">
-      <Output Name="o_int64" LongName="max.o_int64">
-        <Property LongName="max.o_int64.fifosize" Type="1">16</Property>
-        <Property LongName="max.o_int64.periodic" Type="0">false</Property>
-        <Property LongName="max.o_int64.subsampling" Type="1">1</Property>
-      </Output>
-      <Property LongName="max.p_output_type" Type="4"><![CDATA[10|5|Float32|Float64|Integer8|Integer16|Integer32|Integer64|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
-      <Property LongName="max.p_output_mode" Type="4"><![CDATA[3|0|Once at Start|Periodic|Triggered]]></Property>
-      <Property LongName="max.p_output_on_value_change" Type="0">true</Property>
-      <Property LongName="max.p_vector_size" Type="1">1</Property>
-      <Property LongName="max.p_value_0" Type="3"><![CDATA[0]]></Property>
-      <Property LongName="max.threaded" Type="0">true</Property>
-      <Property LongName="max.priority" Type="1">128</Property>
-    </Component>
     <Component InstanceName="maximum_deceleration" Model="Condition" Version="9.0.0" x="680" y="136" z="0">
       <Input Name="deceleration" LongName="maximum_deceleration.deceleration">
         <Property LongName="maximum_deceleration.deceleration.readerType" Type="1">0</Property>
         <Property LongName="maximum_deceleration.deceleration.subsampling" Type="1">1</Property>
-      </Input>
-      <Input Name="max" LongName="maximum_deceleration.max">
-        <Property LongName="maximum_deceleration.max.readerType" Type="1">0</Property>
-        <Property LongName="maximum_deceleration.max.subsampling" Type="1">1</Property>
       </Input>
       <Output Name="output" LongName="maximum_deceleration.output">
         <Property LongName="maximum_deceleration.output.fifosize" Type="1">16</Property>
@@ -945,10 +1212,10 @@
         <Property LongName="maximum_deceleration.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="maximum_deceleration.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="maximum_deceleration.condition" Type="3"><![CDATA[deceleration < max]]></Property>
+      <Property LongName="maximum_deceleration.condition" Type="3"><![CDATA[deceleration < 20]]></Property>
       <Property LongName="maximum_deceleration.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
       <Property LongName="maximum_deceleration.expression" Type="3"><![CDATA[deceleration]]></Property>
-      <Property LongName="maximum_deceleration.expression_false" Type="3"><![CDATA[max]]></Property>
+      <Property LongName="maximum_deceleration.expression_false" Type="3"><![CDATA[]]></Property>
       <Property LongName="maximum_deceleration.autoConnect" Type="0">false</Property>
       <Property LongName="maximum_deceleration.then" Type="3"><![CDATA[]]></Property>
       <Property LongName="maximum_deceleration.else" Type="3"><![CDATA[]]></Property>
@@ -961,28 +1228,10 @@
       <Property LongName="maximum_deceleration.threaded" Type="0">true</Property>
       <Property LongName="maximum_deceleration.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="min" Model="number_generator" Version="1.0.3" x="808" y="168" z="0">
-      <Output Name="o_int64" LongName="min.o_int64">
-        <Property LongName="min.o_int64.fifosize" Type="1">16</Property>
-        <Property LongName="min.o_int64.periodic" Type="0">false</Property>
-        <Property LongName="min.o_int64.subsampling" Type="1">1</Property>
-      </Output>
-      <Property LongName="min.p_output_type" Type="4"><![CDATA[10|5|Float32|Float64|Integer8|Integer16|Integer32|Integer64|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
-      <Property LongName="min.p_output_mode" Type="4"><![CDATA[3|0|Once at Start|Periodic|Triggered]]></Property>
-      <Property LongName="min.p_output_on_value_change" Type="0">true</Property>
-      <Property LongName="min.p_vector_size" Type="1">1</Property>
-      <Property LongName="min.p_value_0" Type="3"><![CDATA[-100]]></Property>
-      <Property LongName="min.threaded" Type="0">true</Property>
-      <Property LongName="min.priority" Type="1">128</Property>
-    </Component>
     <Component InstanceName="minimum_deceleration" Model="Condition" Version="9.0.0" x="912" y="136" z="0">
       <Input Name="deceleration" LongName="minimum_deceleration.deceleration">
         <Property LongName="minimum_deceleration.deceleration.readerType" Type="1">0</Property>
         <Property LongName="minimum_deceleration.deceleration.subsampling" Type="1">1</Property>
-      </Input>
-      <Input Name="min" LongName="minimum_deceleration.min">
-        <Property LongName="minimum_deceleration.min.readerType" Type="1">0</Property>
-        <Property LongName="minimum_deceleration.min.subsampling" Type="1">1</Property>
       </Input>
       <Output Name="output" LongName="minimum_deceleration.output">
         <Property LongName="minimum_deceleration.output.fifosize" Type="1">16</Property>
@@ -1004,10 +1253,10 @@
         <Property LongName="minimum_deceleration.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="minimum_deceleration.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="minimum_deceleration.condition" Type="3"><![CDATA[deceleration > min]]></Property>
+      <Property LongName="minimum_deceleration.condition" Type="3"><![CDATA[deceleration > -20]]></Property>
       <Property LongName="minimum_deceleration.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
       <Property LongName="minimum_deceleration.expression" Type="3"><![CDATA[deceleration]]></Property>
-      <Property LongName="minimum_deceleration.expression_false" Type="3"><![CDATA[min]]></Property>
+      <Property LongName="minimum_deceleration.expression_false" Type="3"><![CDATA[]]></Property>
       <Property LongName="minimum_deceleration.autoConnect" Type="0">false</Property>
       <Property LongName="minimum_deceleration.then" Type="3"><![CDATA[]]></Property>
       <Property LongName="minimum_deceleration.else" Type="3"><![CDATA[]]></Property>
@@ -1446,7 +1695,7 @@
       <PropertyOverload LongName="DIDRequest.RequestFrameID" Type="1" SubType="8">0x14da28f1</PropertyOverload>
       <PropertyOverload LongName="DIDRequest.FilterResponseID" Type="3"><![CDATA[0x14daf128]]></PropertyOverload>
       <PropertyOverload LongName="DIDRequest.TriggerName" Type="3"><![CDATA[send_brake_acceleration_command_1::DIDRequest::RequestFrameGenerator.generateCANFrame]]></PropertyOverload>
-      <PropertyOverload LongName="DIDRequest.interface" Type="3"><![CDATA[can3]]></PropertyOverload>
+      <PropertyOverload LongName="DIDRequest.interface" Type="3"><![CDATA[can1]]></PropertyOverload>
       <InputPropertyOverload LongName="TriggerRequest.readerType" Type="1">0</InputPropertyOverload>
       <InputPropertyOverload LongName="TriggerRequest.subsampling" Type="1">1</InputPropertyOverload>
       <InputPropertyOverload LongName="ContRequest.readerType" Type="1">0</InputPropertyOverload>
@@ -1467,13 +1716,15 @@
     <Connection Output="ReqTyp.o_int64" Input="AuthSrlDat35.ReqTypAuth"/>
     <Connection Output="DIDDecoder.count_20E" Input="AuthSrlDat35.SetAntireplayCount"/>
     <Connection Output="TriggerPCSM.outputInteger" Input="AuthSrlDat35.TriggerPCSM"/>
-    <Connection Output="numbers_converter.output" Input="AuthSrlDat35.TrqActvAuth"/>
+    <Connection Output="ReqActv_ACCActv.outputInteger64" Input="AuthSrlDat35.TrqActvAuth"/>
     <Connection Output="numbers_converter.output" Input="AuthSrlDat35.TrqDrvAstGoStatAuth"/>
     <Connection Output="constant_0.o_float64" Input="AuthSrlDat35.TrqMagAuth"/>
     <Connection Output="numbers_converter.output" Input="AuthSrlDat35.TrqTypAuth"/>
     <Connection Output="bypass_2.output_1" Input="Calc_1.Torque"/>
     <Connection Output="AuthSrlDat35.PrtctdFrame" Input="CANFDMux.oCANFD0"/>
     <Connection Output="AuthSrlDat35.PCSMFrame" Input="CANFDMux.oCANFD1"/>
+    <Connection Output="AuthSrlDat35.PrtctdFrame" Input="CANFrameViewer_1.input0"/>
+    <Connection Output="AuthSrlDat35.PCSMFrame" Input="CANFrameViewer_1.input1"/>
     <Connection Output="ReqActv_ACCActv.output" Input="constant_0.i_trigger"/>
     <Connection Output="ReqTyp_if_enable_speed_equal_0.outputInteger64" Input="Conv2Text_1.input"/>
     <Connection Output="ReqTyp_if_enable_speed_less.outputInteger64" Input="Conv2Text_2.input"/>
@@ -1482,6 +1733,7 @@
     <Connection Output="if_recv.output" Input="convert_to_int32.input"/>
     <Connection Output="TriggerPCSM.outputInteger" Input="counter.reset_trigger"/>
     <Connection Output="bypass_2.output_1" Input="counter.to_count"/>
+    <Connection Output="ReqTyp.o_int64" Input="DataViewer_1.input_0"/>
     <Connection Output="DIDRequest.ResponseFrames" Input="DIDDecoder.ReponseFrames"/>
     <Connection Output="DIDDecoder.ContRequest" Input="DIDRequest.ContRequest"/>
     <Connection Output="switcher_1.output" Input="DIDRequest.TriggerRequest"/>
@@ -1491,9 +1743,7 @@
     <Connection Output="Conv2Text_2.output" Input="InputToProperty_3.input_0_p_value_0"/>
     <Connection Output="Conv2Text_1.output" Input="InputToProperty_5.input_0_p_value_0"/>
     <Connection Output="Calc_1.outputFloat" Input="maximum_deceleration.deceleration"/>
-    <Connection Output="max.o_int64" Input="maximum_deceleration.max"/>
     <Connection Output="maximum_deceleration.output" Input="minimum_deceleration.deceleration"/>
-    <Connection Output="min.o_int64" Input="minimum_deceleration.min"/>
     <Connection Output="default_0.o_int32" Input="multiplexer_2.input_1"/>
     <Connection Output="convert_to_int32.output" Input="multiplexer_2.input_2"/>
     <Connection Output="constant_0.o_float64" Input="numbers_converter.input"/>
@@ -1545,6 +1795,8 @@
       <ConnectionShape InstanceName="Calc_1.Torque" color="0"/>
       <ConnectionShape InstanceName="CANFDMux.oCANFD0" color="0"/>
       <ConnectionShape InstanceName="CANFDMux.oCANFD1" color="0"/>
+      <ConnectionShape InstanceName="CANFrameViewer_1.input0" color="0"/>
+      <ConnectionShape InstanceName="CANFrameViewer_1.input1" color="0"/>
       <ConnectionShape InstanceName="constant_0.i_trigger" color="0"/>
       <ConnectionShape InstanceName="Conv2Text_1.input" color="0"/>
       <ConnectionShape InstanceName="Conv2Text_2.input" color="0"/>
@@ -1553,6 +1805,7 @@
       <ConnectionShape InstanceName="convert_to_int32.input" color="0"/>
       <ConnectionShape InstanceName="counter.reset_trigger" color="0"/>
       <ConnectionShape InstanceName="counter.to_count" color="0"/>
+      <ConnectionShape InstanceName="DataViewer_1.input_0" color="0"/>
       <ConnectionShape InstanceName="DIDDecoder.ReponseFrames" color="0"/>
       <ConnectionShape InstanceName="DIDRequest.ContRequest" color="0"/>
       <ConnectionShape InstanceName="DIDRequest.TriggerRequest" color="0"/>
@@ -1562,9 +1815,7 @@
       <ConnectionShape InstanceName="InputToProperty_3.input_0_p_value_0" color="0"/>
       <ConnectionShape InstanceName="InputToProperty_5.input_0_p_value_0" color="0"/>
       <ConnectionShape InstanceName="maximum_deceleration.deceleration" color="0"/>
-      <ConnectionShape InstanceName="maximum_deceleration.max" color="0"/>
       <ConnectionShape InstanceName="minimum_deceleration.deceleration" color="0"/>
-      <ConnectionShape InstanceName="minimum_deceleration.min" color="0"/>
       <ConnectionShape InstanceName="multiplexer_2.input_1" color="0"/>
       <ConnectionShape InstanceName="multiplexer_2.input_2" color="0"/>
       <ConnectionShape InstanceName="numbers_converter.input" color="0"/>
@@ -1778,28 +2029,10 @@
       <Property LongName="if_recv.threaded" Type="0">true</Property>
       <Property LongName="if_recv.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="max" Model="number_generator" Version="1.0.3" x="480" y="328" z="0">
-      <Output Name="o_int64" LongName="max.o_int64">
-        <Property LongName="max.o_int64.fifosize" Type="1">16</Property>
-        <Property LongName="max.o_int64.periodic" Type="0">false</Property>
-        <Property LongName="max.o_int64.subsampling" Type="1">1</Property>
-      </Output>
-      <Property LongName="max.p_output_type" Type="4"><![CDATA[10|5|Float32|Float64|Integer8|Integer16|Integer32|Integer64|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
-      <Property LongName="max.p_output_mode" Type="4"><![CDATA[3|0|Once at Start|Periodic|Triggered]]></Property>
-      <Property LongName="max.p_output_on_value_change" Type="0">true</Property>
-      <Property LongName="max.p_vector_size" Type="1">1</Property>
-      <Property LongName="max.p_value_0" Type="3"><![CDATA[0]]></Property>
-      <Property LongName="max.threaded" Type="0">true</Property>
-      <Property LongName="max.priority" Type="1">128</Property>
-    </Component>
     <Component InstanceName="maximum_deceleration" Model="Condition" Version="9.0.0" x="568" y="288" z="0">
       <Input Name="torque" LongName="maximum_deceleration.torque">
         <Property LongName="maximum_deceleration.torque.readerType" Type="1">0</Property>
         <Property LongName="maximum_deceleration.torque.subsampling" Type="1">1</Property>
-      </Input>
-      <Input Name="max" LongName="maximum_deceleration.max">
-        <Property LongName="maximum_deceleration.max.readerType" Type="1">0</Property>
-        <Property LongName="maximum_deceleration.max.subsampling" Type="1">1</Property>
       </Input>
       <Output Name="output" LongName="maximum_deceleration.output">
         <Property LongName="maximum_deceleration.output.fifosize" Type="1">16</Property>
@@ -1821,10 +2054,10 @@
         <Property LongName="maximum_deceleration.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="maximum_deceleration.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="maximum_deceleration.condition" Type="3"><![CDATA[torque  < max]]></Property>
+      <Property LongName="maximum_deceleration.condition" Type="3"><![CDATA[torque  < 10]]></Property>
       <Property LongName="maximum_deceleration.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
       <Property LongName="maximum_deceleration.expression" Type="3"><![CDATA[torque ]]></Property>
-      <Property LongName="maximum_deceleration.expression_false" Type="3"><![CDATA[max]]></Property>
+      <Property LongName="maximum_deceleration.expression_false" Type="3"><![CDATA[10]]></Property>
       <Property LongName="maximum_deceleration.autoConnect" Type="0">false</Property>
       <Property LongName="maximum_deceleration.then" Type="3"><![CDATA[]]></Property>
       <Property LongName="maximum_deceleration.else" Type="3"><![CDATA[]]></Property>
@@ -1837,28 +2070,10 @@
       <Property LongName="maximum_deceleration.threaded" Type="0">true</Property>
       <Property LongName="maximum_deceleration.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="min" Model="number_generator" Version="1.0.3" x="768" y="352" z="0">
-      <Output Name="o_int64" LongName="min.o_int64">
-        <Property LongName="min.o_int64.fifosize" Type="1">16</Property>
-        <Property LongName="min.o_int64.periodic" Type="0">false</Property>
-        <Property LongName="min.o_int64.subsampling" Type="1">1</Property>
-      </Output>
-      <Property LongName="min.p_output_type" Type="4"><![CDATA[10|5|Float32|Float64|Integer8|Integer16|Integer32|Integer64|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
-      <Property LongName="min.p_output_mode" Type="4"><![CDATA[3|0|Once at Start|Periodic|Triggered]]></Property>
-      <Property LongName="min.p_output_on_value_change" Type="0">true</Property>
-      <Property LongName="min.p_vector_size" Type="1">1</Property>
-      <Property LongName="min.p_value_0" Type="3"><![CDATA[-5]]></Property>
-      <Property LongName="min.threaded" Type="0">true</Property>
-      <Property LongName="min.priority" Type="1">128</Property>
-    </Component>
     <Component InstanceName="minimum_deceleration" Model="Condition" Version="9.0.0" x="768" y="224" z="0">
       <Input Name="torque" LongName="minimum_deceleration.torque">
         <Property LongName="minimum_deceleration.torque.readerType" Type="1">0</Property>
         <Property LongName="minimum_deceleration.torque.subsampling" Type="1">1</Property>
-      </Input>
-      <Input Name="min" LongName="minimum_deceleration.min">
-        <Property LongName="minimum_deceleration.min.readerType" Type="1">0</Property>
-        <Property LongName="minimum_deceleration.min.subsampling" Type="1">1</Property>
       </Input>
       <Output Name="output" LongName="minimum_deceleration.output">
         <Property LongName="minimum_deceleration.output.fifosize" Type="1">16</Property>
@@ -1880,10 +2095,10 @@
         <Property LongName="minimum_deceleration.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="minimum_deceleration.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
-      <Property LongName="minimum_deceleration.condition" Type="3"><![CDATA[torque > min]]></Property>
+      <Property LongName="minimum_deceleration.condition" Type="3"><![CDATA[torque > -10]]></Property>
       <Property LongName="minimum_deceleration.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
       <Property LongName="minimum_deceleration.expression" Type="3"><![CDATA[torque ]]></Property>
-      <Property LongName="minimum_deceleration.expression_false" Type="3"><![CDATA[min]]></Property>
+      <Property LongName="minimum_deceleration.expression_false" Type="3"><![CDATA[-10]]></Property>
       <Property LongName="minimum_deceleration.autoConnect" Type="0">false</Property>
       <Property LongName="minimum_deceleration.then" Type="3"><![CDATA[]]></Property>
       <Property LongName="minimum_deceleration.else" Type="3"><![CDATA[]]></Property>
@@ -2186,9 +2401,7 @@
     <Connection Output="DIDDecoder.ContRequest" Input="DIDRequest.ContRequest"/>
     <Connection Output="switcher_1.output" Input="DIDRequest.TriggerRequest"/>
     <Connection Output="numbers_converter_1.output" Input="if_recv.count"/>
-    <Connection Output="max.o_int64" Input="maximum_deceleration.max"/>
     <Connection Output="bypass.output_1" Input="maximum_deceleration.torque"/>
-    <Connection Output="min.o_int64" Input="minimum_deceleration.min"/>
     <Connection Output="maximum_deceleration.output" Input="minimum_deceleration.torque"/>
     <Connection Output="default_0.o_int32" Input="multiplexer_2.input_1"/>
     <Connection Output="convert_to_int32.output" Input="multiplexer_2.input_2"/>
@@ -2234,9 +2447,7 @@
       <ConnectionShape InstanceName="DIDRequest.ContRequest" color="0"/>
       <ConnectionShape InstanceName="DIDRequest.TriggerRequest" color="0"/>
       <ConnectionShape InstanceName="if_recv.count" color="0"/>
-      <ConnectionShape InstanceName="maximum_deceleration.max" color="0"/>
       <ConnectionShape InstanceName="maximum_deceleration.torque" color="0"/>
-      <ConnectionShape InstanceName="minimum_deceleration.min" color="0"/>
       <ConnectionShape InstanceName="minimum_deceleration.torque" color="0"/>
       <ConnectionShape InstanceName="multiplexer_2.input_1" color="0"/>
       <ConnectionShape InstanceName="multiplexer_2.input_2" color="0"/>

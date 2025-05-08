@@ -79,7 +79,7 @@ The Automated Intersection Navigation (AIN) feature is integrated into the large
 
 This state machine allows seamless collaboration between AIN, velocity generators, and the broader vehicle control architecture.
 
-### DM (Decision Module)
+### DM (Decision Maker)
 
 - Generates velocity profiles versus time based on signal timing, vehicle state, and distance
 - Checks accumulated delta; recomputes if threshold is exceeded
@@ -90,6 +90,10 @@ This state machine allows seamless collaboration between AIN, velocity generator
 - Matches ego vehicle to correct lane using GPS and MAP
 - Computes distance to intersection stop line
 - Handles edge cases and multiple nodes
+
+### Green Window Estimator
+
+- Calculate current and/or next green window
 
 ### GPS & V_c Generators
 

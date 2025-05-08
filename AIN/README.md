@@ -203,5 +203,7 @@ This project was initially developed by **Justin Fababier**, **Michael Dominguez
 For questions or contributions, reach out to:
 
 **Hung Nguyen**
+
 UCR EcoCAR CAV Subteam
+
 Updated: May 2025

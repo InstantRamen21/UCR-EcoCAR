@@ -41,7 +41,7 @@
       <Property LongName="CANMux.threaded" Type="0">false</Property>
       <Property LongName="CANMux.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="Condition" Model="Condition" Version="9.0.0" x="184" y="24" z="0">
+    <Component InstanceName="Condition" Model="Condition" Version="10.0.0" x="184" y="24" z="0">
       <Input Name="generate" LongName="Condition.generate">
         <Property LongName="Condition.generate.readerType" Type="1">0</Property>
         <Property LongName="Condition.generate.subsampling" Type="1">1</Property>
@@ -66,19 +66,31 @@
         <Property LongName="Condition.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="Condition.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
+      <ReadOnlyProperty LongName="Condition.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="Condition.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="Condition.period" Type="1">100000</Property>
+      <ReadOnlyProperty LongName="Condition.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="Condition.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
       <Property LongName="Condition.condition" Type="3"><![CDATA[generate >= 0]]></Property>
+      <ReadOnlyProperty LongName="Condition.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="Condition.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
       <Property LongName="Condition.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="Condition.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="Condition.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
       <Property LongName="Condition.expression" Type="3"><![CDATA[1]]></Property>
-      <Property LongName="Condition.expression_false" Type="3"><![CDATA[]]></Property>
-      <Property LongName="Condition.autoConnect" Type="0">false</Property>
       <Property LongName="Condition.then" Type="3"><![CDATA[DIDRequest::RequestFrameGenerator.generateCANFrame]]></Property>
+      <ReadOnlyProperty LongName="Condition.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="Condition.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="Condition.expression_false" Type="3"><![CDATA[]]></Property>
       <Property LongName="Condition.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="Condition.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="Condition.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="Condition.autoConnect" Type="0">false</Property>
       <Property LongName="Condition.preFormat" Type="0">false</Property>
       <Property LongName="Condition.name" Type="3"><![CDATA[]]></Property>
       <Property LongName="Condition.unit" Type="3"><![CDATA[]]></Property>
-      <Property LongName="Condition.period" Type="1">100000</Property>
       <Property LongName="Condition.async_commands" Type="0">true</Property>
-      <Property LongName="Condition.synchroTolerance" Type="1">-1</Property>
+      <ReadOnlyProperty LongName="Condition.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
       <Property LongName="Condition.threaded" Type="0">true</Property>
       <Property LongName="Condition.priority" Type="1">128</Property>
     </Component>
@@ -122,7 +134,7 @@
       <Property LongName="socketcan2_1.can_bridge_package" Type="3" SubType="80"><![CDATA[]]></Property>
       <Property LongName="socketcan2_1.can_bridge_channel" Type="3"><![CDATA[]]></Property>
       <Property LongName="socketcan2_1.p_interface" Type="3"><![CDATA[can1]]></Property>
-      <ReadOnlyProperty LongName="socketcan2_1.p_interface_index" Type="3"><![CDATA[12]]></ReadOnlyProperty>
+      <ReadOnlyProperty LongName="socketcan2_1.p_interface_index" Type="3"><![CDATA[6]]></ReadOnlyProperty>
       <ReadOnlyProperty LongName="socketcan2_1.p_subsection_begin_rx" Type="3" SubType="256"><![CDATA[RX]]></ReadOnlyProperty>
       <Property LongName="socketcan2_1.p_enable_rx" Type="0">true</Property>
       <Property LongName="socketcan2_1.p_rx_mode" Type="4"><![CDATA[2|0|Polling|Event-Based]]></Property>
@@ -153,7 +165,7 @@
     <RTBoardView ID="JavaStudio1.0">
       <CommentBox x="1185" y="15" z="-1" w="165" h="529" align="5" bgcolor="d2d2d2" fgcolor="0">Filter CAN IDs to only those for DID request (0x142af1xx)</CommentBox>
       <CommentBox x="1355" y="15" z="-1" w="120" h="529" align="5" bgcolor="d2d2d2" fgcolor="0">Outputs</CommentBox>
-      <CommentBox x="4" y="14" z="-1" w="114" h="529" align="5" bgcolor="d2d2d2" fgcolor="0">Inputs</CommentBox>
+      <CommentBox x="4" y="-2" z="-1" w="114" h="529" align="5" bgcolor="d2d2d2" fgcolor="0">Inputs</CommentBox>
       <CommentBox x="121" y="14" z="-2" w="1060" h="529" align="5" bgcolor="d2d2d2" fgcolor="0">Make Request</CommentBox>
       <ConnectionShape InstanceName="can_filter.can_frames_in" color="0"/>
       <ConnectionShape InstanceName="CANMux.oCAN0" color="0"/>

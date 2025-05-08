@@ -114,7 +114,7 @@
         <Property LongName="CANFDEncoder.oCANFDFrame.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="CANFDEncoder.output_as_uniframe" Type="0">false</Property>
-      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../../autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
       <Property LongName="CANFDEncoder.waitForMessageCompletion" Type="0">true</Property>
       <Property LongName="CANFDEncoder.show_available" Type="0">false</Property>
       <Property LongName="CANFDEncoder.selection" Type="3"><![CDATA[ActvSftyOprtrCrtclNtfns_Prtctd]]></Property>
@@ -135,7 +135,7 @@
         <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="CANFDEncoder_PCSM.output_as_uniframe" Type="0">false</Property>
-      <Property LongName="CANFDEncoder_PCSM.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder_PCSM.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../../autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
       <Property LongName="CANFDEncoder_PCSM.waitForMessageCompletion" Type="0">true</Property>
       <Property LongName="CANFDEncoder_PCSM.show_available" Type="0">false</Property>
       <Property LongName="CANFDEncoder_PCSM.selection" Type="3"><![CDATA[ActvSftyOprtrCrtclNtfns_PCSM]]></Property>
@@ -145,7 +145,7 @@
       <Property LongName="CANFDEncoder_PCSM.threaded" Type="0">true</Property>
       <Property LongName="CANFDEncoder_PCSM.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="number_generator" Model="number_generator" Version="1.0.3" x="232" y="16" z="0">
+    <Component InstanceName="number_generator" Model="number_generator" Version="2.0.0" x="232" y="16" z="0">
       <Input Name="i_trigger" LongName="number_generator.i_trigger">
         <Property LongName="number_generator.i_trigger.readerType" Type="1">0</Property>
         <Property LongName="number_generator.i_trigger.subsampling" Type="1">1</Property>
@@ -343,7 +343,7 @@
         <Property LongName="CANFDEncoder.oCANFDFrame.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="CANFDEncoder.output_as_uniframe" Type="0">false</Property>
-      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/cecert/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
       <Property LongName="CANFDEncoder.waitForMessageCompletion" Type="0">true</Property>
       <Property LongName="CANFDEncoder.show_available" Type="0">false</Property>
       <Property LongName="CANFDEncoder.selection" Type="3"><![CDATA[APACtlAng_Prtctd_PDU]]></Property>
@@ -360,7 +360,7 @@
         <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="CANFDEncoder_PCSM.output_as_uniframe" Type="0">false</Property>
-      <Property LongName="CANFDEncoder_PCSM.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder_PCSM.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../../autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
       <Property LongName="CANFDEncoder_PCSM.waitForMessageCompletion" Type="0">true</Property>
       <Property LongName="CANFDEncoder_PCSM.show_available" Type="0">false</Property>
       <Property LongName="CANFDEncoder_PCSM.selection" Type="3"><![CDATA[APACtlAng_PCSM]]></Property>
@@ -370,7 +370,7 @@
       <Property LongName="CANFDEncoder_PCSM.threaded" Type="0">true</Property>
       <Property LongName="CANFDEncoder_PCSM.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="number_generator" Model="number_generator" Version="1.0.3" x="232" y="16" z="0">
+    <Component InstanceName="number_generator" Model="number_generator" Version="2.0.0" x="232" y="16" z="0">
       <Input Name="i_trigger" LongName="number_generator.i_trigger">
         <Property LongName="number_generator.i_trigger.readerType" Type="1">0</Property>
         <Property LongName="number_generator.i_trigger.subsampling" Type="1">1</Property>
@@ -570,7 +570,7 @@
         <Property LongName="CANFDEncoder.oCANFDFrame.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="CANFDEncoder.output_as_uniframe" Type="0">false</Property>
-      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../../autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
       <Property LongName="CANFDEncoder.waitForMessageCompletion" Type="0">true</Property>
       <Property LongName="CANFDEncoder.show_available" Type="0">false</Property>
       <Property LongName="CANFDEncoder.selection" Type="3"><![CDATA[APASts_Prtctd_PDU]]></Property>
@@ -591,7 +591,7 @@
         <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="CANFDEncoder_PCSM.output_as_uniframe" Type="0">false</Property>
-      <Property LongName="CANFDEncoder_PCSM.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder_PCSM.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../../autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
       <Property LongName="CANFDEncoder_PCSM.waitForMessageCompletion" Type="0">true</Property>
       <Property LongName="CANFDEncoder_PCSM.show_available" Type="0">false</Property>
       <Property LongName="CANFDEncoder_PCSM.selection" Type="3"><![CDATA[APASts_PCSM]]></Property>
@@ -601,7 +601,7 @@
       <Property LongName="CANFDEncoder_PCSM.threaded" Type="0">true</Property>
       <Property LongName="CANFDEncoder_PCSM.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="number_generator" Model="number_generator" Version="1.0.3" x="232" y="16" z="0">
+    <Component InstanceName="number_generator" Model="number_generator" Version="2.0.0" x="232" y="16" z="0">
       <Input Name="i_trigger" LongName="number_generator.i_trigger">
         <Property LongName="number_generator.i_trigger.readerType" Type="1">0</Property>
         <Property LongName="number_generator.i_trigger.subsampling" Type="1">1</Property>
@@ -823,7 +823,7 @@
         <Property LongName="CANFDEncoder.oCANFDFrame.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="CANFDEncoder.output_as_uniframe" Type="0">false</Property>
-      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../../autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
       <Property LongName="CANFDEncoder.waitForMessageCompletion" Type="0">true</Property>
       <Property LongName="CANFDEncoder.show_available" Type="0">false</Property>
       <Property LongName="CANFDEncoder.selection" Type="3"><![CDATA[LnFllwgHptcStReqs_Prtctd_PDU]]></Property>
@@ -844,7 +844,7 @@
         <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="CANFDEncoder_PCSM.output_as_uniframe" Type="0">false</Property>
-      <Property LongName="CANFDEncoder_PCSM.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder_PCSM.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../../autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
       <Property LongName="CANFDEncoder_PCSM.waitForMessageCompletion" Type="0">true</Property>
       <Property LongName="CANFDEncoder_PCSM.show_available" Type="0">false</Property>
       <Property LongName="CANFDEncoder_PCSM.selection" Type="3"><![CDATA[LnFllwgHptcStReqs_PCSM]]></Property>
@@ -854,7 +854,7 @@
       <Property LongName="CANFDEncoder_PCSM.threaded" Type="0">true</Property>
       <Property LongName="CANFDEncoder_PCSM.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="number_generator" Model="number_generator" Version="1.0.3" x="232" y="16" z="0">
+    <Component InstanceName="number_generator" Model="number_generator" Version="2.0.0" x="232" y="16" z="0">
       <Input Name="i_trigger" LongName="number_generator.i_trigger">
         <Property LongName="number_generator.i_trigger.readerType" Type="1">0</Property>
         <Property LongName="number_generator.i_trigger.subsampling" Type="1">1</Property>
@@ -1080,7 +1080,7 @@
         <Property LongName="CANFDEncoder.oCANFDFrame.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="CANFDEncoder.output_as_uniframe" Type="0">false</Property>
-      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../../autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
       <Property LongName="CANFDEncoder.waitForMessageCompletion" Type="0">true</Property>
       <Property LongName="CANFDEncoder.show_available" Type="0">false</Property>
       <Property LongName="CANFDEncoder.selection" Type="3"><![CDATA[SrlDat141_Prtctd_PDU]]></Property>
@@ -1101,7 +1101,7 @@
         <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="CANFDEncoder_PCSM.output_as_uniframe" Type="0">false</Property>
-      <Property LongName="CANFDEncoder_PCSM.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder_PCSM.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../../autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
       <Property LongName="CANFDEncoder_PCSM.waitForMessageCompletion" Type="0">true</Property>
       <Property LongName="CANFDEncoder_PCSM.show_available" Type="0">false</Property>
       <Property LongName="CANFDEncoder_PCSM.selection" Type="3"><![CDATA[SrlDat141_PCSM]]></Property>
@@ -1111,7 +1111,7 @@
       <Property LongName="CANFDEncoder_PCSM.threaded" Type="0">true</Property>
       <Property LongName="CANFDEncoder_PCSM.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="number_generator" Model="number_generator" Version="1.0.3" x="232" y="16" z="0">
+    <Component InstanceName="number_generator" Model="number_generator" Version="2.0.0" x="232" y="16" z="0">
       <Input Name="i_trigger" LongName="number_generator.i_trigger">
         <Property LongName="number_generator.i_trigger.readerType" Type="1">0</Property>
         <Property LongName="number_generator.i_trigger.subsampling" Type="1">1</Property>
@@ -1337,7 +1337,7 @@
         <Property LongName="CANFDEncoder.oCANFDFrame.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="CANFDEncoder.output_as_uniframe" Type="0">false</Property>
-      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/cecert/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
       <Property LongName="CANFDEncoder.waitForMessageCompletion" Type="0">true</Property>
       <Property LongName="CANFDEncoder.show_available" Type="0">false</Property>
       <Property LongName="CANFDEncoder.selection" Type="3"><![CDATA[SrlDat160_Prtctd_PDU]]></Property>
@@ -1348,17 +1348,13 @@
       <Property LongName="CANFDEncoder.priority" Type="1">128</Property>
     </Component>
     <Component InstanceName="CANFDEncoder_PCSM" Model="CANFDEncoder" Version="3.1.1" x="1144" y="168" z="1">
-      <Input Name="SrlDat160_PCSM_PDU_SrlDat160_PCSM" LongName="CANFDEncoder_PCSM.SrlDat160_PCSM_PDU_SrlDat160_PCSM">
-        <Property LongName="CANFDEncoder_PCSM.SrlDat160_PCSM_PDU_SrlDat160_PCSM.readerType" Type="1">0</Property>
-        <Property LongName="CANFDEncoder_PCSM.SrlDat160_PCSM_PDU_SrlDat160_PCSM.subsampling" Type="1">1</Property>
-      </Input>
       <Output Name="oCANFDFrame" LongName="CANFDEncoder_PCSM.oCANFDFrame">
         <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.fifosize" Type="1">16</Property>
         <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.periodic" Type="0">false</Property>
         <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="CANFDEncoder_PCSM.output_as_uniframe" Type="0">false</Property>
-      <Property LongName="CANFDEncoder_PCSM.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder_PCSM.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../../autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
       <Property LongName="CANFDEncoder_PCSM.waitForMessageCompletion" Type="0">true</Property>
       <Property LongName="CANFDEncoder_PCSM.show_available" Type="0">false</Property>
       <Property LongName="CANFDEncoder_PCSM.selection" Type="3"><![CDATA[SrlDat160_PCSM]]></Property>
@@ -1385,7 +1381,7 @@
       <Property LongName="CANFrameViewer_1.threaded" Type="0">true</Property>
       <Property LongName="CANFrameViewer_1.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="number_generator" Model="number_generator" Version="1.0.3" x="232" y="16" z="0">
+    <Component InstanceName="number_generator" Model="number_generator" Version="2.0.0" x="232" y="16" z="0">
       <Input Name="i_trigger" LongName="number_generator.i_trigger">
         <Property LongName="number_generator.i_trigger.readerType" Type="1">0</Property>
         <Property LongName="number_generator.i_trigger.subsampling" Type="1">1</Property>
@@ -1421,10 +1417,8 @@
     <Connection Output="CANFDEncoder.oCANFDFrame" Input="Add_MAC_FCnt.InputFrame"/>
     <Connection Output="CANFDEncoder.oCANFDFrame" Input="AntireplayCounter.Trigger"/>
     <Connection Output="AntireplayCounter.CountPCSM" Input="ByteFlip.In"/>
-    <Connection Output="AliveRollingCounter.ARC" Input="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_ARC"/>
     <Connection Output="number_generator.o_int64" Input="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_FCnt"/>
     <Connection Output="number_generator.o_int64" Input="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_MAC"/>
-    <Connection Output="numbers_converter.output" Input="CANFDEncoder_PCSM.SrlDat160_PCSM_PDU_SrlDat160_PCSM"/>
     <Connection Output="CANFDEncoder.oCANFDFrame" Input="CANFrameViewer_1.input0"/>
     <Connection Output="AliveRollingCounter.ARC" Input="number_generator.i_trigger"/>
     <Connection Output="ByteFlip.Out" Input="numbers_converter.input"/>
@@ -1451,10 +1445,8 @@
       <ConnectionShape InstanceName="Add_MAC_FCnt.InputFrame" color="0"/>
       <ConnectionShape InstanceName="AntireplayCounter.Trigger" color="0"/>
       <ConnectionShape InstanceName="ByteFlip.In" color="0"/>
-      <ConnectionShape InstanceName="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_ARC" color="0"/>
       <ConnectionShape InstanceName="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_FCnt" color="0"/>
       <ConnectionShape InstanceName="CANFDEncoder.SrlDat160_Prtctd_PDU_SD160P_MAC" color="0"/>
-      <ConnectionShape InstanceName="CANFDEncoder_PCSM.SrlDat160_PCSM_PDU_SrlDat160_PCSM" color="0"/>
       <ConnectionShape InstanceName="CANFrameViewer_1.input0" color="0"/>
       <ConnectionShape InstanceName="number_generator.i_trigger" color="0"/>
       <ConnectionShape InstanceName="numbers_converter.input" color="0"/>
@@ -1625,7 +1617,7 @@
         <Property LongName="CANFDEncoder.oCANFDFrame.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="CANFDEncoder.output_as_uniframe" Type="0">false</Property>
-      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/cecert/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
       <Property LongName="CANFDEncoder.waitForMessageCompletion" Type="0">true</Property>
       <Property LongName="CANFDEncoder.show_available" Type="0">false</Property>
       <Property LongName="CANFDEncoder.selection" Type="3"><![CDATA[SrlDat34_Prtctd_PDU]]></Property>
@@ -1636,17 +1628,13 @@
       <Property LongName="CANFDEncoder.priority" Type="1">128</Property>
     </Component>
     <Component InstanceName="CANFDEncoder_PCSM" Model="CANFDEncoder" Version="3.1.1" x="1144" y="264" z="1">
-      <Input Name="SrlDat34_PCSM_PDU_SrlDat34_PCSM" LongName="CANFDEncoder_PCSM.SrlDat34_PCSM_PDU_SrlDat34_PCSM">
-        <Property LongName="CANFDEncoder_PCSM.SrlDat34_PCSM_PDU_SrlDat34_PCSM.readerType" Type="1">0</Property>
-        <Property LongName="CANFDEncoder_PCSM.SrlDat34_PCSM_PDU_SrlDat34_PCSM.subsampling" Type="1">1</Property>
-      </Input>
       <Output Name="oCANFDFrame" LongName="CANFDEncoder_PCSM.oCANFDFrame">
         <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.fifosize" Type="1">16</Property>
         <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.periodic" Type="0">false</Property>
         <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="CANFDEncoder_PCSM.output_as_uniframe" Type="0">false</Property>
-      <Property LongName="CANFDEncoder_PCSM.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder_PCSM.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../../autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN3.dbc]]></Relative></Property>
       <Property LongName="CANFDEncoder_PCSM.waitForMessageCompletion" Type="0">true</Property>
       <Property LongName="CANFDEncoder_PCSM.show_available" Type="0">false</Property>
       <Property LongName="CANFDEncoder_PCSM.selection" Type="3"><![CDATA[SrlDat34_PCSM]]></Property>
@@ -1656,7 +1644,7 @@
       <Property LongName="CANFDEncoder_PCSM.threaded" Type="0">true</Property>
       <Property LongName="CANFDEncoder_PCSM.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="number_generator" Model="number_generator" Version="1.0.3" x="232" y="16" z="0">
+    <Component InstanceName="number_generator" Model="number_generator" Version="2.0.0" x="232" y="16" z="0">
       <Input Name="i_trigger" LongName="number_generator.i_trigger">
         <Property LongName="number_generator.i_trigger.readerType" Type="1">0</Property>
         <Property LongName="number_generator.i_trigger.subsampling" Type="1">1</Property>
@@ -1692,10 +1680,6 @@
     <Connection Output="CANFDEncoder.oCANFDFrame" Input="Add_MAC_FCnt.InputFrame"/>
     <Connection Output="CANFDEncoder.oCANFDFrame" Input="AntireplayCounter.Trigger"/>
     <Connection Output="AntireplayCounter.CountPCSM" Input="ByteFlip.In"/>
-    <Connection Output="AliveRollingCounter.ARC" Input="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_ARC"/>
-    <Connection Output="number_generator.o_int64" Input="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_FCnt"/>
-    <Connection Output="number_generator.o_int64" Input="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_MAC"/>
-    <Connection Output="numbers_converter.output" Input="CANFDEncoder_PCSM.SrlDat34_PCSM_PDU_SrlDat34_PCSM"/>
     <Connection Output="AliveRollingCounter.ARC" Input="number_generator.i_trigger"/>
     <Connection Output="ByteFlip.Out" Input="numbers_converter.input"/>
     <Input Name="LnCntrWrnExtdIndReqAuth" Target="CANFDEncoder.SrlDat34_Prtctd_PDU_ASDRP_LnCntrWrnExtdIndReqAuth"/>
@@ -1723,10 +1707,6 @@
       <ConnectionShape InstanceName="Add_MAC_FCnt.InputFrame" color="0"/>
       <ConnectionShape InstanceName="AntireplayCounter.Trigger" color="0"/>
       <ConnectionShape InstanceName="ByteFlip.In" color="0"/>
-      <ConnectionShape InstanceName="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_ARC" color="0"/>
-      <ConnectionShape InstanceName="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_FCnt" color="0"/>
-      <ConnectionShape InstanceName="CANFDEncoder.SrlDat34_Prtctd_PDU_SD34P_MAC" color="0"/>
-      <ConnectionShape InstanceName="CANFDEncoder_PCSM.SrlDat34_PCSM_PDU_SrlDat34_PCSM" color="0"/>
       <ConnectionShape InstanceName="number_generator.i_trigger" color="0"/>
       <ConnectionShape InstanceName="numbers_converter.input" color="0"/>
       <InputBox InstanceName="LnCntrWrnExtdIndReqAuth" x="152" y="72" z="1" reversed="false">
@@ -1918,7 +1898,7 @@
         <Property LongName="CANFDEncoder.oCANFDFrame.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="CANFDEncoder.output_as_uniframe" Type="0">false</Property>
-      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder.database" Type="3" SubType="80"><![CDATA[/home/cecert/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
       <Property LongName="CANFDEncoder.waitForMessageCompletion" Type="0">true</Property>
       <Property LongName="CANFDEncoder.show_available" Type="0">false</Property>
       <Property LongName="CANFDEncoder.selection" Type="3"><![CDATA[SrlDat35_Prtctd_PDU]]></Property>
@@ -1929,17 +1909,13 @@
       <Property LongName="CANFDEncoder.priority" Type="1">128</Property>
     </Component>
     <Component InstanceName="CANFDEncoder_PCSM" Model="CANFDEncoder" Version="3.1.1" x="1144" y="264" z="1">
-      <Input Name="SrlDat35_PCSM_PDU_SrlDat35_PCSM" LongName="CANFDEncoder_PCSM.SrlDat35_PCSM_PDU_SrlDat35_PCSM">
-        <Property LongName="CANFDEncoder_PCSM.SrlDat35_PCSM_PDU_SrlDat35_PCSM.readerType" Type="1">0</Property>
-        <Property LongName="CANFDEncoder_PCSM.SrlDat35_PCSM_PDU_SrlDat35_PCSM.subsampling" Type="1">1</Property>
-      </Input>
       <Output Name="oCANFDFrame" LongName="CANFDEncoder_PCSM.oCANFDFrame">
         <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.fifosize" Type="1">16</Property>
         <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.periodic" Type="0">false</Property>
         <Property LongName="CANFDEncoder_PCSM.oCANFDFrame.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="CANFDEncoder_PCSM.output_as_uniframe" Type="0">false</Property>
-      <Property LongName="CANFDEncoder_PCSM.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder_PCSM.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../../autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
       <Property LongName="CANFDEncoder_PCSM.waitForMessageCompletion" Type="0">true</Property>
       <Property LongName="CANFDEncoder_PCSM.show_available" Type="0">false</Property>
       <Property LongName="CANFDEncoder_PCSM.selection" Type="3"><![CDATA[SrlDat35_PCSM]]></Property>
@@ -1949,7 +1925,7 @@
       <Property LongName="CANFDEncoder_PCSM.threaded" Type="0">true</Property>
       <Property LongName="CANFDEncoder_PCSM.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="number_generator" Model="number_generator" Version="1.0.3" x="232" y="16" z="0">
+    <Component InstanceName="number_generator" Model="number_generator" Version="2.0.0" x="232" y="16" z="0">
       <Input Name="i_trigger" LongName="number_generator.i_trigger">
         <Property LongName="number_generator.i_trigger.readerType" Type="1">0</Property>
         <Property LongName="number_generator.i_trigger.subsampling" Type="1">1</Property>
@@ -1985,10 +1961,8 @@
     <Connection Output="CANFDEncoder.oCANFDFrame" Input="Add_MAC_FCnt.InputFrame"/>
     <Connection Output="CANFDEncoder.oCANFDFrame" Input="AntireplayCounter.Trigger"/>
     <Connection Output="AntireplayCounter.CountPCSM" Input="ByteFlip.In"/>
-    <Connection Output="AliveRollingCounter.ARC" Input="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_ARC"/>
     <Connection Output="number_generator.o_int64" Input="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_FCnt"/>
     <Connection Output="number_generator.o_int64" Input="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_MAC"/>
-    <Connection Output="numbers_converter.output" Input="CANFDEncoder_PCSM.SrlDat35_PCSM_PDU_SrlDat35_PCSM"/>
     <Connection Output="AliveRollingCounter.ARC" Input="number_generator.i_trigger"/>
     <Connection Output="ByteFlip.Out" Input="numbers_converter.input"/>
     <Input Name="TrqMagAuth" Target="CANFDEncoder.SrlDat35_Prtctd_PDU_ACCATRIP_TrqMagAuth"/>
@@ -2020,10 +1994,8 @@
       <ConnectionShape InstanceName="Add_MAC_FCnt.InputFrame" color="0"/>
       <ConnectionShape InstanceName="AntireplayCounter.Trigger" color="0"/>
       <ConnectionShape InstanceName="ByteFlip.In" color="0"/>
-      <ConnectionShape InstanceName="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_ARC" color="0"/>
       <ConnectionShape InstanceName="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_FCnt" color="0"/>
       <ConnectionShape InstanceName="CANFDEncoder.SrlDat35_Prtctd_PDU_SD35P_MAC" color="0"/>
-      <ConnectionShape InstanceName="CANFDEncoder_PCSM.SrlDat35_PCSM_PDU_SrlDat35_PCSM" color="0"/>
       <ConnectionShape InstanceName="number_generator.i_trigger" color="0"/>
       <ConnectionShape InstanceName="numbers_converter.input" color="0"/>
       <InputBox InstanceName="TrqMagAuth" x="152" y="72" z="1" reversed="false">

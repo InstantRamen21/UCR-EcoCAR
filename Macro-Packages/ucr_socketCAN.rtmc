@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MacroPackage version="4.8.0" PackageVersion="" xmlns="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram.xsd http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram_RTBoardView.xsd">
+  <RequiredPackages>
+    <File><![CDATA[/opt/rtmaps/packages/rtmaps_can_SocketCAN.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_can_SocketCAN.pck]]></Relative></File>
+  </RequiredPackages>
+  <RequiredMacroPackages/>
+  <MacroComponentModel Model="socketcan_XOS" Version="">
+    <Component InstanceName="bypass_1" Model="bypass" Version="1.5.6" x="304" y="152" z="0">
+      <Input Name="input_1" LongName="bypass_1.input_1">
+        <Property LongName="bypass_1.input_1.readerType" Type="1">0</Property>
+        <Property LongName="bypass_1.input_1.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output_1" LongName="bypass_1.output_1">
+        <Property LongName="bypass_1.output_1.fifosize" Type="1">16</Property>
+        <Property LongName="bypass_1.output_1.periodic" Type="0">false</Property>
+        <Property LongName="bypass_1.output_1.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="bypass_1.nb_channels" Type="1">1</Property>
+      <Property LongName="bypass_1.us_timestamp_offset_1" Type="1">0</Property>
+      <Property LongName="bypass_1.special_actions_1" Type="4"><![CDATA[4|0|None|Reset to zero after timeout|Hold max value until timeout|Hold min value until timeout]]></Property>
+      <Property LongName="bypass_1.threaded" Type="0">true</Property>
+      <Property LongName="bypass_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="bypass_2" Model="bypass" Version="1.5.6" x="704" y="152" z="0">
+      <Input Name="input_1" LongName="bypass_2.input_1">
+        <Property LongName="bypass_2.input_1.readerType" Type="1">0</Property>
+        <Property LongName="bypass_2.input_1.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output_1" LongName="bypass_2.output_1">
+        <Property LongName="bypass_2.output_1.fifosize" Type="1">16</Property>
+        <Property LongName="bypass_2.output_1.periodic" Type="0">false</Property>
+        <Property LongName="bypass_2.output_1.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="bypass_2.nb_channels" Type="1">1</Property>
+      <Property LongName="bypass_2.us_timestamp_offset_1" Type="1">0</Property>
+      <Property LongName="bypass_2.special_actions_1" Type="4"><![CDATA[4|0|None|Reset to zero after timeout|Hold max value until timeout|Hold min value until timeout]]></Property>
+      <Property LongName="bypass_2.threaded" Type="0">true</Property>
+      <Property LongName="bypass_2.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="socketcan2_1" Model="socketcan2" Version="2.4.0" x="496" y="152" z="0">
+      <Input Name="i_frame" LongName="socketcan2_1.i_frame">
+        <Property LongName="socketcan2_1.i_frame.readerType" Type="1">0</Property>
+        <Property LongName="socketcan2_1.i_frame.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="o_frame" LongName="socketcan2_1.o_frame">
+        <Property LongName="socketcan2_1.o_frame.fifosize" Type="1">16</Property>
+        <Property LongName="socketcan2_1.o_frame.periodic" Type="0">false</Property>
+        <Property LongName="socketcan2_1.o_frame.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="socketcan2_1.p_bus_type" Type="4"><![CDATA[2|1|CAN|CAN FD]]></Property>
+      <Property LongName="socketcan2_1.p_frame_type" Type="4"><![CDATA[2|0|MAPSCANUniFrame|MAPSCANFDFrame (Legacy)]]></Property>
+      <Property LongName="socketcan2_1.can_bridge_package" Type="3" SubType="80"><![CDATA[]]></Property>
+      <Property LongName="socketcan2_1.can_bridge_channel" Type="3"><![CDATA[]]></Property>
+      <Property LongName="socketcan2_1.p_interface" Type="3"><![CDATA[can0]]></Property>
+      <ReadOnlyProperty LongName="socketcan2_1.p_interface_index" Type="3"><![CDATA[5]]></ReadOnlyProperty>
+      <ReadOnlyProperty LongName="socketcan2_1.p_subsection_begin_rx" Type="3" SubType="256"><![CDATA[RX]]></ReadOnlyProperty>
+      <Property LongName="socketcan2_1.p_enable_rx" Type="0">true</Property>
+      <Property LongName="socketcan2_1.p_rx_mode" Type="4"><![CDATA[2|0|Polling|Event-Based]]></Property>
+      <Property LongName="socketcan2_1.p_rx_polling_period_us" Type="1" SubType="1">5000</Property>
+      <Property LongName="socketcan2_1.p_rx_id_filter" Type="3"><![CDATA[]]></Property>
+      <Property LongName="socketcan2_1.p_vectorize_rx_frames" Type="0">true</Property>
+      <Property LongName="socketcan2_1.p_rx_queue_size" Type="1">256</Property>
+      <Property LongName="socketcan2_1.p_rx_accumulation_duration" Type="1" SubType="1">10000</Property>
+      <Property LongName="socketcan2_1.p_use_hardware_ts" Type="0" SubType="128">false</Property>
+      <Property LongName="socketcan2_1.p_timestamping_mode" Type="4"><![CDATA[3|1|RTMaps software timestamps for the data sample + RTMaps software timestamps for individual frames|RTMaps software timestamps for the data sample + Hardware timestamps for individual frames|Hardware timestamps for the data sample + Hardware timestamps for individual frames]]></Property>
+      <ReadOnlyProperty LongName="socketcan2_1.p_subsection_end_rx" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="socketcan2_1.p_subsection_begin_tx" Type="3" SubType="256"><![CDATA[TX]]></ReadOnlyProperty>
+      <Property LongName="socketcan2_1.p_enable_tx" Type="0">true</Property>
+      <Property LongName="socketcan2_1.p_canfd_tx_enable_brs" Type="0">false</Property>
+      <ReadOnlyProperty LongName="socketcan2_1.p_subsection_end_tx" Type="0" SubType="512">true</ReadOnlyProperty>
+      <Property LongName="socketcan2_1.threaded" Type="0">true</Property>
+      <Property LongName="socketcan2_1.priority" Type="1">128</Property>
+    </Component>
+    <Connection Output="socketcan2_1.o_frame" Input="bypass_2.input_1"/>
+    <Connection Output="bypass_1.output_1" Input="socketcan2_1.i_frame"/>
+    <Input Name="in" Target="bypass_1.input_1"/>
+    <Output Name="out" Target="bypass_2.output_1"/>
+    <RTBoardView ID="JavaStudio1.0">
+      <ConnectionShape InstanceName="bypass_2.input_1" color="0"/>
+      <ConnectionShape InstanceName="socketcan2_1.i_frame" color="0"/>
+      <InputBox InstanceName="in" x="208" y="176" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <OutputBox InstanceName="out" x="880" y="176" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
+    </RTBoardView>
+  </MacroComponentModel>
+</MacroPackage>

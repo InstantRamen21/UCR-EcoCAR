@@ -5,11 +5,11 @@
     <File><![CDATA[/opt/rtmaps/packages/RTMaps_MAC/Ubuntu 22.04/RTMaps_MAC.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/RTMaps_MAC/Ubuntu 22.04/RTMaps_MAC.pck]]></Relative></File>
   </RequiredPackages>
   <RequiredMacroPackages>
-    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV/Macro-Packages/AuthCAN_macros.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/AuthCAN_macros.rtmc]]></Relative></File>
-    <File><![CDATA[/home/autera-admin/github/EcoCAR-CAV/Macro-Packages/DID_macros.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/DID_macros.rtmc]]></Relative></File>
+    <File><![CDATA[/home/cecert/github/EcoCAR-CAV/Macro-Packages/AuthCAN_macros.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/AuthCAN_macros.rtmc]]></Relative></File>
+    <File><![CDATA[/home/cecert/github/EcoCAR-CAV/Macro-Packages/DID_macros.rtmc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/DID_macros.rtmc]]></Relative></File>
   </RequiredMacroPackages>
   <MacroComponentModel Model="send_APA_steering_angle_command" Version="">
-    <Component InstanceName="bypass_1" Model="bypass" Version="1.5.5" x="696" y="80" z="0">
+    <Component InstanceName="bypass_1" Model="bypass" Version="1.5.6" x="696" y="80" z="0">
       <Input Name="input_1" LongName="bypass_1.input_1">
         <Property LongName="bypass_1.input_1.readerType" Type="1">0</Property>
         <Property LongName="bypass_1.input_1.subsampling" Type="1">1</Property>
@@ -26,7 +26,23 @@
       <Property LongName="bypass_1.threaded" Type="0">true</Property>
       <Property LongName="bypass_1.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="bypass_2_1_1" Model="bypass" Version="1.5.5" x="280" y="312" z="0">
+    <Component InstanceName="bypass_2" Model="bypass" Version="1.5.6" x="312" y="48" z="0">
+      <Input Name="input_1" LongName="bypass_2.input_1">
+        <Property LongName="bypass_2.input_1.readerType" Type="1">0</Property>
+        <Property LongName="bypass_2.input_1.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output_1" LongName="bypass_2.output_1">
+        <Property LongName="bypass_2.output_1.fifosize" Type="1">16</Property>
+        <Property LongName="bypass_2.output_1.periodic" Type="0">false</Property>
+        <Property LongName="bypass_2.output_1.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="bypass_2.nb_channels" Type="1">1</Property>
+      <Property LongName="bypass_2.us_timestamp_offset_1" Type="1">0</Property>
+      <Property LongName="bypass_2.special_actions_1" Type="4"><![CDATA[4|0|None|Reset to zero after timeout|Hold max value until timeout|Hold min value until timeout]]></Property>
+      <Property LongName="bypass_2.threaded" Type="0">true</Property>
+      <Property LongName="bypass_2.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="bypass_2_1_1" Model="bypass" Version="1.5.6" x="280" y="312" z="0">
       <Input Name="input_1" LongName="bypass_2_1_1.input_1">
         <Property LongName="bypass_2_1_1.input_1.readerType" Type="1">0</Property>
         <Property LongName="bypass_2_1_1.input_1.subsampling" Type="1">1</Property>
@@ -43,17 +59,13 @@
       <Property LongName="bypass_2_1_1.priority" Type="1">128</Property>
     </Component>
     <Component InstanceName="CANFDEncoder_1" Model="CANFDEncoder" Version="3.1.1" x="1064" y="272" z="0">
-      <Input Name="PDU_2001_AE44CtrlTctlFdbk" LongName="CANFDEncoder_1.PDU_2001_AE44CtrlTctlFdbk">
-        <Property LongName="CANFDEncoder_1.PDU_2001_AE44CtrlTctlFdbk.readerType" Type="1">0</Property>
-        <Property LongName="CANFDEncoder_1.PDU_2001_AE44CtrlTctlFdbk.subsampling" Type="1">1</Property>
-      </Input>
       <Output Name="oCANFDFrame" LongName="CANFDEncoder_1.oCANFDFrame">
         <Property LongName="CANFDEncoder_1.oCANFDFrame.fifosize" Type="1">16</Property>
         <Property LongName="CANFDEncoder_1.oCANFDFrame.periodic" Type="0">false</Property>
         <Property LongName="CANFDEncoder_1.oCANFDFrame.subsampling" Type="1">1</Property>
       </Output>
       <Property LongName="CANFDEncoder_1.output_as_uniframe" Type="0">false</Property>
-      <Property LongName="CANFDEncoder_1.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
+      <Property LongName="CANFDEncoder_1.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../../../autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
       <Property LongName="CANFDEncoder_1.waitForMessageCompletion" Type="0">true</Property>
       <Property LongName="CANFDEncoder_1.show_available" Type="0">false</Property>
       <Property LongName="CANFDEncoder_1.selection" Type="3"><![CDATA[CtrlTctlFd]]></Property>
@@ -87,7 +99,7 @@
       <Property LongName="CANFDMux.threaded" Type="0">false</Property>
       <Property LongName="CANFDMux.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="Condition_1" Model="Condition" Version="9.0.0" x="296" y="152" z="0">
+    <Component InstanceName="Condition_1" Model="Condition" Version="10.0.0" x="296" y="152" z="0">
       <Input Name="pulse" LongName="Condition_1.pulse">
         <Property LongName="Condition_1.pulse.readerType" Type="1">0</Property>
         <Property LongName="Condition_1.pulse.subsampling" Type="1">1</Property>
@@ -112,23 +124,35 @@
         <Property LongName="Condition_1.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="Condition_1.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
+      <ReadOnlyProperty LongName="Condition_1.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="Condition_1.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="Condition_1.period" Type="1">100000</Property>
+      <ReadOnlyProperty LongName="Condition_1.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="Condition_1.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
       <Property LongName="Condition_1.condition" Type="3"><![CDATA[pulse]]></Property>
+      <ReadOnlyProperty LongName="Condition_1.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="Condition_1.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
       <Property LongName="Condition_1.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="Condition_1.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="Condition_1.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
       <Property LongName="Condition_1.expression" Type="3"><![CDATA[]]></Property>
-      <Property LongName="Condition_1.expression_false" Type="3"><![CDATA[]]></Property>
-      <Property LongName="Condition_1.autoConnect" Type="0">false</Property>
       <Property LongName="Condition_1.then" Type="3"><![CDATA[@send_APA_steering_angle_command::number_generator_1]]></Property>
+      <ReadOnlyProperty LongName="Condition_1.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="Condition_1.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="Condition_1.expression_false" Type="3"><![CDATA[]]></Property>
       <Property LongName="Condition_1.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="Condition_1.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="Condition_1.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="Condition_1.autoConnect" Type="0">false</Property>
       <Property LongName="Condition_1.preFormat" Type="0">false</Property>
       <Property LongName="Condition_1.name" Type="3"><![CDATA[]]></Property>
       <Property LongName="Condition_1.unit" Type="3"><![CDATA[]]></Property>
-      <Property LongName="Condition_1.period" Type="1">100000</Property>
       <Property LongName="Condition_1.async_commands" Type="0">true</Property>
-      <Property LongName="Condition_1.synchroTolerance" Type="1">-1</Property>
+      <ReadOnlyProperty LongName="Condition_1.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
       <Property LongName="Condition_1.threaded" Type="0">true</Property>
       <Property LongName="Condition_1.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="constant_0" Model="number_generator" Version="1.0.3" x="744" y="-128" z="0">
+    <Component InstanceName="constant_0" Model="number_generator" Version="2.0.0" x="744" y="-128" z="0">
       <Input Name="i_trigger" LongName="constant_0.i_trigger">
         <Property LongName="constant_0.i_trigger.readerType" Type="1">0</Property>
         <Property LongName="constant_0.i_trigger.subsampling" Type="1">1</Property>
@@ -178,7 +202,7 @@
       <Property LongName="counter_1_1_1.threaded" Type="0">false</Property>
       <Property LongName="counter_1_1_1.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="CtlAngReqActv" Model="Condition" Version="9.0.0" x="488" y="-112" z="0">
+    <Component InstanceName="CtlAngReqActv" Model="Condition" Version="10.0.0" x="488" y="-112" z="0">
       <Input Name="enable" LongName="CtlAngReqActv.enable">
         <Property LongName="CtlAngReqActv.enable.readerType" Type="1">0</Property>
         <Property LongName="CtlAngReqActv.enable.subsampling" Type="1">1</Property>
@@ -203,23 +227,35 @@
         <Property LongName="CtlAngReqActv.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="CtlAngReqActv.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
+      <ReadOnlyProperty LongName="CtlAngReqActv.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="CtlAngReqActv.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="CtlAngReqActv.period" Type="1">100000</Property>
+      <ReadOnlyProperty LongName="CtlAngReqActv.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="CtlAngReqActv.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
       <Property LongName="CtlAngReqActv.condition" Type="3"><![CDATA[enable==1]]></Property>
+      <ReadOnlyProperty LongName="CtlAngReqActv.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="CtlAngReqActv.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
       <Property LongName="CtlAngReqActv.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="CtlAngReqActv.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="CtlAngReqActv.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
       <Property LongName="CtlAngReqActv.expression" Type="3"><![CDATA[1]]></Property>
-      <Property LongName="CtlAngReqActv.expression_false" Type="3"><![CDATA[0]]></Property>
-      <Property LongName="CtlAngReqActv.autoConnect" Type="0">false</Property>
       <Property LongName="CtlAngReqActv.then" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="CtlAngReqActv.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="CtlAngReqActv.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="CtlAngReqActv.expression_false" Type="3"><![CDATA[0]]></Property>
       <Property LongName="CtlAngReqActv.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="CtlAngReqActv.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="CtlAngReqActv.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="CtlAngReqActv.autoConnect" Type="0">false</Property>
       <Property LongName="CtlAngReqActv.preFormat" Type="0">false</Property>
       <Property LongName="CtlAngReqActv.name" Type="3"><![CDATA[]]></Property>
       <Property LongName="CtlAngReqActv.unit" Type="3"><![CDATA[]]></Property>
-      <Property LongName="CtlAngReqActv.period" Type="1">100000</Property>
       <Property LongName="CtlAngReqActv.async_commands" Type="0">true</Property>
-      <Property LongName="CtlAngReqActv.synchroTolerance" Type="1">-1</Property>
+      <ReadOnlyProperty LongName="CtlAngReqActv.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
       <Property LongName="CtlAngReqActv.threaded" Type="0">true</Property>
       <Property LongName="CtlAngReqActv.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="default_0_1_1" Model="number_generator" Version="1.0.3" x="458" y="851" z="0">
+    <Component InstanceName="default_0_1_1" Model="number_generator" Version="2.0.0" x="458" y="851" z="0">
       <Output Name="o_int32" LongName="default_0_1_1.o_int32">
         <Property LongName="default_0_1_1.o_int32.fifosize" Type="1">16</Property>
         <Property LongName="default_0_1_1.o_int32.periodic" Type="0">false</Property>
@@ -257,7 +293,7 @@
       <Property LongName="DIDDecoder_1_1.threaded" Type="0">true</Property>
       <Property LongName="DIDDecoder_1_1.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="if_recv_1_1" Model="Condition" Version="9.0.0" x="746" y="1035" z="0">
+    <Component InstanceName="if_recv_1_1" Model="Condition" Version="10.0.0" x="746" y="1035" z="0">
       <Input Name="count" LongName="if_recv_1_1.count">
         <Property LongName="if_recv_1_1.count.readerType" Type="1">0</Property>
         <Property LongName="if_recv_1_1.count.subsampling" Type="1">1</Property>
@@ -282,23 +318,35 @@
         <Property LongName="if_recv_1_1.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="if_recv_1_1.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
+      <ReadOnlyProperty LongName="if_recv_1_1.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="if_recv_1_1.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="if_recv_1_1.period" Type="1">100000</Property>
+      <ReadOnlyProperty LongName="if_recv_1_1.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="if_recv_1_1.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
       <Property LongName="if_recv_1_1.condition" Type="3"><![CDATA[count!=0]]></Property>
+      <ReadOnlyProperty LongName="if_recv_1_1.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="if_recv_1_1.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
       <Property LongName="if_recv_1_1.when" Type="4"><![CDATA[4|1|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="if_recv_1_1.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="if_recv_1_1.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
       <Property LongName="if_recv_1_1.expression" Type="3"><![CDATA[1]]></Property>
-      <Property LongName="if_recv_1_1.expression_false" Type="3"><![CDATA[]]></Property>
-      <Property LongName="if_recv_1_1.autoConnect" Type="0">false</Property>
       <Property LongName="if_recv_1_1.then" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="if_recv_1_1.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="if_recv_1_1.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="if_recv_1_1.expression_false" Type="3"><![CDATA[]]></Property>
       <Property LongName="if_recv_1_1.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="if_recv_1_1.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="if_recv_1_1.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="if_recv_1_1.autoConnect" Type="0">false</Property>
       <Property LongName="if_recv_1_1.preFormat" Type="0">false</Property>
       <Property LongName="if_recv_1_1.name" Type="3"><![CDATA[]]></Property>
       <Property LongName="if_recv_1_1.unit" Type="3"><![CDATA[]]></Property>
-      <Property LongName="if_recv_1_1.period" Type="1">100000</Property>
       <Property LongName="if_recv_1_1.async_commands" Type="0">true</Property>
-      <Property LongName="if_recv_1_1.synchroTolerance" Type="1">-1</Property>
+      <ReadOnlyProperty LongName="if_recv_1_1.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
       <Property LongName="if_recv_1_1.threaded" Type="0">true</Property>
       <Property LongName="if_recv_1_1.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="max" Model="number_generator" Version="1.0.3" x="464" y="304" z="0">
+    <Component InstanceName="max" Model="number_generator" Version="2.0.0" x="464" y="304" z="0">
       <Output Name="o_int64" LongName="max.o_int64">
         <Property LongName="max.o_int64.fifosize" Type="1">16</Property>
         <Property LongName="max.o_int64.periodic" Type="0">false</Property>
@@ -312,7 +360,7 @@
       <Property LongName="max.threaded" Type="0">true</Property>
       <Property LongName="max.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="maximum_deceleration" Model="Condition" Version="9.0.0" x="552" y="264" z="0">
+    <Component InstanceName="maximum_deceleration" Model="Condition" Version="10.0.0" x="552" y="264" z="0">
       <Input Name="angle" LongName="maximum_deceleration.angle">
         <Property LongName="maximum_deceleration.angle.readerType" Type="1">0</Property>
         <Property LongName="maximum_deceleration.angle.subsampling" Type="1">1</Property>
@@ -341,23 +389,35 @@
         <Property LongName="maximum_deceleration.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="maximum_deceleration.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
+      <ReadOnlyProperty LongName="maximum_deceleration.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="maximum_deceleration.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="maximum_deceleration.period" Type="1">100000</Property>
+      <ReadOnlyProperty LongName="maximum_deceleration.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="maximum_deceleration.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
       <Property LongName="maximum_deceleration.condition" Type="3"><![CDATA[angle < max]]></Property>
+      <ReadOnlyProperty LongName="maximum_deceleration.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="maximum_deceleration.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
       <Property LongName="maximum_deceleration.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="maximum_deceleration.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="maximum_deceleration.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
       <Property LongName="maximum_deceleration.expression" Type="3"><![CDATA[angle]]></Property>
-      <Property LongName="maximum_deceleration.expression_false" Type="3"><![CDATA[max]]></Property>
-      <Property LongName="maximum_deceleration.autoConnect" Type="0">false</Property>
       <Property LongName="maximum_deceleration.then" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="maximum_deceleration.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="maximum_deceleration.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="maximum_deceleration.expression_false" Type="3"><![CDATA[max]]></Property>
       <Property LongName="maximum_deceleration.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="maximum_deceleration.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="maximum_deceleration.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="maximum_deceleration.autoConnect" Type="0">false</Property>
       <Property LongName="maximum_deceleration.preFormat" Type="0">false</Property>
       <Property LongName="maximum_deceleration.name" Type="3"><![CDATA[]]></Property>
       <Property LongName="maximum_deceleration.unit" Type="3"><![CDATA[]]></Property>
-      <Property LongName="maximum_deceleration.period" Type="1">100000</Property>
       <Property LongName="maximum_deceleration.async_commands" Type="0">true</Property>
-      <Property LongName="maximum_deceleration.synchroTolerance" Type="1">-1</Property>
+      <ReadOnlyProperty LongName="maximum_deceleration.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
       <Property LongName="maximum_deceleration.threaded" Type="0">true</Property>
       <Property LongName="maximum_deceleration.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="min" Model="number_generator" Version="1.0.3" x="752" y="328" z="0">
+    <Component InstanceName="min" Model="number_generator" Version="2.0.0" x="752" y="328" z="0">
       <Output Name="o_int64" LongName="min.o_int64">
         <Property LongName="min.o_int64.fifosize" Type="1">16</Property>
         <Property LongName="min.o_int64.periodic" Type="0">false</Property>
@@ -371,7 +431,7 @@
       <Property LongName="min.threaded" Type="0">true</Property>
       <Property LongName="min.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="minimum_deceleration" Model="Condition" Version="9.0.0" x="752" y="200" z="0">
+    <Component InstanceName="minimum_deceleration" Model="Condition" Version="10.0.0" x="752" y="200" z="0">
       <Input Name="angle" LongName="minimum_deceleration.angle">
         <Property LongName="minimum_deceleration.angle.readerType" Type="1">0</Property>
         <Property LongName="minimum_deceleration.angle.subsampling" Type="1">1</Property>
@@ -400,19 +460,31 @@
         <Property LongName="minimum_deceleration.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="minimum_deceleration.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
+      <ReadOnlyProperty LongName="minimum_deceleration.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="minimum_deceleration.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="minimum_deceleration.period" Type="1">100000</Property>
+      <ReadOnlyProperty LongName="minimum_deceleration.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="minimum_deceleration.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
       <Property LongName="minimum_deceleration.condition" Type="3"><![CDATA[angle > min]]></Property>
+      <ReadOnlyProperty LongName="minimum_deceleration.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="minimum_deceleration.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
       <Property LongName="minimum_deceleration.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="minimum_deceleration.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="minimum_deceleration.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
       <Property LongName="minimum_deceleration.expression" Type="3"><![CDATA[angle]]></Property>
-      <Property LongName="minimum_deceleration.expression_false" Type="3"><![CDATA[min]]></Property>
-      <Property LongName="minimum_deceleration.autoConnect" Type="0">false</Property>
       <Property LongName="minimum_deceleration.then" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="minimum_deceleration.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="minimum_deceleration.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="minimum_deceleration.expression_false" Type="3"><![CDATA[min]]></Property>
       <Property LongName="minimum_deceleration.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="minimum_deceleration.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="minimum_deceleration.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="minimum_deceleration.autoConnect" Type="0">false</Property>
       <Property LongName="minimum_deceleration.preFormat" Type="0">false</Property>
       <Property LongName="minimum_deceleration.name" Type="3"><![CDATA[]]></Property>
       <Property LongName="minimum_deceleration.unit" Type="3"><![CDATA[]]></Property>
-      <Property LongName="minimum_deceleration.period" Type="1">100000</Property>
       <Property LongName="minimum_deceleration.async_commands" Type="0">true</Property>
-      <Property LongName="minimum_deceleration.synchroTolerance" Type="1">-1</Property>
+      <ReadOnlyProperty LongName="minimum_deceleration.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
       <Property LongName="minimum_deceleration.threaded" Type="0">true</Property>
       <Property LongName="minimum_deceleration.priority" Type="1">128</Property>
     </Component>
@@ -436,7 +508,7 @@
       <Property LongName="multiplexer_2_1_1.threaded" Type="0">true</Property>
       <Property LongName="multiplexer_2_1_1.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="number_generator_1" Model="number_generator" Version="1.0.3" x="528" y="80" z="0">
+    <Component InstanceName="number_generator_1" Model="number_generator" Version="2.0.0" x="528" y="80" z="0">
       <Input Name="i_trigger" LongName="number_generator_1.i_trigger">
         <Property LongName="number_generator_1.i_trigger.readerType" Type="1">0</Property>
         <Property LongName="number_generator_1.i_trigger.subsampling" Type="1">1</Property>
@@ -522,7 +594,7 @@
       <Property LongName="Oscilloscope_1.threaded" Type="0">true</Property>
       <Property LongName="Oscilloscope_1.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="PCSM_to_Prtctd_Ratio" Model="number_generator" Version="1.0.3" x="464" y="600" z="0">
+    <Component InstanceName="PCSM_to_Prtctd_Ratio" Model="number_generator" Version="2.0.0" x="464" y="600" z="0">
       <Output Name="o_int64" LongName="PCSM_to_Prtctd_Ratio.o_int64">
         <Property LongName="PCSM_to_Prtctd_Ratio.o_int64.fifosize" Type="1">16</Property>
         <Property LongName="PCSM_to_Prtctd_Ratio.o_int64.periodic" Type="0">false</Property>
@@ -568,7 +640,7 @@
       <Property LongName="simple_button_1.threaded" Type="0">true</Property>
       <Property LongName="simple_button_1.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="starting_request_1_1" Model="number_generator" Version="1.0.3" x="458" y="763" z="0">
+    <Component InstanceName="starting_request_1_1" Model="number_generator" Version="2.0.0" x="458" y="763" z="0">
       <Output Name="o_float64" LongName="starting_request_1_1.o_float64">
         <Property LongName="starting_request_1_1.o_float64.fifosize" Type="1">16</Property>
         <Property LongName="starting_request_1_1.o_float64.periodic" Type="0">false</Property>
@@ -607,7 +679,7 @@
       <Property LongName="switcher_1_1_1.threaded" Type="0">true</Property>
       <Property LongName="switcher_1_1_1.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="TriggerPCSM_1_1" Model="Condition" Version="9.0.0" x="666" y="579" z="0">
+    <Component InstanceName="TriggerPCSM_1_1" Model="Condition" Version="10.0.0" x="666" y="579" z="0">
       <Input Name="Count" LongName="TriggerPCSM_1_1.Count">
         <Property LongName="TriggerPCSM_1_1.Count.readerType" Type="1">0</Property>
         <Property LongName="TriggerPCSM_1_1.Count.subsampling" Type="1">1</Property>
@@ -636,19 +708,31 @@
         <Property LongName="TriggerPCSM_1_1.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="TriggerPCSM_1_1.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
+      <ReadOnlyProperty LongName="TriggerPCSM_1_1.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="TriggerPCSM_1_1.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="TriggerPCSM_1_1.period" Type="1">1</Property>
+      <ReadOnlyProperty LongName="TriggerPCSM_1_1.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="TriggerPCSM_1_1.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
       <Property LongName="TriggerPCSM_1_1.condition" Type="3"><![CDATA[Count>PCSM_to_Prtctd_Ratio]]></Property>
+      <ReadOnlyProperty LongName="TriggerPCSM_1_1.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="TriggerPCSM_1_1.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
       <Property LongName="TriggerPCSM_1_1.when" Type="4"><![CDATA[4|1|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="TriggerPCSM_1_1.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="TriggerPCSM_1_1.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
       <Property LongName="TriggerPCSM_1_1.expression" Type="3"><![CDATA[1000]]></Property>
-      <Property LongName="TriggerPCSM_1_1.expression_false" Type="3"><![CDATA[]]></Property>
-      <Property LongName="TriggerPCSM_1_1.autoConnect" Type="0">false</Property>
       <Property LongName="TriggerPCSM_1_1.then" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="TriggerPCSM_1_1.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="TriggerPCSM_1_1.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="TriggerPCSM_1_1.expression_false" Type="3"><![CDATA[]]></Property>
       <Property LongName="TriggerPCSM_1_1.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="TriggerPCSM_1_1.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="TriggerPCSM_1_1.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="TriggerPCSM_1_1.autoConnect" Type="0">false</Property>
       <Property LongName="TriggerPCSM_1_1.preFormat" Type="0">false</Property>
       <Property LongName="TriggerPCSM_1_1.name" Type="3"><![CDATA[]]></Property>
       <Property LongName="TriggerPCSM_1_1.unit" Type="3"><![CDATA[]]></Property>
-      <Property LongName="TriggerPCSM_1_1.period" Type="1">1</Property>
       <Property LongName="TriggerPCSM_1_1.async_commands" Type="0">true</Property>
-      <Property LongName="TriggerPCSM_1_1.synchroTolerance" Type="1">-1</Property>
+      <ReadOnlyProperty LongName="TriggerPCSM_1_1.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
       <Property LongName="TriggerPCSM_1_1.threaded" Type="0">true</Property>
       <Property LongName="TriggerPCSM_1_1.priority" Type="1">128</Property>
     </Component>
@@ -698,6 +782,7 @@
     <Connection Output="if_recv_1_1.output" Input="convert_to_int32_1_1.input"/>
     <Connection Output="TriggerPCSM_1_1.outputInteger" Input="counter_1_1_1.reset_trigger"/>
     <Connection Output="bypass_2_1_1.output_1" Input="counter_1_1_1.to_count"/>
+    <Connection Output="bypass_2.output_1" Input="CtlAngReqActv.enable"/>
     <Connection Output="DIDRequest.ResponseFrames" Input="DIDDecoder_1_1.ReponseFrames"/>
     <Connection Output="DIDDecoder_1_1.ContRequest" Input="DIDRequest.ContRequest"/>
     <Connection Output="switcher_1_1_1.output" Input="DIDRequest.TriggerRequest"/>
@@ -708,13 +793,14 @@
     <Connection Output="min.o_int64" Input="minimum_deceleration.min"/>
     <Connection Output="default_0_1_1.o_int32" Input="multiplexer_2_1_1.input_1"/>
     <Connection Output="convert_to_int32_1_1.output" Input="multiplexer_2_1_1.input_2"/>
+    <Connection Output="bypass_2.output_1" Input="number_generator_1.i_trigger"/>
     <Connection Output="DIDDecoder_1_1.count_BB" Input="numbers_converter_1_1_1.input"/>
     <Connection Output="bypass_1.output_1" Input="Oscilloscope_1.inputA"/>
     <Connection Output="multiplexer_2_1_1.output" Input="switcher_1_1_1.index"/>
     <Connection Output="starting_request_1_1.o_float64" Input="switcher_1_1_1.input_1"/>
     <Connection Output="counter_1_1_1.count" Input="TriggerPCSM_1_1.Count"/>
     <Connection Output="PCSM_to_Prtctd_Ratio.o_int64" Input="TriggerPCSM_1_1.PCSM_to_Prtctd_Ratio"/>
-    <Input Name="enable" Target="CtlAngReqActv.enable"/>
+    <Input Name="enable" Target="bypass_2.input_1"/>
     <Input Name="angle" Target="bypass_2_1_1.input_1"/>
     <Output Name="CANFDMessage" Target="CANFDMux.oCANFD"/>
     <Property Name="PCSM_to_Prtctd_Ratio" Target="PCSM_to_Prtctd_Ratio.p_value_0"/>
@@ -742,6 +828,7 @@
       <ConnectionShape InstanceName="convert_to_int32_1_1.input" color="0"/>
       <ConnectionShape InstanceName="counter_1_1_1.reset_trigger" color="0"/>
       <ConnectionShape InstanceName="counter_1_1_1.to_count" color="0"/>
+      <ConnectionShape InstanceName="CtlAngReqActv.enable" color="0"/>
       <ConnectionShape InstanceName="DIDDecoder_1_1.ReponseFrames" color="0"/>
       <ConnectionShape InstanceName="DIDRequest.ContRequest" color="0"/>
       <ConnectionShape InstanceName="DIDRequest.TriggerRequest" color="0"/>
@@ -752,6 +839,7 @@
       <ConnectionShape InstanceName="minimum_deceleration.min" color="0"/>
       <ConnectionShape InstanceName="multiplexer_2_1_1.input_1" color="0"/>
       <ConnectionShape InstanceName="multiplexer_2_1_1.input_2" color="0"/>
+      <ConnectionShape InstanceName="number_generator_1.i_trigger" color="0"/>
       <ConnectionShape InstanceName="numbers_converter_1_1_1.input" color="0"/>
       <ConnectionShape InstanceName="Oscilloscope_1.inputA" color="0"/>
       <ConnectionShape InstanceName="switcher_1_1_1.index" color="0"/>
@@ -770,7 +858,7 @@
     </RTBoardView>
   </MacroComponentModel>
   <MacroComponentModel Model="send_brake_acceleration_command" Version="">
-    <Component InstanceName="bypass_1" Model="bypass" Version="1.5.5" x="352" y="88" z="0">
+    <Component InstanceName="bypass_1" Model="bypass" Version="1.5.6" x="352" y="88" z="0">
       <Input Name="input_1" LongName="bypass_1.input_1">
         <Property LongName="bypass_1.input_1.readerType" Type="1">0</Property>
         <Property LongName="bypass_1.input_1.subsampling" Type="1">1</Property>
@@ -786,7 +874,7 @@
       <Property LongName="bypass_1.threaded" Type="0">true</Property>
       <Property LongName="bypass_1.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="bypass_2" Model="bypass" Version="1.5.5" x="352" y="296" z="0">
+    <Component InstanceName="bypass_2" Model="bypass" Version="1.5.6" x="352" y="296" z="0">
       <Input Name="input_1" LongName="bypass_2.input_1">
         <Property LongName="bypass_2.input_1.readerType" Type="1">0</Property>
         <Property LongName="bypass_2.input_1.subsampling" Type="1">1</Property>
@@ -802,7 +890,7 @@
       <Property LongName="bypass_2.threaded" Type="0">true</Property>
       <Property LongName="bypass_2.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="bypass_3" Model="bypass" Version="1.5.5" x="352" y="176" z="0">
+    <Component InstanceName="bypass_3" Model="bypass" Version="1.5.6" x="352" y="176" z="0">
       <Input Name="input_1" LongName="bypass_3.input_1">
         <Property LongName="bypass_3.input_1.readerType" Type="1">0</Property>
         <Property LongName="bypass_3.input_1.subsampling" Type="1">1</Property>
@@ -818,7 +906,7 @@
       <Property LongName="bypass_3.threaded" Type="0">true</Property>
       <Property LongName="bypass_3.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="Calc_1" Model="Calc" Version="2.0.0" x="512" y="200" z="0">
+    <Component InstanceName="Calc_1" Model="Calc" Version="3.0.0" x="512" y="200" z="0">
       <Input Name="Torque" LongName="Calc_1.Torque">
         <Property LongName="Calc_1.Torque.readerType" Type="1">0</Property>
         <Property LongName="Calc_1.Torque.subsampling" Type="1">1</Property>
@@ -892,7 +980,7 @@
       <Property LongName="CANFrameViewer_1.threaded" Type="0">true</Property>
       <Property LongName="CANFrameViewer_1.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="constant_0" Model="number_generator" Version="1.0.3" x="1104" y="32" z="0">
+    <Component InstanceName="constant_0" Model="number_generator" Version="2.0.0" x="1104" y="32" z="0">
       <Input Name="i_trigger" LongName="constant_0.i_trigger">
         <Property LongName="constant_0.i_trigger.readerType" Type="1">0</Property>
         <Property LongName="constant_0.i_trigger.subsampling" Type="1">1</Property>
@@ -1010,7 +1098,7 @@
       <Property LongName="counter.threaded" Type="0">false</Property>
       <Property LongName="counter.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="DataViewer_1" Model="DataViewer" Version="2.0.17" x="1400" y="528" z="0">
+    <Component InstanceName="DataViewer_1" Model="DataViewer" Version="2.1.1" x="1400" y="528" z="0">
       <Input Name="input_0" LongName="DataViewer_1.input_0">
         <Property LongName="DataViewer_1.input_0.readerType" Type="1">4</Property>
         <Property LongName="DataViewer_1.input_0.subsampling" Type="1">1</Property>
@@ -1056,7 +1144,7 @@
       <Property LongName="DataViewer_1.threaded" Type="0">true</Property>
       <Property LongName="DataViewer_1.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="default_0" Model="number_generator" Version="1.0.3" x="528" y="1248" z="0">
+    <Component InstanceName="default_0" Model="number_generator" Version="2.0.0" x="528" y="1248" z="0">
       <Output Name="o_int32" LongName="default_0.o_int32">
         <Property LongName="default_0.o_int32.fifosize" Type="1">16</Property>
         <Property LongName="default_0.o_int32.periodic" Type="0">false</Property>
@@ -1094,7 +1182,7 @@
       <Property LongName="DIDDecoder.threaded" Type="0">true</Property>
       <Property LongName="DIDDecoder.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="if_recv" Model="Condition" Version="9.0.0" x="816" y="1432" z="0">
+    <Component InstanceName="if_recv" Model="Condition" Version="10.0.0" x="816" y="1432" z="0">
       <Input Name="count" LongName="if_recv.count">
         <Property LongName="if_recv.count.readerType" Type="1">0</Property>
         <Property LongName="if_recv.count.subsampling" Type="1">1</Property>
@@ -1119,19 +1207,31 @@
         <Property LongName="if_recv.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="if_recv.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
+      <ReadOnlyProperty LongName="if_recv.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="if_recv.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="if_recv.period" Type="1">100000</Property>
+      <ReadOnlyProperty LongName="if_recv.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="if_recv.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
       <Property LongName="if_recv.condition" Type="3"><![CDATA[count!=0]]></Property>
+      <ReadOnlyProperty LongName="if_recv.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="if_recv.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
       <Property LongName="if_recv.when" Type="4"><![CDATA[4|1|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="if_recv.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="if_recv.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
       <Property LongName="if_recv.expression" Type="3"><![CDATA[1]]></Property>
-      <Property LongName="if_recv.expression_false" Type="3"><![CDATA[]]></Property>
-      <Property LongName="if_recv.autoConnect" Type="0">false</Property>
       <Property LongName="if_recv.then" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="if_recv.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="if_recv.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="if_recv.expression_false" Type="3"><![CDATA[]]></Property>
       <Property LongName="if_recv.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="if_recv.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="if_recv.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="if_recv.autoConnect" Type="0">false</Property>
       <Property LongName="if_recv.preFormat" Type="0">false</Property>
       <Property LongName="if_recv.name" Type="3"><![CDATA[]]></Property>
       <Property LongName="if_recv.unit" Type="3"><![CDATA[]]></Property>
-      <Property LongName="if_recv.period" Type="1">100000</Property>
       <Property LongName="if_recv.async_commands" Type="0">true</Property>
-      <Property LongName="if_recv.synchroTolerance" Type="1">-1</Property>
+      <ReadOnlyProperty LongName="if_recv.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
       <Property LongName="if_recv.threaded" Type="0">true</Property>
       <Property LongName="if_recv.priority" Type="1">128</Property>
     </Component>
@@ -1187,7 +1287,7 @@
       <Property LongName="InputToProperty_5.threaded" Type="0">true</Property>
       <Property LongName="InputToProperty_5.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="maximum_deceleration" Model="Condition" Version="9.0.0" x="680" y="136" z="0">
+    <Component InstanceName="maximum_deceleration" Model="Condition" Version="10.0.0" x="680" y="136" z="0">
       <Input Name="deceleration" LongName="maximum_deceleration.deceleration">
         <Property LongName="maximum_deceleration.deceleration.readerType" Type="1">0</Property>
         <Property LongName="maximum_deceleration.deceleration.subsampling" Type="1">1</Property>
@@ -1212,23 +1312,35 @@
         <Property LongName="maximum_deceleration.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="maximum_deceleration.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
+      <ReadOnlyProperty LongName="maximum_deceleration.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="maximum_deceleration.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="maximum_deceleration.period" Type="1">100000</Property>
+      <ReadOnlyProperty LongName="maximum_deceleration.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="maximum_deceleration.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
       <Property LongName="maximum_deceleration.condition" Type="3"><![CDATA[deceleration < 20]]></Property>
+      <ReadOnlyProperty LongName="maximum_deceleration.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="maximum_deceleration.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
       <Property LongName="maximum_deceleration.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="maximum_deceleration.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="maximum_deceleration.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
       <Property LongName="maximum_deceleration.expression" Type="3"><![CDATA[deceleration]]></Property>
-      <Property LongName="maximum_deceleration.expression_false" Type="3"><![CDATA[]]></Property>
-      <Property LongName="maximum_deceleration.autoConnect" Type="0">false</Property>
       <Property LongName="maximum_deceleration.then" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="maximum_deceleration.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="maximum_deceleration.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="maximum_deceleration.expression_false" Type="3"><![CDATA[]]></Property>
       <Property LongName="maximum_deceleration.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="maximum_deceleration.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="maximum_deceleration.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="maximum_deceleration.autoConnect" Type="0">false</Property>
       <Property LongName="maximum_deceleration.preFormat" Type="0">false</Property>
       <Property LongName="maximum_deceleration.name" Type="3"><![CDATA[]]></Property>
       <Property LongName="maximum_deceleration.unit" Type="3"><![CDATA[]]></Property>
-      <Property LongName="maximum_deceleration.period" Type="1">100000</Property>
       <Property LongName="maximum_deceleration.async_commands" Type="0">true</Property>
-      <Property LongName="maximum_deceleration.synchroTolerance" Type="1">-1</Property>
+      <ReadOnlyProperty LongName="maximum_deceleration.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
       <Property LongName="maximum_deceleration.threaded" Type="0">true</Property>
       <Property LongName="maximum_deceleration.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="minimum_deceleration" Model="Condition" Version="9.0.0" x="912" y="136" z="0">
+    <Component InstanceName="minimum_deceleration" Model="Condition" Version="10.0.0" x="912" y="136" z="0">
       <Input Name="deceleration" LongName="minimum_deceleration.deceleration">
         <Property LongName="minimum_deceleration.deceleration.readerType" Type="1">0</Property>
         <Property LongName="minimum_deceleration.deceleration.subsampling" Type="1">1</Property>
@@ -1253,19 +1365,31 @@
         <Property LongName="minimum_deceleration.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="minimum_deceleration.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
+      <ReadOnlyProperty LongName="minimum_deceleration.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="minimum_deceleration.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="minimum_deceleration.period" Type="1">100000</Property>
+      <ReadOnlyProperty LongName="minimum_deceleration.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="minimum_deceleration.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
       <Property LongName="minimum_deceleration.condition" Type="3"><![CDATA[deceleration > -20]]></Property>
+      <ReadOnlyProperty LongName="minimum_deceleration.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="minimum_deceleration.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
       <Property LongName="minimum_deceleration.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="minimum_deceleration.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="minimum_deceleration.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
       <Property LongName="minimum_deceleration.expression" Type="3"><![CDATA[deceleration]]></Property>
-      <Property LongName="minimum_deceleration.expression_false" Type="3"><![CDATA[]]></Property>
-      <Property LongName="minimum_deceleration.autoConnect" Type="0">false</Property>
       <Property LongName="minimum_deceleration.then" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="minimum_deceleration.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="minimum_deceleration.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="minimum_deceleration.expression_false" Type="3"><![CDATA[]]></Property>
       <Property LongName="minimum_deceleration.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="minimum_deceleration.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="minimum_deceleration.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="minimum_deceleration.autoConnect" Type="0">false</Property>
       <Property LongName="minimum_deceleration.preFormat" Type="0">false</Property>
       <Property LongName="minimum_deceleration.name" Type="3"><![CDATA[]]></Property>
       <Property LongName="minimum_deceleration.unit" Type="3"><![CDATA[]]></Property>
-      <Property LongName="minimum_deceleration.period" Type="1">100000</Property>
       <Property LongName="minimum_deceleration.async_commands" Type="0">true</Property>
-      <Property LongName="minimum_deceleration.synchroTolerance" Type="1">-1</Property>
+      <ReadOnlyProperty LongName="minimum_deceleration.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
       <Property LongName="minimum_deceleration.threaded" Type="0">true</Property>
       <Property LongName="minimum_deceleration.priority" Type="1">128</Property>
     </Component>
@@ -1317,7 +1441,7 @@
       <Property LongName="numbers_converter_1.threaded" Type="0">false</Property>
       <Property LongName="numbers_converter_1.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="PCSM_to_Prtctd_Ratio" Model="number_generator" Version="1.0.3" x="536" y="1008" z="0">
+    <Component InstanceName="PCSM_to_Prtctd_Ratio" Model="number_generator" Version="2.0.0" x="536" y="1008" z="0">
       <Output Name="o_int64" LongName="PCSM_to_Prtctd_Ratio.o_int64">
         <Property LongName="PCSM_to_Prtctd_Ratio.o_int64.fifosize" Type="1">16</Property>
         <Property LongName="PCSM_to_Prtctd_Ratio.o_int64.periodic" Type="0">false</Property>
@@ -1331,7 +1455,7 @@
       <Property LongName="PCSM_to_Prtctd_Ratio.threaded" Type="0">true</Property>
       <Property LongName="PCSM_to_Prtctd_Ratio.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="ReqActv_ACCActv" Model="Condition" Version="9.0.0" x="560" y="32" z="0">
+    <Component InstanceName="ReqActv_ACCActv" Model="Condition" Version="10.0.0" x="560" y="32" z="0">
       <Input Name="enable" LongName="ReqActv_ACCActv.enable">
         <Property LongName="ReqActv_ACCActv.enable.readerType" Type="1">0</Property>
         <Property LongName="ReqActv_ACCActv.enable.subsampling" Type="1">1</Property>
@@ -1356,23 +1480,35 @@
         <Property LongName="ReqActv_ACCActv.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="ReqActv_ACCActv.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
+      <ReadOnlyProperty LongName="ReqActv_ACCActv.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="ReqActv_ACCActv.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="ReqActv_ACCActv.period" Type="1">100000</Property>
+      <ReadOnlyProperty LongName="ReqActv_ACCActv.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqActv_ACCActv.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
       <Property LongName="ReqActv_ACCActv.condition" Type="3"><![CDATA[enable==1]]></Property>
+      <ReadOnlyProperty LongName="ReqActv_ACCActv.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqActv_ACCActv.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
       <Property LongName="ReqActv_ACCActv.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="ReqActv_ACCActv.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqActv_ACCActv.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
       <Property LongName="ReqActv_ACCActv.expression" Type="3"><![CDATA[1]]></Property>
-      <Property LongName="ReqActv_ACCActv.expression_false" Type="3"><![CDATA[0]]></Property>
-      <Property LongName="ReqActv_ACCActv.autoConnect" Type="0">false</Property>
       <Property LongName="ReqActv_ACCActv.then" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="ReqActv_ACCActv.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqActv_ACCActv.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="ReqActv_ACCActv.expression_false" Type="3"><![CDATA[0]]></Property>
       <Property LongName="ReqActv_ACCActv.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="ReqActv_ACCActv.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqActv_ACCActv.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="ReqActv_ACCActv.autoConnect" Type="0">false</Property>
       <Property LongName="ReqActv_ACCActv.preFormat" Type="0">false</Property>
       <Property LongName="ReqActv_ACCActv.name" Type="3"><![CDATA[]]></Property>
       <Property LongName="ReqActv_ACCActv.unit" Type="3"><![CDATA[]]></Property>
-      <Property LongName="ReqActv_ACCActv.period" Type="1">100000</Property>
       <Property LongName="ReqActv_ACCActv.async_commands" Type="0">true</Property>
-      <Property LongName="ReqActv_ACCActv.synchroTolerance" Type="1">-1</Property>
+      <ReadOnlyProperty LongName="ReqActv_ACCActv.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
       <Property LongName="ReqActv_ACCActv.threaded" Type="0">true</Property>
       <Property LongName="ReqActv_ACCActv.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="ReqTyp" Model="number_generator" Version="1.0.3" x="1104" y="264" z="0">
+    <Component InstanceName="ReqTyp" Model="number_generator" Version="2.0.0" x="1104" y="264" z="0">
       <Input Name="i_trigger" LongName="ReqTyp.i_trigger">
         <Property LongName="ReqTyp.i_trigger.readerType" Type="1">0</Property>
         <Property LongName="ReqTyp.i_trigger.subsampling" Type="1">1</Property>
@@ -1390,7 +1526,7 @@
       <Property LongName="ReqTyp.threaded" Type="0">true</Property>
       <Property LongName="ReqTyp.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="ReqTyp_if_enable_speed_equal_0" Model="Condition" Version="9.0.0" x="560" y="712" z="0">
+    <Component InstanceName="ReqTyp_if_enable_speed_equal_0" Model="Condition" Version="10.0.0" x="560" y="712" z="0">
       <Input Name="enable" LongName="ReqTyp_if_enable_speed_equal_0.enable">
         <Property LongName="ReqTyp_if_enable_speed_equal_0.enable.readerType" Type="1">0</Property>
         <Property LongName="ReqTyp_if_enable_speed_equal_0.enable.subsampling" Type="1">1</Property>
@@ -1419,23 +1555,35 @@
         <Property LongName="ReqTyp_if_enable_speed_equal_0.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="ReqTyp_if_enable_speed_equal_0.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_equal_0.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="ReqTyp_if_enable_speed_equal_0.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="ReqTyp_if_enable_speed_equal_0.period" Type="1">100000</Property>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_equal_0.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_equal_0.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
       <Property LongName="ReqTyp_if_enable_speed_equal_0.condition" Type="3"><![CDATA[enable == 1 && speed == 0]]></Property>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_equal_0.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_equal_0.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
       <Property LongName="ReqTyp_if_enable_speed_equal_0.when" Type="4"><![CDATA[4|1|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_equal_0.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_equal_0.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
       <Property LongName="ReqTyp_if_enable_speed_equal_0.expression" Type="3"><![CDATA[5]]></Property>
-      <Property LongName="ReqTyp_if_enable_speed_equal_0.expression_false" Type="3"><![CDATA[]]></Property>
-      <Property LongName="ReqTyp_if_enable_speed_equal_0.autoConnect" Type="0">false</Property>
       <Property LongName="ReqTyp_if_enable_speed_equal_0.then" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_equal_0.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_equal_0.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="ReqTyp_if_enable_speed_equal_0.expression_false" Type="3"><![CDATA[]]></Property>
       <Property LongName="ReqTyp_if_enable_speed_equal_0.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_equal_0.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_equal_0.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="ReqTyp_if_enable_speed_equal_0.autoConnect" Type="0">false</Property>
       <Property LongName="ReqTyp_if_enable_speed_equal_0.preFormat" Type="0">false</Property>
       <Property LongName="ReqTyp_if_enable_speed_equal_0.name" Type="3"><![CDATA[]]></Property>
       <Property LongName="ReqTyp_if_enable_speed_equal_0.unit" Type="3"><![CDATA[]]></Property>
-      <Property LongName="ReqTyp_if_enable_speed_equal_0.period" Type="1">100000</Property>
       <Property LongName="ReqTyp_if_enable_speed_equal_0.async_commands" Type="0">true</Property>
-      <Property LongName="ReqTyp_if_enable_speed_equal_0.synchroTolerance" Type="1">-1</Property>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_equal_0.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
       <Property LongName="ReqTyp_if_enable_speed_equal_0.threaded" Type="0">true</Property>
       <Property LongName="ReqTyp_if_enable_speed_equal_0.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="ReqTyp_if_enable_speed_less" Model="Condition" Version="9.0.0" x="560" y="584" z="0">
+    <Component InstanceName="ReqTyp_if_enable_speed_less" Model="Condition" Version="10.0.0" x="560" y="584" z="0">
       <Input Name="enable" LongName="ReqTyp_if_enable_speed_less.enable">
         <Property LongName="ReqTyp_if_enable_speed_less.enable.readerType" Type="1">0</Property>
         <Property LongName="ReqTyp_if_enable_speed_less.enable.subsampling" Type="1">1</Property>
@@ -1464,23 +1612,35 @@
         <Property LongName="ReqTyp_if_enable_speed_less.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="ReqTyp_if_enable_speed_less.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_less.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="ReqTyp_if_enable_speed_less.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="ReqTyp_if_enable_speed_less.period" Type="1">100000</Property>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_less.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_less.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
       <Property LongName="ReqTyp_if_enable_speed_less.condition" Type="3"><![CDATA[enable ==1 && speed <= 5 && speed != 0]]></Property>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_less.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_less.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
       <Property LongName="ReqTyp_if_enable_speed_less.when" Type="4"><![CDATA[4|1|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_less.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_less.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
       <Property LongName="ReqTyp_if_enable_speed_less.expression" Type="3"><![CDATA[3]]></Property>
-      <Property LongName="ReqTyp_if_enable_speed_less.expression_false" Type="3"><![CDATA[]]></Property>
-      <Property LongName="ReqTyp_if_enable_speed_less.autoConnect" Type="0">false</Property>
       <Property LongName="ReqTyp_if_enable_speed_less.then" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_less.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_less.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="ReqTyp_if_enable_speed_less.expression_false" Type="3"><![CDATA[]]></Property>
       <Property LongName="ReqTyp_if_enable_speed_less.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_less.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_less.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="ReqTyp_if_enable_speed_less.autoConnect" Type="0">false</Property>
       <Property LongName="ReqTyp_if_enable_speed_less.preFormat" Type="0">false</Property>
       <Property LongName="ReqTyp_if_enable_speed_less.name" Type="3"><![CDATA[]]></Property>
       <Property LongName="ReqTyp_if_enable_speed_less.unit" Type="3"><![CDATA[]]></Property>
-      <Property LongName="ReqTyp_if_enable_speed_less.period" Type="1">100000</Property>
       <Property LongName="ReqTyp_if_enable_speed_less.async_commands" Type="0">true</Property>
-      <Property LongName="ReqTyp_if_enable_speed_less.synchroTolerance" Type="1">-1</Property>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_less.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
       <Property LongName="ReqTyp_if_enable_speed_less.threaded" Type="0">true</Property>
       <Property LongName="ReqTyp_if_enable_speed_less.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="ReqTyp_if_enable_speed_more" Model="Condition" Version="9.0.0" x="560" y="456" z="0">
+    <Component InstanceName="ReqTyp_if_enable_speed_more" Model="Condition" Version="10.0.0" x="560" y="456" z="0">
       <Input Name="enable" LongName="ReqTyp_if_enable_speed_more.enable">
         <Property LongName="ReqTyp_if_enable_speed_more.enable.readerType" Type="1">0</Property>
         <Property LongName="ReqTyp_if_enable_speed_more.enable.subsampling" Type="1">1</Property>
@@ -1509,23 +1669,35 @@
         <Property LongName="ReqTyp_if_enable_speed_more.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="ReqTyp_if_enable_speed_more.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_more.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="ReqTyp_if_enable_speed_more.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="ReqTyp_if_enable_speed_more.period" Type="1">100000</Property>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_more.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_more.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
       <Property LongName="ReqTyp_if_enable_speed_more.condition" Type="3"><![CDATA[enable ==1 && speed > 5 && speed != 0]]></Property>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_more.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_more.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
       <Property LongName="ReqTyp_if_enable_speed_more.when" Type="4"><![CDATA[4|1|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_more.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_more.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
       <Property LongName="ReqTyp_if_enable_speed_more.expression" Type="3"><![CDATA[2]]></Property>
-      <Property LongName="ReqTyp_if_enable_speed_more.expression_false" Type="3"><![CDATA[]]></Property>
-      <Property LongName="ReqTyp_if_enable_speed_more.autoConnect" Type="0">false</Property>
       <Property LongName="ReqTyp_if_enable_speed_more.then" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_more.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_more.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="ReqTyp_if_enable_speed_more.expression_false" Type="3"><![CDATA[]]></Property>
       <Property LongName="ReqTyp_if_enable_speed_more.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_more.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_more.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="ReqTyp_if_enable_speed_more.autoConnect" Type="0">false</Property>
       <Property LongName="ReqTyp_if_enable_speed_more.preFormat" Type="0">false</Property>
       <Property LongName="ReqTyp_if_enable_speed_more.name" Type="3"><![CDATA[]]></Property>
       <Property LongName="ReqTyp_if_enable_speed_more.unit" Type="3"><![CDATA[]]></Property>
-      <Property LongName="ReqTyp_if_enable_speed_more.period" Type="1">100000</Property>
       <Property LongName="ReqTyp_if_enable_speed_more.async_commands" Type="0">true</Property>
-      <Property LongName="ReqTyp_if_enable_speed_more.synchroTolerance" Type="1">-1</Property>
+      <ReadOnlyProperty LongName="ReqTyp_if_enable_speed_more.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
       <Property LongName="ReqTyp_if_enable_speed_more.threaded" Type="0">true</Property>
       <Property LongName="ReqTyp_if_enable_speed_more.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="ReqTyp_if_notenable" Model="Condition" Version="9.0.0" x="560" y="328" z="0">
+    <Component InstanceName="ReqTyp_if_notenable" Model="Condition" Version="10.0.0" x="560" y="328" z="0">
       <Input Name="enable" LongName="ReqTyp_if_notenable.enable">
         <Property LongName="ReqTyp_if_notenable.enable.readerType" Type="1">0</Property>
         <Property LongName="ReqTyp_if_notenable.enable.subsampling" Type="1">1</Property>
@@ -1550,23 +1722,35 @@
         <Property LongName="ReqTyp_if_notenable.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="ReqTyp_if_notenable.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
+      <ReadOnlyProperty LongName="ReqTyp_if_notenable.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="ReqTyp_if_notenable.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="ReqTyp_if_notenable.period" Type="1">100000</Property>
+      <ReadOnlyProperty LongName="ReqTyp_if_notenable.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqTyp_if_notenable.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
       <Property LongName="ReqTyp_if_notenable.condition" Type="3"><![CDATA[enable == 0]]></Property>
+      <ReadOnlyProperty LongName="ReqTyp_if_notenable.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqTyp_if_notenable.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
       <Property LongName="ReqTyp_if_notenable.when" Type="4"><![CDATA[4|1|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="ReqTyp_if_notenable.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqTyp_if_notenable.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
       <Property LongName="ReqTyp_if_notenable.expression" Type="3"><![CDATA[1]]></Property>
-      <Property LongName="ReqTyp_if_notenable.expression_false" Type="3"><![CDATA[]]></Property>
-      <Property LongName="ReqTyp_if_notenable.autoConnect" Type="0">false</Property>
       <Property LongName="ReqTyp_if_notenable.then" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="ReqTyp_if_notenable.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqTyp_if_notenable.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="ReqTyp_if_notenable.expression_false" Type="3"><![CDATA[]]></Property>
       <Property LongName="ReqTyp_if_notenable.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="ReqTyp_if_notenable.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="ReqTyp_if_notenable.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="ReqTyp_if_notenable.autoConnect" Type="0">false</Property>
       <Property LongName="ReqTyp_if_notenable.preFormat" Type="0">false</Property>
       <Property LongName="ReqTyp_if_notenable.name" Type="3"><![CDATA[]]></Property>
       <Property LongName="ReqTyp_if_notenable.unit" Type="3"><![CDATA[]]></Property>
-      <Property LongName="ReqTyp_if_notenable.period" Type="1">100000</Property>
       <Property LongName="ReqTyp_if_notenable.async_commands" Type="0">true</Property>
-      <Property LongName="ReqTyp_if_notenable.synchroTolerance" Type="1">-1</Property>
+      <ReadOnlyProperty LongName="ReqTyp_if_notenable.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
       <Property LongName="ReqTyp_if_notenable.threaded" Type="0">true</Property>
       <Property LongName="ReqTyp_if_notenable.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="starting_request" Model="number_generator" Version="1.0.3" x="528" y="1160" z="0">
+    <Component InstanceName="starting_request" Model="number_generator" Version="2.0.0" x="528" y="1160" z="0">
       <Output Name="o_float64" LongName="starting_request.o_float64">
         <Property LongName="starting_request.o_float64.fifosize" Type="1">16</Property>
         <Property LongName="starting_request.o_float64.periodic" Type="0">false</Property>
@@ -1605,7 +1789,7 @@
       <Property LongName="switcher_1.threaded" Type="0">true</Property>
       <Property LongName="switcher_1.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="TriggerPCSM" Model="Condition" Version="9.0.0" x="736" y="976" z="0">
+    <Component InstanceName="TriggerPCSM" Model="Condition" Version="10.0.0" x="736" y="976" z="0">
       <Input Name="Count" LongName="TriggerPCSM.Count">
         <Property LongName="TriggerPCSM.Count.readerType" Type="1">0</Property>
         <Property LongName="TriggerPCSM.Count.subsampling" Type="1">1</Property>
@@ -1634,19 +1818,31 @@
         <Property LongName="TriggerPCSM.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="TriggerPCSM.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
+      <ReadOnlyProperty LongName="TriggerPCSM.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="TriggerPCSM.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="TriggerPCSM.period" Type="1">100000</Property>
+      <ReadOnlyProperty LongName="TriggerPCSM.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="TriggerPCSM.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
       <Property LongName="TriggerPCSM.condition" Type="3"><![CDATA[Count>PCSM_to_Prtctd_Ratio]]></Property>
+      <ReadOnlyProperty LongName="TriggerPCSM.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="TriggerPCSM.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
       <Property LongName="TriggerPCSM.when" Type="4"><![CDATA[4|1|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="TriggerPCSM.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="TriggerPCSM.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
       <Property LongName="TriggerPCSM.expression" Type="3"><![CDATA[1]]></Property>
-      <Property LongName="TriggerPCSM.expression_false" Type="3"><![CDATA[]]></Property>
-      <Property LongName="TriggerPCSM.autoConnect" Type="0">false</Property>
       <Property LongName="TriggerPCSM.then" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="TriggerPCSM.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="TriggerPCSM.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="TriggerPCSM.expression_false" Type="3"><![CDATA[]]></Property>
       <Property LongName="TriggerPCSM.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="TriggerPCSM.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="TriggerPCSM.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="TriggerPCSM.autoConnect" Type="0">false</Property>
       <Property LongName="TriggerPCSM.preFormat" Type="0">false</Property>
       <Property LongName="TriggerPCSM.name" Type="3"><![CDATA[]]></Property>
       <Property LongName="TriggerPCSM.unit" Type="3"><![CDATA[]]></Property>
-      <Property LongName="TriggerPCSM.period" Type="1">100000</Property>
       <Property LongName="TriggerPCSM.async_commands" Type="0">true</Property>
-      <Property LongName="TriggerPCSM.synchroTolerance" Type="1">-1</Property>
+      <ReadOnlyProperty LongName="TriggerPCSM.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
       <Property LongName="TriggerPCSM.threaded" Type="0">true</Property>
       <Property LongName="TriggerPCSM.priority" Type="1">128</Property>
     </Component>
@@ -1847,8 +2043,595 @@
       </OutputBox>
     </RTBoardView>
   </MacroComponentModel>
+  <MacroComponentModel Model="send_lane_cenntering_indication" Version="">
+    <Component InstanceName="CANFDMux_1_1" Model="CANFDMux" Version="2.0.0" x="1298" y="103" z="0">
+      <Input Name="oCANFD0" LongName="CANFDMux_1_1.oCANFD0">
+        <Property LongName="CANFDMux_1_1.oCANFD0.readerType" Type="1">0</Property>
+        <Property LongName="CANFDMux_1_1.oCANFD0.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="oCANFD1" LongName="CANFDMux_1_1.oCANFD1">
+        <Property LongName="CANFDMux_1_1.oCANFD1.readerType" Type="1">0</Property>
+        <Property LongName="CANFDMux_1_1.oCANFD1.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="oCANFD" LongName="CANFDMux_1_1.oCANFD">
+        <Property LongName="CANFDMux_1_1.oCANFD.fifosize" Type="1">16</Property>
+        <Property LongName="CANFDMux_1_1.oCANFD.periodic" Type="0">false</Property>
+        <Property LongName="CANFDMux_1_1.oCANFD.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="CANFDMux_1_1.output_as_uniframe" Type="0">false</Property>
+      <Property LongName="CANFDMux_1_1.pNumberOfInputs" Type="1">2</Property>
+      <Property LongName="CANFDMux_1_1.pOutputCANFDFrameVectorSize" Type="1">16</Property>
+      <Property LongName="CANFDMux_1_1.threaded" Type="0">false</Property>
+      <Property LongName="CANFDMux_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="constant_0_1_1" Model="number_generator" Version="2.0.0" x="754" y="31" z="0">
+      <Input Name="i_trigger" LongName="constant_0_1_1.i_trigger">
+        <Property LongName="constant_0_1_1.i_trigger.readerType" Type="1">0</Property>
+        <Property LongName="constant_0_1_1.i_trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="o_float64" LongName="constant_0_1_1.o_float64">
+        <Property LongName="constant_0_1_1.o_float64.fifosize" Type="1">16</Property>
+        <Property LongName="constant_0_1_1.o_float64.periodic" Type="0">false</Property>
+        <Property LongName="constant_0_1_1.o_float64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="constant_0_1_1.p_output_type" Type="4"><![CDATA[10|1|Float32|Float64|Integer8|Integer16|Integer32|Integer64|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="constant_0_1_1.p_output_mode" Type="4"><![CDATA[3|2|Once at Start|Periodic|Triggered]]></Property>
+      <Property LongName="constant_0_1_1.p_output_on_value_change" Type="0">true</Property>
+      <Property LongName="constant_0_1_1.p_vector_size" Type="1">1</Property>
+      <Property LongName="constant_0_1_1.p_value_0" Type="3"><![CDATA[0]]></Property>
+      <Property LongName="constant_0_1_1.threaded" Type="0">true</Property>
+      <Property LongName="constant_0_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="convert_to_int32_1_1" Model="numbers_converter" Version="1.1.3" x="754" y="943" z="0">
+      <Input Name="input" LongName="convert_to_int32_1_1.input">
+        <Property LongName="convert_to_int32_1_1.input.readerType" Type="1">0</Property>
+        <Property LongName="convert_to_int32_1_1.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="convert_to_int32_1_1.output">
+        <Property LongName="convert_to_int32_1_1.output.fifosize" Type="1">16</Property>
+        <Property LongName="convert_to_int32_1_1.output.periodic" Type="0">false</Property>
+        <Property LongName="convert_to_int32_1_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="convert_to_int32_1_1.outputType" Type="4"><![CDATA[10|0|Integer32|Integer64|Float32|Float64|Integer8|Integer16|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="convert_to_int32_1_1.threaded" Type="0">false</Property>
+      <Property LongName="convert_to_int32_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="counter_1_1" Model="counter" Version="1.1.2" x="562" y="471" z="0">
+      <Input Name="to_count" LongName="counter_1_1.to_count">
+        <Property LongName="counter_1_1.to_count.readerType" Type="1">1</Property>
+        <Property LongName="counter_1_1.to_count.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="reset_trigger" LongName="counter_1_1.reset_trigger">
+        <Property LongName="counter_1_1.reset_trigger.readerType" Type="1">0</Property>
+        <Property LongName="counter_1_1.reset_trigger.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="count" LongName="counter_1_1.count">
+        <Property LongName="counter_1_1.count.fifosize" Type="1">16</Property>
+        <Property LongName="counter_1_1.count.periodic" Type="0">false</Property>
+        <Property LongName="counter_1_1.count.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="counter_1_1.use_reset_input" Type="0">true</Property>
+      <Property LongName="counter_1_1.threaded" Type="0">false</Property>
+      <Property LongName="counter_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="default_0_1_1" Model="number_generator" Version="2.0.0" x="466" y="847" z="0">
+      <Output Name="o_float64" LongName="default_0_1_1.o_float64">
+        <Property LongName="default_0_1_1.o_float64.fifosize" Type="1">16</Property>
+        <Property LongName="default_0_1_1.o_float64.periodic" Type="0">false</Property>
+        <Property LongName="default_0_1_1.o_float64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="default_0_1_1.p_output_type" Type="4"><![CDATA[10|1|Float32|Float64|Integer8|Integer16|Integer32|Integer64|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="default_0_1_1.p_output_mode" Type="4"><![CDATA[3|0|Once at Start|Periodic|Triggered]]></Property>
+      <Property LongName="default_0_1_1.p_output_on_value_change" Type="0">true</Property>
+      <Property LongName="default_0_1_1.p_vector_size" Type="1">1</Property>
+      <Property LongName="default_0_1_1.p_value_0" Type="3"><![CDATA[0]]></Property>
+      <Property LongName="default_0_1_1.threaded" Type="0">true</Property>
+      <Property LongName="default_0_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="DIDDecoder_1_1" Model="DIDDecoder" Version="1.0.2" x="578" y="1183" z="0">
+      <Input Name="ReponseFrames" LongName="DIDDecoder_1_1.ReponseFrames">
+        <Property LongName="DIDDecoder_1_1.ReponseFrames.readerType" Type="1">0</Property>
+        <Property LongName="DIDDecoder_1_1.ReponseFrames.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="ContRequest" LongName="DIDDecoder_1_1.ContRequest">
+        <Property LongName="DIDDecoder_1_1.ContRequest.fifosize" Type="1">16</Property>
+        <Property LongName="DIDDecoder_1_1.ContRequest.periodic" Type="0">false</Property>
+        <Property LongName="DIDDecoder_1_1.ContRequest.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="Status" LongName="DIDDecoder_1_1.Status">
+        <Property LongName="DIDDecoder_1_1.Status.fifosize" Type="1">16</Property>
+        <Property LongName="DIDDecoder_1_1.Status.periodic" Type="0">false</Property>
+        <Property LongName="DIDDecoder_1_1.Status.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="count_370" LongName="DIDDecoder_1_1.count_370">
+        <Property LongName="DIDDecoder_1_1.count_370.fifosize" Type="1">16</Property>
+        <Property LongName="DIDDecoder_1_1.count_370.periodic" Type="0">false</Property>
+        <Property LongName="DIDDecoder_1_1.count_370.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="DIDDecoder_1_1.MsgIDs" Type="3"><![CDATA[370]]></Property>
+      <Property LongName="DIDDecoder_1_1.threaded" Type="0">true</Property>
+      <Property LongName="DIDDecoder_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="enable_1" Model="bypass" Version="1.5.6" x="290" y="159" z="0">
+      <Input Name="input_1" LongName="enable_1.input_1">
+        <Property LongName="enable_1.input_1.readerType" Type="1">0</Property>
+        <Property LongName="enable_1.input_1.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output_1" LongName="enable_1.output_1">
+        <Property LongName="enable_1.output_1.fifosize" Type="1">16</Property>
+        <Property LongName="enable_1.output_1.periodic" Type="0">false</Property>
+        <Property LongName="enable_1.output_1.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="enable_1.nb_channels" Type="1">1</Property>
+      <Property LongName="enable_1.us_timestamp_offset_1" Type="1">0</Property>
+      <Property LongName="enable_1.special_actions_1" Type="4"><![CDATA[4|0|None|Reset to zero after timeout|Hold max value until timeout|Hold min value until timeout]]></Property>
+      <Property LongName="enable_1.threaded" Type="0">true</Property>
+      <Property LongName="enable_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="if_recv_1" Model="Condition" Version="10.0.0" x="754" y="1031" z="0">
+      <Input Name="count" LongName="if_recv_1.count">
+        <Property LongName="if_recv_1.count.readerType" Type="1">0</Property>
+        <Property LongName="if_recv_1.count.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="if_recv_1.output">
+        <Property LongName="if_recv_1.output.fifosize" Type="1">16</Property>
+        <Property LongName="if_recv_1.output.periodic" Type="0">false</Property>
+        <Property LongName="if_recv_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputInteger" LongName="if_recv_1.outputInteger">
+        <Property LongName="if_recv_1.outputInteger.fifosize" Type="1">16</Property>
+        <Property LongName="if_recv_1.outputInteger.periodic" Type="0">false</Property>
+        <Property LongName="if_recv_1.outputInteger.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputInteger64" LongName="if_recv_1.outputInteger64">
+        <Property LongName="if_recv_1.outputInteger64.fifosize" Type="1">16</Property>
+        <Property LongName="if_recv_1.outputInteger64.periodic" Type="0">false</Property>
+        <Property LongName="if_recv_1.outputInteger64.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputFloat32" LongName="if_recv_1.outputFloat32">
+        <Property LongName="if_recv_1.outputFloat32.fifosize" Type="1">16</Property>
+        <Property LongName="if_recv_1.outputFloat32.periodic" Type="0">false</Property>
+        <Property LongName="if_recv_1.outputFloat32.subsampling" Type="1">1</Property>
+      </Output>
+      <ReadOnlyProperty LongName="if_recv_1.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="if_recv_1.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="if_recv_1.period" Type="1">100000</Property>
+      <ReadOnlyProperty LongName="if_recv_1.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="if_recv_1.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
+      <Property LongName="if_recv_1.condition" Type="3"><![CDATA[count!=0]]></Property>
+      <ReadOnlyProperty LongName="if_recv_1.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="if_recv_1.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
+      <Property LongName="if_recv_1.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="if_recv_1.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="if_recv_1.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
+      <Property LongName="if_recv_1.expression" Type="3"><![CDATA[]]></Property>
+      <Property LongName="if_recv_1.then" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="if_recv_1.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="if_recv_1.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="if_recv_1.expression_false" Type="3"><![CDATA[]]></Property>
+      <Property LongName="if_recv_1.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="if_recv_1.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="if_recv_1.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="if_recv_1.autoConnect" Type="0">false</Property>
+      <Property LongName="if_recv_1.preFormat" Type="0">false</Property>
+      <Property LongName="if_recv_1.name" Type="3"><![CDATA[]]></Property>
+      <Property LongName="if_recv_1.unit" Type="3"><![CDATA[]]></Property>
+      <Property LongName="if_recv_1.async_commands" Type="0">true</Property>
+      <ReadOnlyProperty LongName="if_recv_1.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <Property LongName="if_recv_1.threaded" Type="0">true</Property>
+      <Property LongName="if_recv_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="LnCntrCtlIndReq_1" Model="bypass" Version="1.5.6" x="290" y="303" z="0">
+      <Input Name="input_1" LongName="LnCntrCtlIndReq_1.input_1">
+        <Property LongName="LnCntrCtlIndReq_1.input_1.readerType" Type="1">0</Property>
+        <Property LongName="LnCntrCtlIndReq_1.input_1.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output_1" LongName="LnCntrCtlIndReq_1.output_1">
+        <Property LongName="LnCntrCtlIndReq_1.output_1.fifosize" Type="1">16</Property>
+        <Property LongName="LnCntrCtlIndReq_1.output_1.periodic" Type="0">false</Property>
+        <Property LongName="LnCntrCtlIndReq_1.output_1.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="LnCntrCtlIndReq_1.nb_channels" Type="1">1</Property>
+      <Property LongName="LnCntrCtlIndReq_1.us_timestamp_offset_1" Type="1">0</Property>
+      <Property LongName="LnCntrCtlIndReq_1.special_actions_1" Type="4"><![CDATA[4|0|None|Reset to zero after timeout|Hold max value until timeout|Hold min value until timeout]]></Property>
+      <Property LongName="LnCntrCtlIndReq_1.threaded" Type="0">true</Property>
+      <Property LongName="LnCntrCtlIndReq_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="multiplexer_2_1_1" Model="multiplexer" Version="2.2.4" x="754" y="847" z="0">
+      <Input Name="input_1" LongName="multiplexer_2_1_1.input_1">
+        <Property LongName="multiplexer_2_1_1.input_1.readerType" Type="1">0</Property>
+        <Property LongName="multiplexer_2_1_1.input_1.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="input_2" LongName="multiplexer_2_1_1.input_2">
+        <Property LongName="multiplexer_2_1_1.input_2.readerType" Type="1">0</Property>
+        <Property LongName="multiplexer_2_1_1.input_2.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="multiplexer_2_1_1.output">
+        <Property LongName="multiplexer_2_1_1.output.fifosize" Type="1">16</Property>
+        <Property LongName="multiplexer_2_1_1.output.periodic" Type="0">false</Property>
+        <Property LongName="multiplexer_2_1_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="multiplexer_2_1_1.nb_channels_in" Type="1">2</Property>
+      <Property LongName="multiplexer_2_1_1.outputAllocationPolicy" Type="4"><![CDATA[3|0|UseFirstInputArrived|Wait4AllInputs|UseSelectedInputBufferSize]]></Property>
+      <Property LongName="multiplexer_2_1_1.verbose" Type="0">false</Property>
+      <Property LongName="multiplexer_2_1_1.threaded" Type="0">true</Property>
+      <Property LongName="multiplexer_2_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="numbers_converter__1" Model="numbers_converter" Version="1.1.3" x="754" y="1207" z="0">
+      <Input Name="input" LongName="numbers_converter__1.input">
+        <Property LongName="numbers_converter__1.input.readerType" Type="1">0</Property>
+        <Property LongName="numbers_converter__1.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="numbers_converter__1.output">
+        <Property LongName="numbers_converter__1.output.fifosize" Type="1">16</Property>
+        <Property LongName="numbers_converter__1.output.periodic" Type="0">false</Property>
+        <Property LongName="numbers_converter__1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="numbers_converter__1.outputType" Type="4"><![CDATA[10|0|Integer32|Integer64|Float32|Float64|Integer8|Integer16|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="numbers_converter__1.threaded" Type="0">false</Property>
+      <Property LongName="numbers_converter__1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="output0whenEnabled_1" Model="numbers_converter" Version="1.1.3" x="754" y="135" z="0">
+      <Input Name="input" LongName="output0whenEnabled_1.input">
+        <Property LongName="output0whenEnabled_1.input.readerType" Type="1">0</Property>
+        <Property LongName="output0whenEnabled_1.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="output0whenEnabled_1.output">
+        <Property LongName="output0whenEnabled_1.output.fifosize" Type="1">16</Property>
+        <Property LongName="output0whenEnabled_1.output.periodic" Type="0">false</Property>
+        <Property LongName="output0whenEnabled_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="output0whenEnabled_1.outputType" Type="4"><![CDATA[10|1|Integer32|Integer64|Float32|Float64|Integer8|Integer16|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="output0whenEnabled_1.threaded" Type="0">false</Property>
+      <Property LongName="output0whenEnabled_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="output1whenEnabled_1" Model="Condition" Version="10.0.0" x="498" y="31" z="0">
+      <Input Name="enable" LongName="output1whenEnabled_1.enable">
+        <Property LongName="output1whenEnabled_1.enable.readerType" Type="1">0</Property>
+        <Property LongName="output1whenEnabled_1.enable.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="output1whenEnabled_1.output">
+        <Property LongName="output1whenEnabled_1.output.fifosize" Type="1">16</Property>
+        <Property LongName="output1whenEnabled_1.output.periodic" Type="0">false</Property>
+        <Property LongName="output1whenEnabled_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputInteger" LongName="output1whenEnabled_1.outputInteger">
+        <Property LongName="output1whenEnabled_1.outputInteger.fifosize" Type="1">16</Property>
+        <Property LongName="output1whenEnabled_1.outputInteger.periodic" Type="0">false</Property>
+        <Property LongName="output1whenEnabled_1.outputInteger.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputInteger64" LongName="output1whenEnabled_1.outputInteger64">
+        <Property LongName="output1whenEnabled_1.outputInteger64.fifosize" Type="1">16</Property>
+        <Property LongName="output1whenEnabled_1.outputInteger64.periodic" Type="0">false</Property>
+        <Property LongName="output1whenEnabled_1.outputInteger64.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputFloat32" LongName="output1whenEnabled_1.outputFloat32">
+        <Property LongName="output1whenEnabled_1.outputFloat32.fifosize" Type="1">16</Property>
+        <Property LongName="output1whenEnabled_1.outputFloat32.periodic" Type="0">false</Property>
+        <Property LongName="output1whenEnabled_1.outputFloat32.subsampling" Type="1">1</Property>
+      </Output>
+      <ReadOnlyProperty LongName="output1whenEnabled_1.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="output1whenEnabled_1.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="output1whenEnabled_1.period" Type="1">100000</Property>
+      <ReadOnlyProperty LongName="output1whenEnabled_1.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="output1whenEnabled_1.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
+      <Property LongName="output1whenEnabled_1.condition" Type="3"><![CDATA[enable==1]]></Property>
+      <ReadOnlyProperty LongName="output1whenEnabled_1.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="output1whenEnabled_1.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
+      <Property LongName="output1whenEnabled_1.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="output1whenEnabled_1.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="output1whenEnabled_1.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
+      <Property LongName="output1whenEnabled_1.expression" Type="3"><![CDATA[1]]></Property>
+      <Property LongName="output1whenEnabled_1.then" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="output1whenEnabled_1.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="output1whenEnabled_1.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="output1whenEnabled_1.expression_false" Type="3"><![CDATA[0]]></Property>
+      <Property LongName="output1whenEnabled_1.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="output1whenEnabled_1.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="output1whenEnabled_1.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="output1whenEnabled_1.autoConnect" Type="0">false</Property>
+      <Property LongName="output1whenEnabled_1.preFormat" Type="0">false</Property>
+      <Property LongName="output1whenEnabled_1.name" Type="3"><![CDATA[]]></Property>
+      <Property LongName="output1whenEnabled_1.unit" Type="3"><![CDATA[]]></Property>
+      <Property LongName="output1whenEnabled_1.async_commands" Type="0">true</Property>
+      <ReadOnlyProperty LongName="output1whenEnabled_1.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <Property LongName="output1whenEnabled_1.threaded" Type="0">true</Property>
+      <Property LongName="output1whenEnabled_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="PCSM_to_Prtctd_Ratio_1" Model="number_generator" Version="2.0.0" x="466" y="607" z="0">
+      <Output Name="o_float64" LongName="PCSM_to_Prtctd_Ratio_1.o_float64">
+        <Property LongName="PCSM_to_Prtctd_Ratio_1.o_float64.fifosize" Type="1">16</Property>
+        <Property LongName="PCSM_to_Prtctd_Ratio_1.o_float64.periodic" Type="0">false</Property>
+        <Property LongName="PCSM_to_Prtctd_Ratio_1.o_float64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="PCSM_to_Prtctd_Ratio_1.p_output_type" Type="4"><![CDATA[10|1|Float32|Float64|Integer8|Integer16|Integer32|Integer64|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="PCSM_to_Prtctd_Ratio_1.p_output_mode" Type="4"><![CDATA[3|0|Once at Start|Periodic|Triggered]]></Property>
+      <Property LongName="PCSM_to_Prtctd_Ratio_1.p_output_on_value_change" Type="0">true</Property>
+      <Property LongName="PCSM_to_Prtctd_Ratio_1.p_vector_size" Type="1">1</Property>
+      <Property LongName="PCSM_to_Prtctd_Ratio_1.p_value_0" Type="3"><![CDATA[0]]></Property>
+      <Property LongName="PCSM_to_Prtctd_Ratio_1.threaded" Type="0">true</Property>
+      <Property LongName="PCSM_to_Prtctd_Ratio_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="starting_request_1_1" Model="number_generator" Version="2.0.0" x="466" y="759" z="0">
+      <Output Name="o_float64" LongName="starting_request_1_1.o_float64">
+        <Property LongName="starting_request_1_1.o_float64.fifosize" Type="1">16</Property>
+        <Property LongName="starting_request_1_1.o_float64.periodic" Type="0">false</Property>
+        <Property LongName="starting_request_1_1.o_float64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="starting_request_1_1.p_output_type" Type="4"><![CDATA[10|1|Float32|Float64|Integer8|Integer16|Integer32|Integer64|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+      <Property LongName="starting_request_1_1.p_output_mode" Type="4"><![CDATA[3|1|Once at Start|Periodic|Triggered]]></Property>
+      <Property LongName="starting_request_1_1.p_output_on_value_change" Type="0">true</Property>
+      <Property LongName="starting_request_1_1.p_vector_size" Type="1">1</Property>
+      <Property LongName="starting_request_1_1.p_output_period_us" Type="1" SubType="1">1000000</Property>
+      <Property LongName="starting_request_1_1.p_value_0" Type="3"><![CDATA[0]]></Property>
+      <Property LongName="starting_request_1_1.threaded" Type="0">true</Property>
+      <Property LongName="starting_request_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="switcher_1_1_1" Model="switcher" Version="1.3.1" x="634" y="759" z="0">
+      <Input Name="input_1" LongName="switcher_1_1_1.input_1">
+        <Property LongName="switcher_1_1_1.input_1.readerType" Type="1">0</Property>
+        <Property LongName="switcher_1_1_1.input_1.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="input_2" LongName="switcher_1_1_1.input_2">
+        <Property LongName="switcher_1_1_1.input_2.readerType" Type="1">0</Property>
+        <Property LongName="switcher_1_1_1.input_2.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="index" LongName="switcher_1_1_1.index">
+        <Property LongName="switcher_1_1_1.index.readerType" Type="1">0</Property>
+        <Property LongName="switcher_1_1_1.index.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="switcher_1_1_1.output">
+        <Property LongName="switcher_1_1_1.output.fifosize" Type="1">16</Property>
+        <Property LongName="switcher_1_1_1.output.periodic" Type="0">false</Property>
+        <Property LongName="switcher_1_1_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="switcher_1_1_1.nb_channels_in" Type="1">2</Property>
+      <Property LongName="switcher_1_1_1.source_channel_index" Type="4"><![CDATA[2|0|input_1|input_2]]></Property>
+      <Property LongName="switcher_1_1_1.at_switch" Type="4"><![CDATA[2|0|Wait for next sample on corresponding input|Emit available sample on corresponding input]]></Property>
+      <Property LongName="switcher_1_1_1.threaded" Type="0">true</Property>
+      <Property LongName="switcher_1_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="TriggerPCSM_1" Model="Condition" Version="10.0.0" x="674" y="575" z="0">
+      <Input Name="Count" LongName="TriggerPCSM_1.Count">
+        <Property LongName="TriggerPCSM_1.Count.readerType" Type="1">0</Property>
+        <Property LongName="TriggerPCSM_1.Count.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="PCSM_to_Prtctd_Ratio" LongName="TriggerPCSM_1.PCSM_to_Prtctd_Ratio">
+        <Property LongName="TriggerPCSM_1.PCSM_to_Prtctd_Ratio.readerType" Type="1">0</Property>
+        <Property LongName="TriggerPCSM_1.PCSM_to_Prtctd_Ratio.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="TriggerPCSM_1.output">
+        <Property LongName="TriggerPCSM_1.output.fifosize" Type="1">16</Property>
+        <Property LongName="TriggerPCSM_1.output.periodic" Type="0">false</Property>
+        <Property LongName="TriggerPCSM_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputInteger" LongName="TriggerPCSM_1.outputInteger">
+        <Property LongName="TriggerPCSM_1.outputInteger.fifosize" Type="1">16</Property>
+        <Property LongName="TriggerPCSM_1.outputInteger.periodic" Type="0">false</Property>
+        <Property LongName="TriggerPCSM_1.outputInteger.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputInteger64" LongName="TriggerPCSM_1.outputInteger64">
+        <Property LongName="TriggerPCSM_1.outputInteger64.fifosize" Type="1">16</Property>
+        <Property LongName="TriggerPCSM_1.outputInteger64.periodic" Type="0">false</Property>
+        <Property LongName="TriggerPCSM_1.outputInteger64.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="outputFloat32" LongName="TriggerPCSM_1.outputFloat32">
+        <Property LongName="TriggerPCSM_1.outputFloat32.fifosize" Type="1">16</Property>
+        <Property LongName="TriggerPCSM_1.outputFloat32.periodic" Type="0">false</Property>
+        <Property LongName="TriggerPCSM_1.outputFloat32.subsampling" Type="1">1</Property>
+      </Output>
+      <ReadOnlyProperty LongName="TriggerPCSM_1.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="TriggerPCSM_1.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="TriggerPCSM_1.period" Type="1">100000</Property>
+      <ReadOnlyProperty LongName="TriggerPCSM_1.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="TriggerPCSM_1.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
+      <Property LongName="TriggerPCSM_1.condition" Type="3"><![CDATA[Count>PCSM_to_Prtctd_Ratio]]></Property>
+      <ReadOnlyProperty LongName="TriggerPCSM_1.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="TriggerPCSM_1.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
+      <Property LongName="TriggerPCSM_1.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="TriggerPCSM_1.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="TriggerPCSM_1.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
+      <Property LongName="TriggerPCSM_1.expression" Type="3"><![CDATA[]]></Property>
+      <Property LongName="TriggerPCSM_1.then" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="TriggerPCSM_1.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="TriggerPCSM_1.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="TriggerPCSM_1.expression_false" Type="3"><![CDATA[]]></Property>
+      <Property LongName="TriggerPCSM_1.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="TriggerPCSM_1.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="TriggerPCSM_1.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="TriggerPCSM_1.autoConnect" Type="0">false</Property>
+      <Property LongName="TriggerPCSM_1.preFormat" Type="0">false</Property>
+      <Property LongName="TriggerPCSM_1.name" Type="3"><![CDATA[]]></Property>
+      <Property LongName="TriggerPCSM_1.unit" Type="3"><![CDATA[]]></Property>
+      <Property LongName="TriggerPCSM_1.async_commands" Type="0">true</Property>
+      <ReadOnlyProperty LongName="TriggerPCSM_1.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <Property LongName="TriggerPCSM_1.threaded" Type="0">true</Property>
+      <Property LongName="TriggerPCSM_1.priority" Type="1">128</Property>
+    </Component>
+    <MacroComponent InstanceName="AuthSrlDat34_1_1" Model="AuthSrlDat34" x="1130" y="103" z="0">
+      <PropertyOverload LongName="AuthSrlDat34_1_1.counter_value_file" Type="3" SubType="16"><![CDATA[]]></PropertyOverload>
+      <InputPropertyOverload LongName="LnCntrWrnExtdIndReqAuth.readerType" Type="1">0</InputPropertyOverload>
+      <InputPropertyOverload LongName="LnCntrWrnExtdIndReqAuth.subsampling" Type="1">1</InputPropertyOverload>
+      <InputPropertyOverload LongName="LnCntrCtlIndReqAuth.readerType" Type="1">0</InputPropertyOverload>
+      <InputPropertyOverload LongName="LnCntrCtlIndReqAuth.subsampling" Type="1">1</InputPropertyOverload>
+      <InputPropertyOverload LongName="SrrndVsnRLSModeCmdAuth.readerType" Type="1">0</InputPropertyOverload>
+      <InputPropertyOverload LongName="SrrndVsnRLSModeCmdAuth.subsampling" Type="1">1</InputPropertyOverload>
+      <InputPropertyOverload LongName="LnFllwFltIndcdAtBrkEnAuth.readerType" Type="1">0</InputPropertyOverload>
+      <InputPropertyOverload LongName="LnFllwFltIndcdAtBrkEnAuth.subsampling" Type="1">1</InputPropertyOverload>
+      <InputPropertyOverload LongName="LnFllwgLHSChEvntStatAuth.readerType" Type="1">0</InputPropertyOverload>
+      <InputPropertyOverload LongName="LnFllwgLHSChEvntStatAuth.subsampling" Type="1">1</InputPropertyOverload>
+      <InputPropertyOverload LongName="LnFllwgGenChEvntStatAuth.readerType" Type="1">0</InputPropertyOverload>
+      <InputPropertyOverload LongName="LnFllwgGenChEvntStatAuth.subsampling" Type="1">1</InputPropertyOverload>
+      <InputPropertyOverload LongName="LnCntrVehStopdAuth.readerType" Type="1">0</InputPropertyOverload>
+      <InputPropertyOverload LongName="LnCntrVehStopdAuth.subsampling" Type="1">1</InputPropertyOverload>
+      <InputPropertyOverload LongName="Filler.readerType" Type="1">0</InputPropertyOverload>
+      <InputPropertyOverload LongName="Filler.subsampling" Type="1">1</InputPropertyOverload>
+      <InputPropertyOverload LongName="ARCTrigger.readerType" Type="1">0</InputPropertyOverload>
+      <InputPropertyOverload LongName="ARCTrigger.subsampling" Type="1">1</InputPropertyOverload>
+      <InputPropertyOverload LongName="LnFllwgRHSChEvntStatAuth.readerType" Type="1">0</InputPropertyOverload>
+      <InputPropertyOverload LongName="LnFllwgRHSChEvntStatAuth.subsampling" Type="1">1</InputPropertyOverload>
+      <InputPropertyOverload LongName="TriggerPCSM.readerType" Type="1">0</InputPropertyOverload>
+      <InputPropertyOverload LongName="TriggerPCSM.subsampling" Type="1">1</InputPropertyOverload>
+      <InputPropertyOverload LongName="SetAntireplayCount.readerType" Type="1">0</InputPropertyOverload>
+      <InputPropertyOverload LongName="SetAntireplayCount.subsampling" Type="1">1</InputPropertyOverload>
+      <OutputPropertyOverload LongName="PrtctdFrame.fifosize" Type="1">16</OutputPropertyOverload>
+      <OutputPropertyOverload LongName="PrtctdFrame.periodic" Type="0">false</OutputPropertyOverload>
+      <OutputPropertyOverload LongName="PrtctdFrame.subsampling" Type="1">1</OutputPropertyOverload>
+      <OutputPropertyOverload LongName="PCSMFrame.fifosize" Type="1">16</OutputPropertyOverload>
+      <OutputPropertyOverload LongName="PCSMFrame.periodic" Type="0">false</OutputPropertyOverload>
+      <OutputPropertyOverload LongName="PCSMFrame.subsampling" Type="1">1</OutputPropertyOverload>
+    </MacroComponent>
+    <MacroComponent InstanceName="DIDRequest" Model="DIDRequest" x="538" y="1007" z="0">
+      <PropertyOverload LongName="DIDRequest.RequestFrameID" Type="1" SubType="8">0xa</PropertyOverload>
+      <PropertyOverload LongName="DIDRequest.FilterResponseID" Type="3"><![CDATA[0;2;1;0x10-18;5-8;2]]></PropertyOverload>
+      <PropertyOverload LongName="DIDRequest.TriggerName" Type="3"><![CDATA[]]></PropertyOverload>
+      <PropertyOverload LongName="DIDRequest.interface" Type="3"><![CDATA[can0]]></PropertyOverload>
+      <InputPropertyOverload LongName="TriggerRequest.readerType" Type="1">0</InputPropertyOverload>
+      <InputPropertyOverload LongName="TriggerRequest.subsampling" Type="1">1</InputPropertyOverload>
+      <InputPropertyOverload LongName="ContRequest.readerType" Type="1">0</InputPropertyOverload>
+      <InputPropertyOverload LongName="ContRequest.subsampling" Type="1">1</InputPropertyOverload>
+      <OutputPropertyOverload LongName="ResponseFrames.fifosize" Type="1">16</OutputPropertyOverload>
+      <OutputPropertyOverload LongName="ResponseFrames.periodic" Type="0">false</OutputPropertyOverload>
+      <OutputPropertyOverload LongName="ResponseFrames.subsampling" Type="1">1</OutputPropertyOverload>
+    </MacroComponent>
+    <Connection Output="output0whenEnabled_1.output" Input="AuthSrlDat34_1_1.ARCTrigger"/>
+    <Connection Output="output0whenEnabled_1.output" Input="AuthSrlDat34_1_1.Filler"/>
+    <Connection Output="LnCntrCtlIndReq_1.output_1" Input="AuthSrlDat34_1_1.LnCntrCtlIndReqAuth"/>
+    <Connection Output="output0whenEnabled_1.output" Input="AuthSrlDat34_1_1.LnCntrVehStopdAuth"/>
+    <Connection Output="output0whenEnabled_1.output" Input="AuthSrlDat34_1_1.LnCntrWrnExtdIndReqAuth"/>
+    <Connection Output="output0whenEnabled_1.output" Input="AuthSrlDat34_1_1.LnFllwFltIndcdAtBrkEnAuth"/>
+    <Connection Output="output0whenEnabled_1.output" Input="AuthSrlDat34_1_1.LnFllwgGenChEvntStatAuth"/>
+    <Connection Output="output0whenEnabled_1.output" Input="AuthSrlDat34_1_1.LnFllwgLHSChEvntStatAuth"/>
+    <Connection Output="output0whenEnabled_1.output" Input="AuthSrlDat34_1_1.LnFllwgRHSChEvntStatAuth"/>
+    <Connection Output="DIDDecoder_1_1.count_370" Input="AuthSrlDat34_1_1.SetAntireplayCount"/>
+    <Connection Output="output0whenEnabled_1.output" Input="AuthSrlDat34_1_1.SrrndVsnRLSModeCmdAuth"/>
+    <Connection Output="TriggerPCSM_1.outputInteger" Input="AuthSrlDat34_1_1.TriggerPCSM"/>
+    <Connection Output="AuthSrlDat34_1_1.PrtctdFrame" Input="CANFDMux_1_1.oCANFD0"/>
+    <Connection Output="AuthSrlDat34_1_1.PCSMFrame" Input="CANFDMux_1_1.oCANFD1"/>
+    <Connection Output="output1whenEnabled_1.output" Input="constant_0_1_1.i_trigger"/>
+    <Connection Output="if_recv_1.output" Input="convert_to_int32_1_1.input"/>
+    <Connection Output="TriggerPCSM_1.outputInteger" Input="counter_1_1.reset_trigger"/>
+    <Connection Output="LnCntrCtlIndReq_1.output_1" Input="counter_1_1.to_count"/>
+    <Connection Output="DIDRequest.ResponseFrames" Input="DIDDecoder_1_1.ReponseFrames"/>
+    <Connection Output="DIDDecoder_1_1.ContRequest" Input="DIDRequest.ContRequest"/>
+    <Connection Output="switcher_1_1_1.output" Input="DIDRequest.TriggerRequest"/>
+    <Connection Output="numbers_converter__1.output" Input="if_recv_1.count"/>
+    <Connection Output="default_0_1_1.o_float64" Input="multiplexer_2_1_1.input_1"/>
+    <Connection Output="convert_to_int32_1_1.output" Input="multiplexer_2_1_1.input_2"/>
+    <Connection Output="DIDDecoder_1_1.count_370" Input="numbers_converter__1.input"/>
+    <Connection Output="constant_0_1_1.o_float64" Input="output0whenEnabled_1.input"/>
+    <Connection Output="enable_1.output_1" Input="output1whenEnabled_1.enable"/>
+    <Connection Output="multiplexer_2_1_1.output" Input="switcher_1_1_1.index"/>
+    <Connection Output="starting_request_1_1.o_float64" Input="switcher_1_1_1.input_1"/>
+    <Connection Output="counter_1_1.count" Input="TriggerPCSM_1.Count"/>
+    <Connection Output="PCSM_to_Prtctd_Ratio_1.o_float64" Input="TriggerPCSM_1.PCSM_to_Prtctd_Ratio"/>
+    <Input Name="enable" Target="enable_1.input_1"/>
+    <Input Name="LCC_indicator" Target="LnCntrCtlIndReq_1.input_1"/>
+    <Output Name="CANFDMessage" Target="CANFDMux_1_1.oCANFD"/>
+    <Property Name="PCSM_to_Prtctd_Ratio" Target="PCSM_to_Prtctd_Ratio_1.p_value_0"/>
+    <Property Name="TriggerName" Target="DIDRequest.TriggerName"/>
+    <RTBoardView ID="JavaStudio1.0">
+      <ComponentBox InstanceName="AuthSrlDat34_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="CANFDMux_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="constant_0_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="convert_to_int32_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="counter_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="default_0_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="DIDDecoder_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="if_recv_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="LnCntrCtlIndReq_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="multiplexer_2_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="numbers_converter__1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="output0whenEnabled_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="output1whenEnabled_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="PCSM_to_Prtctd_Ratio_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="starting_request_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="switcher_1_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="TriggerPCSM_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <CommentBox x="428" y="731" z="-1" w="472" h="580" align="5" bgcolor="82d7ff" fgcolor="0">Auto anti-replay counter retrieve</CommentBox>
+      <CommentBox x="128" y="19" z="-1" w="291" h="418" align="5" bgcolor="c0c0c0" fgcolor="0">Input</CommentBox>
+      <CommentBox x="1249" y="16" z="-1" w="323" h="420" align="5" bgcolor="c0c0c0" fgcolor="0">Output</CommentBox>
+      <CommentBox x="427" y="448" z="-1" w="472" h="276" align="5" bgcolor="82d7ff" fgcolor="0">Config Prtctd message and PCSM message Ratio</CommentBox>
+      <CommentBox x="427" y="18" z="-1" w="473" h="420" align="5" bgcolor="82d7ff" fgcolor="0">Config inputs signals</CommentBox>
+      <CommentBox x="907" y="16" z="-1" w="336" h="422" align="5" bgcolor="82d7ff" fgcolor="0">Macro component AuthX for each CAN message that needs to be authenticated</CommentBox>
+      <ConnectionShape InstanceName="AuthSrlDat34_1_1.ARCTrigger" color="0"/>
+      <ConnectionShape InstanceName="AuthSrlDat34_1_1.Filler" color="0"/>
+      <ConnectionShape InstanceName="AuthSrlDat34_1_1.LnCntrCtlIndReqAuth" color="0"/>
+      <ConnectionShape InstanceName="AuthSrlDat34_1_1.LnCntrVehStopdAuth" color="0"/>
+      <ConnectionShape InstanceName="AuthSrlDat34_1_1.LnCntrWrnExtdIndReqAuth" color="0"/>
+      <ConnectionShape InstanceName="AuthSrlDat34_1_1.LnFllwFltIndcdAtBrkEnAuth" color="0"/>
+      <ConnectionShape InstanceName="AuthSrlDat34_1_1.LnFllwgGenChEvntStatAuth" color="0"/>
+      <ConnectionShape InstanceName="AuthSrlDat34_1_1.LnFllwgLHSChEvntStatAuth" color="0"/>
+      <ConnectionShape InstanceName="AuthSrlDat34_1_1.LnFllwgRHSChEvntStatAuth" color="0"/>
+      <ConnectionShape InstanceName="AuthSrlDat34_1_1.SetAntireplayCount" color="0"/>
+      <ConnectionShape InstanceName="AuthSrlDat34_1_1.SrrndVsnRLSModeCmdAuth" color="0"/>
+      <ConnectionShape InstanceName="AuthSrlDat34_1_1.TriggerPCSM" color="0"/>
+      <ConnectionShape InstanceName="CANFDMux_1_1.oCANFD0" color="0"/>
+      <ConnectionShape InstanceName="CANFDMux_1_1.oCANFD1" color="0"/>
+      <ConnectionShape InstanceName="constant_0_1_1.i_trigger" color="0"/>
+      <ConnectionShape InstanceName="convert_to_int32_1_1.input" color="0"/>
+      <ConnectionShape InstanceName="counter_1_1.reset_trigger" color="0"/>
+      <ConnectionShape InstanceName="counter_1_1.to_count" color="0"/>
+      <ConnectionShape InstanceName="DIDDecoder_1_1.ReponseFrames" color="0"/>
+      <ConnectionShape InstanceName="DIDRequest.ContRequest" color="0"/>
+      <ConnectionShape InstanceName="DIDRequest.TriggerRequest" color="0"/>
+      <ConnectionShape InstanceName="if_recv_1.count" color="0"/>
+      <ConnectionShape InstanceName="multiplexer_2_1_1.input_1" color="0"/>
+      <ConnectionShape InstanceName="multiplexer_2_1_1.input_2" color="0"/>
+      <ConnectionShape InstanceName="numbers_converter__1.input" color="0"/>
+      <ConnectionShape InstanceName="output0whenEnabled_1.input" color="0"/>
+      <ConnectionShape InstanceName="output1whenEnabled_1.enable" color="0"/>
+      <ConnectionShape InstanceName="switcher_1_1_1.index" color="0"/>
+      <ConnectionShape InstanceName="switcher_1_1_1.input_1" color="0"/>
+      <ConnectionShape InstanceName="TriggerPCSM_1.Count" color="0"/>
+      <ConnectionShape InstanceName="TriggerPCSM_1.PCSM_to_Prtctd_Ratio" color="0"/>
+      <InputBox InstanceName="enable" x="192" y="176" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="LCC_indicator" x="200" y="328" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <OutputBox InstanceName="CANFDMessage" x="1496" y="184" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
+    </RTBoardView>
+  </MacroComponentModel>
   <MacroComponentModel Model="send_steering_torque_command" Version="">
-    <Component InstanceName="bypass" Model="bypass" Version="1.5.5" x="320" y="304" z="0">
+    <Component InstanceName="bypass" Model="bypass" Version="1.5.6" x="320" y="304" z="0">
       <Input Name="input_1" LongName="bypass.input_1">
         <Property LongName="bypass.input_1.readerType" Type="1">0</Property>
         <Property LongName="bypass.input_1.subsampling" Type="1">1</Property>
@@ -1864,7 +2647,7 @@
       <Property LongName="bypass.threaded" Type="0">true</Property>
       <Property LongName="bypass.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="bypass_1" Model="bypass" Version="1.5.5" x="328" y="160" z="0">
+    <Component InstanceName="bypass_1" Model="bypass" Version="1.5.6" x="328" y="160" z="0">
       <Input Name="input_1" LongName="bypass_1.input_1">
         <Property LongName="bypass_1.input_1.readerType" Type="1">0</Property>
         <Property LongName="bypass_1.input_1.subsampling" Type="1">1</Property>
@@ -1900,7 +2683,7 @@
       <Property LongName="CANFDMux.threaded" Type="0">false</Property>
       <Property LongName="CANFDMux.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="constant_0" Model="number_generator" Version="1.0.3" x="784" y="32" z="0">
+    <Component InstanceName="constant_0" Model="number_generator" Version="2.0.0" x="784" y="32" z="0">
       <Input Name="i_trigger" LongName="constant_0.i_trigger">
         <Property LongName="constant_0.i_trigger.readerType" Type="1">0</Property>
         <Property LongName="constant_0.i_trigger.subsampling" Type="1">1</Property>
@@ -1950,7 +2733,7 @@
       <Property LongName="counter.threaded" Type="0">false</Property>
       <Property LongName="counter.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="default_0" Model="number_generator" Version="1.0.3" x="496" y="848" z="0">
+    <Component InstanceName="default_0" Model="number_generator" Version="2.0.0" x="496" y="848" z="0">
       <Output Name="o_int32" LongName="default_0.o_int32">
         <Property LongName="default_0.o_int32.fifosize" Type="1">16</Property>
         <Property LongName="default_0.o_int32.periodic" Type="0">false</Property>
@@ -1988,7 +2771,7 @@
       <Property LongName="DIDDecoder.threaded" Type="0">true</Property>
       <Property LongName="DIDDecoder.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="if_recv" Model="Condition" Version="9.0.0" x="784" y="1032" z="0">
+    <Component InstanceName="if_recv" Model="Condition" Version="10.0.0" x="784" y="1032" z="0">
       <Input Name="count" LongName="if_recv.count">
         <Property LongName="if_recv.count.readerType" Type="1">0</Property>
         <Property LongName="if_recv.count.subsampling" Type="1">1</Property>
@@ -2013,23 +2796,35 @@
         <Property LongName="if_recv.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="if_recv.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
+      <ReadOnlyProperty LongName="if_recv.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="if_recv.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="if_recv.period" Type="1">100000</Property>
+      <ReadOnlyProperty LongName="if_recv.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="if_recv.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
       <Property LongName="if_recv.condition" Type="3"><![CDATA[count!=0]]></Property>
+      <ReadOnlyProperty LongName="if_recv.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="if_recv.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
       <Property LongName="if_recv.when" Type="4"><![CDATA[4|1|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="if_recv.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="if_recv.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
       <Property LongName="if_recv.expression" Type="3"><![CDATA[1]]></Property>
-      <Property LongName="if_recv.expression_false" Type="3"><![CDATA[]]></Property>
-      <Property LongName="if_recv.autoConnect" Type="0">false</Property>
       <Property LongName="if_recv.then" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="if_recv.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="if_recv.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="if_recv.expression_false" Type="3"><![CDATA[]]></Property>
       <Property LongName="if_recv.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="if_recv.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="if_recv.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="if_recv.autoConnect" Type="0">false</Property>
       <Property LongName="if_recv.preFormat" Type="0">false</Property>
       <Property LongName="if_recv.name" Type="3"><![CDATA[]]></Property>
       <Property LongName="if_recv.unit" Type="3"><![CDATA[]]></Property>
-      <Property LongName="if_recv.period" Type="1">100000</Property>
       <Property LongName="if_recv.async_commands" Type="0">true</Property>
-      <Property LongName="if_recv.synchroTolerance" Type="1">-1</Property>
+      <ReadOnlyProperty LongName="if_recv.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
       <Property LongName="if_recv.threaded" Type="0">true</Property>
       <Property LongName="if_recv.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="maximum_deceleration" Model="Condition" Version="9.0.0" x="568" y="288" z="0">
+    <Component InstanceName="maximum_deceleration" Model="Condition" Version="10.0.0" x="568" y="288" z="0">
       <Input Name="torque" LongName="maximum_deceleration.torque">
         <Property LongName="maximum_deceleration.torque.readerType" Type="1">0</Property>
         <Property LongName="maximum_deceleration.torque.subsampling" Type="1">1</Property>
@@ -2054,23 +2849,35 @@
         <Property LongName="maximum_deceleration.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="maximum_deceleration.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
+      <ReadOnlyProperty LongName="maximum_deceleration.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="maximum_deceleration.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="maximum_deceleration.period" Type="1">100000</Property>
+      <ReadOnlyProperty LongName="maximum_deceleration.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="maximum_deceleration.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
       <Property LongName="maximum_deceleration.condition" Type="3"><![CDATA[torque  < 10]]></Property>
+      <ReadOnlyProperty LongName="maximum_deceleration.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="maximum_deceleration.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
       <Property LongName="maximum_deceleration.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="maximum_deceleration.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="maximum_deceleration.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
       <Property LongName="maximum_deceleration.expression" Type="3"><![CDATA[torque ]]></Property>
-      <Property LongName="maximum_deceleration.expression_false" Type="3"><![CDATA[10]]></Property>
-      <Property LongName="maximum_deceleration.autoConnect" Type="0">false</Property>
       <Property LongName="maximum_deceleration.then" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="maximum_deceleration.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="maximum_deceleration.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="maximum_deceleration.expression_false" Type="3"><![CDATA[10]]></Property>
       <Property LongName="maximum_deceleration.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="maximum_deceleration.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="maximum_deceleration.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="maximum_deceleration.autoConnect" Type="0">false</Property>
       <Property LongName="maximum_deceleration.preFormat" Type="0">false</Property>
       <Property LongName="maximum_deceleration.name" Type="3"><![CDATA[]]></Property>
       <Property LongName="maximum_deceleration.unit" Type="3"><![CDATA[]]></Property>
-      <Property LongName="maximum_deceleration.period" Type="1">100000</Property>
       <Property LongName="maximum_deceleration.async_commands" Type="0">true</Property>
-      <Property LongName="maximum_deceleration.synchroTolerance" Type="1">-1</Property>
+      <ReadOnlyProperty LongName="maximum_deceleration.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
       <Property LongName="maximum_deceleration.threaded" Type="0">true</Property>
       <Property LongName="maximum_deceleration.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="minimum_deceleration" Model="Condition" Version="9.0.0" x="768" y="224" z="0">
+    <Component InstanceName="minimum_deceleration" Model="Condition" Version="10.0.0" x="768" y="224" z="0">
       <Input Name="torque" LongName="minimum_deceleration.torque">
         <Property LongName="minimum_deceleration.torque.readerType" Type="1">0</Property>
         <Property LongName="minimum_deceleration.torque.subsampling" Type="1">1</Property>
@@ -2095,19 +2902,31 @@
         <Property LongName="minimum_deceleration.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="minimum_deceleration.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
+      <ReadOnlyProperty LongName="minimum_deceleration.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="minimum_deceleration.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="minimum_deceleration.period" Type="1">100000</Property>
+      <ReadOnlyProperty LongName="minimum_deceleration.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="minimum_deceleration.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
       <Property LongName="minimum_deceleration.condition" Type="3"><![CDATA[torque > -10]]></Property>
+      <ReadOnlyProperty LongName="minimum_deceleration.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="minimum_deceleration.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
       <Property LongName="minimum_deceleration.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="minimum_deceleration.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="minimum_deceleration.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
       <Property LongName="minimum_deceleration.expression" Type="3"><![CDATA[torque ]]></Property>
-      <Property LongName="minimum_deceleration.expression_false" Type="3"><![CDATA[-10]]></Property>
-      <Property LongName="minimum_deceleration.autoConnect" Type="0">false</Property>
       <Property LongName="minimum_deceleration.then" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="minimum_deceleration.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="minimum_deceleration.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="minimum_deceleration.expression_false" Type="3"><![CDATA[-10]]></Property>
       <Property LongName="minimum_deceleration.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="minimum_deceleration.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="minimum_deceleration.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="minimum_deceleration.autoConnect" Type="0">false</Property>
       <Property LongName="minimum_deceleration.preFormat" Type="0">false</Property>
       <Property LongName="minimum_deceleration.name" Type="3"><![CDATA[]]></Property>
       <Property LongName="minimum_deceleration.unit" Type="3"><![CDATA[]]></Property>
-      <Property LongName="minimum_deceleration.period" Type="1">100000</Property>
       <Property LongName="minimum_deceleration.async_commands" Type="0">true</Property>
-      <Property LongName="minimum_deceleration.synchroTolerance" Type="1">-1</Property>
+      <ReadOnlyProperty LongName="minimum_deceleration.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
       <Property LongName="minimum_deceleration.threaded" Type="0">true</Property>
       <Property LongName="minimum_deceleration.priority" Type="1">128</Property>
     </Component>
@@ -2159,7 +2978,7 @@
       <Property LongName="numbers_converter_1.threaded" Type="0">false</Property>
       <Property LongName="numbers_converter_1.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="PCSM_to_Prtctd_Ratio" Model="number_generator" Version="1.0.3" x="496" y="608" z="0">
+    <Component InstanceName="PCSM_to_Prtctd_Ratio" Model="number_generator" Version="2.0.0" x="496" y="608" z="0">
       <Output Name="o_int64" LongName="PCSM_to_Prtctd_Ratio.o_int64">
         <Property LongName="PCSM_to_Prtctd_Ratio.o_int64.fifosize" Type="1">16</Property>
         <Property LongName="PCSM_to_Prtctd_Ratio.o_int64.periodic" Type="0">false</Property>
@@ -2173,7 +2992,7 @@
       <Property LongName="PCSM_to_Prtctd_Ratio.threaded" Type="0">true</Property>
       <Property LongName="PCSM_to_Prtctd_Ratio.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="starting_request" Model="number_generator" Version="1.0.3" x="496" y="760" z="0">
+    <Component InstanceName="starting_request" Model="number_generator" Version="2.0.0" x="496" y="760" z="0">
       <Output Name="o_float64" LongName="starting_request.o_float64">
         <Property LongName="starting_request.o_float64.fifosize" Type="1">16</Property>
         <Property LongName="starting_request.o_float64.periodic" Type="0">false</Property>
@@ -2188,7 +3007,7 @@
       <Property LongName="starting_request.threaded" Type="0">true</Property>
       <Property LongName="starting_request.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="StrqReqAFtr" Model="Condition" Version="9.0.0" x="528" y="32" z="0">
+    <Component InstanceName="StrqReqAFtr" Model="Condition" Version="10.0.0" x="528" y="32" z="0">
       <Input Name="enable" LongName="StrqReqAFtr.enable">
         <Property LongName="StrqReqAFtr.enable.readerType" Type="1">0</Property>
         <Property LongName="StrqReqAFtr.enable.subsampling" Type="1">1</Property>
@@ -2213,23 +3032,35 @@
         <Property LongName="StrqReqAFtr.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="StrqReqAFtr.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
+      <ReadOnlyProperty LongName="StrqReqAFtr.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="StrqReqAFtr.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="StrqReqAFtr.period" Type="1">100000</Property>
+      <ReadOnlyProperty LongName="StrqReqAFtr.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="StrqReqAFtr.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
       <Property LongName="StrqReqAFtr.condition" Type="3"><![CDATA[enable==1]]></Property>
+      <ReadOnlyProperty LongName="StrqReqAFtr.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="StrqReqAFtr.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
       <Property LongName="StrqReqAFtr.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="StrqReqAFtr.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="StrqReqAFtr.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
       <Property LongName="StrqReqAFtr.expression" Type="3"><![CDATA[6]]></Property>
-      <Property LongName="StrqReqAFtr.expression_false" Type="3"><![CDATA[0]]></Property>
-      <Property LongName="StrqReqAFtr.autoConnect" Type="0">false</Property>
       <Property LongName="StrqReqAFtr.then" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="StrqReqAFtr.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="StrqReqAFtr.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="StrqReqAFtr.expression_false" Type="3"><![CDATA[0]]></Property>
       <Property LongName="StrqReqAFtr.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="StrqReqAFtr.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="StrqReqAFtr.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="StrqReqAFtr.autoConnect" Type="0">false</Property>
       <Property LongName="StrqReqAFtr.preFormat" Type="0">false</Property>
       <Property LongName="StrqReqAFtr.name" Type="3"><![CDATA[]]></Property>
       <Property LongName="StrqReqAFtr.unit" Type="3"><![CDATA[]]></Property>
-      <Property LongName="StrqReqAFtr.period" Type="1">100000</Property>
       <Property LongName="StrqReqAFtr.async_commands" Type="0">true</Property>
-      <Property LongName="StrqReqAFtr.synchroTolerance" Type="1">-1</Property>
+      <ReadOnlyProperty LongName="StrqReqAFtr.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
       <Property LongName="StrqReqAFtr.threaded" Type="0">true</Property>
       <Property LongName="StrqReqAFtr.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="StrqReqSts" Model="Condition" Version="9.0.0" x="528" y="160" z="0">
+    <Component InstanceName="StrqReqSts" Model="Condition" Version="10.0.0" x="528" y="160" z="0">
       <Input Name="enable" LongName="StrqReqSts.enable">
         <Property LongName="StrqReqSts.enable.readerType" Type="1">0</Property>
         <Property LongName="StrqReqSts.enable.subsampling" Type="1">1</Property>
@@ -2254,19 +3085,31 @@
         <Property LongName="StrqReqSts.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="StrqReqSts.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
+      <ReadOnlyProperty LongName="StrqReqSts.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="StrqReqSts.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="StrqReqSts.period" Type="1">100000</Property>
+      <ReadOnlyProperty LongName="StrqReqSts.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="StrqReqSts.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
       <Property LongName="StrqReqSts.condition" Type="3"><![CDATA[enable==1]]></Property>
+      <ReadOnlyProperty LongName="StrqReqSts.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="StrqReqSts.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
       <Property LongName="StrqReqSts.when" Type="4"><![CDATA[4|0|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="StrqReqSts.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="StrqReqSts.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
       <Property LongName="StrqReqSts.expression" Type="3"><![CDATA[1]]></Property>
-      <Property LongName="StrqReqSts.expression_false" Type="3"><![CDATA[2]]></Property>
-      <Property LongName="StrqReqSts.autoConnect" Type="0">false</Property>
       <Property LongName="StrqReqSts.then" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="StrqReqSts.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="StrqReqSts.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="StrqReqSts.expression_false" Type="3"><![CDATA[2]]></Property>
       <Property LongName="StrqReqSts.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="StrqReqSts.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="StrqReqSts.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="StrqReqSts.autoConnect" Type="0">false</Property>
       <Property LongName="StrqReqSts.preFormat" Type="0">false</Property>
       <Property LongName="StrqReqSts.name" Type="3"><![CDATA[]]></Property>
       <Property LongName="StrqReqSts.unit" Type="3"><![CDATA[]]></Property>
-      <Property LongName="StrqReqSts.period" Type="1">100000</Property>
       <Property LongName="StrqReqSts.async_commands" Type="0">true</Property>
-      <Property LongName="StrqReqSts.synchroTolerance" Type="1">-1</Property>
+      <ReadOnlyProperty LongName="StrqReqSts.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
       <Property LongName="StrqReqSts.threaded" Type="0">true</Property>
       <Property LongName="StrqReqSts.priority" Type="1">128</Property>
     </Component>
@@ -2294,7 +3137,7 @@
       <Property LongName="switcher_1.threaded" Type="0">true</Property>
       <Property LongName="switcher_1.priority" Type="1">128</Property>
     </Component>
-    <Component InstanceName="TriggerPCSM" Model="Condition" Version="9.0.0" x="704" y="576" z="0">
+    <Component InstanceName="TriggerPCSM" Model="Condition" Version="10.0.0" x="704" y="576" z="0">
       <Input Name="Count" LongName="TriggerPCSM.Count">
         <Property LongName="TriggerPCSM.Count.readerType" Type="1">0</Property>
         <Property LongName="TriggerPCSM.Count.subsampling" Type="1">1</Property>
@@ -2323,19 +3166,31 @@
         <Property LongName="TriggerPCSM.outputFloat32.periodic" Type="0">false</Property>
         <Property LongName="TriggerPCSM.outputFloat32.subsampling" Type="1">1</Property>
       </Output>
+      <ReadOnlyProperty LongName="TriggerPCSM.execution_time_begin" Type="3" SubType="256"><![CDATA[Execution time]]></ReadOnlyProperty>
+      <Property LongName="TriggerPCSM.synchroTolerance" Type="1">-1</Property>
+      <Property LongName="TriggerPCSM.period" Type="1">1</Property>
+      <ReadOnlyProperty LongName="TriggerPCSM.execution_time_end" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="TriggerPCSM.if_begin" Type="3" SubType="256"><![CDATA[If]]></ReadOnlyProperty>
       <Property LongName="TriggerPCSM.condition" Type="3"><![CDATA[Count>PCSM_to_Prtctd_Ratio]]></Property>
+      <ReadOnlyProperty LongName="TriggerPCSM.if_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="TriggerPCSM.when_begin" Type="3" SubType="256"><![CDATA[Action restriction]]></ReadOnlyProperty>
       <Property LongName="TriggerPCSM.when" Type="4"><![CDATA[4|1|condition is evaluated|condition is true|condition becomes true|condition state changes]]></Property>
+      <ReadOnlyProperty LongName="TriggerPCSM.when_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="TriggerPCSM.then_begin" Type="3" SubType="256"><![CDATA[Then]]></ReadOnlyProperty>
       <Property LongName="TriggerPCSM.expression" Type="3"><![CDATA[1000]]></Property>
-      <Property LongName="TriggerPCSM.expression_false" Type="3"><![CDATA[]]></Property>
-      <Property LongName="TriggerPCSM.autoConnect" Type="0">false</Property>
       <Property LongName="TriggerPCSM.then" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="TriggerPCSM.then_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="TriggerPCSM.else_begin" Type="3" SubType="256"><![CDATA[Else]]></ReadOnlyProperty>
+      <Property LongName="TriggerPCSM.expression_false" Type="3"><![CDATA[]]></Property>
       <Property LongName="TriggerPCSM.else" Type="3"><![CDATA[]]></Property>
+      <ReadOnlyProperty LongName="TriggerPCSM.else_end" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="TriggerPCSM.misc_begin" Type="3" SubType="256"><![CDATA[Miscellaneous]]></ReadOnlyProperty>
+      <Property LongName="TriggerPCSM.autoConnect" Type="0">false</Property>
       <Property LongName="TriggerPCSM.preFormat" Type="0">false</Property>
       <Property LongName="TriggerPCSM.name" Type="3"><![CDATA[]]></Property>
       <Property LongName="TriggerPCSM.unit" Type="3"><![CDATA[]]></Property>
-      <Property LongName="TriggerPCSM.period" Type="1">1</Property>
       <Property LongName="TriggerPCSM.async_commands" Type="0">true</Property>
-      <Property LongName="TriggerPCSM.synchroTolerance" Type="1">-1</Property>
+      <ReadOnlyProperty LongName="TriggerPCSM.misc_end" Type="0" SubType="512">false</ReadOnlyProperty>
       <Property LongName="TriggerPCSM.threaded" Type="0">true</Property>
       <Property LongName="TriggerPCSM.priority" Type="1">128</Property>
     </Component>

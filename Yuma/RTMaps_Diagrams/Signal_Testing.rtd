@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<RTMapsDiagram version="4.8.0" EngineVersion="4.11" xmlns="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram.xsd">
+<RTMapsDiagram version="4.8.0" EngineVersion="4.13" xmlns="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram.xsd">
   <RequiredPackages>
     <File Version="2.4.0"><![CDATA[/opt/rtmaps/packages/rtmaps_can_SocketCAN.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_can_SocketCAN.pck]]></Relative></File>
-    <File Version="6.0.3"><![CDATA[/opt/rtmaps/packages/rtmaps_canfd_processing.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_canfd_processing.pck]]></Relative></File>
+    <File Version="6.0.2"><![CDATA[/opt/rtmaps/packages/rtmaps_canfd_processing.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_canfd_processing.pck]]></Relative></File>
   </RequiredPackages>
   <EngineProperties>
     <Property LongName="Engine.startTimespeed" Type="1">1000</Property>
@@ -26,7 +26,7 @@
   <ClocksManagement>
     <Property LongName="ClocksManagement.activeClock" Type="4"><![CDATA[1|0|RTMaps_standard_clock]]></Property>
   </ClocksManagement>
-  <Component InstanceName="ACC" Model="number_generator" Version="1.0.3" x="144" y="136" z="0">
+  <Component InstanceName="ACC" Model="number_generator" Version="2.0.0" x="144" y="136" z="0">
     <Output LongName="ACC.o_int64" Name="o_int64">
       <Property LongName="ACC.o_int64.subsampling" Type="1">1</Property>
       <Property LongName="ACC.o_int64.fifosize" Type="1">16</Property>
@@ -42,7 +42,7 @@
     <Property LongName="ACC.priority" Type="1">128</Property>
     <Property LongName="ACC.autoStart" Type="0">true</Property>
   </Component>
-  <Component InstanceName="CANFDDecoder_1" Model="CANFDDecoder" Version="3.1.1" x="1200" y="552" z="0">
+  <Component InstanceName="CANFDDecoder_1" Model="CANFDDecoder" Version="3.1.0" x="1200" y="552" z="0">
     <Input LongName="CANFDDecoder_1.input" Name="input">
       <Property LongName="CANFDDecoder_1.input.readerType" Type="1">0</Property>
       <Property LongName="CANFDDecoder_1.input.subsampling" Type="1">1</Property>
@@ -67,7 +67,7 @@
       <Property LongName="CANFDDecoder_1.DrvrMonSysInfo_Prtctd_PDU_DMSDrvrAttnStatCnfdLvlAuth_val.fifosize" Type="1">16</Property>
       <Property LongName="CANFDDecoder_1.DrvrMonSysInfo_Prtctd_PDU_DMSDrvrAttnStatCnfdLvlAuth_val.periodic" Type="0">false</Property>
     </Output>
-    <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
+    <Property LongName="CANFDDecoder_1.database" Type="3" SubType="80"><![CDATA[/home/cecert/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
     <Property LongName="CANFDDecoder_1.show_available" Type="0">false</Property>
     <Property LongName="CANFDDecoder_1.selection" Type="3"><![CDATA[DrvrAttnStatAuth$|DMSDrvrAttnStatCnfdLvlAuth$]]></Property>
     <Property LongName="CANFDDecoder_1.maxNbOfOutputs" Type="1">30</Property>
@@ -97,7 +97,7 @@
       <Property LongName="CANFDEncoder_1.oCANFDFrame.periodic" Type="0">false</Property>
     </Output>
     <Property LongName="CANFDEncoder_1.output_as_uniframe" Type="0">false</Property>
-    <Property LongName="CANFDEncoder_1.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
+    <Property LongName="CANFDEncoder_1.database" Type="3" SubType="80"><![CDATA[/home/cecert/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
     <Property LongName="CANFDEncoder_1.waitForMessageCompletion" Type="0">true</Property>
     <Property LongName="CANFDEncoder_1.show_available" Type="0">false</Property>
     <Property LongName="CANFDEncoder_1.selection" Type="3"><![CDATA[AdpAndCnvntlCruzCtlIndReq|ACCDrSlctdSpd]]></Property>
@@ -123,7 +123,7 @@
       <Property LongName="CANFDEncoder_2.oCANFDFrame.periodic" Type="0">false</Property>
     </Output>
     <Property LongName="CANFDEncoder_2.output_as_uniframe" Type="0">false</Property>
-    <Property LongName="CANFDEncoder_2.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
+    <Property LongName="CANFDEncoder_2.database" Type="3" SubType="80"><![CDATA[/home/cecert/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
     <Property LongName="CANFDEncoder_2.waitForMessageCompletion" Type="0">true</Property>
     <Property LongName="CANFDEncoder_2.show_available" Type="0">false</Property>
     <Property LongName="CANFDEncoder_2.selection" Type="3"><![CDATA[DMSDrwIntnDrvrLvl1ChmEvntStat|DMSDrwIntnDrvrLvl2ChmEvntStat]]></Property>
@@ -149,7 +149,7 @@
       <Property LongName="CANFDEncoder_3.oCANFDFrame.periodic" Type="0">false</Property>
     </Output>
     <Property LongName="CANFDEncoder_3.output_as_uniframe" Type="0">false</Property>
-    <Property LongName="CANFDEncoder_3.database" Type="3" SubType="80"><![CDATA[/home/autera-admin/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
+    <Property LongName="CANFDEncoder_3.database" Type="3" SubType="80"><![CDATA[/home/cecert/github/EcoCAR-CAV/DBC/GM_GB_DWCAN2.dbc]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../../DBC/GM_GB_DWCAN2.dbc]]></Relative></Property>
     <Property LongName="CANFDEncoder_3.waitForMessageCompletion" Type="0">true</Property>
     <Property LongName="CANFDEncoder_3.show_available" Type="0">false</Property>
     <Property LongName="CANFDEncoder_3.selection" Type="3"><![CDATA[Sig7691|Sig7689]]></Property>
@@ -178,7 +178,7 @@
     <Property LongName="CANFrameViewer_1.priority" Type="1">128</Property>
     <Property LongName="CANFrameViewer_1.autoStart" Type="0">true</Property>
   </Component>
-  <Component InstanceName="DataViewer_1" Model="DataViewer" Version="2.0.17" x="1520" y="672" z="0">
+  <Component InstanceName="DataViewer_1" Model="DataViewer" Version="2.1.1" x="1520" y="672" z="0">
     <Input LongName="DataViewer_1.input_0" Name="input_0">
       <Property LongName="DataViewer_1.input_0.readerType" Type="1">4</Property>
       <Property LongName="DataViewer_1.input_0.subsampling" Type="1">1</Property>
@@ -225,7 +225,7 @@
     <Property LongName="DataViewer_1.priority" Type="1">128</Property>
     <Property LongName="DataViewer_1.autoStart" Type="0">true</Property>
   </Component>
-  <Component InstanceName="DMS_haptic" Model="number_generator" Version="1.0.3" x="80" y="664" z="0">
+  <Component InstanceName="DMS_haptic" Model="number_generator" Version="2.0.0" x="80" y="664" z="0">
     <Output LongName="DMS_haptic.o_int64" Name="o_int64">
       <Property LongName="DMS_haptic.o_int64.subsampling" Type="1">1</Property>
       <Property LongName="DMS_haptic.o_int64.fifosize" Type="1">16</Property>
@@ -241,7 +241,7 @@
     <Property LongName="DMS_haptic.priority" Type="1">128</Property>
     <Property LongName="DMS_haptic.autoStart" Type="0">true</Property>
   </Component>
-  <Component InstanceName="DMS_indicator" Model="number_generator" Version="1.0.3" x="184" y="544" z="0">
+  <Component InstanceName="DMS_indicator" Model="number_generator" Version="2.0.0" x="184" y="544" z="0">
     <Output LongName="DMS_indicator.o_int64" Name="o_int64">
       <Property LongName="DMS_indicator.o_int64.subsampling" Type="1">1</Property>
       <Property LongName="DMS_indicator.o_int64.fifosize" Type="1">16</Property>
@@ -257,7 +257,7 @@
     <Property LongName="DMS_indicator.priority" Type="1">128</Property>
     <Property LongName="DMS_indicator.autoStart" Type="0">true</Property>
   </Component>
-  <Component InstanceName="DMS_indicator_1" Model="number_generator" Version="1.0.3" x="288" y="792" z="0">
+  <Component InstanceName="DMS_indicator_1" Model="number_generator" Version="2.0.0" x="288" y="792" z="0">
     <Output LongName="DMS_indicator_1.o_int64" Name="o_int64">
       <Property LongName="DMS_indicator_1.o_int64.subsampling" Type="1">1</Property>
       <Property LongName="DMS_indicator_1.o_int64.fifosize" Type="1">16</Property>
@@ -273,7 +273,7 @@
     <Property LongName="DMS_indicator_1.priority" Type="1">128</Property>
     <Property LongName="DMS_indicator_1.autoStart" Type="0">false</Property>
   </Component>
-  <Component InstanceName="DMS_indicator_2" Model="number_generator" Version="1.0.3" x="208" y="656" z="0">
+  <Component InstanceName="DMS_indicator_2" Model="number_generator" Version="2.0.0" x="208" y="656" z="0">
     <Output LongName="DMS_indicator_2.o_int64" Name="o_int64">
       <Property LongName="DMS_indicator_2.o_int64.subsampling" Type="1">1</Property>
       <Property LongName="DMS_indicator_2.o_int64.fifosize" Type="1">16</Property>
@@ -289,7 +289,7 @@
     <Property LongName="DMS_indicator_2.priority" Type="1">128</Property>
     <Property LongName="DMS_indicator_2.autoStart" Type="0">true</Property>
   </Component>
-  <Component InstanceName="LCC" Model="number_generator" Version="1.0.3" x="136" y="880" z="0">
+  <Component InstanceName="LCC" Model="number_generator" Version="2.0.0" x="136" y="880" z="0">
     <Output LongName="LCC.o_int64" Name="o_int64">
       <Property LongName="LCC.o_int64.subsampling" Type="1">1</Property>
       <Property LongName="LCC.o_int64.fifosize" Type="1">16</Property>
@@ -330,7 +330,7 @@
     <Property LongName="multiplexer_1.priority" Type="1">128</Property>
     <Property LongName="multiplexer_1.autoStart" Type="0">true</Property>
   </Component>
-  <Component InstanceName="SetSpeed" Model="number_generator" Version="1.0.3" x="136" y="256" z="0">
+  <Component InstanceName="SetSpeed" Model="number_generator" Version="2.0.0" x="136" y="256" z="0">
     <Output LongName="SetSpeed.o_float64" Name="o_float64">
       <Property LongName="SetSpeed.o_float64.subsampling" Type="1">1</Property>
       <Property LongName="SetSpeed.o_float64.fifosize" Type="1">16</Property>
@@ -346,7 +346,7 @@
     <Property LongName="SetSpeed.priority" Type="1">128</Property>
     <Property LongName="SetSpeed.autoStart" Type="0">true</Property>
   </Component>
-  <Component InstanceName="SetSpeedOn" Model="number_generator" Version="1.0.3" x="136" y="384" z="0">
+  <Component InstanceName="SetSpeedOn" Model="number_generator" Version="2.0.0" x="136" y="384" z="0">
     <Input LongName="SetSpeedOn.i_trigger" Name="i_trigger">
       <Property LongName="SetSpeedOn.i_trigger.readerType" Type="1">0</Property>
       <Property LongName="SetSpeedOn.i_trigger.subsampling" Type="1">1</Property>
@@ -380,7 +380,7 @@
     <Property LongName="socketcan2_2.can_bridge_package" Type="3" SubType="80"><![CDATA[]]></Property>
     <Property LongName="socketcan2_2.can_bridge_channel" Type="3"><![CDATA[]]></Property>
     <Property LongName="socketcan2_2.p_interface" Type="3"><![CDATA[can1]]></Property>
-    <ReadOnlyProperty LongName="socketcan2_2.p_interface_index" Type="3"><![CDATA[12]]></ReadOnlyProperty>
+    <ReadOnlyProperty LongName="socketcan2_2.p_interface_index" Type="3"><![CDATA[6]]></ReadOnlyProperty>
     <ReadOnlyProperty LongName="socketcan2_2.p_subsection_begin_rx" Type="3" SubType="256"><![CDATA[RX]]></ReadOnlyProperty>
     <Property LongName="socketcan2_2.p_enable_rx" Type="0">true</Property>
     <Property LongName="socketcan2_2.p_rx_mode" Type="4"><![CDATA[2|0|Polling|Event-Based]]></Property>
@@ -426,6 +426,9 @@
     <ComponentBox InstanceName="APAStsFrameViewer_1" reversed="false">
       <Description/>
     </ComponentBox>
+    <ComponentBox InstanceName="bypass_1" reversed="false">
+      <Description/>
+    </ComponentBox>
     <ComponentBox InstanceName="CANFDMux_1_1" reversed="false">
       <Description/>
     </ComponentBox>
@@ -459,10 +462,37 @@
     <ComponentBox InstanceName="DTCRequestFramesGenerator_1" reversed="false">
       <Description/>
     </ComponentBox>
+    <ComponentBox InstanceName="hands_off_wheel_true_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="if_recv_1" reversed="false">
+      <Description/>
+    </ComponentBox>
     <ComponentBox InstanceName="LCC_1" reversed="false">
       <Description/>
     </ComponentBox>
+    <ComponentBox InstanceName="number_generator_2_2" reversed="false">
+      <Description/>
+    </ComponentBox>
     <ComponentBox InstanceName="number_generator_3_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="numbers_converter_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="numbers_converter_1_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="output1_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="PCSM_to_Prtctd_Ratio_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="simple_button_period_output_1_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="simple_button_period_output_1_2" reversed="false">
       <Description/>
     </ComponentBox>
     <ComponentBox InstanceName="socketcan2_1_1" reversed="false">
@@ -475,6 +505,12 @@
       <Description/>
     </ComponentBox>
     <ComponentBox InstanceName="StrgReqAngVal_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="StrqReqAFtr_1" reversed="false">
+      <Description/>
+    </ComponentBox>
+    <ComponentBox InstanceName="TriggerPCSM_1" reversed="false">
       <Description/>
     </ComponentBox>
     <ConnectionShape InstanceName="ActvSftyOprtrCrtclNtfns_1.ARCTrigger" color="0"/>
@@ -572,6 +608,18 @@
     <ConnectionShape InstanceName="AuthSrlDat160FrameViewer.input" color="0"/>
     <ConnectionShape InstanceName="AuthSrlDat160FrameViewer.input0" color="0"/>
     <ConnectionShape InstanceName="AuthSrlDat160FrameViewer_1.input0" color="0"/>
+    <ConnectionShape InstanceName="AuthSrlDat34_1.ARCTrigger" color="0"/>
+    <ConnectionShape InstanceName="AuthSrlDat34_1.Filler" color="0"/>
+    <ConnectionShape InstanceName="AuthSrlDat34_1.LnCntrCtlIndReqAuth" color="0"/>
+    <ConnectionShape InstanceName="AuthSrlDat34_1.LnCntrVehStopdAuth" color="0"/>
+    <ConnectionShape InstanceName="AuthSrlDat34_1.LnCntrWrnExtdIndReqAuth" color="0"/>
+    <ConnectionShape InstanceName="AuthSrlDat34_1.LnFllwFltIndcdAtBrkEnAuth" color="0"/>
+    <ConnectionShape InstanceName="AuthSrlDat34_1.LnFllwgGenChEvntStatAuth" color="0"/>
+    <ConnectionShape InstanceName="AuthSrlDat34_1.LnFllwgLHSChEvntStatAuth" color="0"/>
+    <ConnectionShape InstanceName="AuthSrlDat34_1.LnFllwgRHSChEvntStatAuth" color="0"/>
+    <ConnectionShape InstanceName="AuthSrlDat34_1.SetAntireplayCount" color="0"/>
+    <ConnectionShape InstanceName="AuthSrlDat34_1.SrrndVsnRLSModeCmdAuth" color="0"/>
+    <ConnectionShape InstanceName="AuthSrlDat34_1.TriggerPCSM" color="0"/>
     <ConnectionShape InstanceName="AuthSrlDat35_1.ACCActvAuth" color="0"/>
     <ConnectionShape InstanceName="AuthSrlDat35_1.ARCTrigger" color="0"/>
     <ConnectionShape InstanceName="AuthSrlDat35_1.ClsnImntBrkgAxlTrqRqActvAuth" color="0"/>
@@ -601,6 +649,8 @@
     <ConnectionShape InstanceName="autosar_pdu_struct_merger_1.i_AECU44SP_MAC" color="0"/>
     <ConnectionShape InstanceName="autosar_pdu_to_frame_1.i_pdu" color="0"/>
     <ConnectionShape InstanceName="ByteFlip_1.In" color="0"/>
+    <ConnectionShape InstanceName="Calc_1.PCSM" color="0"/>
+    <ConnectionShape InstanceName="Calc_1.signal" color="0"/>
     <ConnectionShape InstanceName="can_filter_1.can_frames_in" color="0"/>
     <ConnectionShape InstanceName="CANDecoder_1.input" color="0"/>
     <ConnectionShape InstanceName="CANDecoder_6.input" color="0"/>
@@ -627,6 +677,8 @@
     <ConnectionShape InstanceName="CANFDEncoder_1.PDU_2078_AdpAndCnvntlCruzCtlIndReq" color="0"/>
     <ConnectionShape InstanceName="CANFDEncoder_1.PDU_2157_ACCDrSlctdSpd" color="0"/>
     <ConnectionShape InstanceName="CANFDEncoder_1.PDU_2157_ACCDrSlctdSpdIndOn" color="0"/>
+    <ConnectionShape InstanceName="CANFDEncoder_1.PDU_2258_DMSDrwIntnDrvrLvl1ChmEvntStat" color="0"/>
+    <ConnectionShape InstanceName="CANFDEncoder_1.PDU_2258_DMSDrwIntnDrvrLvl2ChmEvntStat" color="0"/>
     <ConnectionShape InstanceName="CANFDEncoder_1_1.APASts_PCSM_PDU_AE44Sts_PCSM" color="0"/>
     <ConnectionShape InstanceName="CANFDEncoder_2.PDU_2258_DMSDrwIntnDrvrLvl1ChmEvntStat" color="0"/>
     <ConnectionShape InstanceName="CANFDEncoder_2.PDU_2258_DMSDrwIntnDrvrLvl2ChmEvntStat" color="0"/>
@@ -656,6 +708,9 @@
     <ConnectionShape InstanceName="CANMux_1.oCAN3" color="0"/>
     <ConnectionShape InstanceName="CANMux_1.oCAN4" color="0"/>
     <ConnectionShape InstanceName="CANMux_1.oCAN5" color="0"/>
+    <ConnectionShape InstanceName="Chime_level_1.state" color="0"/>
+    <ConnectionShape InstanceName="Chime_level_2.cav_lock" color="0"/>
+    <ConnectionShape InstanceName="Chime_level_2.state" color="0"/>
     <ConnectionShape InstanceName="Condition_1.a" color="0"/>
     <ConnectionShape InstanceName="Condition_1.button" color="0"/>
     <ConnectionShape InstanceName="Condition_1.generate" color="0"/>
@@ -665,6 +720,7 @@
     <ConnectionShape InstanceName="Condition_3.speed_limit" color="0"/>
     <ConnectionShape InstanceName="convert_to_int32_1.input" color="0"/>
     <ConnectionShape InstanceName="counter_1.to_count" color="0"/>
+    <ConnectionShape InstanceName="counter_2.to_count" color="0"/>
     <ConnectionShape InstanceName="DataViewer_1.input_0" color="0"/>
     <ConnectionShape InstanceName="DataViewer_1.input_1" color="0"/>
     <ConnectionShape InstanceName="DataViewer_1.input_10" color="0"/>
@@ -678,6 +734,8 @@
     <ConnectionShape InstanceName="DataViewer_1.input_7" color="0"/>
     <ConnectionShape InstanceName="DataViewer_1.input_8" color="0"/>
     <ConnectionShape InstanceName="DataViewer_1.input_9" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_2.input_0" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_2.input_1" color="0"/>
     <ConnectionShape InstanceName="DataViewer_3.input_0" color="0"/>
     <ConnectionShape InstanceName="Devectorizer_1_1.iVector" color="0"/>
     <ConnectionShape InstanceName="Devectorizer_2_1.iVector" color="0"/>
@@ -695,6 +753,7 @@
     <ConnectionShape InstanceName="DIDRequest_3.ContRequest" color="0"/>
     <ConnectionShape InstanceName="DIDRequest_3.TriggerRequest" color="0"/>
     <ConnectionShape InstanceName="DIDRequest_ucr_1.ContRequest" color="0"/>
+    <ConnectionShape InstanceName="DMS_State.state" color="0"/>
     <ConnectionShape InstanceName="enable.i_trigger" color="0"/>
     <ConnectionShape InstanceName="enable_1.i_trigger" color="0"/>
     <ConnectionShape InstanceName="enable_1_1.i_trigger" color="0"/>
@@ -723,7 +782,14 @@
     <ConnectionShape InstanceName="numbers_converter_2.input" color="0"/>
     <ConnectionShape InstanceName="Oscilloscope_5.inputA" color="0"/>
     <ConnectionShape InstanceName="Oscilloscope_5.inputB" color="0"/>
+    <ConnectionShape InstanceName="PythonBridge_1.dms_confidence" color="0"/>
+    <ConnectionShape InstanceName="PythonBridge_1.dms_gaze_status" color="0"/>
+    <ConnectionShape InstanceName="PythonBridge_1.dms_requested" color="0"/>
+    <ConnectionShape InstanceName="PythonBridge_1.hands_off_wheel" color="0"/>
     <ConnectionShape InstanceName="PythonBridge_1.in" color="0"/>
+    <ConnectionShape InstanceName="PythonBridge_1.regen_braking" color="0"/>
+    <ConnectionShape InstanceName="PythonBridge_1.ress_soc" color="0"/>
+    <ConnectionShape InstanceName="PythonBridge_1.twelve_volt_switch" color="0"/>
     <ConnectionShape InstanceName="RecFile_1.can_filter_1.can_frames_out.input" color="0"/>
     <ConnectionShape InstanceName="RecFile_1.CANMux_1.oCAN.input" color="0"/>
     <ConnectionShape InstanceName="RecFile_1.DIDDecoder_1.ContRequest.input" color="0"/>
@@ -809,6 +875,25 @@
     <ConnectionShape InstanceName="send_brake_acceleration_command_1::DIDDecoder.ReponseFrames" color="0"/>
     <ConnectionShape InstanceName="send_brake_acceleration_command_1::DIDRequest.ContRequest" color="0"/>
     <ConnectionShape InstanceName="send_brake_acceleration_command_1::DIDRequest.TriggerRequest" color="0"/>
+    <ConnectionShape InstanceName="send_lane_cenntering_indication_1::AuthSrlDat34_1_1.ARCTrigger" color="0"/>
+    <ConnectionShape InstanceName="send_lane_cenntering_indication_1::AuthSrlDat34_1_1.Filler" color="0"/>
+    <ConnectionShape InstanceName="send_lane_cenntering_indication_1::AuthSrlDat34_1_1.LnCntrCtlIndReqAuth" color="0"/>
+    <ConnectionShape InstanceName="send_lane_cenntering_indication_1::AuthSrlDat34_1_1.LnCntrVehStopdAuth" color="0"/>
+    <ConnectionShape InstanceName="send_lane_cenntering_indication_1::AuthSrlDat34_1_1.LnCntrWrnExtdIndReqAuth" color="0"/>
+    <ConnectionShape InstanceName="send_lane_cenntering_indication_1::AuthSrlDat34_1_1.LnFllwFltIndcdAtBrkEnAuth" color="0"/>
+    <ConnectionShape InstanceName="send_lane_cenntering_indication_1::AuthSrlDat34_1_1.LnFllwgGenChEvntStatAuth" color="0"/>
+    <ConnectionShape InstanceName="send_lane_cenntering_indication_1::AuthSrlDat34_1_1.LnFllwgLHSChEvntStatAuth" color="0"/>
+    <ConnectionShape InstanceName="send_lane_cenntering_indication_1::AuthSrlDat34_1_1.LnFllwgRHSChEvntStatAuth" color="0"/>
+    <ConnectionShape InstanceName="send_lane_cenntering_indication_1::AuthSrlDat34_1_1.SetAntireplayCount" color="0"/>
+    <ConnectionShape InstanceName="send_lane_cenntering_indication_1::AuthSrlDat34_1_1.SrrndVsnRLSModeCmdAuth" color="0"/>
+    <ConnectionShape InstanceName="send_lane_cenntering_indication_1::AuthSrlDat34_1_1.TriggerPCSM" color="0"/>
+    <ConnectionShape InstanceName="send_lane_cenntering_indication_1::CANFDMux_1_1.oCANFD0" color="0"/>
+    <ConnectionShape InstanceName="send_lane_cenntering_indication_1::CANFDMux_1_1.oCANFD1" color="0"/>
+    <ConnectionShape InstanceName="send_lane_cenntering_indication_1::DIDDecoder_1_1.ReponseFrames" color="0"/>
+    <ConnectionShape InstanceName="send_lane_cenntering_indication_1::DIDRequest.ContRequest" color="0"/>
+    <ConnectionShape InstanceName="send_lane_cenntering_indication_1::DIDRequest.TriggerRequest" color="0"/>
+    <ConnectionShape InstanceName="send_lane_cenntering_indication_1::DIDRequest_1_1.ContRequest" color="0"/>
+    <ConnectionShape InstanceName="send_lane_cenntering_indication_1::DIDRequest_1_1.TriggerRequest" color="0"/>
     <ConnectionShape InstanceName="send_steering_torque_command_1.count_trigger" color="0"/>
     <ConnectionShape InstanceName="send_steering_torque_command_1.enable" color="0"/>
     <ConnectionShape InstanceName="send_steering_torque_command_1.torque" color="0"/>

@@ -103,28 +103,28 @@
   </Entry>
   <Entry>
     <Name>Intersection_1_Lane_1_Node_3_delta_Lon</Name>
-    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[1]/nodeList/nodes/NodeXY[2]/delta/node-LatLon/lon</Xpath>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[1]/nodeList/nodes/NodeXY[3]/delta/node-LatLon/lon</Xpath>
     <OutputBehavior>Number</OutputBehavior>
     <MaxLength></MaxLength>
     <Invalid>-1</Invalid>
   </Entry>
   <Entry>
     <Name>Intersection_1_Lane_1_Node_3_delta_Lat</Name>
-    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[1]/nodeList/nodes/NodeXY[2]/delta/node-LatLon/lat</Xpath>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[1]/nodeList/nodes/NodeXY[3]/delta/node-LatLon/lat</Xpath>
     <OutputBehavior>Number</OutputBehavior>
     <MaxLength></MaxLength>
     <Invalid>-1</Invalid>
   </Entry>
   <Entry>
     <Name>Intersection_1_Lane_1_Node_4_delta_Lon</Name>
-    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[1]/nodeList/nodes/NodeXY[2]/delta/node-LatLon/lon</Xpath>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[1]/nodeList/nodes/NodeXY[4]/delta/node-LatLon/lon</Xpath>
     <OutputBehavior>Number</OutputBehavior>
     <MaxLength></MaxLength>
     <Invalid>-1</Invalid>
   </Entry>
   <Entry>
     <Name>Intersection_1_Lane_1_Node_4_delta_Lat</Name>
-    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[1]/nodeList/nodes/NodeXY[2]/delta/node-LatLon/lat</Xpath>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[1]/nodeList/nodes/NodeXY[4]/delta/node-LatLon/lat</Xpath>
     <OutputBehavior>Number</OutputBehavior>
     <MaxLength></MaxLength>
     <Invalid>-1</Invalid>
@@ -167,42 +167,354 @@
   </Entry>
   <Entry>
     <Name>Intersection_1_Lane_2_Node_2_delta_Lon</Name>
-    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[2]/nodeList/nodes/NodeXY[1]/delta/node-LatLon/lon</Xpath>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[2]/nodeList/nodes/NodeXY[2]/delta/node-LatLon/lon</Xpath>
     <OutputBehavior>Number</OutputBehavior>
     <MaxLength></MaxLength>
     <Invalid>-1</Invalid>
   </Entry>
   <Entry>
     <Name>Intersection_1_Lane_2_Node_2_delta_Lat</Name>
-    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[2]/nodeList/nodes/NodeXY[1]/delta/node-LatLon/lat</Xpath>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[2]/nodeList/nodes/NodeXY[2]/delta/node-LatLon/lat</Xpath>
     <OutputBehavior>Number</OutputBehavior>
     <MaxLength></MaxLength>
     <Invalid>-1</Invalid>
   </Entry>
   <Entry>
     <Name>Intersection_1_Lane_2_Node_3_delta_Lon</Name>
-    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[2]/nodeList/nodes/NodeXY[1]/delta/node-LatLon/lon</Xpath>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[2]/nodeList/nodes/NodeXY[3]/delta/node-LatLon/lon</Xpath>
     <OutputBehavior>Number</OutputBehavior>
     <MaxLength></MaxLength>
     <Invalid>-1</Invalid>
   </Entry>
   <Entry>
     <Name>Intersection_1_Lane_2_Node_3_delta_Lat</Name>
-    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[2]/nodeList/nodes/NodeXY[1]/delta/node-LatLon/lat</Xpath>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[2]/nodeList/nodes/NodeXY[3]/delta/node-LatLon/lat</Xpath>
     <OutputBehavior>Number</OutputBehavior>
     <MaxLength></MaxLength>
     <Invalid>-1</Invalid>
   </Entry>
   <Entry>
     <Name>Intersection_1_Lane_2_Node_4_delta_Lon</Name>
-    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[2]/nodeList/nodes/NodeXY[1]/delta/node-LatLon/lon</Xpath>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[2]/nodeList/nodes/NodeXY[4]/delta/node-LatLon/lon</Xpath>
     <OutputBehavior>Number</OutputBehavior>
     <MaxLength></MaxLength>
     <Invalid>-1</Invalid>
   </Entry>
   <Entry>
     <Name>Intersection_1_Lane_2_Node_4_delta_Lat</Name>
-    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[2]/nodeList/nodes/NodeXY[1]/delta/node-LatLon/lat</Xpath>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[2]/nodeList/nodes/NodeXY[4]/delta/node-LatLon/lat</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <!-- Lane 3 -->
+  <Entry>
+    <Name>Intersection_1_Lane_3_ID</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[3]/laneID</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_3_directionalUse</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[3]/laneAttributes/directionalUse</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_3_num_nodes</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[3]/nodeList/nodes</Xpath>
+    <OutputBehavior>Count</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_3_Node_1_delta_Lon</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[3]/nodeList/nodes/NodeXY[1]/delta/node-LatLon/lon</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_3_Node_1_delta_Lat</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[3]/nodeList/nodes/NodeXY[1]/delta/node-LatLon/lat</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_3_Node_2_delta_Lon</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[3]/nodeList/nodes/NodeXY[2]/delta/node-LatLon/lon</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_3_Node_2_delta_Lat</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[3]/nodeList/nodes/NodeXY[2]/delta/node-LatLon/lat</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_3_Node_3_delta_Lon</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[3]/nodeList/nodes/NodeXY[3]/delta/node-LatLon/lon</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_3_Node_3_delta_Lat</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[3]/nodeList/nodes/NodeXY[3]/delta/node-LatLon/lat</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_3_Node_4_delta_Lon</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[3]/nodeList/nodes/NodeXY[4]/delta/node-LatLon/lon</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_3_Node_4_delta_Lat</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[3]/nodeList/nodes/NodeXY[4]/delta/node-LatLon/lat</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <!-- Lane 4 -->
+  <Entry>
+    <Name>Intersection_1_Lane_4_ID</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[4]/laneID</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_4_directionalUse</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[4]/laneAttributes/directionalUse</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_4_num_nodes</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[4]/nodeList/nodes</Xpath>
+    <OutputBehavior>Count</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_4_Node_1_delta_Lon</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[4]/nodeList/nodes/NodeXY[1]/delta/node-LatLon/lon</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_4_Node_1_delta_Lat</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[4]/nodeList/nodes/NodeXY[1]/delta/node-LatLon/lat</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_4_Node_2_delta_Lon</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[4]/nodeList/nodes/NodeXY[2]/delta/node-LatLon/lon</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_4_Node_2_delta_Lat</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[4]/nodeList/nodes/NodeXY[2]/delta/node-LatLon/lat</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_4_Node_3_delta_Lon</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[4]/nodeList/nodes/NodeXY[3]/delta/node-LatLon/lon</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_4_Node_3_delta_Lat</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[4]/nodeList/nodes/NodeXY[3]/delta/node-LatLon/lat</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_4_Node_4_delta_Lon</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[4]/nodeList/nodes/NodeXY[4]/delta/node-LatLon/lon</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_4_Node_4_delta_Lat</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[4]/nodeList/nodes/NodeXY[4]/delta/node-LatLon/lat</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <!-- Lane 5 -->
+  <Entry>
+    <Name>Intersection_1_Lane_5_ID</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[5]/laneID</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_5_directionalUse</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[5]/laneAttributes/directionalUse</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_5_num_nodes</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[5]/nodeList/nodes</Xpath>
+    <OutputBehavior>Count</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_5_Node_1_delta_Lon</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[5]/nodeList/nodes/NodeXY[1]/delta/node-LatLon/lon</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_5_Node_1_delta_Lat</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[5]/nodeList/nodes/NodeXY[1]/delta/node-LatLon/lat</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_5_Node_2_delta_Lon</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[5]/nodeList/nodes/NodeXY[2]/delta/node-LatLon/lon</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_5_Node_2_delta_Lat</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[5]/nodeList/nodes/NodeXY[2]/delta/node-LatLon/lat</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_5_Node_3_delta_Lon</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[5]/nodeList/nodes/NodeXY[3]/delta/node-LatLon/lon</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_5_Node_3_delta_Lat</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[5]/nodeList/nodes/NodeXY[3]/delta/node-LatLon/lat</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_5_Node_4_delta_Lon</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[5]/nodeList/nodes/NodeXY[4]/delta/node-LatLon/lon</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_5_Node_4_delta_Lat</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[5]/nodeList/nodes/NodeXY[4]/delta/node-LatLon/lat</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <!-- Lane 6 -->
+  <Entry>
+    <Name>Intersection_1_Lane_6_ID</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[6]/laneID</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_6_directionalUse</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[6]/laneAttributes/directionalUse</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_6_num_nodes</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[6]/nodeList/nodes</Xpath>
+    <OutputBehavior>Count</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_6_Node_1_delta_Lon</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[6]/nodeList/nodes/NodeXY[1]/delta/node-LatLon/lon</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_6_Node_1_delta_Lat</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[6]/nodeList/nodes/NodeXY[1]/delta/node-LatLon/lat</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_6_Node_2_delta_Lon</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[6]/nodeList/nodes/NodeXY[2]/delta/node-LatLon/lon</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_6_Node_2_delta_Lat</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[6]/nodeList/nodes/NodeXY[2]/delta/node-LatLon/lat</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_6_Node_3_delta_Lon</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[6]/nodeList/nodes/NodeXY[3]/delta/node-LatLon/lon</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_6_Node_3_delta_Lat</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[6]/nodeList/nodes/NodeXY[3]/delta/node-LatLon/lat</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_6_Node_4_delta_Lon</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[6]/nodeList/nodes/NodeXY[4]/delta/node-LatLon/lon</Xpath>
+    <OutputBehavior>Number</OutputBehavior>
+    <MaxLength></MaxLength>
+    <Invalid>-1</Invalid>
+  </Entry>
+  <Entry>
+    <Name>Intersection_1_Lane_6_Node_4_delta_Lat</Name>
+    <Xpath>/MapData/intersections/IntersectionGeometry[1]/laneSet/GenericLane[6]/nodeList/nodes/NodeXY[4]/delta/node-LatLon/lat</Xpath>
     <OutputBehavior>Number</OutputBehavior>
     <MaxLength></MaxLength>
     <Invalid>-1</Invalid>

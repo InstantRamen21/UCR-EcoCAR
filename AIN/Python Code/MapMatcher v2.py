@@ -3,6 +3,7 @@ import rtmaps.types
 from rtmaps.base_component import BaseComponent  # Base class
 import math
 from shapely.geometry import LineString, Point
+from typing import List
 
 # Constants for conversion
 METERS_PER_DEGREE_LAT = 111320.0
@@ -58,6 +59,46 @@ class rtmaps_python(BaseComponent):
         self.add_input("Intersection_1_Lane_2_Node_3_delta_lat", rtmaps.types.FLOAT64)
         self.add_input("Intersection_1_Lane_2_Node_4_delta_lon", rtmaps.types.FLOAT64)
         self.add_input("Intersection_1_Lane_2_Node_4_delta_lat", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_3_ID", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_3_directionalUse", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_3_Node_1_delta_lon", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_3_Node_1_delta_lat", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_3_Node_2_delta_lon", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_3_Node_2_delta_lat", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_3_Node_3_delta_lon", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_3_Node_3_delta_lat", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_3_Node_4_delta_lon", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_3_Node_4_delta_lat", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_4_ID", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_4_directionalUse", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_4_Node_1_delta_lon", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_4_Node_1_delta_lat", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_4_Node_2_delta_lon", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_4_Node_2_delta_lat", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_4_Node_3_delta_lon", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_4_Node_3_delta_lat", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_4_Node_4_delta_lon", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_4_Node_4_delta_lat", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_5_ID", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_5_directionalUse", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_5_Node_1_delta_lon", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_5_Node_1_delta_lat", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_5_Node_2_delta_lon", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_5_Node_2_delta_lat", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_5_Node_3_delta_lon", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_5_Node_3_delta_lat", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_5_Node_4_delta_lon", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_5_Node_4_delta_lat", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_6_ID", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_6_directionalUse", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_6_Node_1_delta_lon", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_6_Node_1_delta_lat", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_6_Node_2_delta_lon", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_6_Node_2_delta_lat", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_6_Node_3_delta_lon", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_6_Node_3_delta_lat", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_6_Node_4_delta_lon", rtmaps.types.FLOAT64)
+        self.add_input("Intersection_1_Lane_6_Node_4_delta_lat", rtmaps.types.FLOAT64)
         
 
         # Output: Distance-to-arrival from current GPS position to the end node (meters)
@@ -76,6 +117,7 @@ class rtmaps_python(BaseComponent):
         self.isFirst: bool = True
         self.stopbar: bool = False
         self.gps_heading = 0.0
+        self.lateral_dist = float('inf')
 
     def Core(self):
         """
@@ -94,6 +136,7 @@ class rtmaps_python(BaseComponent):
         if self.intersections is None:
             self.intersections = {}
             self.store_intersection_data()
+            print(self.intersections)
         
         intersection_ID = self.inputs["intersectionID_MapData"].ioelt.data
         if intersection_ID not in self.intersections:
@@ -120,26 +163,26 @@ class rtmaps_python(BaseComponent):
 
                 # Create the road geometry
                 line = LineString(node_list)
-                valid_line = LineString([
-                    (-117.3396957, 33.9757438),   # first node (stopbar)
-                    (-117.3392957, 33.9757438),
-                    (-117.3390196, 33.9757416),
-                    (-117.3386457, 33.9757505)    # last node
-                ])
+                lateral_distance = line.distance(Point(longitude_gps, latitude_gps))
+                #print(f"land id: {lane["lane_id"]}, {lateral_distance}")
 
-                matched_link = self.map_matcher(gps_point, {"geometry": valid_line})
+                matched_link = self.map_matcher(gps_point, line)
                 if matched_link is None:
                     continue  # Heading mismatch
                 
-                dta = self.calculate_distance_to_arrival(valid_line, gps_point)
+                dta = self.calculate_distance_to_arrival(line, gps_point)
+                #print(f"lane id: {lane["lane_id"]}, {dta}")
 
                 if dta > DISTANCE_THRESHOLD_POS:
                     continue
                 if dta < DISTANCE_THRESHOLD_NEV:                   
                     continue
 
-                if dta < min_distance: 
-                    min_distance = dta               
+
+                # Update best_match if it's the closest and within valid distance range
+                if dta < min_distance or (dta == min_distance and lateral_distance < self.best_lateral_dist):
+                    min_distance = dta
+                    self.best_lateral_dist = lateral_distance
                     best_match = {
                         "intersection_id": intersection_id,
                         "lane_id": lane["lane_id"],
@@ -264,7 +307,7 @@ class rtmaps_python(BaseComponent):
             gps_heading = self.calculatePointsHeading(self.previousPoint, gps_point)
             if not any(self.headingFilter(segment, gps_heading, threshold=30) for segment in segments):
                 # Debug: log heading mismatch
-                print(f"Heading filter dropped point: segment GPS heading {gps_heading:.2f}° not within threshold of link heading.")
+                #print(f"Heading filter dropped point: segment GPS heading {gps_heading:.2f}° not within threshold of link heading.")
                 return None
             self.gps_heading = gps_heading
 
@@ -301,6 +344,7 @@ class rtmaps_python(BaseComponent):
         link_heading = self.calculatePointsHeading({"lat": y0, "lon": x0}, {"lat": y1, "lon": x1})
         # Compute minimal angular difference.
         diff = min(abs(link_heading - GPSHeading), 360 - abs(link_heading - GPSHeading))
+        #print(diff)
         return diff <= threshold
 
     def calculate_distance_to_arrival(self, line: dict, current_gps_point: dict) -> float:
@@ -329,6 +373,8 @@ class rtmaps_python(BaseComponent):
         
         # Calculate direct distance to stopbar
         direct_distance = gps_pt.distance(stopbar_pt) * meters_per_degree
+
+        #print(f"start_pt: {gps_pt} end_pt: {stopbar_pt}")
         
         # Get the distance along the line to the projected point
         distance_along_line = line.project(gps_pt) * meters_per_degree - STOPBAR_OFFSET
@@ -374,7 +420,7 @@ class rtmaps_python(BaseComponent):
         while True:
             try:
                 lane_id_input = f"Intersection_1_Lane_{lane_num}_ID"
-                if self.inputs[lane_id_input].ioelt is None:
+                if self.inputs[lane_id_input].ioelt.data == -1.0:
                     break
 
                 LaneID = self.inputs[lane_id_input].ioelt.data
@@ -412,6 +458,7 @@ class rtmaps_python(BaseComponent):
         """
         # Get the stopbar point (first node)
         stopbar_pt = Point(line.coords[0])
+        #print(f"stop bar : {stopbar_pt}")
         
         # Create a point threshold_distance meters back along the line
         # First, project the stopbar point onto the line to get its position
@@ -429,7 +476,7 @@ class rtmaps_python(BaseComponent):
         
         return threshold_pt
     
-    def split_to_segments(self,line: dict):
+    def split_to_segments(self,line: dict) -> List[LineString]:
         """
         Splits a LineString into multiple 2-point LineStrings.
 
@@ -439,7 +486,7 @@ class rtmaps_python(BaseComponent):
         Returns:
             List[LineString]: A list of 2-point LineStrings
         """
-        line=list(line["geometry"].coords)
+        line=list(line.coords)
         segments = []
         for i in range(len(line) - 1):
             segment = LineString([line[i], line[i+1]])

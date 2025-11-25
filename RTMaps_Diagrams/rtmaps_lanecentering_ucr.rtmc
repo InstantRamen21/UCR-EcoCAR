@@ -1,0 +1,863 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MacroPackage version="4.8.0" PackageVersion="" xmlns="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram.xsd http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram_RTBoardView.xsd">
+  <RequiredPackages>
+    <File><![CDATA[/opt/rtmaps/packages/rtmaps_custom_data/rtmaps_custom_data.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_custom_data/rtmaps_custom_data.pck]]></Relative></File>
+    <File><![CDATA[/opt/rtmaps/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]><Relative><![CDATA[%RTMAPS_INSTDIR%/packages/rtmaps_python_bridge/rtmaps_python_bridge.pck]]></Relative></File>
+  </RequiredPackages>
+  <RequiredMacroPackages/>
+  <MacroComponentModel Model="lanecentering" Version="">
+    <Component InstanceName="PythonBridge_1_1_1_1" Model="PythonBridge" Version="4.5.0" x="288" y="280" z="0">
+      <Input Name="FCODP_FVLB" LongName="PythonBridge_1_1_1_1.FCODP_FVLB">
+        <Property LongName="PythonBridge_1_1_1_1.FCODP_FVLB.readerType" Type="1">0</Property>
+        <Property LongName="PythonBridge_1_1_1_1.FCODP_FVLB.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="speed_signal" LongName="PythonBridge_1_1_1_1.speed_signal">
+        <Property LongName="PythonBridge_1_1_1_1.speed_signal.readerType" Type="1">4</Property>
+        <Property LongName="PythonBridge_1_1_1_1.speed_signal.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="error_value" LongName="PythonBridge_1_1_1_1.error_value">
+        <Property LongName="PythonBridge_1_1_1_1.error_value.fifosize" Type="1">16</Property>
+        <Property LongName="PythonBridge_1_1_1_1.error_value.periodic" Type="0">false</Property>
+        <Property LongName="PythonBridge_1_1_1_1.error_value.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="vehicle_speed" LongName="PythonBridge_1_1_1_1.vehicle_speed">
+        <Property LongName="PythonBridge_1_1_1_1.vehicle_speed.fifosize" Type="1">16</Property>
+        <Property LongName="PythonBridge_1_1_1_1.vehicle_speed.periodic" Type="0">false</Property>
+        <Property LongName="PythonBridge_1_1_1_1.vehicle_speed.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="road_curvature" LongName="PythonBridge_1_1_1_1.road_curvature">
+        <Property LongName="PythonBridge_1_1_1_1.road_curvature.fifosize" Type="1">16</Property>
+        <Property LongName="PythonBridge_1_1_1_1.road_curvature.periodic" Type="0">false</Property>
+        <Property LongName="PythonBridge_1_1_1_1.road_curvature.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="PythonBridge_1_1_1_1.guard_begin" Type="0" SubType="128">true</Property>
+      <Property LongName="PythonBridge_1_1_1_1.internalInputs" Type="3" SubType="128"><![CDATA[FCODP_FVLB;25==#speed_signal;11==]]></Property>
+      <Property LongName="PythonBridge_1_1_1_1.internalOutputs" Type="3" SubType="128"><![CDATA[error_value;11==;0#vehicle_speed;11==;0#road_curvature;11==;0]]></Property>
+      <Property LongName="PythonBridge_1_1_1_1.internalProperties" Type="3" SubType="128"><![CDATA[lookAheadSlope||11||0.1#lookAheadOffset||8||1]]></Property>
+      <ReadOnlyProperty LongName="PythonBridge_1_1_1_1.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
+      <Property LongName="PythonBridge_1_1_1_1.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
+      <Property LongName="PythonBridge_1_1_1_1.capturePythonPrint" Type="0">true</Property>
+      <Property LongName="PythonBridge_1_1_1_1.useTCPOnly" Type="0">false</Property>
+      <ReadOnlyProperty LongName="PythonBridge_1_1_1_1.pythonPID" Type="1">33371</ReadOnlyProperty>
+      <Property LongName="PythonBridge_1_1_1_1.FileSHMSize" Type="1">15000000</Property>
+      <Property LongName="PythonBridge_1_1_1_1.useNuitka" Type="0">false</Property>
+      <Property LongName="PythonBridge_1_1_1_1.loadingTimeout" Type="1">8000000</Property>
+      <ReadOnlyProperty LongName="PythonBridge_1_1_1_1.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="PythonBridge_1_1_1_1.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
+      <Property LongName="PythonBridge_1_1_1_1.className" Type="3"><![CDATA[rtmaps_python]]></Property>
+      <Property LongName="PythonBridge_1_1_1_1.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="PythonBridge_1_1_1_1.pythonFilename" Type="3" SubType="80"><![CDATA[/home/cecert/github/EcoCAR-CAV/Lateral Control/EE175/Error_Calc.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/EE175/Error_Calc.py]]></Relative></Property>
+      <Property LongName="PythonBridge_1_1_1_1.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
+      <Property LongName="PythonBridge_1_1_1_1.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
+      <ReadOnlyProperty LongName="PythonBridge_1_1_1_1.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="PythonBridge_1_1_1_1.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
+      <Property LongName="PythonBridge_1_1_1_1.lookAheadSlope" Type="2">0.1</Property>
+      <Property LongName="PythonBridge_1_1_1_1.lookAheadOffset" Type="1">1</Property>
+      <Property LongName="PythonBridge_1_1_1_1.guard_end" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="PythonBridge_1_1_1_1.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
+      <Property LongName="PythonBridge_1_1_1_1.threaded" Type="0">true</Property>
+      <Property LongName="PythonBridge_1_1_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="PythonBridge_2_1" Model="PythonBridge" Version="4.5.0" x="552" y="432" z="0">
+      <Input Name="road_curvature" LongName="PythonBridge_2_1.road_curvature">
+        <Property LongName="PythonBridge_2_1.road_curvature.readerType" Type="1">0</Property>
+        <Property LongName="PythonBridge_2_1.road_curvature.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="Torque" LongName="PythonBridge_2_1.Torque">
+        <Property LongName="PythonBridge_2_1.Torque.fifosize" Type="1">16</Property>
+        <Property LongName="PythonBridge_2_1.Torque.periodic" Type="0">false</Property>
+        <Property LongName="PythonBridge_2_1.Torque.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="PythonBridge_2_1.guard_begin" Type="0" SubType="128">true</Property>
+      <Property LongName="PythonBridge_2_1.internalInputs" Type="3" SubType="128"><![CDATA[road_curvature;11==]]></Property>
+      <Property LongName="PythonBridge_2_1.internalOutputs" Type="3" SubType="128"><![CDATA[Torque;11==;0]]></Property>
+      <Property LongName="PythonBridge_2_1.internalProperties" Type="3" SubType="128"><![CDATA[Bi_Model_Gain||11||1]]></Property>
+      <ReadOnlyProperty LongName="PythonBridge_2_1.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
+      <Property LongName="PythonBridge_2_1.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
+      <Property LongName="PythonBridge_2_1.capturePythonPrint" Type="0">true</Property>
+      <Property LongName="PythonBridge_2_1.useTCPOnly" Type="0">false</Property>
+      <ReadOnlyProperty LongName="PythonBridge_2_1.pythonPID" Type="1">33401</ReadOnlyProperty>
+      <Property LongName="PythonBridge_2_1.FileSHMSize" Type="1">15000000</Property>
+      <Property LongName="PythonBridge_2_1.useNuitka" Type="0">false</Property>
+      <Property LongName="PythonBridge_2_1.loadingTimeout" Type="1">8000000</Property>
+      <ReadOnlyProperty LongName="PythonBridge_2_1.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="PythonBridge_2_1.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
+      <Property LongName="PythonBridge_2_1.className" Type="3"><![CDATA[rtmaps_python]]></Property>
+      <Property LongName="PythonBridge_2_1.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="PythonBridge_2_1.pythonFilename" Type="3" SubType="80"><![CDATA[/home/cecert/github/EcoCAR-CAV/Lateral Control/EE175/FeedForward_Control.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/EE175/FeedForward_Control.py]]></Relative></Property>
+      <Property LongName="PythonBridge_2_1.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
+      <Property LongName="PythonBridge_2_1.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
+      <ReadOnlyProperty LongName="PythonBridge_2_1.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="PythonBridge_2_1.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
+      <Property LongName="PythonBridge_2_1.Bi_Model_Gain" Type="2">1</Property>
+      <Property LongName="PythonBridge_2_1.guard_end" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="PythonBridge_2_1.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
+      <Property LongName="PythonBridge_2_1.threaded" Type="0">true</Property>
+      <Property LongName="PythonBridge_2_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="PythonBridge_3_1" Model="PythonBridge" Version="4.5.0" x="560" y="264" z="0">
+      <Input Name="error_value" LongName="PythonBridge_3_1.error_value">
+        <Property LongName="PythonBridge_3_1.error_value.readerType" Type="1">0</Property>
+        <Property LongName="PythonBridge_3_1.error_value.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="vehicle_speed" LongName="PythonBridge_3_1.vehicle_speed">
+        <Property LongName="PythonBridge_3_1.vehicle_speed.readerType" Type="1">4</Property>
+        <Property LongName="PythonBridge_3_1.vehicle_speed.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="steering_torque" LongName="PythonBridge_3_1.steering_torque">
+        <Property LongName="PythonBridge_3_1.steering_torque.fifosize" Type="1">16</Property>
+        <Property LongName="PythonBridge_3_1.steering_torque.periodic" Type="0">false</Property>
+        <Property LongName="PythonBridge_3_1.steering_torque.subsampling" Type="1">1</Property>
+      </Output>
+      <Output Name="fault_message" LongName="PythonBridge_3_1.fault_message">
+        <Property LongName="PythonBridge_3_1.fault_message.fifosize" Type="1">16</Property>
+        <Property LongName="PythonBridge_3_1.fault_message.periodic" Type="0">false</Property>
+        <Property LongName="PythonBridge_3_1.fault_message.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="PythonBridge_3_1.guard_begin" Type="0" SubType="128">true</Property>
+      <Property LongName="PythonBridge_3_1.internalInputs" Type="3" SubType="128"><![CDATA[error_value;11==#vehicle_speed;11==]]></Property>
+      <Property LongName="PythonBridge_3_1.internalOutputs" Type="3" SubType="128"><![CDATA[steering_torque;11==;0#fault_message;1==;0]]></Property>
+      <Property LongName="PythonBridge_3_1.internalProperties" Type="3" SubType="128"><![CDATA[kp_base||11||2#kd_base||11||4#ki_base||11||0.01#PropSpeedGain||8||0#DerSpeedGain||8||0#IntegSpeedGain||8||0]]></Property>
+      <ReadOnlyProperty LongName="PythonBridge_3_1.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
+      <Property LongName="PythonBridge_3_1.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
+      <Property LongName="PythonBridge_3_1.capturePythonPrint" Type="0">true</Property>
+      <Property LongName="PythonBridge_3_1.useTCPOnly" Type="0">false</Property>
+      <ReadOnlyProperty LongName="PythonBridge_3_1.pythonPID" Type="1">33431</ReadOnlyProperty>
+      <Property LongName="PythonBridge_3_1.FileSHMSize" Type="1">15000000</Property>
+      <Property LongName="PythonBridge_3_1.useNuitka" Type="0">false</Property>
+      <Property LongName="PythonBridge_3_1.loadingTimeout" Type="1">8000000</Property>
+      <ReadOnlyProperty LongName="PythonBridge_3_1.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="PythonBridge_3_1.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
+      <Property LongName="PythonBridge_3_1.className" Type="3"><![CDATA[rtmaps_python]]></Property>
+      <Property LongName="PythonBridge_3_1.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="PythonBridge_3_1.pythonFilename" Type="3" SubType="80"><![CDATA[/home/cecert/github/EcoCAR-CAV/Lateral Control/EE175/steering_torque_controller.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/EE175/steering_torque_controller.py]]></Relative></Property>
+      <Property LongName="PythonBridge_3_1.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
+      <Property LongName="PythonBridge_3_1.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
+      <ReadOnlyProperty LongName="PythonBridge_3_1.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="PythonBridge_3_1.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
+      <Property LongName="PythonBridge_3_1.kp_base" Type="2">2</Property>
+      <Property LongName="PythonBridge_3_1.kd_base" Type="2">4</Property>
+      <Property LongName="PythonBridge_3_1.ki_base" Type="2">0.01</Property>
+      <Property LongName="PythonBridge_3_1.PropSpeedGain" Type="1">0</Property>
+      <Property LongName="PythonBridge_3_1.DerSpeedGain" Type="1">0</Property>
+      <Property LongName="PythonBridge_3_1.IntegSpeedGain" Type="1">0</Property>
+      <Property LongName="PythonBridge_3_1.guard_end" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="PythonBridge_3_1.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
+      <Property LongName="PythonBridge_3_1.threaded" Type="0">true</Property>
+      <Property LongName="PythonBridge_3_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="PythonBridge_4_1" Model="PythonBridge" Version="4.5.0" x="760" y="368" z="0">
+      <Input Name="PID_Torque" LongName="PythonBridge_4_1.PID_Torque">
+        <Property LongName="PythonBridge_4_1.PID_Torque.readerType" Type="1">0</Property>
+        <Property LongName="PythonBridge_4_1.PID_Torque.subsampling" Type="1">1</Property>
+      </Input>
+      <Input Name="Pure_Pursuit_Torque" LongName="PythonBridge_4_1.Pure_Pursuit_Torque">
+        <Property LongName="PythonBridge_4_1.Pure_Pursuit_Torque.readerType" Type="1">4</Property>
+        <Property LongName="PythonBridge_4_1.Pure_Pursuit_Torque.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="Safe_Torque" LongName="PythonBridge_4_1.Safe_Torque">
+        <Property LongName="PythonBridge_4_1.Safe_Torque.fifosize" Type="1">16</Property>
+        <Property LongName="PythonBridge_4_1.Safe_Torque.periodic" Type="0">false</Property>
+        <Property LongName="PythonBridge_4_1.Safe_Torque.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="PythonBridge_4_1.guard_begin" Type="0" SubType="128">true</Property>
+      <Property LongName="PythonBridge_4_1.internalInputs" Type="3" SubType="128"><![CDATA[PID_Torque;11==#Pure_Pursuit_Torque;11==]]></Property>
+      <Property LongName="PythonBridge_4_1.internalOutputs" Type="3" SubType="128"><![CDATA[Safe_Torque;11==;0]]></Property>
+      <Property LongName="PythonBridge_4_1.internalProperties" Type="3" SubType="128"><![CDATA[PID_Weight||11||0.5#Pure_Pursuit_Weight||11||0.5]]></Property>
+      <ReadOnlyProperty LongName="PythonBridge_4_1.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
+      <Property LongName="PythonBridge_4_1.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
+      <Property LongName="PythonBridge_4_1.capturePythonPrint" Type="0">true</Property>
+      <Property LongName="PythonBridge_4_1.useTCPOnly" Type="0">false</Property>
+      <ReadOnlyProperty LongName="PythonBridge_4_1.pythonPID" Type="1">33461</ReadOnlyProperty>
+      <Property LongName="PythonBridge_4_1.FileSHMSize" Type="1">15000000</Property>
+      <Property LongName="PythonBridge_4_1.useNuitka" Type="0">false</Property>
+      <Property LongName="PythonBridge_4_1.loadingTimeout" Type="1">8000000</Property>
+      <ReadOnlyProperty LongName="PythonBridge_4_1.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="PythonBridge_4_1.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
+      <Property LongName="PythonBridge_4_1.className" Type="3"><![CDATA[rtmaps_python]]></Property>
+      <Property LongName="PythonBridge_4_1.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
+      <Property LongName="PythonBridge_4_1.pythonFilename" Type="3" SubType="80"><![CDATA[/home/cecert/github/EcoCAR-CAV/Lateral Control/EE175/Output_safeguard.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/EE175/Output_safeguard.py]]></Relative></Property>
+      <Property LongName="PythonBridge_4_1.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
+      <Property LongName="PythonBridge_4_1.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
+      <ReadOnlyProperty LongName="PythonBridge_4_1.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
+      <ReadOnlyProperty LongName="PythonBridge_4_1.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
+      <Property LongName="PythonBridge_4_1.PID_Weight" Type="2">0.5</Property>
+      <Property LongName="PythonBridge_4_1.Pure_Pursuit_Weight" Type="2">0.5</Property>
+      <Property LongName="PythonBridge_4_1.guard_end" Type="0" SubType="128">true</Property>
+      <ReadOnlyProperty LongName="PythonBridge_4_1.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
+      <Property LongName="PythonBridge_4_1.threaded" Type="0">true</Property>
+      <Property LongName="PythonBridge_4_1.priority" Type="1">128</Property>
+    </Component>
+    <Connection Output="PythonBridge_1_1_1_1.road_curvature" Input="PythonBridge_2_1.road_curvature"/>
+    <Connection Output="PythonBridge_1_1_1_1.error_value" Input="PythonBridge_3_1.error_value"/>
+    <Connection Output="PythonBridge_1_1_1_1.vehicle_speed" Input="PythonBridge_3_1.vehicle_speed"/>
+    <Connection Output="PythonBridge_3_1.steering_torque" Input="PythonBridge_4_1.PID_Torque"/>
+    <Connection Output="PythonBridge_2_1.Torque" Input="PythonBridge_4_1.Pure_Pursuit_Torque"/>
+    <Input Name="lane_boundary" Target="PythonBridge_1_1_1_1.FCODP_FVLB"/>
+    <Input Name="vehicle_speed" Target="PythonBridge_1_1_1_1.speed_signal"/>
+    <Output Name="Torque" Target="PythonBridge_4_1.Safe_Torque"/>
+    <RTBoardView ID="JavaStudio1.0">
+      <ConnectionShape InstanceName="PythonBridge_2_1.road_curvature" color="0"/>
+      <ConnectionShape InstanceName="PythonBridge_3_1.error_value" color="0"/>
+      <ConnectionShape InstanceName="PythonBridge_3_1.vehicle_speed" color="0"/>
+      <ConnectionShape InstanceName="PythonBridge_4_1.PID_Torque" color="0"/>
+      <ConnectionShape InstanceName="PythonBridge_4_1.Pure_Pursuit_Torque" color="0"/>
+      <InputBox InstanceName="lane_boundary" x="216" y="176" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <InputBox InstanceName="vehicle_speed" x="224" y="200" z="-1" reversed="false">
+        <Description/>
+      </InputBox>
+      <OutputBox InstanceName="Torque" x="1056" y="376" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
+    </RTBoardView>
+  </MacroComponentModel>
+  <MacroComponentModel Model="lanecentering_udp_send" Version="">
+    <Component InstanceName="Devectorizer_1_1" Model="Devectorizer" Version="1.3.2" x="528" y="16" z="0">
+      <Input Name="iVector" LongName="Devectorizer_1_1.iVector">
+        <Property LongName="Devectorizer_1_1.iVector.readerType" Type="1">0</Property>
+        <Property LongName="Devectorizer_1_1.iVector.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="element0" LongName="Devectorizer_1_1.element0">
+        <Property LongName="Devectorizer_1_1.element0.fifosize" Type="1">16</Property>
+        <Property LongName="Devectorizer_1_1.element0.periodic" Type="0">false</Property>
+        <Property LongName="Devectorizer_1_1.element0.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Devectorizer_1_1.vectorSize" Type="1">1</Property>
+      <Property LongName="Devectorizer_1_1.threaded" Type="0">true</Property>
+      <Property LongName="Devectorizer_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="Devectorizer_1_1_1" Model="Devectorizer" Version="1.3.2" x="528" y="104" z="0">
+      <Input Name="iVector" LongName="Devectorizer_1_1_1.iVector">
+        <Property LongName="Devectorizer_1_1_1.iVector.readerType" Type="1">0</Property>
+        <Property LongName="Devectorizer_1_1_1.iVector.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="element0" LongName="Devectorizer_1_1_1.element0">
+        <Property LongName="Devectorizer_1_1_1.element0.fifosize" Type="1">16</Property>
+        <Property LongName="Devectorizer_1_1_1.element0.periodic" Type="0">false</Property>
+        <Property LongName="Devectorizer_1_1_1.element0.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Devectorizer_1_1_1.vectorSize" Type="1">1</Property>
+      <Property LongName="Devectorizer_1_1_1.threaded" Type="0">true</Property>
+      <Property LongName="Devectorizer_1_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="Devectorizer_1_1_1_1" Model="Devectorizer" Version="1.3.2" x="528" y="288" z="0">
+      <Input Name="iVector" LongName="Devectorizer_1_1_1_1.iVector">
+        <Property LongName="Devectorizer_1_1_1_1.iVector.readerType" Type="1">0</Property>
+        <Property LongName="Devectorizer_1_1_1_1.iVector.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="element0" LongName="Devectorizer_1_1_1_1.element0">
+        <Property LongName="Devectorizer_1_1_1_1.element0.fifosize" Type="1">16</Property>
+        <Property LongName="Devectorizer_1_1_1_1.element0.periodic" Type="0">false</Property>
+        <Property LongName="Devectorizer_1_1_1_1.element0.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Devectorizer_1_1_1_1.vectorSize" Type="1">1</Property>
+      <Property LongName="Devectorizer_1_1_1_1.threaded" Type="0">true</Property>
+      <Property LongName="Devectorizer_1_1_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="Devectorizer_1_1_1_1_1" Model="Devectorizer" Version="1.3.2" x="528" y="640" z="0">
+      <Input Name="iVector" LongName="Devectorizer_1_1_1_1_1.iVector">
+        <Property LongName="Devectorizer_1_1_1_1_1.iVector.readerType" Type="1">0</Property>
+        <Property LongName="Devectorizer_1_1_1_1_1.iVector.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="element0" LongName="Devectorizer_1_1_1_1_1.element0">
+        <Property LongName="Devectorizer_1_1_1_1_1.element0.fifosize" Type="1">16</Property>
+        <Property LongName="Devectorizer_1_1_1_1_1.element0.periodic" Type="0">false</Property>
+        <Property LongName="Devectorizer_1_1_1_1_1.element0.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Devectorizer_1_1_1_1_1.vectorSize" Type="1">1</Property>
+      <Property LongName="Devectorizer_1_1_1_1_1.threaded" Type="0">true</Property>
+      <Property LongName="Devectorizer_1_1_1_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="Devectorizer_1_1_1_1_1_1" Model="Devectorizer" Version="1.3.2" x="528" y="728" z="0">
+      <Input Name="iVector" LongName="Devectorizer_1_1_1_1_1_1.iVector">
+        <Property LongName="Devectorizer_1_1_1_1_1_1.iVector.readerType" Type="1">0</Property>
+        <Property LongName="Devectorizer_1_1_1_1_1_1.iVector.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="element0" LongName="Devectorizer_1_1_1_1_1_1.element0">
+        <Property LongName="Devectorizer_1_1_1_1_1_1.element0.fifosize" Type="1">16</Property>
+        <Property LongName="Devectorizer_1_1_1_1_1_1.element0.periodic" Type="0">false</Property>
+        <Property LongName="Devectorizer_1_1_1_1_1_1.element0.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Devectorizer_1_1_1_1_1_1.vectorSize" Type="1">1</Property>
+      <Property LongName="Devectorizer_1_1_1_1_1_1.threaded" Type="0">true</Property>
+      <Property LongName="Devectorizer_1_1_1_1_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="Devectorizer_1_1_1_1_1_1_1" Model="Devectorizer" Version="1.3.2" x="528" y="800" z="0">
+      <Input Name="iVector" LongName="Devectorizer_1_1_1_1_1_1_1.iVector">
+        <Property LongName="Devectorizer_1_1_1_1_1_1_1.iVector.readerType" Type="1">0</Property>
+        <Property LongName="Devectorizer_1_1_1_1_1_1_1.iVector.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="element0" LongName="Devectorizer_1_1_1_1_1_1_1.element0">
+        <Property LongName="Devectorizer_1_1_1_1_1_1_1.element0.fifosize" Type="1">16</Property>
+        <Property LongName="Devectorizer_1_1_1_1_1_1_1.element0.periodic" Type="0">false</Property>
+        <Property LongName="Devectorizer_1_1_1_1_1_1_1.element0.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Devectorizer_1_1_1_1_1_1_1.vectorSize" Type="1">1</Property>
+      <Property LongName="Devectorizer_1_1_1_1_1_1_1.threaded" Type="0">true</Property>
+      <Property LongName="Devectorizer_1_1_1_1_1_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="Devectorizer_1_1_2_1" Model="Devectorizer" Version="1.3.2" x="528" y="456" z="0">
+      <Input Name="iVector" LongName="Devectorizer_1_1_2_1.iVector">
+        <Property LongName="Devectorizer_1_1_2_1.iVector.readerType" Type="1">0</Property>
+        <Property LongName="Devectorizer_1_1_2_1.iVector.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="element0" LongName="Devectorizer_1_1_2_1.element0">
+        <Property LongName="Devectorizer_1_1_2_1.element0.fifosize" Type="1">16</Property>
+        <Property LongName="Devectorizer_1_1_2_1.element0.periodic" Type="0">false</Property>
+        <Property LongName="Devectorizer_1_1_2_1.element0.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Devectorizer_1_1_2_1.vectorSize" Type="1">1</Property>
+      <Property LongName="Devectorizer_1_1_2_1.threaded" Type="0">true</Property>
+      <Property LongName="Devectorizer_1_1_2_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="Devectorizer_1_2_1" Model="Devectorizer" Version="1.3.2" x="528" y="200" z="0">
+      <Input Name="iVector" LongName="Devectorizer_1_2_1.iVector">
+        <Property LongName="Devectorizer_1_2_1.iVector.readerType" Type="1">0</Property>
+        <Property LongName="Devectorizer_1_2_1.iVector.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="element0" LongName="Devectorizer_1_2_1.element0">
+        <Property LongName="Devectorizer_1_2_1.element0.fifosize" Type="1">16</Property>
+        <Property LongName="Devectorizer_1_2_1.element0.periodic" Type="0">false</Property>
+        <Property LongName="Devectorizer_1_2_1.element0.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Devectorizer_1_2_1.vectorSize" Type="1">1</Property>
+      <Property LongName="Devectorizer_1_2_1.threaded" Type="0">true</Property>
+      <Property LongName="Devectorizer_1_2_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="Devectorizer_1_2_1_1" Model="Devectorizer" Version="1.3.2" x="528" y="552" z="0">
+      <Input Name="iVector" LongName="Devectorizer_1_2_1_1.iVector">
+        <Property LongName="Devectorizer_1_2_1_1.iVector.readerType" Type="1">0</Property>
+        <Property LongName="Devectorizer_1_2_1_1.iVector.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="element0" LongName="Devectorizer_1_2_1_1.element0">
+        <Property LongName="Devectorizer_1_2_1_1.element0.fifosize" Type="1">16</Property>
+        <Property LongName="Devectorizer_1_2_1_1.element0.periodic" Type="0">false</Property>
+        <Property LongName="Devectorizer_1_2_1_1.element0.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Devectorizer_1_2_1_1.vectorSize" Type="1">1</Property>
+      <Property LongName="Devectorizer_1_2_1_1.threaded" Type="0">true</Property>
+      <Property LongName="Devectorizer_1_2_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="Devectorizer_1_3_1" Model="Devectorizer" Version="1.3.2" x="528" y="368" z="0">
+      <Input Name="iVector" LongName="Devectorizer_1_3_1.iVector">
+        <Property LongName="Devectorizer_1_3_1.iVector.readerType" Type="1">0</Property>
+        <Property LongName="Devectorizer_1_3_1.iVector.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="element0" LongName="Devectorizer_1_3_1.element0">
+        <Property LongName="Devectorizer_1_3_1.element0.fifosize" Type="1">16</Property>
+        <Property LongName="Devectorizer_1_3_1.element0.periodic" Type="0">false</Property>
+        <Property LongName="Devectorizer_1_3_1.element0.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="Devectorizer_1_3_1.vectorSize" Type="1">1</Property>
+      <Property LongName="Devectorizer_1_3_1.threaded" Type="0">true</Property>
+      <Property LongName="Devectorizer_1_3_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="MAPS_TypeCast_1_1" Model="MAPS_TypeCast" Version="2.0.1" x="376" y="16" z="0">
+      <Input Name="i_data" LongName="MAPS_TypeCast_1_1.i_data">
+        <Property LongName="MAPS_TypeCast_1_1.i_data.readerType" Type="1">0</Property>
+        <Property LongName="MAPS_TypeCast_1_1.i_data.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="o_float64" LongName="MAPS_TypeCast_1_1.o_float64">
+        <Property LongName="MAPS_TypeCast_1_1.o_float64.fifosize" Type="1">16</Property>
+        <Property LongName="MAPS_TypeCast_1_1.o_float64.periodic" Type="0">false</Property>
+        <Property LongName="MAPS_TypeCast_1_1.o_float64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="MAPS_TypeCast_1_1.p_output_type" Type="4"><![CDATA[15|9|Int 8|UInt 8|Int 16|UInt 16|Int 32|UInt 32|Int 64|UInt 64|Float 32|Float 64|Struct|Real Object|CAN Frame|CAN FD Frame|CAN Universal Frame]]></Property>
+      <Property LongName="MAPS_TypeCast_1_1.threaded" Type="0">true</Property>
+      <Property LongName="MAPS_TypeCast_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="MAPS_TypeCast_1_1_1" Model="MAPS_TypeCast" Version="2.0.1" x="376" y="104" z="0">
+      <Input Name="i_data" LongName="MAPS_TypeCast_1_1_1.i_data">
+        <Property LongName="MAPS_TypeCast_1_1_1.i_data.readerType" Type="1">0</Property>
+        <Property LongName="MAPS_TypeCast_1_1_1.i_data.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="o_float64" LongName="MAPS_TypeCast_1_1_1.o_float64">
+        <Property LongName="MAPS_TypeCast_1_1_1.o_float64.fifosize" Type="1">16</Property>
+        <Property LongName="MAPS_TypeCast_1_1_1.o_float64.periodic" Type="0">false</Property>
+        <Property LongName="MAPS_TypeCast_1_1_1.o_float64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="MAPS_TypeCast_1_1_1.p_output_type" Type="4"><![CDATA[15|9|Int 8|UInt 8|Int 16|UInt 16|Int 32|UInt 32|Int 64|UInt 64|Float 32|Float 64|Struct|Real Object|CAN Frame|CAN FD Frame|CAN Universal Frame]]></Property>
+      <Property LongName="MAPS_TypeCast_1_1_1.threaded" Type="0">true</Property>
+      <Property LongName="MAPS_TypeCast_1_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="MAPS_TypeCast_1_1_1_1" Model="MAPS_TypeCast" Version="2.0.1" x="376" y="288" z="0">
+      <Input Name="i_data" LongName="MAPS_TypeCast_1_1_1_1.i_data">
+        <Property LongName="MAPS_TypeCast_1_1_1_1.i_data.readerType" Type="1">0</Property>
+        <Property LongName="MAPS_TypeCast_1_1_1_1.i_data.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="o_float64" LongName="MAPS_TypeCast_1_1_1_1.o_float64">
+        <Property LongName="MAPS_TypeCast_1_1_1_1.o_float64.fifosize" Type="1">16</Property>
+        <Property LongName="MAPS_TypeCast_1_1_1_1.o_float64.periodic" Type="0">false</Property>
+        <Property LongName="MAPS_TypeCast_1_1_1_1.o_float64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="MAPS_TypeCast_1_1_1_1.p_output_type" Type="4"><![CDATA[15|9|Int 8|UInt 8|Int 16|UInt 16|Int 32|UInt 32|Int 64|UInt 64|Float 32|Float 64|Struct|Real Object|CAN Frame|CAN FD Frame|CAN Universal Frame]]></Property>
+      <Property LongName="MAPS_TypeCast_1_1_1_1.threaded" Type="0">true</Property>
+      <Property LongName="MAPS_TypeCast_1_1_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="MAPS_TypeCast_1_1_1_1_1" Model="MAPS_TypeCast" Version="2.0.1" x="376" y="640" z="0">
+      <Input Name="i_data" LongName="MAPS_TypeCast_1_1_1_1_1.i_data">
+        <Property LongName="MAPS_TypeCast_1_1_1_1_1.i_data.readerType" Type="1">0</Property>
+        <Property LongName="MAPS_TypeCast_1_1_1_1_1.i_data.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="o_float64" LongName="MAPS_TypeCast_1_1_1_1_1.o_float64">
+        <Property LongName="MAPS_TypeCast_1_1_1_1_1.o_float64.fifosize" Type="1">16</Property>
+        <Property LongName="MAPS_TypeCast_1_1_1_1_1.o_float64.periodic" Type="0">false</Property>
+        <Property LongName="MAPS_TypeCast_1_1_1_1_1.o_float64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="MAPS_TypeCast_1_1_1_1_1.p_output_type" Type="4"><![CDATA[15|9|Int 8|UInt 8|Int 16|UInt 16|Int 32|UInt 32|Int 64|UInt 64|Float 32|Float 64|Struct|Real Object|CAN Frame|CAN FD Frame|CAN Universal Frame]]></Property>
+      <Property LongName="MAPS_TypeCast_1_1_1_1_1.threaded" Type="0">true</Property>
+      <Property LongName="MAPS_TypeCast_1_1_1_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="MAPS_TypeCast_1_1_1_1_1_1" Model="MAPS_TypeCast" Version="2.0.1" x="376" y="728" z="0">
+      <Input Name="i_data" LongName="MAPS_TypeCast_1_1_1_1_1_1.i_data">
+        <Property LongName="MAPS_TypeCast_1_1_1_1_1_1.i_data.readerType" Type="1">0</Property>
+        <Property LongName="MAPS_TypeCast_1_1_1_1_1_1.i_data.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="o_float64" LongName="MAPS_TypeCast_1_1_1_1_1_1.o_float64">
+        <Property LongName="MAPS_TypeCast_1_1_1_1_1_1.o_float64.fifosize" Type="1">16</Property>
+        <Property LongName="MAPS_TypeCast_1_1_1_1_1_1.o_float64.periodic" Type="0">false</Property>
+        <Property LongName="MAPS_TypeCast_1_1_1_1_1_1.o_float64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="MAPS_TypeCast_1_1_1_1_1_1.p_output_type" Type="4"><![CDATA[15|9|Int 8|UInt 8|Int 16|UInt 16|Int 32|UInt 32|Int 64|UInt 64|Float 32|Float 64|Struct|Real Object|CAN Frame|CAN FD Frame|CAN Universal Frame]]></Property>
+      <Property LongName="MAPS_TypeCast_1_1_1_1_1_1.threaded" Type="0">true</Property>
+      <Property LongName="MAPS_TypeCast_1_1_1_1_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="MAPS_TypeCast_1_1_1_1_1_1_1" Model="MAPS_TypeCast" Version="2.0.1" x="376" y="800" z="0">
+      <Input Name="i_data" LongName="MAPS_TypeCast_1_1_1_1_1_1_1.i_data">
+        <Property LongName="MAPS_TypeCast_1_1_1_1_1_1_1.i_data.readerType" Type="1">0</Property>
+        <Property LongName="MAPS_TypeCast_1_1_1_1_1_1_1.i_data.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="o_float64" LongName="MAPS_TypeCast_1_1_1_1_1_1_1.o_float64">
+        <Property LongName="MAPS_TypeCast_1_1_1_1_1_1_1.o_float64.fifosize" Type="1">16</Property>
+        <Property LongName="MAPS_TypeCast_1_1_1_1_1_1_1.o_float64.periodic" Type="0">false</Property>
+        <Property LongName="MAPS_TypeCast_1_1_1_1_1_1_1.o_float64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="MAPS_TypeCast_1_1_1_1_1_1_1.p_output_type" Type="4"><![CDATA[15|9|Int 8|UInt 8|Int 16|UInt 16|Int 32|UInt 32|Int 64|UInt 64|Float 32|Float 64|Struct|Real Object|CAN Frame|CAN FD Frame|CAN Universal Frame]]></Property>
+      <Property LongName="MAPS_TypeCast_1_1_1_1_1_1_1.threaded" Type="0">true</Property>
+      <Property LongName="MAPS_TypeCast_1_1_1_1_1_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="MAPS_TypeCast_1_1_2_1" Model="MAPS_TypeCast" Version="2.0.1" x="376" y="456" z="0">
+      <Input Name="i_data" LongName="MAPS_TypeCast_1_1_2_1.i_data">
+        <Property LongName="MAPS_TypeCast_1_1_2_1.i_data.readerType" Type="1">0</Property>
+        <Property LongName="MAPS_TypeCast_1_1_2_1.i_data.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="o_float64" LongName="MAPS_TypeCast_1_1_2_1.o_float64">
+        <Property LongName="MAPS_TypeCast_1_1_2_1.o_float64.fifosize" Type="1">16</Property>
+        <Property LongName="MAPS_TypeCast_1_1_2_1.o_float64.periodic" Type="0">false</Property>
+        <Property LongName="MAPS_TypeCast_1_1_2_1.o_float64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="MAPS_TypeCast_1_1_2_1.p_output_type" Type="4"><![CDATA[15|9|Int 8|UInt 8|Int 16|UInt 16|Int 32|UInt 32|Int 64|UInt 64|Float 32|Float 64|Struct|Real Object|CAN Frame|CAN FD Frame|CAN Universal Frame]]></Property>
+      <Property LongName="MAPS_TypeCast_1_1_2_1.threaded" Type="0">true</Property>
+      <Property LongName="MAPS_TypeCast_1_1_2_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="MAPS_TypeCast_1_2_1" Model="MAPS_TypeCast" Version="2.0.1" x="376" y="200" z="0">
+      <Input Name="i_data" LongName="MAPS_TypeCast_1_2_1.i_data">
+        <Property LongName="MAPS_TypeCast_1_2_1.i_data.readerType" Type="1">0</Property>
+        <Property LongName="MAPS_TypeCast_1_2_1.i_data.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="o_float64" LongName="MAPS_TypeCast_1_2_1.o_float64">
+        <Property LongName="MAPS_TypeCast_1_2_1.o_float64.fifosize" Type="1">16</Property>
+        <Property LongName="MAPS_TypeCast_1_2_1.o_float64.periodic" Type="0">false</Property>
+        <Property LongName="MAPS_TypeCast_1_2_1.o_float64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="MAPS_TypeCast_1_2_1.p_output_type" Type="4"><![CDATA[15|9|Int 8|UInt 8|Int 16|UInt 16|Int 32|UInt 32|Int 64|UInt 64|Float 32|Float 64|Struct|Real Object|CAN Frame|CAN FD Frame|CAN Universal Frame]]></Property>
+      <Property LongName="MAPS_TypeCast_1_2_1.threaded" Type="0">true</Property>
+      <Property LongName="MAPS_TypeCast_1_2_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="MAPS_TypeCast_1_2_1_1" Model="MAPS_TypeCast" Version="2.0.1" x="376" y="552" z="0">
+      <Input Name="i_data" LongName="MAPS_TypeCast_1_2_1_1.i_data">
+        <Property LongName="MAPS_TypeCast_1_2_1_1.i_data.readerType" Type="1">0</Property>
+        <Property LongName="MAPS_TypeCast_1_2_1_1.i_data.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="o_float64" LongName="MAPS_TypeCast_1_2_1_1.o_float64">
+        <Property LongName="MAPS_TypeCast_1_2_1_1.o_float64.fifosize" Type="1">16</Property>
+        <Property LongName="MAPS_TypeCast_1_2_1_1.o_float64.periodic" Type="0">false</Property>
+        <Property LongName="MAPS_TypeCast_1_2_1_1.o_float64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="MAPS_TypeCast_1_2_1_1.p_output_type" Type="4"><![CDATA[15|9|Int 8|UInt 8|Int 16|UInt 16|Int 32|UInt 32|Int 64|UInt 64|Float 32|Float 64|Struct|Real Object|CAN Frame|CAN FD Frame|CAN Universal Frame]]></Property>
+      <Property LongName="MAPS_TypeCast_1_2_1_1.threaded" Type="0">true</Property>
+      <Property LongName="MAPS_TypeCast_1_2_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="MAPS_TypeCast_1_3_1" Model="MAPS_TypeCast" Version="2.0.1" x="376" y="368" z="0">
+      <Input Name="i_data" LongName="MAPS_TypeCast_1_3_1.i_data">
+        <Property LongName="MAPS_TypeCast_1_3_1.i_data.readerType" Type="1">0</Property>
+        <Property LongName="MAPS_TypeCast_1_3_1.i_data.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="o_float64" LongName="MAPS_TypeCast_1_3_1.o_float64">
+        <Property LongName="MAPS_TypeCast_1_3_1.o_float64.fifosize" Type="1">16</Property>
+        <Property LongName="MAPS_TypeCast_1_3_1.o_float64.periodic" Type="0">false</Property>
+        <Property LongName="MAPS_TypeCast_1_3_1.o_float64.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="MAPS_TypeCast_1_3_1.p_output_type" Type="4"><![CDATA[15|9|Int 8|UInt 8|Int 16|UInt 16|Int 32|UInt 32|Int 64|UInt 64|Float 32|Float 64|Struct|Real Object|CAN Frame|CAN FD Frame|CAN Universal Frame]]></Property>
+      <Property LongName="MAPS_TypeCast_1_3_1.threaded" Type="0">true</Property>
+      <Property LongName="MAPS_TypeCast_1_3_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="UDPSocket_1_1" Model="UDPSocket" Version="2.5.6" x="128" y="16" z="0">
+      <Output Name="output" LongName="UDPSocket_1_1.output">
+        <Property LongName="UDPSocket_1_1.output.fifosize" Type="1">128</Property>
+        <Property LongName="UDPSocket_1_1.output.periodic" Type="0">false</Property>
+        <Property LongName="UDPSocket_1_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="UDPSocket_1_1.Type" Type="4"><![CDATA[3|0|UDP|Broadcast|Multicast]]></Property>
+      <Property LongName="UDPSocket_1_1.RemotePort" Type="1">18434</Property>
+      <Property LongName="UDPSocket_1_1.RemoteIP" Type="3"><![CDATA[127.0.0.1]]></Property>
+      <Property LongName="UDPSocket_1_1.LocalPort" Type="1">18435</Property>
+      <Property LongName="UDPSocket_1_1.LocalIP" Type="3"><![CDATA[127.0.0.1]]></Property>
+      <Property LongName="UDPSocket_1_1.Family" Type="4"><![CDATA[3|0|Auto|IPv4|IPv6]]></Property>
+      <Property LongName="UDPSocket_1_1.EnableSend" Type="0">false</Property>
+      <Property LongName="UDPSocket_1_1.EnableRecv" Type="0">true</Property>
+      <Property LongName="UDPSocket_1_1.MaxMsgSize" Type="1">65535</Property>
+      <Property LongName="UDPSocket_1_1.OutputSenderAddress" Type="0">false</Property>
+      <Property LongName="UDPSocket_1_1.numberOfTries" Type="1">5</Property>
+      <Property LongName="UDPSocket_1_1.threaded" Type="0">true</Property>
+      <Property LongName="UDPSocket_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="vectors_manipulator_1_1" Model="vectors_manipulator" Version="1.1.4" x="248" y="16" z="0">
+      <Input Name="input" LongName="vectors_manipulator_1_1.input">
+        <Property LongName="vectors_manipulator_1_1.input.readerType" Type="1">0</Property>
+        <Property LongName="vectors_manipulator_1_1.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="vectors_manipulator_1_1.output">
+        <Property LongName="vectors_manipulator_1_1.output.fifosize" Type="1">16</Property>
+        <Property LongName="vectors_manipulator_1_1.output.periodic" Type="0">false</Property>
+        <Property LongName="vectors_manipulator_1_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="vectors_manipulator_1_1.dest_vector_elements" Type="3"><![CDATA[0-7]]></Property>
+      <Property LongName="vectors_manipulator_1_1.fill_in_missing_data" Type="0">false</Property>
+      <Property LongName="vectors_manipulator_1_1.threaded" Type="0">false</Property>
+      <Property LongName="vectors_manipulator_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="vectors_manipulator_1_1_1" Model="vectors_manipulator" Version="1.1.4" x="248" y="104" z="0">
+      <Input Name="input" LongName="vectors_manipulator_1_1_1.input">
+        <Property LongName="vectors_manipulator_1_1_1.input.readerType" Type="1">0</Property>
+        <Property LongName="vectors_manipulator_1_1_1.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="vectors_manipulator_1_1_1.output">
+        <Property LongName="vectors_manipulator_1_1_1.output.fifosize" Type="1">16</Property>
+        <Property LongName="vectors_manipulator_1_1_1.output.periodic" Type="0">false</Property>
+        <Property LongName="vectors_manipulator_1_1_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="vectors_manipulator_1_1_1.dest_vector_elements" Type="3"><![CDATA[8-15]]></Property>
+      <Property LongName="vectors_manipulator_1_1_1.fill_in_missing_data" Type="0">false</Property>
+      <Property LongName="vectors_manipulator_1_1_1.threaded" Type="0">false</Property>
+      <Property LongName="vectors_manipulator_1_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="vectors_manipulator_1_1_1_1" Model="vectors_manipulator" Version="1.1.4" x="248" y="288" z="0">
+      <Input Name="input" LongName="vectors_manipulator_1_1_1_1.input">
+        <Property LongName="vectors_manipulator_1_1_1_1.input.readerType" Type="1">0</Property>
+        <Property LongName="vectors_manipulator_1_1_1_1.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="vectors_manipulator_1_1_1_1.output">
+        <Property LongName="vectors_manipulator_1_1_1_1.output.fifosize" Type="1">16</Property>
+        <Property LongName="vectors_manipulator_1_1_1_1.output.periodic" Type="0">false</Property>
+        <Property LongName="vectors_manipulator_1_1_1_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="vectors_manipulator_1_1_1_1.dest_vector_elements" Type="3"><![CDATA[24-31]]></Property>
+      <Property LongName="vectors_manipulator_1_1_1_1.fill_in_missing_data" Type="0">false</Property>
+      <Property LongName="vectors_manipulator_1_1_1_1.threaded" Type="0">false</Property>
+      <Property LongName="vectors_manipulator_1_1_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="vectors_manipulator_1_1_1_1_1" Model="vectors_manipulator" Version="1.1.4" x="248" y="640" z="0">
+      <Input Name="input" LongName="vectors_manipulator_1_1_1_1_1.input">
+        <Property LongName="vectors_manipulator_1_1_1_1_1.input.readerType" Type="1">0</Property>
+        <Property LongName="vectors_manipulator_1_1_1_1_1.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="vectors_manipulator_1_1_1_1_1.output">
+        <Property LongName="vectors_manipulator_1_1_1_1_1.output.fifosize" Type="1">16</Property>
+        <Property LongName="vectors_manipulator_1_1_1_1_1.output.periodic" Type="0">false</Property>
+        <Property LongName="vectors_manipulator_1_1_1_1_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="vectors_manipulator_1_1_1_1_1.dest_vector_elements" Type="3"><![CDATA[56-63]]></Property>
+      <Property LongName="vectors_manipulator_1_1_1_1_1.fill_in_missing_data" Type="0">false</Property>
+      <Property LongName="vectors_manipulator_1_1_1_1_1.threaded" Type="0">false</Property>
+      <Property LongName="vectors_manipulator_1_1_1_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="vectors_manipulator_1_1_1_1_1_1" Model="vectors_manipulator" Version="1.1.4" x="248" y="728" z="0">
+      <Input Name="input" LongName="vectors_manipulator_1_1_1_1_1_1.input">
+        <Property LongName="vectors_manipulator_1_1_1_1_1_1.input.readerType" Type="1">0</Property>
+        <Property LongName="vectors_manipulator_1_1_1_1_1_1.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="vectors_manipulator_1_1_1_1_1_1.output">
+        <Property LongName="vectors_manipulator_1_1_1_1_1_1.output.fifosize" Type="1">16</Property>
+        <Property LongName="vectors_manipulator_1_1_1_1_1_1.output.periodic" Type="0">false</Property>
+        <Property LongName="vectors_manipulator_1_1_1_1_1_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="vectors_manipulator_1_1_1_1_1_1.dest_vector_elements" Type="3"><![CDATA[64-71]]></Property>
+      <Property LongName="vectors_manipulator_1_1_1_1_1_1.fill_in_missing_data" Type="0">false</Property>
+      <Property LongName="vectors_manipulator_1_1_1_1_1_1.threaded" Type="0">false</Property>
+      <Property LongName="vectors_manipulator_1_1_1_1_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="vectors_manipulator_1_1_1_1_1_1_1" Model="vectors_manipulator" Version="1.1.4" x="248" y="800" z="0">
+      <Input Name="input" LongName="vectors_manipulator_1_1_1_1_1_1_1.input">
+        <Property LongName="vectors_manipulator_1_1_1_1_1_1_1.input.readerType" Type="1">0</Property>
+        <Property LongName="vectors_manipulator_1_1_1_1_1_1_1.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="vectors_manipulator_1_1_1_1_1_1_1.output">
+        <Property LongName="vectors_manipulator_1_1_1_1_1_1_1.output.fifosize" Type="1">16</Property>
+        <Property LongName="vectors_manipulator_1_1_1_1_1_1_1.output.periodic" Type="0">false</Property>
+        <Property LongName="vectors_manipulator_1_1_1_1_1_1_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="vectors_manipulator_1_1_1_1_1_1_1.dest_vector_elements" Type="3"><![CDATA[72-79]]></Property>
+      <Property LongName="vectors_manipulator_1_1_1_1_1_1_1.fill_in_missing_data" Type="0">false</Property>
+      <Property LongName="vectors_manipulator_1_1_1_1_1_1_1.threaded" Type="0">false</Property>
+      <Property LongName="vectors_manipulator_1_1_1_1_1_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="vectors_manipulator_1_1_2_1" Model="vectors_manipulator" Version="1.1.4" x="248" y="456" z="0">
+      <Input Name="input" LongName="vectors_manipulator_1_1_2_1.input">
+        <Property LongName="vectors_manipulator_1_1_2_1.input.readerType" Type="1">0</Property>
+        <Property LongName="vectors_manipulator_1_1_2_1.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="vectors_manipulator_1_1_2_1.output">
+        <Property LongName="vectors_manipulator_1_1_2_1.output.fifosize" Type="1">16</Property>
+        <Property LongName="vectors_manipulator_1_1_2_1.output.periodic" Type="0">false</Property>
+        <Property LongName="vectors_manipulator_1_1_2_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="vectors_manipulator_1_1_2_1.dest_vector_elements" Type="3"><![CDATA[40-47]]></Property>
+      <Property LongName="vectors_manipulator_1_1_2_1.fill_in_missing_data" Type="0">false</Property>
+      <Property LongName="vectors_manipulator_1_1_2_1.threaded" Type="0">false</Property>
+      <Property LongName="vectors_manipulator_1_1_2_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="vectors_manipulator_1_2_1" Model="vectors_manipulator" Version="1.1.4" x="248" y="200" z="0">
+      <Input Name="input" LongName="vectors_manipulator_1_2_1.input">
+        <Property LongName="vectors_manipulator_1_2_1.input.readerType" Type="1">0</Property>
+        <Property LongName="vectors_manipulator_1_2_1.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="vectors_manipulator_1_2_1.output">
+        <Property LongName="vectors_manipulator_1_2_1.output.fifosize" Type="1">16</Property>
+        <Property LongName="vectors_manipulator_1_2_1.output.periodic" Type="0">false</Property>
+        <Property LongName="vectors_manipulator_1_2_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="vectors_manipulator_1_2_1.dest_vector_elements" Type="3"><![CDATA[16-23]]></Property>
+      <Property LongName="vectors_manipulator_1_2_1.fill_in_missing_data" Type="0">false</Property>
+      <Property LongName="vectors_manipulator_1_2_1.threaded" Type="0">false</Property>
+      <Property LongName="vectors_manipulator_1_2_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="vectors_manipulator_1_2_1_1" Model="vectors_manipulator" Version="1.1.4" x="248" y="552" z="0">
+      <Input Name="input" LongName="vectors_manipulator_1_2_1_1.input">
+        <Property LongName="vectors_manipulator_1_2_1_1.input.readerType" Type="1">0</Property>
+        <Property LongName="vectors_manipulator_1_2_1_1.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="vectors_manipulator_1_2_1_1.output">
+        <Property LongName="vectors_manipulator_1_2_1_1.output.fifosize" Type="1">16</Property>
+        <Property LongName="vectors_manipulator_1_2_1_1.output.periodic" Type="0">false</Property>
+        <Property LongName="vectors_manipulator_1_2_1_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="vectors_manipulator_1_2_1_1.dest_vector_elements" Type="3"><![CDATA[48-55]]></Property>
+      <Property LongName="vectors_manipulator_1_2_1_1.fill_in_missing_data" Type="0">false</Property>
+      <Property LongName="vectors_manipulator_1_2_1_1.threaded" Type="0">false</Property>
+      <Property LongName="vectors_manipulator_1_2_1_1.priority" Type="1">128</Property>
+    </Component>
+    <Component InstanceName="vectors_manipulator_1_3_1" Model="vectors_manipulator" Version="1.1.4" x="248" y="368" z="0">
+      <Input Name="input" LongName="vectors_manipulator_1_3_1.input">
+        <Property LongName="vectors_manipulator_1_3_1.input.readerType" Type="1">0</Property>
+        <Property LongName="vectors_manipulator_1_3_1.input.subsampling" Type="1">1</Property>
+      </Input>
+      <Output Name="output" LongName="vectors_manipulator_1_3_1.output">
+        <Property LongName="vectors_manipulator_1_3_1.output.fifosize" Type="1">16</Property>
+        <Property LongName="vectors_manipulator_1_3_1.output.periodic" Type="0">false</Property>
+        <Property LongName="vectors_manipulator_1_3_1.output.subsampling" Type="1">1</Property>
+      </Output>
+      <Property LongName="vectors_manipulator_1_3_1.dest_vector_elements" Type="3"><![CDATA[32-39]]></Property>
+      <Property LongName="vectors_manipulator_1_3_1.fill_in_missing_data" Type="0">false</Property>
+      <Property LongName="vectors_manipulator_1_3_1.threaded" Type="0">false</Property>
+      <Property LongName="vectors_manipulator_1_3_1.priority" Type="1">128</Property>
+    </Component>
+    <Connection Output="MAPS_TypeCast_1_1.o_float64" Input="Devectorizer_1_1.iVector"/>
+    <Connection Output="MAPS_TypeCast_1_1_1.o_float64" Input="Devectorizer_1_1_1.iVector"/>
+    <Connection Output="MAPS_TypeCast_1_1_1_1.o_float64" Input="Devectorizer_1_1_1_1.iVector"/>
+    <Connection Output="MAPS_TypeCast_1_1_1_1_1.o_float64" Input="Devectorizer_1_1_1_1_1.iVector"/>
+    <Connection Output="MAPS_TypeCast_1_1_1_1_1_1.o_float64" Input="Devectorizer_1_1_1_1_1_1.iVector"/>
+    <Connection Output="MAPS_TypeCast_1_1_1_1_1_1_1.o_float64" Input="Devectorizer_1_1_1_1_1_1_1.iVector"/>
+    <Connection Output="MAPS_TypeCast_1_1_2_1.o_float64" Input="Devectorizer_1_1_2_1.iVector"/>
+    <Connection Output="MAPS_TypeCast_1_2_1.o_float64" Input="Devectorizer_1_2_1.iVector"/>
+    <Connection Output="MAPS_TypeCast_1_2_1_1.o_float64" Input="Devectorizer_1_2_1_1.iVector"/>
+    <Connection Output="MAPS_TypeCast_1_3_1.o_float64" Input="Devectorizer_1_3_1.iVector"/>
+    <Connection Output="vectors_manipulator_1_1.output" Input="MAPS_TypeCast_1_1.i_data"/>
+    <Connection Output="vectors_manipulator_1_1_1.output" Input="MAPS_TypeCast_1_1_1.i_data"/>
+    <Connection Output="vectors_manipulator_1_1_1_1.output" Input="MAPS_TypeCast_1_1_1_1.i_data"/>
+    <Connection Output="vectors_manipulator_1_1_1_1_1.output" Input="MAPS_TypeCast_1_1_1_1_1.i_data"/>
+    <Connection Output="vectors_manipulator_1_1_1_1_1_1.output" Input="MAPS_TypeCast_1_1_1_1_1_1.i_data"/>
+    <Connection Output="vectors_manipulator_1_1_1_1_1_1_1.output" Input="MAPS_TypeCast_1_1_1_1_1_1_1.i_data"/>
+    <Connection Output="vectors_manipulator_1_1_2_1.output" Input="MAPS_TypeCast_1_1_2_1.i_data"/>
+    <Connection Output="vectors_manipulator_1_2_1.output" Input="MAPS_TypeCast_1_2_1.i_data"/>
+    <Connection Output="vectors_manipulator_1_2_1_1.output" Input="MAPS_TypeCast_1_2_1_1.i_data"/>
+    <Connection Output="vectors_manipulator_1_3_1.output" Input="MAPS_TypeCast_1_3_1.i_data"/>
+    <Connection Output="UDPSocket_1_1.output" Input="vectors_manipulator_1_1.input"/>
+    <Connection Output="UDPSocket_1_1.output" Input="vectors_manipulator_1_1_1.input"/>
+    <Connection Output="UDPSocket_1_1.output" Input="vectors_manipulator_1_1_1_1.input"/>
+    <Connection Output="UDPSocket_1_1.output" Input="vectors_manipulator_1_1_1_1_1.input"/>
+    <Connection Output="UDPSocket_1_1.output" Input="vectors_manipulator_1_1_1_1_1_1.input"/>
+    <Connection Output="UDPSocket_1_1.output" Input="vectors_manipulator_1_1_1_1_1_1_1.input"/>
+    <Connection Output="UDPSocket_1_1.output" Input="vectors_manipulator_1_1_2_1.input"/>
+    <Connection Output="UDPSocket_1_1.output" Input="vectors_manipulator_1_2_1.input"/>
+    <Connection Output="UDPSocket_1_1.output" Input="vectors_manipulator_1_2_1_1.input"/>
+    <Connection Output="UDPSocket_1_1.output" Input="vectors_manipulator_1_3_1.input"/>
+    <Output Name="left_offset" Target="Devectorizer_1_1.element0"/>
+    <Output Name="left_heading" Target="Devectorizer_1_1_1.element0"/>
+    <Output Name="left_curvature" Target="Devectorizer_1_2_1.element0"/>
+    <Output Name="left_curvaturedd" Target="Devectorizer_1_1_1_1.element0"/>
+    <Output Name="right_offset" Target="Devectorizer_1_3_1.element0"/>
+    <Output Name="right_heading" Target="Devectorizer_1_1_2_1.element0"/>
+    <Output Name="right_curvature" Target="Devectorizer_1_2_1_1.element0"/>
+    <Output Name="right_curvature_dd" Target="Devectorizer_1_1_1_1_1.element0"/>
+    <Output Name="speed" Target="Devectorizer_1_1_1_1_1_1.element0"/>
+    <Output Name="sim_time" Target="Devectorizer_1_1_1_1_1_1_1.element0"/>
+    <RTBoardView ID="JavaStudio1.0">
+      <ComponentBox InstanceName="Devectorizer_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="Devectorizer_1_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="Devectorizer_1_1_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="Devectorizer_1_1_1_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="Devectorizer_1_1_1_1_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="Devectorizer_1_1_1_1_1_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="Devectorizer_1_1_2_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="Devectorizer_1_2_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="Devectorizer_1_2_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="Devectorizer_1_3_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="MAPS_TypeCast_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="MAPS_TypeCast_1_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="MAPS_TypeCast_1_1_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="MAPS_TypeCast_1_1_1_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="MAPS_TypeCast_1_1_1_1_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="MAPS_TypeCast_1_1_1_1_1_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="MAPS_TypeCast_1_1_2_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="MAPS_TypeCast_1_2_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="MAPS_TypeCast_1_2_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="MAPS_TypeCast_1_3_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="UDPSocket_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="vectors_manipulator_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="vectors_manipulator_1_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="vectors_manipulator_1_1_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="vectors_manipulator_1_1_1_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="vectors_manipulator_1_1_1_1_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="vectors_manipulator_1_1_1_1_1_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="vectors_manipulator_1_1_2_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="vectors_manipulator_1_2_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="vectors_manipulator_1_2_1_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ComponentBox InstanceName="vectors_manipulator_1_3_1" reversed="false">
+        <Description/>
+      </ComponentBox>
+      <ConnectionShape InstanceName="Devectorizer_1_1.iVector" color="0"/>
+      <ConnectionShape InstanceName="Devectorizer_1_1_1.iVector" color="0"/>
+      <ConnectionShape InstanceName="Devectorizer_1_1_1_1.iVector" color="0"/>
+      <ConnectionShape InstanceName="Devectorizer_1_1_1_1_1.iVector" color="0"/>
+      <ConnectionShape InstanceName="Devectorizer_1_1_1_1_1_1.iVector" color="0"/>
+      <ConnectionShape InstanceName="Devectorizer_1_1_1_1_1_1_1.iVector" color="0"/>
+      <ConnectionShape InstanceName="Devectorizer_1_1_2_1.iVector" color="0"/>
+      <ConnectionShape InstanceName="Devectorizer_1_2_1.iVector" color="0"/>
+      <ConnectionShape InstanceName="Devectorizer_1_2_1_1.iVector" color="0"/>
+      <ConnectionShape InstanceName="Devectorizer_1_3_1.iVector" color="0"/>
+      <ConnectionShape InstanceName="MAPS_TypeCast_1_1.i_data" color="0"/>
+      <ConnectionShape InstanceName="MAPS_TypeCast_1_1_1.i_data" color="0"/>
+      <ConnectionShape InstanceName="MAPS_TypeCast_1_1_1_1.i_data" color="0"/>
+      <ConnectionShape InstanceName="MAPS_TypeCast_1_1_1_1_1.i_data" color="0"/>
+      <ConnectionShape InstanceName="MAPS_TypeCast_1_1_1_1_1_1.i_data" color="0"/>
+      <ConnectionShape InstanceName="MAPS_TypeCast_1_1_1_1_1_1_1.i_data" color="0"/>
+      <ConnectionShape InstanceName="MAPS_TypeCast_1_1_2_1.i_data" color="0"/>
+      <ConnectionShape InstanceName="MAPS_TypeCast_1_2_1.i_data" color="0"/>
+      <ConnectionShape InstanceName="MAPS_TypeCast_1_2_1_1.i_data" color="0"/>
+      <ConnectionShape InstanceName="MAPS_TypeCast_1_3_1.i_data" color="0"/>
+      <ConnectionShape InstanceName="vectors_manipulator_1_1.input" color="0"/>
+      <ConnectionShape InstanceName="vectors_manipulator_1_1_1.input" color="0"/>
+      <ConnectionShape InstanceName="vectors_manipulator_1_1_1_1.input" color="0"/>
+      <ConnectionShape InstanceName="vectors_manipulator_1_1_1_1_1.input" color="0"/>
+      <ConnectionShape InstanceName="vectors_manipulator_1_1_1_1_1_1.input" color="0"/>
+      <ConnectionShape InstanceName="vectors_manipulator_1_1_1_1_1_1_1.input" color="0"/>
+      <ConnectionShape InstanceName="vectors_manipulator_1_1_2_1.input" color="0"/>
+      <ConnectionShape InstanceName="vectors_manipulator_1_2_1.input" color="0"/>
+      <ConnectionShape InstanceName="vectors_manipulator_1_2_1_1.input" color="0"/>
+      <ConnectionShape InstanceName="vectors_manipulator_1_3_1.input" color="0"/>
+      <OutputBox InstanceName="left_offset" x="688" y="48" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="left_heading" x="704" y="104" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="left_curvature" x="704" y="208" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="left_curvaturedd" x="704" y="240" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="right_offset" x="696" y="392" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="right_heading" x="688" y="488" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="right_curvature" x="680" y="576" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="right_curvature_dd" x="680" y="664" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="speed" x="672" y="760" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
+      <OutputBox InstanceName="sim_time" x="664" y="848" z="-1" reversed="false">
+        <Description/>
+      </OutputBox>
+    </RTBoardView>
+  </MacroComponentModel>
+</MacroPackage>

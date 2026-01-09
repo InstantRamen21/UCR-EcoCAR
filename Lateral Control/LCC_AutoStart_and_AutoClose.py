@@ -9,8 +9,10 @@ import matlab.engine
 # ======================================================
 # CONFIGURATION  
 # ======================================================
-RTMAPS_EXE = r"C:\Program Files\Intempora\RTMaps 4\bin\RTMaps.exe"
-RTMAPS_DIAGRAM = r"C:\EcoCAR\RTMaps_Diagrams\LCC_Roadrunner_TestBench.rtd"
+RTMAPS_EXE = r"C:\Program Files\Intempora\RTMaps 4\bin\rtmaps_runtime.exe" # can change last part with RTMaps.exe to open application, or rtmaps_runtime.exe
+RTMAPS_DIAGRAM = r"C:\EcoCAR\RTMaps_Diagrams\tcpserver.rtm"
+
+# Need to make a path that points to tcpserver.rtm to launch RTMaps runtime
 
 MATLAB_EXE = r"C:\Program Files\MATLAB\R2025b\bin\matlab.exe"
 MATLAB_SCRIPT = r"C:\EcoCAR\LCC_SIL_Testing\run_roadrunner.m"
@@ -37,7 +39,7 @@ PORT = "10028"
 def start_rtmaps():
     """Launch RTMaps with execution enabled."""
     print("[INFO] Starting RTMaps...")
-    subprocess.Popen([RTMAPS_EXE, "--run", RTMAPS_DIAGRAM])
+    subprocess.Popen([RTMAPS_EXE, RTMAPS_DIAGRAM], stdin=subprocess.DEVNULL)
     print("[INFO] RTMaps launched.")
 
 

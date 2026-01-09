@@ -1,0 +1,4 @@
+loaddiagram "C:\EcoCAR\RTMaps_Diagrams\LCC_Roadrunner_TestBench.rtd"
+load SocketConsole
+SocketConsole.is_listening = true
+SocketConsole.listen_port = 10028

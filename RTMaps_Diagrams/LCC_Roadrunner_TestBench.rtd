@@ -67,7 +67,7 @@
     <Property LongName="CenterPointCalculator.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
     <Property LongName="CenterPointCalculator.capturePythonPrint" Type="0">true</Property>
     <Property LongName="CenterPointCalculator.useTCPOnly" Type="0">false</Property>
-    <ReadOnlyProperty LongName="CenterPointCalculator.pythonPID" Type="1">32448</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="CenterPointCalculator.pythonPID" Type="1">28288</ReadOnlyProperty>
     <Property LongName="CenterPointCalculator.FileSHMSize" Type="1">15000000</Property>
     <Property LongName="CenterPointCalculator.useNuitka" Type="0">false</Property>
     <Property LongName="CenterPointCalculator.loadingTimeout" Type="1">8000000</Property>
@@ -75,7 +75,7 @@
     <ReadOnlyProperty LongName="CenterPointCalculator.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
     <Property LongName="CenterPointCalculator.className" Type="3"><![CDATA[rtmaps_python]]></Property>
     <Property LongName="CenterPointCalculator.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-    <Property LongName="CenterPointCalculator.pythonFilename" Type="3" SubType="80"><![CDATA[D:/EcoCAR/Python_Scripts/center_point_calculator.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Python_Scripts/center_point_calculator.py]]></Relative></Property>
+    <Property LongName="CenterPointCalculator.pythonFilename" Type="3" SubType="80"><![CDATA[C:/EcoCAR/Python_Scripts/center_point_calculator.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Python_Scripts/center_point_calculator.py]]></Relative></Property>
     <Property LongName="CenterPointCalculator.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
     <Property LongName="CenterPointCalculator.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
     <ReadOnlyProperty LongName="CenterPointCalculator.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
@@ -111,7 +111,7 @@
     <Property LongName="CrossErrorController.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
     <Property LongName="CrossErrorController.capturePythonPrint" Type="0">true</Property>
     <Property LongName="CrossErrorController.useTCPOnly" Type="0">false</Property>
-    <ReadOnlyProperty LongName="CrossErrorController.pythonPID" Type="1">18828</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="CrossErrorController.pythonPID" Type="1">22396</ReadOnlyProperty>
     <Property LongName="CrossErrorController.FileSHMSize" Type="1">15000000</Property>
     <Property LongName="CrossErrorController.useNuitka" Type="0">false</Property>
     <Property LongName="CrossErrorController.loadingTimeout" Type="1">8000000</Property>
@@ -119,7 +119,7 @@
     <ReadOnlyProperty LongName="CrossErrorController.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
     <Property LongName="CrossErrorController.className" Type="3"><![CDATA[rtmaps_python]]></Property>
     <Property LongName="CrossErrorController.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-    <Property LongName="CrossErrorController.pythonFilename" Type="3" SubType="80"><![CDATA[D:/EcoCAR/Python_Scripts/crossErrorController.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Python_Scripts/crossErrorController.py]]></Relative></Property>
+    <Property LongName="CrossErrorController.pythonFilename" Type="3" SubType="80"><![CDATA[C:/EcoCAR/Python_Scripts/crossErrorController.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Python_Scripts/crossErrorController.py]]></Relative></Property>
     <Property LongName="CrossErrorController.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
     <Property LongName="CrossErrorController.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
     <ReadOnlyProperty LongName="CrossErrorController.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
@@ -267,7 +267,7 @@
     <Property LongName="LaneBoundaryFusion.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
     <Property LongName="LaneBoundaryFusion.capturePythonPrint" Type="0">true</Property>
     <Property LongName="LaneBoundaryFusion.useTCPOnly" Type="0">false</Property>
-    <ReadOnlyProperty LongName="LaneBoundaryFusion.pythonPID" Type="1">22600</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="LaneBoundaryFusion.pythonPID" Type="1">25860</ReadOnlyProperty>
     <Property LongName="LaneBoundaryFusion.FileSHMSize" Type="1">15000000</Property>
     <Property LongName="LaneBoundaryFusion.useNuitka" Type="0">false</Property>
     <Property LongName="LaneBoundaryFusion.loadingTimeout" Type="1">8000000</Property>
@@ -275,7 +275,7 @@
     <ReadOnlyProperty LongName="LaneBoundaryFusion.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
     <Property LongName="LaneBoundaryFusion.className" Type="3"><![CDATA[rtmaps_python]]></Property>
     <Property LongName="LaneBoundaryFusion.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-    <Property LongName="LaneBoundaryFusion.pythonFilename" Type="3" SubType="80"><![CDATA[D:/EcoCAR/Python_Scripts/rtmaps_sensor_fusion_lane_boundaries.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Python_Scripts/rtmaps_sensor_fusion_lane_boundaries.py]]></Relative></Property>
+    <Property LongName="LaneBoundaryFusion.pythonFilename" Type="3" SubType="80"><![CDATA[C:/EcoCAR/Python_Scripts/rtmaps_sensor_fusion_lane_boundaries.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Python_Scripts/rtmaps_sensor_fusion_lane_boundaries.py]]></Relative></Property>
     <Property LongName="LaneBoundaryFusion.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
     <Property LongName="LaneBoundaryFusion.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
     <ReadOnlyProperty LongName="LaneBoundaryFusion.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
@@ -311,7 +311,7 @@
     <Property LongName="LCC_PurePursuit.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
     <Property LongName="LCC_PurePursuit.capturePythonPrint" Type="0">true</Property>
     <Property LongName="LCC_PurePursuit.useTCPOnly" Type="0">false</Property>
-    <ReadOnlyProperty LongName="LCC_PurePursuit.pythonPID" Type="1">26336</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="LCC_PurePursuit.pythonPID" Type="1">10104</ReadOnlyProperty>
     <Property LongName="LCC_PurePursuit.FileSHMSize" Type="1">15000000</Property>
     <Property LongName="LCC_PurePursuit.useNuitka" Type="0">false</Property>
     <Property LongName="LCC_PurePursuit.loadingTimeout" Type="1">8000000</Property>
@@ -319,7 +319,7 @@
     <ReadOnlyProperty LongName="LCC_PurePursuit.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
     <Property LongName="LCC_PurePursuit.className" Type="3"><![CDATA[rtmaps_python]]></Property>
     <Property LongName="LCC_PurePursuit.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-    <Property LongName="LCC_PurePursuit.pythonFilename" Type="3" SubType="80"><![CDATA[D:/EcoCAR/Python_Scripts/LCC_PurePursuit.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Python_Scripts/LCC_PurePursuit.py]]></Relative></Property>
+    <Property LongName="LCC_PurePursuit.pythonFilename" Type="3" SubType="80"><![CDATA[C:/EcoCAR/Python_Scripts/LCC_PurePursuit.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Python_Scripts/LCC_PurePursuit.py]]></Relative></Property>
     <Property LongName="LCC_PurePursuit.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
     <Property LongName="LCC_PurePursuit.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
     <ReadOnlyProperty LongName="LCC_PurePursuit.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
@@ -381,7 +381,7 @@
     <Property LongName="LCC_StateMachine.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
     <Property LongName="LCC_StateMachine.capturePythonPrint" Type="0">true</Property>
     <Property LongName="LCC_StateMachine.useTCPOnly" Type="0">false</Property>
-    <ReadOnlyProperty LongName="LCC_StateMachine.pythonPID" Type="1">11772</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="LCC_StateMachine.pythonPID" Type="1">10968</ReadOnlyProperty>
     <Property LongName="LCC_StateMachine.FileSHMSize" Type="1">15000000</Property>
     <Property LongName="LCC_StateMachine.useNuitka" Type="0">false</Property>
     <Property LongName="LCC_StateMachine.loadingTimeout" Type="1">8000000</Property>
@@ -389,7 +389,7 @@
     <ReadOnlyProperty LongName="LCC_StateMachine.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
     <Property LongName="LCC_StateMachine.className" Type="3"><![CDATA[rtmaps_python]]></Property>
     <Property LongName="LCC_StateMachine.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-    <Property LongName="LCC_StateMachine.pythonFilename" Type="3" SubType="80"><![CDATA[D:/EcoCAR/Python_Scripts/LCStateController.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Python_Scripts/LCStateController.py]]></Relative></Property>
+    <Property LongName="LCC_StateMachine.pythonFilename" Type="3" SubType="80"><![CDATA[C:/EcoCAR/Python_Scripts/LCStateController.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Python_Scripts/LCStateController.py]]></Relative></Property>
     <Property LongName="LCC_StateMachine.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
     <Property LongName="LCC_StateMachine.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
     <ReadOnlyProperty LongName="LCC_StateMachine.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
@@ -430,7 +430,7 @@
     <Property LongName="LCC_SteeringIntegration.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
     <Property LongName="LCC_SteeringIntegration.capturePythonPrint" Type="0">true</Property>
     <Property LongName="LCC_SteeringIntegration.useTCPOnly" Type="0">false</Property>
-    <ReadOnlyProperty LongName="LCC_SteeringIntegration.pythonPID" Type="1">12140</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="LCC_SteeringIntegration.pythonPID" Type="1">7488</ReadOnlyProperty>
     <Property LongName="LCC_SteeringIntegration.FileSHMSize" Type="1">15000000</Property>
     <Property LongName="LCC_SteeringIntegration.useNuitka" Type="0">false</Property>
     <Property LongName="LCC_SteeringIntegration.loadingTimeout" Type="1">8000000</Property>
@@ -438,7 +438,7 @@
     <ReadOnlyProperty LongName="LCC_SteeringIntegration.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
     <Property LongName="LCC_SteeringIntegration.className" Type="3"><![CDATA[rtmaps_python]]></Property>
     <Property LongName="LCC_SteeringIntegration.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-    <Property LongName="LCC_SteeringIntegration.pythonFilename" Type="3" SubType="80"><![CDATA[D:/EcoCAR/Python_Scripts/LCC_SteeringIntegration.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Python_Scripts/LCC_SteeringIntegration.py]]></Relative></Property>
+    <Property LongName="LCC_SteeringIntegration.pythonFilename" Type="3" SubType="80"><![CDATA[C:/EcoCAR/Python_Scripts/LCC_SteeringIntegration.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Python_Scripts/LCC_SteeringIntegration.py]]></Relative></Property>
     <Property LongName="LCC_SteeringIntegration.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
     <Property LongName="LCC_SteeringIntegration.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
     <ReadOnlyProperty LongName="LCC_SteeringIntegration.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
@@ -452,44 +452,44 @@
     <Property LongName="LCC_SteeringIntegration.priority" Type="1">128</Property>
     <Property LongName="LCC_SteeringIntegration.autoStart" Type="0">true</Property>
   </Component>
-  <Component InstanceName="Sqaure_Wave_for_Testing_PID" Model="PythonBridge" Version="4.5.0" x="704" y="48" z="0">
-    <Output LongName="Sqaure_Wave_for_Testing_PID.cross_track_error" Name="cross_track_error">
-      <Property LongName="Sqaure_Wave_for_Testing_PID.cross_track_error.subsampling" Type="1">1</Property>
-      <Property LongName="Sqaure_Wave_for_Testing_PID.cross_track_error.fifosize" Type="1">16</Property>
-      <Property LongName="Sqaure_Wave_for_Testing_PID.cross_track_error.periodic" Type="0">false</Property>
+  <Component InstanceName="Square_Wave_for_Testing_PID" Model="PythonBridge" Version="4.5.0" x="704" y="48" z="0">
+    <Output LongName="Square_Wave_for_Testing_PID.cross_track_error" Name="cross_track_error">
+      <Property LongName="Square_Wave_for_Testing_PID.cross_track_error.subsampling" Type="1">1</Property>
+      <Property LongName="Square_Wave_for_Testing_PID.cross_track_error.fifosize" Type="1">16</Property>
+      <Property LongName="Square_Wave_for_Testing_PID.cross_track_error.periodic" Type="0">false</Property>
     </Output>
-    <Output LongName="Sqaure_Wave_for_Testing_PID.desired_steering_angle" Name="desired_steering_angle">
-      <Property LongName="Sqaure_Wave_for_Testing_PID.desired_steering_angle.subsampling" Type="1">1</Property>
-      <Property LongName="Sqaure_Wave_for_Testing_PID.desired_steering_angle.fifosize" Type="1">16</Property>
-      <Property LongName="Sqaure_Wave_for_Testing_PID.desired_steering_angle.periodic" Type="0">false</Property>
+    <Output LongName="Square_Wave_for_Testing_PID.desired_steering_angle" Name="desired_steering_angle">
+      <Property LongName="Square_Wave_for_Testing_PID.desired_steering_angle.subsampling" Type="1">1</Property>
+      <Property LongName="Square_Wave_for_Testing_PID.desired_steering_angle.fifosize" Type="1">16</Property>
+      <Property LongName="Square_Wave_for_Testing_PID.desired_steering_angle.periodic" Type="0">false</Property>
     </Output>
-    <Property LongName="Sqaure_Wave_for_Testing_PID.guard_begin" Type="0" SubType="128">true</Property>
-    <Property LongName="Sqaure_Wave_for_Testing_PID.internalInputs" Type="3" SubType="128"><![CDATA[]]></Property>
-    <Property LongName="Sqaure_Wave_for_Testing_PID.internalOutputs" Type="3" SubType="128"><![CDATA[cross_track_error;10==;0#desired_steering_angle;11==;0]]></Property>
-    <Property LongName="Sqaure_Wave_for_Testing_PID.internalProperties" Type="3" SubType="128"><![CDATA[]]></Property>
-    <ReadOnlyProperty LongName="Sqaure_Wave_for_Testing_PID.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
-    <Property LongName="Sqaure_Wave_for_Testing_PID.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
-    <Property LongName="Sqaure_Wave_for_Testing_PID.capturePythonPrint" Type="0">true</Property>
-    <Property LongName="Sqaure_Wave_for_Testing_PID.useTCPOnly" Type="0">false</Property>
-    <ReadOnlyProperty LongName="Sqaure_Wave_for_Testing_PID.pythonPID" Type="1">14620</ReadOnlyProperty>
-    <Property LongName="Sqaure_Wave_for_Testing_PID.FileSHMSize" Type="1">15000000</Property>
-    <Property LongName="Sqaure_Wave_for_Testing_PID.useNuitka" Type="0">false</Property>
-    <Property LongName="Sqaure_Wave_for_Testing_PID.loadingTimeout" Type="1">8000000</Property>
-    <ReadOnlyProperty LongName="Sqaure_Wave_for_Testing_PID.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
-    <ReadOnlyProperty LongName="Sqaure_Wave_for_Testing_PID.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
-    <Property LongName="Sqaure_Wave_for_Testing_PID.className" Type="3"><![CDATA[rtmaps_python]]></Property>
-    <Property LongName="Sqaure_Wave_for_Testing_PID.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-    <Property LongName="Sqaure_Wave_for_Testing_PID.pythonFilename" Type="3" SubType="80"><![CDATA[D:/EcoCAR/Python_Scripts/square_wave_for_testing.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Python_Scripts/square_wave_for_testing.py]]></Relative></Property>
-    <Property LongName="Sqaure_Wave_for_Testing_PID.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
-    <Property LongName="Sqaure_Wave_for_Testing_PID.samplingPeriod" Type="1" SubType="1">40000</Property>
-    <Property LongName="Sqaure_Wave_for_Testing_PID.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
-    <ReadOnlyProperty LongName="Sqaure_Wave_for_Testing_PID.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
-    <ReadOnlyProperty LongName="Sqaure_Wave_for_Testing_PID.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
-    <Property LongName="Sqaure_Wave_for_Testing_PID.guard_end" Type="0" SubType="128">true</Property>
-    <ReadOnlyProperty LongName="Sqaure_Wave_for_Testing_PID.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
-    <Property LongName="Sqaure_Wave_for_Testing_PID.threaded" Type="0">true</Property>
-    <Property LongName="Sqaure_Wave_for_Testing_PID.priority" Type="1">128</Property>
-    <Property LongName="Sqaure_Wave_for_Testing_PID.autoStart" Type="0">true</Property>
+    <Property LongName="Square_Wave_for_Testing_PID.guard_begin" Type="0" SubType="128">true</Property>
+    <Property LongName="Square_Wave_for_Testing_PID.internalInputs" Type="3" SubType="128"><![CDATA[]]></Property>
+    <Property LongName="Square_Wave_for_Testing_PID.internalOutputs" Type="3" SubType="128"><![CDATA[cross_track_error;10==;0#desired_steering_angle;11==;0]]></Property>
+    <Property LongName="Square_Wave_for_Testing_PID.internalProperties" Type="3" SubType="128"><![CDATA[]]></Property>
+    <ReadOnlyProperty LongName="Square_Wave_for_Testing_PID.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
+    <Property LongName="Square_Wave_for_Testing_PID.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
+    <Property LongName="Square_Wave_for_Testing_PID.capturePythonPrint" Type="0">true</Property>
+    <Property LongName="Square_Wave_for_Testing_PID.useTCPOnly" Type="0">false</Property>
+    <ReadOnlyProperty LongName="Square_Wave_for_Testing_PID.pythonPID" Type="1">30796</ReadOnlyProperty>
+    <Property LongName="Square_Wave_for_Testing_PID.FileSHMSize" Type="1">15000000</Property>
+    <Property LongName="Square_Wave_for_Testing_PID.useNuitka" Type="0">false</Property>
+    <Property LongName="Square_Wave_for_Testing_PID.loadingTimeout" Type="1">8000000</Property>
+    <ReadOnlyProperty LongName="Square_Wave_for_Testing_PID.advance_end_configuration" Type="0" SubType="512">false</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="Square_Wave_for_Testing_PID.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
+    <Property LongName="Square_Wave_for_Testing_PID.className" Type="3"><![CDATA[rtmaps_python]]></Property>
+    <Property LongName="Square_Wave_for_Testing_PID.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
+    <Property LongName="Square_Wave_for_Testing_PID.pythonFilename" Type="3" SubType="80"><![CDATA[C:/EcoCAR/Python_Scripts/square_wave_for_testing.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Python_Scripts/square_wave_for_testing.py]]></Relative></Property>
+    <Property LongName="Square_Wave_for_Testing_PID.readingPolicy" Type="4"><![CDATA[5|2|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
+    <Property LongName="Square_Wave_for_Testing_PID.samplingPeriod" Type="1" SubType="1">40000</Property>
+    <Property LongName="Square_Wave_for_Testing_PID.inputsBehavior" Type="4"><![CDATA[2|0|AllowEmptyInputs|Wait4AllInputs]]></Property>
+    <ReadOnlyProperty LongName="Square_Wave_for_Testing_PID.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="Square_Wave_for_Testing_PID.userSubsection" Type="3" SubType="256"><![CDATA[User Properties]]></ReadOnlyProperty>
+    <Property LongName="Square_Wave_for_Testing_PID.guard_end" Type="0" SubType="128">true</Property>
+    <ReadOnlyProperty LongName="Square_Wave_for_Testing_PID.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
+    <Property LongName="Square_Wave_for_Testing_PID.threaded" Type="0">true</Property>
+    <Property LongName="Square_Wave_for_Testing_PID.priority" Type="1">128</Property>
+    <Property LongName="Square_Wave_for_Testing_PID.autoStart" Type="0">true</Property>
   </Component>
   <Component InstanceName="SteeringController" Model="PythonBridge" Version="4.5.0" x="1152" y="376" z="0">
     <Input LongName="SteeringController.desired_steering_angle" Name="desired_steering_angle">
@@ -528,7 +528,7 @@
     <Property LongName="SteeringController.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
     <Property LongName="SteeringController.capturePythonPrint" Type="0">true</Property>
     <Property LongName="SteeringController.useTCPOnly" Type="0">false</Property>
-    <ReadOnlyProperty LongName="SteeringController.pythonPID" Type="1">31248</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="SteeringController.pythonPID" Type="1">24548</ReadOnlyProperty>
     <Property LongName="SteeringController.FileSHMSize" Type="1">15000000</Property>
     <Property LongName="SteeringController.useNuitka" Type="0">false</Property>
     <Property LongName="SteeringController.loadingTimeout" Type="1">8000000</Property>
@@ -536,7 +536,7 @@
     <ReadOnlyProperty LongName="SteeringController.basic_begin_configuration" Type="3" SubType="256"><![CDATA[Basic Configuration]]></ReadOnlyProperty>
     <Property LongName="SteeringController.className" Type="3"><![CDATA[rtmaps_python]]></Property>
     <Property LongName="SteeringController.pythonExecutable" Type="3" SubType="16"><![CDATA[]]></Property>
-    <Property LongName="SteeringController.pythonFilename" Type="3" SubType="80"><![CDATA[D:/EcoCAR/Python_Scripts/steeringController.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Python_Scripts/steeringController.py]]></Relative></Property>
+    <Property LongName="SteeringController.pythonFilename" Type="3" SubType="80"><![CDATA[C:/EcoCAR/Python_Scripts/steeringController.py]]><Relative><![CDATA[%RTMAPS_DIAGRAMDIR%/../Python_Scripts/steeringController.py]]></Relative></Property>
     <Property LongName="SteeringController.readingPolicy" Type="4"><![CDATA[5|3|Synchro|Reactive|Sampling|Triggered by First Input|Periodic Resampling Based on Timestamps]]></Property>
     <Property LongName="SteeringController.inputsBehavior" Type="4"><![CDATA[2|1|AllowEmptyInputs|Wait4AllInputs]]></Property>
     <ReadOnlyProperty LongName="SteeringController.basic_end_configuration" Type="0" SubType="512">true</ReadOnlyProperty>

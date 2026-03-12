@@ -67,7 +67,7 @@
     <Property LongName="CenterPointCalculator.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
     <Property LongName="CenterPointCalculator.capturePythonPrint" Type="0">true</Property>
     <Property LongName="CenterPointCalculator.useTCPOnly" Type="0">false</Property>
-    <ReadOnlyProperty LongName="CenterPointCalculator.pythonPID" Type="1">28288</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="CenterPointCalculator.pythonPID" Type="1">20568</ReadOnlyProperty>
     <Property LongName="CenterPointCalculator.FileSHMSize" Type="1">15000000</Property>
     <Property LongName="CenterPointCalculator.useNuitka" Type="0">false</Property>
     <Property LongName="CenterPointCalculator.loadingTimeout" Type="1">8000000</Property>
@@ -103,15 +103,25 @@
       <Property LongName="CrossErrorController.desired_steering_angle.fifosize" Type="1">16</Property>
       <Property LongName="CrossErrorController.desired_steering_angle.periodic" Type="0">false</Property>
     </Output>
+    <Output LongName="CrossErrorController.cte_passthrough" Name="cte_passthrough">
+      <Property LongName="CrossErrorController.cte_passthrough.subsampling" Type="1">1</Property>
+      <Property LongName="CrossErrorController.cte_passthrough.fifosize" Type="1">16</Property>
+      <Property LongName="CrossErrorController.cte_passthrough.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="CrossErrorController.speed_passthrough" Name="speed_passthrough">
+      <Property LongName="CrossErrorController.speed_passthrough.subsampling" Type="1">1</Property>
+      <Property LongName="CrossErrorController.speed_passthrough.fifosize" Type="1">16</Property>
+      <Property LongName="CrossErrorController.speed_passthrough.periodic" Type="0">false</Property>
+    </Output>
     <Property LongName="CrossErrorController.guard_begin" Type="0" SubType="128">true</Property>
     <Property LongName="CrossErrorController.internalInputs" Type="3" SubType="128"><![CDATA[cross_track_error;10==#vehicle_speed_mps;12==]]></Property>
-    <Property LongName="CrossErrorController.internalOutputs" Type="3" SubType="128"><![CDATA[desired_steering_angle;11==;0]]></Property>
+    <Property LongName="CrossErrorController.internalOutputs" Type="3" SubType="128"><![CDATA[desired_steering_angle;11==;0#cte_passthrough;11==;0#speed_passthrough;11==;0]]></Property>
     <Property LongName="CrossErrorController.internalProperties" Type="3" SubType="128"><![CDATA[Kp_base||11||0.7#Ki_base||11||0.01#Kd_base||11||0.7#Kp_gain||11||0#Ki_gain||11||0#Kd_gain||11||0#steering_angle_limit||11||10]]></Property>
     <ReadOnlyProperty LongName="CrossErrorController.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
     <Property LongName="CrossErrorController.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
     <Property LongName="CrossErrorController.capturePythonPrint" Type="0">true</Property>
     <Property LongName="CrossErrorController.useTCPOnly" Type="0">false</Property>
-    <ReadOnlyProperty LongName="CrossErrorController.pythonPID" Type="1">22396</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="CrossErrorController.pythonPID" Type="1">30264</ReadOnlyProperty>
     <Property LongName="CrossErrorController.FileSHMSize" Type="1">15000000</Property>
     <Property LongName="CrossErrorController.useNuitka" Type="0">false</Property>
     <Property LongName="CrossErrorController.loadingTimeout" Type="1">8000000</Property>
@@ -267,7 +277,7 @@
     <Property LongName="LaneBoundaryFusion.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
     <Property LongName="LaneBoundaryFusion.capturePythonPrint" Type="0">true</Property>
     <Property LongName="LaneBoundaryFusion.useTCPOnly" Type="0">false</Property>
-    <ReadOnlyProperty LongName="LaneBoundaryFusion.pythonPID" Type="1">25860</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="LaneBoundaryFusion.pythonPID" Type="1">14036</ReadOnlyProperty>
     <Property LongName="LaneBoundaryFusion.FileSHMSize" Type="1">15000000</Property>
     <Property LongName="LaneBoundaryFusion.useNuitka" Type="0">false</Property>
     <Property LongName="LaneBoundaryFusion.loadingTimeout" Type="1">8000000</Property>
@@ -311,7 +321,7 @@
     <Property LongName="LCC_PurePursuit.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
     <Property LongName="LCC_PurePursuit.capturePythonPrint" Type="0">true</Property>
     <Property LongName="LCC_PurePursuit.useTCPOnly" Type="0">false</Property>
-    <ReadOnlyProperty LongName="LCC_PurePursuit.pythonPID" Type="1">10104</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="LCC_PurePursuit.pythonPID" Type="1">34372</ReadOnlyProperty>
     <Property LongName="LCC_PurePursuit.FileSHMSize" Type="1">15000000</Property>
     <Property LongName="LCC_PurePursuit.useNuitka" Type="0">false</Property>
     <Property LongName="LCC_PurePursuit.loadingTimeout" Type="1">8000000</Property>
@@ -381,7 +391,7 @@
     <Property LongName="LCC_StateMachine.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
     <Property LongName="LCC_StateMachine.capturePythonPrint" Type="0">true</Property>
     <Property LongName="LCC_StateMachine.useTCPOnly" Type="0">false</Property>
-    <ReadOnlyProperty LongName="LCC_StateMachine.pythonPID" Type="1">10968</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="LCC_StateMachine.pythonPID" Type="1">16228</ReadOnlyProperty>
     <Property LongName="LCC_StateMachine.FileSHMSize" Type="1">15000000</Property>
     <Property LongName="LCC_StateMachine.useNuitka" Type="0">false</Property>
     <Property LongName="LCC_StateMachine.loadingTimeout" Type="1">8000000</Property>
@@ -404,7 +414,7 @@
     <Property LongName="LCC_StateMachine.priority" Type="1">128</Property>
     <Property LongName="LCC_StateMachine.autoStart" Type="0">true</Property>
   </Component>
-  <Component InstanceName="LCC_SteeringIntegration" Model="PythonBridge" Version="4.5.0" x="888" y="288" z="0">
+  <Component InstanceName="LCC_SteeringIntegration" Model="PythonBridge" Version="4.5.0" x="888" y="280" z="0">
     <Input LongName="LCC_SteeringIntegration.PID_Steering" Name="PID_Steering">
       <Property LongName="LCC_SteeringIntegration.PID_Steering.readerType" Type="1">0</Property>
       <Property LongName="LCC_SteeringIntegration.PID_Steering.subsampling" Type="1">1</Property>
@@ -425,12 +435,12 @@
     <Property LongName="LCC_SteeringIntegration.guard_begin" Type="0" SubType="128">true</Property>
     <Property LongName="LCC_SteeringIntegration.internalInputs" Type="3" SubType="128"><![CDATA[PID_Steering;11==#PurePursuit_Steering;11==#Heading_Error;11==]]></Property>
     <Property LongName="LCC_SteeringIntegration.internalOutputs" Type="3" SubType="128"><![CDATA[Target_Steering;11==;0]]></Property>
-    <Property LongName="LCC_SteeringIntegration.internalProperties" Type="3" SubType="128"><![CDATA[PID_Weight||11||0.5#Pure_Pursuit_Weight||11||0.5#Heading_Weight||11||0]]></Property>
+    <Property LongName="LCC_SteeringIntegration.internalProperties" Type="3" SubType="128"><![CDATA[PID_Weight||11||0.5#Pure_Pursuit_Weight||11||0.5#Heading_Weight||11||0#Target_Clamp_Abs||11||0]]></Property>
     <ReadOnlyProperty LongName="LCC_SteeringIntegration.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
     <Property LongName="LCC_SteeringIntegration.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
     <Property LongName="LCC_SteeringIntegration.capturePythonPrint" Type="0">true</Property>
     <Property LongName="LCC_SteeringIntegration.useTCPOnly" Type="0">false</Property>
-    <ReadOnlyProperty LongName="LCC_SteeringIntegration.pythonPID" Type="1">7488</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="LCC_SteeringIntegration.pythonPID" Type="1">32124</ReadOnlyProperty>
     <Property LongName="LCC_SteeringIntegration.FileSHMSize" Type="1">15000000</Property>
     <Property LongName="LCC_SteeringIntegration.useNuitka" Type="0">false</Property>
     <Property LongName="LCC_SteeringIntegration.loadingTimeout" Type="1">8000000</Property>
@@ -446,6 +456,7 @@
     <Property LongName="LCC_SteeringIntegration.PID_Weight" Type="2">0.5</Property>
     <Property LongName="LCC_SteeringIntegration.Pure_Pursuit_Weight" Type="2">0.5</Property>
     <Property LongName="LCC_SteeringIntegration.Heading_Weight" Type="2">0</Property>
+    <Property LongName="LCC_SteeringIntegration.Target_Clamp_Abs" Type="2">0</Property>
     <Property LongName="LCC_SteeringIntegration.guard_end" Type="0" SubType="128">true</Property>
     <ReadOnlyProperty LongName="LCC_SteeringIntegration.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
     <Property LongName="LCC_SteeringIntegration.threaded" Type="0">true</Property>
@@ -471,7 +482,7 @@
     <Property LongName="Square_Wave_for_Testing_PID.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
     <Property LongName="Square_Wave_for_Testing_PID.capturePythonPrint" Type="0">true</Property>
     <Property LongName="Square_Wave_for_Testing_PID.useTCPOnly" Type="0">false</Property>
-    <ReadOnlyProperty LongName="Square_Wave_for_Testing_PID.pythonPID" Type="1">30796</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="Square_Wave_for_Testing_PID.pythonPID" Type="1">38276</ReadOnlyProperty>
     <Property LongName="Square_Wave_for_Testing_PID.FileSHMSize" Type="1">15000000</Property>
     <Property LongName="Square_Wave_for_Testing_PID.useNuitka" Type="0">false</Property>
     <Property LongName="Square_Wave_for_Testing_PID.loadingTimeout" Type="1">8000000</Property>
@@ -500,6 +511,14 @@
       <Property LongName="SteeringController.current_steering_angle.readerType" Type="1">4</Property>
       <Property LongName="SteeringController.current_steering_angle.subsampling" Type="1">1</Property>
     </Input>
+    <Input LongName="SteeringController.cross_track_error" Name="cross_track_error">
+      <Property LongName="SteeringController.cross_track_error.readerType" Type="1">4</Property>
+      <Property LongName="SteeringController.cross_track_error.subsampling" Type="1">1</Property>
+    </Input>
+    <Input LongName="SteeringController.vehicle_speed" Name="vehicle_speed">
+      <Property LongName="SteeringController.vehicle_speed.readerType" Type="1">4</Property>
+      <Property LongName="SteeringController.vehicle_speed.subsampling" Type="1">1</Property>
+    </Input>
     <Output LongName="SteeringController.steering_control_output" Name="steering_control_output">
       <Property LongName="SteeringController.steering_control_output.subsampling" Type="1">1</Property>
       <Property LongName="SteeringController.steering_control_output.fifosize" Type="1">16</Property>
@@ -521,14 +540,14 @@
       <Property LongName="SteeringController.Feedback.periodic" Type="0">false</Property>
     </Output>
     <Property LongName="SteeringController.guard_begin" Type="0" SubType="128">true</Property>
-    <Property LongName="SteeringController.internalInputs" Type="3" SubType="128"><![CDATA[desired_steering_angle;11==#current_steering_angle;12==]]></Property>
+    <Property LongName="SteeringController.internalInputs" Type="3" SubType="128"><![CDATA[desired_steering_angle;11==#current_steering_angle;12==#cross_track_error;11==#vehicle_speed;11==]]></Property>
     <Property LongName="SteeringController.internalOutputs" Type="3" SubType="128"><![CDATA[steering_control_output;11==;0#steering_control_output_UDP;12==;0#PID_Error;11==;0#Feedback;11==;0]]></Property>
-    <Property LongName="SteeringController.internalProperties" Type="3" SubType="128"><![CDATA[Kp||11||1.5#Ki||11||0.1#Kd||11||1.5#steering_torque_limit||11||10]]></Property>
+    <Property LongName="SteeringController.internalProperties" Type="3" SubType="128"><![CDATA[Kp||11||1.5#Ki||11||0.1#Kd||11||1.5#steering_torque_limit||11||10#autotune||8||0#iter_tune||8||1#window_sec||11||10#warmup_sec||11||5#dKp||11||0.2#dKi||11||0.02#dKd||11||0.2#w_cte||11||1#w_busy||11||0.5#w_jerk||11||0.3#Kp_min||11||0#Ki_min||11||0#Kd_min||11||0#Kp_max||11||5#Ki_max||11||1#Kd_max||11||5#stop_thresh||11||0.001#print_every||8||1#steering_ratio||11||17.42#input_is_handwheel||8||1]]></Property>
     <ReadOnlyProperty LongName="SteeringController.advance_begin_configuration" Type="3" SubType="256"><![CDATA[Advanced Configuration]]></ReadOnlyProperty>
     <Property LongName="SteeringController.deathBehavior" Type="4"><![CDATA[3|1|WAIT FOR PROCESS INDEFINITELY|KILL PROCESS AFTER TIMEOUT (5sec)|START ANOTHER PROCESS]]></Property>
     <Property LongName="SteeringController.capturePythonPrint" Type="0">true</Property>
     <Property LongName="SteeringController.useTCPOnly" Type="0">false</Property>
-    <ReadOnlyProperty LongName="SteeringController.pythonPID" Type="1">24548</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="SteeringController.pythonPID" Type="1">25008</ReadOnlyProperty>
     <Property LongName="SteeringController.FileSHMSize" Type="1">15000000</Property>
     <Property LongName="SteeringController.useNuitka" Type="0">false</Property>
     <Property LongName="SteeringController.loadingTimeout" Type="1">8000000</Property>
@@ -545,6 +564,26 @@
     <Property LongName="SteeringController.Ki" Type="2">0.1</Property>
     <Property LongName="SteeringController.Kd" Type="2">1.5</Property>
     <Property LongName="SteeringController.steering_torque_limit" Type="2">10</Property>
+    <Property LongName="SteeringController.autotune" Type="1">0</Property>
+    <Property LongName="SteeringController.iter_tune" Type="1">1</Property>
+    <Property LongName="SteeringController.window_sec" Type="2">10</Property>
+    <Property LongName="SteeringController.warmup_sec" Type="2">5</Property>
+    <Property LongName="SteeringController.dKp" Type="2">0.2</Property>
+    <Property LongName="SteeringController.dKi" Type="2">0.02</Property>
+    <Property LongName="SteeringController.dKd" Type="2">0.2</Property>
+    <Property LongName="SteeringController.w_cte" Type="2">1</Property>
+    <Property LongName="SteeringController.w_busy" Type="2">0.5</Property>
+    <Property LongName="SteeringController.w_jerk" Type="2">0.3</Property>
+    <Property LongName="SteeringController.Kp_min" Type="2">0</Property>
+    <Property LongName="SteeringController.Ki_min" Type="2">0</Property>
+    <Property LongName="SteeringController.Kd_min" Type="2">0</Property>
+    <Property LongName="SteeringController.Kp_max" Type="2">5</Property>
+    <Property LongName="SteeringController.Ki_max" Type="2">1</Property>
+    <Property LongName="SteeringController.Kd_max" Type="2">5</Property>
+    <Property LongName="SteeringController.stop_thresh" Type="2">0.001</Property>
+    <Property LongName="SteeringController.print_every" Type="1">1</Property>
+    <Property LongName="SteeringController.steering_ratio" Type="2">17.42</Property>
+    <Property LongName="SteeringController.input_is_handwheel" Type="1">1</Property>
     <Property LongName="SteeringController.guard_end" Type="0" SubType="128">true</Property>
     <ReadOnlyProperty LongName="SteeringController.userSubsectionEnd" Type="0" SubType="512">true</ReadOnlyProperty>
     <Property LongName="SteeringController.threaded" Type="0">true</Property>
@@ -670,6 +709,8 @@
   <Connection Output="CenterPointCalculator.heading_error" Input="LCC_SteeringIntegration.Heading_Error"/>
   <Connection Output="LCC_SteeringIntegration.Target_Steering" Input="SteeringController.desired_steering_angle"/>
   <Connection Output="UDPSocket_1_1_1.output" Input="SteeringController.current_steering_angle"/>
+  <Connection Output="CrossErrorController.cte_passthrough" Input="SteeringController.cross_track_error"/>
+  <Connection Output="CrossErrorController.speed_passthrough" Input="SteeringController.vehicle_speed"/>
   <Connection Output="SteeringController.steering_control_output_UDP" Input="UDPSocket_1_2.input"/>
   <RTBoardView ID="JavaStudio1.0">
     <ComponentBox InstanceName="ACC_1" reversed="false">
@@ -1299,8 +1340,10 @@
     <ConnectionShape InstanceName="socketcan2_fd.i_frame" color="0"/>
     <ConnectionShape InstanceName="Splitter_1.input" color="0"/>
     <ConnectionShape InstanceName="Splitter_2.input" color="0"/>
+    <ConnectionShape InstanceName="SteeringController.cross_track_error" color="0"/>
     <ConnectionShape InstanceName="SteeringController.current_steering_angle" color="0"/>
     <ConnectionShape InstanceName="SteeringController.desired_steering_angle" color="0"/>
+    <ConnectionShape InstanceName="SteeringController.vehicle_speed" color="0"/>
     <ConnectionShape InstanceName="switcher_1_1.index" color="0"/>
     <ConnectionShape InstanceName="switcher_1_1.input_1" color="0"/>
     <ConnectionShape InstanceName="UDPSocket_1_2.input" color="0"/>

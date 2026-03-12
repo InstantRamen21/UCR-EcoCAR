@@ -1,0 +1,8 @@
+best_score: 0.20180926403004798
+Kp: 0.5
+Ki: 0.01
+Kd: 0.5
+steering_busyness_deg_per_min: 13.3361
+max_lateral_jerk_m_s3: 0.1092
+rms_lateral_deviation_m: 0.0604
+timestamp: Sun Mar  8 20:53:21 2026

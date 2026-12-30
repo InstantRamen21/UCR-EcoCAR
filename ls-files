@@ -1,0 +1,208 @@
+[33m265dfd5[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mtony_lcc[m[33m, [m[1;31morigin/tony_lcc[m[33m)[m 3/11/2026 — include intended files without large MP4s
+[33m3356f63[m Commit all changes except large video files
+[33m32dbb00[m 1/9/2026
+[33m73b7954[m Combining Tony's and Sharon's Auto_Run codes
+[33m2b64d6b[m yuh
+[33mb045d06[m Add Lateral Control scripts and RTMaps diagrams
+[33m60501cf[m Add files via upload
+[33m90e25be[m Add files via upload
+[33m4758f73[m[33m ([m[1;31morigin/master[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmaster[m[33m)[m Merge pull request #25 from XuanpengZhao/AIN
+[33m2a0e906[m Added rtmap_v2x.zip, Spit testing diagram and Competition diagram
+[33mdad7e81[m Merge pull request #24 from XuanpengZhao/AIN
+[33m54c7232[m Merge branch 'AIN' of https://github.com/XuanpengZhao/EcoCAR-CAV into AIN
+[33m5115536[m Xpl update
+[33m38f2b22[m Fix MapMatcher, update EAD diagram
+[33m746460d[m Merge remote-tracking branch 'origin/master'
+[33m96812be[m add DMS test
+[33m89fe99d[m Merge pull request #23 from XuanpengZhao/AIN
+[33m92e8517[m Update README.md
+[33m25480a5[m Update README.md
+[33m62de584[m Automated Intersection Navigation
+[33mae2fac0[m Merge remote-tracking branch 'origin/dms' into develop
+[33md401556[m add sockCANXOS and send LCC indicator
+[33m68ead45[m[33m ([m[1;31morigin/dms[m[33m, [m[1;32mdms[m[33m)[m Update DMSStateController.py
+[33m69b0af8[m Update DMSStateController.py
+[33m13ec22e[m Add DMSStateController.py
+[33m0a6cf1e[m add after playing song
+[33madc8d3d[m post in vehicle testing
+[33m9968462[m fixed command acturation check
+[33ma687a5f[m Create DMSStateController.py
+[33m8fa3132[m resolve merge conflict
+[33m10ee1a4[m Merge branch 'sensorfusion' into develop
+[33m6fa4bff[m add signal testing
+[33mae09eca[m yMerge branch 'develop' of github.com:XuanpengZhao/EcoCAR-CAV into develop
+[33m1580d6d[m fixed rtmaps
+[33md54c6b8[m Merge branch 'dyno' into develop
+[33m764c2ae[m everything in this commit
+[33m16fee86[m Functional SIL ACC
+[33m2780471[m[33m ([m[1;31morigin/dyno[m[33m, [m[1;32mdyno[m[33m)[m fixed some condition bug
+[33m0cb28d7[m create the logic for navq and autera but haven't test yet.
+[33m2a2825f[m Merge branch 'develop' of github.com:XuanpengZhao/EcoCAR-CAV into develop
+[33m0330918[m update dtc and dbc
+[33m191f44d[m create dyno branch
+[33m1cc49db[m upload hil diagram
+[33ma0a9dad[m modified DTC request
+[33m55e56c1[m add extract bursts
+[33m914b88e[m added canfd over udp and visualization of tracks in sensorfusion
+[33m974e641[m merge from cybersecurity and DTC
+[33m84a2298[m plotting fvvo and lrrvo and lane lines
+[33m925ddc2[m add support for trackless structs, FVRL and FVLL
+[33me3747b5[m Added FVRL and FVLL and spacing changes
+[33m3f98731[m change dbc files to be relative to project root
+[33m5460287[m change compile script to actually work
+[33mdb595a1[m added all FVLB and REO macro components and small fix on pack struct
+[33m0a1084d[m fix shared signals bug
+[33m72013ef[m add REO
+[33m09d9e7e[m add SRR macrocomponents
+[33m3ddd19b[m fixing more typos
+[33m4f58725[m add underscore to script names
+[33m8804e29[m changes to FCODP_FVVO and added LRRODP_VO
+[33m174b72a[m ??????
+[33m063d283[m fix range bug, support shared signals in script. Currently hunting a script generation bug
+[33mac80d30[m update script to use new naming scheme
+[33m84aa7ce[m tracknums given as an iterable now to allow support for non numerical track ids
+[33me439920[m Aggregate structs now implemented, shared signals supported
+[33m6578e75[m all structs in 1 file still need to add aggregate structs
+[33m2ca33d2[m general robustness improvements. pack_struct now supports array types, custom_struct include type hinting to allow for proper autocomplete, and create_structs now supports macrocomponents and multiple signal groups
+[33mcedc355[m auto generate enums
+[33mae93d9d[m modify entry point to support parameterized compilation of rtmaps components and remove rtmaps sdk
+[33m18aa1f8[m support nuitka and start work on enums
+[33m0f1df7b[m pack and unpack support specifying struct via property
+[33m08fa26b[m add rtmaps sdk
+[33m26c3a3c[m get misc signals and print choices in generate_enum() function
+[33m0a651f0[m overhaul create_structs using cantools library and add generate_script
+[33m552e436[m ctype struct test
+[33m174e31b[m add pycache to gitignore
+[33mdd85825[m check for data before unpickle
+[33m9b6b0c9[m add has_data on unpickle
+[33mb1743ad[m update pickle and add merge
+[33m0bcd3bf[m add pickle and unpickle python bridge samples
+[33m30c1962[m update create_structs
+[33mc9560f8[m add create structs script
+[33mcf319cd[m switch to formatted regex string
+[33m8ed343c[m add autoconnecting and find_groups scripts
+[33mbc18f7b[m add Sensor Fusion package
+[33m0a4f2be[m adding a test pkg for build on diff OS test
+[33mb3f01b1[m adding Sensor fusion diagram
+[33m4f1a425[m Merge branch 'acc' into develop
+[33m853e901[m adding BVE data
+[33m46892b2[m adding main rtd for auto start
+[33m0d69223[m added .gitignore to ignore DBC files
+[33mbb094a5[m added DBC folder and readme
+[33m25f7be3[m moved RTMaps install to google drive doc
+[33mbf88708[m Update RTMaps.md
+[33m72446ed[m Update RTMaps.md
+[33m9bcc07a[m Update RTMaps.md
+[33m63bb8a4[m Update RTMaps.md
+[33ma7dac27[m Update RTMaps.md
+[33m4b81665[m Merge pull request #21 from XuanpengZhao/master
+[33mb3eed95[m Create RTMaps.md
+[33macbf17c[m New Sensor Fusion
+[33mebaaccf[m Add files via upload
+[33m0eb7bd5[m Add files via upload
+[33m8372718[m Create a
+[33m8070943[m Cruise Control Implementation in RTMaps
+[33m95c29e4[m Update README.md
+[33m353a650[m Update README.md
+[33m5c41681[m Update README.md
+[33m63b2f13[m Update README.md
+[33mf6a3e34[m Update README.md
+[33mc8e6d81[m Update README.md
+[33m051c69e[m Update README.md
+[33m47d91ba[m Update README.md
+[33mb4401e5[m Update README.md
+[33m796252e[m Update README.md
+[33mfdcde5d[m Update README.md
+[33m391a66c[m Update README.md
+[33m78ed0ce[m Update README.md
+[33m01fa904[m Update README.md
+[33mcb9df22[m Update README.md
+[33md066d0c[m Update README.md
+[33m8703959[m Update README.md
+[33mf8198bd[m Update README.md
+[33m511c07d[m Update README.md
+[33m0bffb0e[m Update README.md
+[33m7d51204[m Update README.md
+[33me127fd5[m Update README.md
+[33mf7c7959[m Update README.md
+[33mb474219[m Update README.md
+[33mfc97b73[m Update README.md
+[33m10d1c3a[m Update README.md
+[33mfc63b62[m Update README.md
+[33m19005c0[m Update README.md
+[33mf5080c1[m Update README.md
+[33m8efccbe[m Update README.md
+[33m0d74ac5[m Create README.md
+[33mf6286b3[m Update README.md
+[33m201ea36[m Update README.md
+[33mf106e60[m Add files via upload
+[33md3dcc5f[m Create checksumOfCache.mat
+[33md9891d9[m Delete Sensor Fusion/Winter2024/SensorFusion(needs help)/a
+[33m308f5e9[m Update a
+[33m3429753[m Rename Sensor Fusion/Winter2024/helperInitSimulinkDemoFilter.m to Sensor Fusion/Winter2024/SensorFusion(needs help)/helperInitSimulinkDemoFilter.m
+[33mf4c3a18[m Rename Sensor Fusion/Winter2024/SensorFusionUsingSyntheticRadarAndVisionDataExample.mlx to Sensor Fusion/Winter2024/SensorFusion(needs help)/SensorFusionUsingSyntheticRadarAndVisionDataExample.mlx
+[33m012e9f9[m Rename Sensor Fusion/Winter2024/Rectangle.sldd to Sensor Fusion/Winter2024/SensorFusion(needs help)/Rectangle.sldd
+[33md92f929[m Rename Sensor Fusion/Winter2024/OpenLoop.mat to Sensor Fusion/Winter2024/SensorFusion(needs help)/OpenLoop.mat
+[33mf34cde2[m Rename Sensor Fusion/Winter2024/Input.mat to Sensor Fusion/Winter2024/SensorFusion(needs help)/Input.mat
+[33m48550a3[m Rename Sensor Fusion/Winter2024/Fixed_SyntheticDataSimulinkExample.slxc to Sensor Fusion/Winter2024/SensorFusion(needs help)/Fixed_SyntheticDataSimulinkExample.slxc
+[33m1a778bd[m Rename Sensor Fusion/Winter2024/Fixed_SyntheticDataSimulinkExample.slx.original to Sensor Fusion/Winter2024/SensorFusion(needs help)/Fixed_SyntheticDataSimulinkExample.slx.original
+[33m383f502[m Rename Sensor Fusion/Winter2024/Fixed_SyntheticDataSimulinkExample.slx to Sensor Fusion/Winter2024/SensorFusion(needs help)/Fixed_SyntheticDataSimulinkExample.slx
+[33m3c36306[m Create a
+[33m925fcba[m Add files via upload
+[33m1807e2e[m MATLAB Code uploaded
+[33mb22414c[m Update README.md
+[33m7bd9f35[m Update README.md
+[33maef6d4b[m Update README.md
+[33mf0ae423[m Update README.md
+[33m63f634d[m Create README.md
+[33m19d4693[m Merge pull request #20 from MikeStas21/documentation
+[33m7ae67ba[m Update ReadMe
+[33m81a136e[m Add files via upload
+[33m7bc16bc[m Add files via upload
+[33m44cc3bf[m Create ReadMe
+[33mc4d8901[m Documentation cruise controller design/simulation
+[33m547dac2[m Delete Longitudinal Control/Cruise Controller/vehicleDynamics.slxc
+[33mc9583ff[m Delete Longitudinal Control/Cruise Controller/vehicleDynamics.slx
+[33mdcfea5e[m Add files via upload
+[33mbcb3146[m Delete Longitudinal Control/Cruise Controller/here
+[33m9ec4938[m Add files via upload
+[33m6c9d8db[m Create here
+[33m73ead29[m Added Folders
+[33mc7ff61c[m Grouped pi tuning example
+[33m2c0c27f[m Merge pull request #19 from MikeStas21/pi_tuning
+[33madcdf81[m Create DocumentationFormodelAdvisorChecks.md
+[33mf9d083d[m instructions on how to merge changes
+[33m7e331cc[m included feature branch instructions
+[33m648fa2c[m rename of documentation file
+[33m7fa1f0a[m updating documentation with branch descriptions
+[33m6bc4cee[m stash to pull
+[33m1fb7151[m Update DocumentationForBuildFile.md
+[33m2ef6ba7[m Update DocumentationForBuildFile.md
+[33mf49c66f[m Update DocumentationForBuildFile.md
+[33m61a34d1[m Update DocumentationForBuildFile.md
+[33m764b160[m Update DocumentationForBuildFile.md
+[33mc38bdee[m Update DocumentationForBuildFile.md
+[33mee87d1b[m Create DocumentationForBuildFile.md
+[33m7adf037[m Rename documentation to GithubSetupDocumentationOnTerminal
+[33m07529e5[m changes to documentation
+[33md076ddf[m Merge pull request #17 from GokulNookula/pi_tuning
+[33mb51136d[m[33m ([m[1;31morigin/pi_tuning[m[33m, [m[1;32mpi_tuning[m[33m)[m working
+[33mb5f251a[m Changes in pid
+[33m6a83ec2[m Fixed erros in YAML file so that it works properly
+[33m892cf66[m Working on yaml file
+[33m0dd5764[m Working on yaml file
+[33mf360485[m Changes made in yaml to update matlab and changed PID numbers from 1 to 3
+[33m5dfd83d[m Updated PID paramas from 3 to 1 now
+[33mb78654a[m changed tasks:test to tests cause of spelling error
+[33md959e23[m Changes in yaml file
+[33m89c78e8[m Fixing bugs in Yaml file adding branch called pi_tuning?
+[33m1776d84[m updating config documentation
+[33me00cc83[m[33m ([m[1;33mtag: [m[1;33mCI/CD_Pipline_v0.1.0[m[33m)[m Merge pull request #6 from GokulNookula/documentation
+[33m34e87fa[m adding documentation files
+[33m83965f3[m Merge pull request #3 from GokulNookula/pi_tuning
+[33mfc33dae[m Update tests
+[33m88a4467[m Testing if my command line works
+[33me559e0a[m Create main.yml
+[33m6b19504[m Copying original CI/CD repo
+[33m1605fc9[m Copying original CI/CD repo
+[33mbe2ac0f[m Initial commit

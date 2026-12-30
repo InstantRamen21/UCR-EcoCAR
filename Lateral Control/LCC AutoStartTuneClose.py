@@ -27,12 +27,12 @@ PORT = 10028
 # --------------------------------------------------
 # Sweep Configuration
 # --------------------------------------------------
-KP_MIN, KP_MAX, KP_STEP = 0.5, 0.5, 0.5        #set all mins and maxs to the same value to test just one set and see autoclose
-KI_MIN, KI_MAX, KI_STEP = 0.01, 0.01, 0.05 
-KD_MIN, KD_MAX, KD_STEP = 0.5, 0.5, 0.5
+KP_MIN, KP_MAX, KP_STEP = 1.5, 1.5, 0.5        #set all mins and maxs to the same value to test just one set and see autoclose
+KI_MIN, KI_MAX, KI_STEP = 0.1, 0.1, 0.05 
+KD_MIN, KD_MAX, KD_STEP = 1.5, 1.5, 0.5
 
 RUN_DURATION = 90            # seconds per run (runs 2 onwards)
-FIRST_RUN_DURATION = 120     # seconds for run 1 (extra time for RoadRunner to fully load, increase if it takes longer)
+FIRST_RUN_DURATION = 200    # seconds for run 1 (extra time for RoadRunner to fully load, increase if it takes longer)
 RTMAPS_STOP_WAIT = 5         # seconds to wait after RTMaps shutdown before reading file
 ROADRUNNER_RESTART_WAIT = 5  # seconds to wait after RoadRunner restarts
 
@@ -150,14 +150,27 @@ def parse_pid_file():
 # RoadRunner
 # --------------------------------------------------
 def connect_matlab_engine():
-    print("[INFO] Connecting to MATLAB Engine...")
+    global eng
+    print("[INFO] Launching MATLAB and RoadRunner...")
     try:
-        eng = matlab.engine.connect_matlab('EcoCAR_RR')
-        print("[INFO] MATLAB Engine connected.")
+        # 1. Start a new MATLAB session directly
+        # Use "-desktop" if you want to see the MATLAB window, otherwise it runs in background
+        eng = matlab.engine.start_matlab("-desktop") 
+        
+        # 2. Make it "shared" so other scripts can find it if needed
+        eng.eval("matlab.engine.shareEngine('EcoCAR_RR')", nargout=0)
+        
+        # 3. Run your RoadRunner startup script
+        # Ensure MATLAB_SCRIPT is the full path to your .m file
+        eng.eval(f"run('{MATLAB_SCRIPT}')", nargout=0)
+        
+        print("[INFO] MATLAB Engine connected and RoadRunner initialized.")
         return eng
     except Exception as e:
-        print(f"[WARN] Could not connect to MATLAB Engine: {e}")
+        print(f"[ERROR] Could not start MATLAB: {e}")
         return None
+
+
 
 def pause_roadrunner():
     global eng

@@ -21,6 +21,9 @@ rrApp = roadrunner(project_path);
 %% LCC Circle Test
 openScene(rrApp, 'LCC_Circle_Test.rrscene');
 openScenario(rrApp, 'LCC_Circle_Test.rrscenario');
+
+%openScene(rrApp, 'OvalTestTrack(2).rrscene');
+%openScenario(rrApp, 'OvalTestTrack(2).rrscenario');
 %%
 %% LCC Straight Test
 %openScene(rrApp, 'LLC_Straight_Test.rrscene');
